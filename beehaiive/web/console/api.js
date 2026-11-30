@@ -4,10 +4,12 @@
 // requires so another site cannot make the browser act here.
 
 export class ApiError extends Error {
-  constructor(status, message, detail) {
+  constructor(status, message, detail, data = null) {
     super(detail ? `${message}\n\n${detail}` : message);
     this.status = status;
     this.detail = detail;
+    // The whole error body, for callers that need more than the message.
+    this.data = data;
   }
 }
 
@@ -30,7 +32,7 @@ async function request(url, { method = "GET", body } = {}) {
   }
   if (!response.ok) {
     const message = data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`);
-    throw new ApiError(response.status, String(message), typeof data?.detail === "string" ? data.detail : "");
+    throw new ApiError(response.status, String(message), typeof data?.detail === "string" ? data.detail : "", data);
   }
   return data;
 }
@@ -88,6 +90,15 @@ export const api = {
   // if one is under five minutes old. Only the POST reads again.
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),
   readPipeline: (repository) => request("/api/archon/pipeline", { method: "POST", body: { repository } }),
+
+  // The Config page. A file is a source id and a path inside it; a save names
+  // the hash it started from (null to create), and a 409 carries the current one.
+  configTab: (tab) => request(`/api/config/tabs/${enc(tab)}`),
+  configFile: (source, path) => request(`/api/config/file${query({ source, path })}`),
+  saveConfigFile: ({ source, path, content, baseHash }) =>
+    request("/api/config/file", { method: "PUT", body: { source, path, content, baseHash } }),
+  deleteConfigFile: (source, path, hash) => request(`/api/config/file${query({ source, path, hash })}`, { method: "DELETE" }),
+  switchPlugin: (plugin, enabled) => request(`/api/config/plugins/${enc(plugin)}`, { method: "PUT", body: { enabled } }),
 };
 
 // One shared EventSource on Archon's dashboard stream. Its frames only say that a

@@ -14,6 +14,7 @@ from .archon.cli import ArchonCli
 from .archon.pipeline import PipelineReader
 from .archon.triggers import Scheduler, TriggerStore
 from .config import CoreConfig
+from .configfiles.workspace import ConfigFiles
 from .guard import LocalRequestGuard
 from .routes import ROUTERS
 from .routes.system import WEB_DIR
@@ -62,6 +63,7 @@ def create_app(
     app.state.trigger_store = TriggerStore(archon.triggers_dir)
     app.state.scheduler = scheduler or Scheduler(archon.binary)
     app.state.pipeline = pipeline or PipelineReader(archon.home)
+    app.state.config_files = ConfigFiles(config.claude, archon.home)
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:
         app.include_router(router)

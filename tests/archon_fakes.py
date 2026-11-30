@@ -18,6 +18,7 @@ from beehaiive.archon.pipeline import PipelineReader
 from beehaiive.archon.settings import ArchonSettings
 from beehaiive.archon.triggers import Scheduler
 from beehaiive.config import CoreConfig
+from beehaiive.configfiles.roots import ClaudeSettings
 from beehaiive.repos import RepoResolver
 from beehaiive.sessions import SessionIndex
 
@@ -80,9 +81,13 @@ def archon_harness(
     *,
     platform: str = "win32",
     clock: Callable[[], float] | None = None,
+    claude: ClaudeSettings | None = None,
 ) -> ArchonHarness:
     home = tmp_path / "archon-home"
     home.mkdir()
+    # The Config page reads Claude Code's folder; never let a test see the real one.
+    claude_home = tmp_path / "claude-home"
+    claude = claude or ClaudeSettings(claude_home, claude_home / ".claude.json")
     settings = ArchonSettings(
         home=home, url="http://archon.test", binary=home / "archon"
     )
@@ -104,7 +109,7 @@ def archon_harness(
         projects, timedelta(hours=1), resolver=RepoResolver(no_commands)
     )
     app = create_app(
-        CoreConfig(projects, archon=settings),
+        CoreConfig(projects, archon=settings, claude=claude),
         index,
         archon_http=httpx2.AsyncClient(
             transport=httpx2.MockTransport(recorded), base_url=settings.url
