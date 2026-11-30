@@ -6,6 +6,7 @@
 // refused with 409 instead of overwritten.
 import {
   CONFIG_TABS,
+  editorText,
   fileKey,
   filterGroups,
   findRange,
@@ -212,7 +213,8 @@ export default {
       const draft = drafts.get(key);
       // creating: a new file opened from "+ New ...", which stays a draft until
       // it is created or discarded, even while its text matches the template.
-      editor = { view, key, baseHash: draft ? draft.baseHash : view.hash, loaded: view.content, creating: Boolean(draft) && !view.exists };
+      const loaded = editorText(view.content);
+      editor = { view, key, baseHash: draft ? draft.baseHash : view.hash, loaded, creating: Boolean(draft) && !view.exists };
       const status = el("p", { class: "notice small", role: "status" });
       const conflict = el("div", { class: "config-conflict", hidden: true });
       const text = el("textarea", {
@@ -220,7 +222,7 @@ export default {
         wrap: view.format === "markdown" || view.format === "text" ? "soft" : "off",
         "aria-label": `Contents of ${view.path}`,
       });
-      text.value = draft ? draft.content : view.content;
+      text.value = draft ? draft.content : loaded;
       text.readOnly = !view.editable;
       const save = el("button", { type: "button", class: "primary" }, view.exists ? "Save" : "Create");
       const revert = el("button", { type: "button" }, "Discard changes");

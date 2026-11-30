@@ -42,6 +42,11 @@ export function filterGroups(groups, text) {
   return out;
 }
 
+// A file's text as a textarea holds it. A textarea reports every line break as
+// \n, so comparing against the raw CRLF text would call an untouched file
+// changed. The server puts the file's own line endings back on save.
+export const editorText = (content) => content.replace(/\r\n?/g, "\n");
+
 const bareName = (raw) => raw.trim().replace(/\.md$/i, "");
 
 // The path a new file gets in a group's folder, or null for a name the server

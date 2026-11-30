@@ -3,6 +3,7 @@ from __future__ import annotations
 import codecs
 import json
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -108,6 +109,8 @@ def test_settings_and_archon_tabs(tmp_path: Path) -> None:
 
 def test_hooks_list_each_command_and_the_scripts(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
+    # "rd.py" sits inside "guard.py" but no hook runs it.
+    write(setup.claude / "hooks" / "rd.py", "pass\n")
 
     listing = setup.tab("hooks")
 
@@ -117,8 +120,10 @@ def test_hooks_list_each_command_and_the_scripts(tmp_path: Path) -> None:
     assert mine[0]["find"] == "python ~/.claude/hooks/guard.py"
     assert titles(group(listing, "Plugin tool")["entries"]) == ["Stop"]
     scripts = group(listing, "Hook scripts")["entries"]
-    assert scripts[0]["title"] == "guard.py"
-    assert scripts[0]["badges"] == ["run on PreToolUse"]
+    assert [(s["title"], s["badges"]) for s in scripts] == [
+        ("guard.py", ["run on PreToolUse"]),
+        ("rd.py", []),
+    ]
     # Demo's settings declare no hooks, and an empty group is left out.
     assert all(g["title"] != "Demo" for g in listing["groups"])
 
@@ -273,6 +278,18 @@ def test_broken_json_and_yaml_are_refused(
     assert refused.json() == {"error": error}
 
 
+def test_keybindings_need_only_be_json(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+
+    created = setup.save("user", "keybindings.json", "[]\n", None)
+
+    assert created.status_code == 200
+    assert (
+        setup.save("user", "keybindings.json", "[", created.json()["hash"]).status_code
+        == 400
+    )
+
+
 def test_read_only_files_refuse_saves(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
 
@@ -364,6 +381,35 @@ def test_unknown_sources_are_refused(tmp_path: Path, source: str, status: int) -
     )
 
     assert response.status_code == status
+
+
+def link_folder(link: Path, target: Path) -> None:
+    """A symbolic link where allowed, else a Windows junction (no admin needed)."""
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return
+    except OSError:
+        pass
+    if sys.platform != "win32":
+        pytest.skip("this machine cannot link folders")
+    import _winapi
+
+    _winapi.CreateJunction(str(target), str(link))
+
+
+def test_a_linked_folder_out_of_the_source_is_refused(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    outside = tmp_path / "outside-skill"
+    write(outside / "SKILL.md", "---\nname: escape\n---\n")
+    link_folder(setup.claude / "skills" / "escape", outside)
+    path = "skills/escape/SKILL.md"
+
+    read = setup.client.get("/api/config/file", params={"source": "user", "path": path})
+    saved = setup.save("user", path, "changed", store.digest(b"x"))
+
+    assert read.status_code == 404 and saved.status_code == 404
+    assert titles(group(setup.tab("skills"), "Your skills")["entries"]) == ["quiet"]
+    assert (outside / "SKILL.md").read_bytes() == b"---\nname: escape\n---\n"
 
 
 def test_a_link_out_of_the_source_is_refused(tmp_path: Path) -> None:

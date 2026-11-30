@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   CONFIG_TABS,
+  editorText,
   fileKey,
   filterGroups,
   findRange,
@@ -30,6 +31,11 @@ const groups = [
 test("every tab has an id and a title", () => {
   assert.equal(new Set(CONFIG_TABS.map((t) => t.id)).size, CONFIG_TABS.length);
   assert.ok(CONFIG_TABS.every((t) => t.title));
+});
+
+test("a file's text uses the line breaks a textarea reports", () => {
+  assert.equal(editorText("a\r\nb\rc\n"), "a\nb\nc\n");
+  assert.equal(editorText("plain\n"), "plain\n");
 });
 
 test("an empty filter keeps every group", () => {

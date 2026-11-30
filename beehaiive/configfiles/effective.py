@@ -7,6 +7,7 @@ one entry per hook or server, each opening the file that declares it.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -308,10 +309,13 @@ class Effective:
 
 
 def _events_using(groups: Sequence[Record], file_name: str) -> list[str]:
+    """The events whose hook command names this script as a whole file name."""
+    # guard.py must not match rule-guard.py or guard.py.bak.
+    named = re.compile(rf"(?<![\w.-]){re.escape(file_name)}(?![\w.-])")
     events: list[str] = []
     for item in groups:
         for hook in as_list(item.get("entries")):
             record = as_dict(hook) or {}
-            if file_name in str(record.get("description") or ""):
+            if named.search(str(record.get("description") or "")):
                 events.append(str(record.get("event")))
     return events

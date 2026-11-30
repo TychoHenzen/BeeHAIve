@@ -203,7 +203,8 @@ USER_RULES = HIDDEN + (
     Rule(("rules", "*.md"), "rule", deletable=True),
     Rule(("settings.json",), "settings"),
     Rule(("settings.local.json",), "settings"),
-    Rule(("keybindings.json",), "settings"),
+    # Its own kind: a save checks only that it is JSON, not that it is an object.
+    Rule(("keybindings.json",), "keybindings"),
     Rule(("agents", "*.md"), "agent", deletable=True),
     Rule(("commands", "**", "*.md"), "command", deletable=True),
     Rule(("skills", "synced", "**"), "skill", editable=False, reason=SYNCED_REASON),
