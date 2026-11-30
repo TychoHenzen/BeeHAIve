@@ -181,11 +181,10 @@ def test_mcp_names_servers_and_hides_values(tmp_path: Path) -> None:
 
 def test_mcp_shows_no_token_from_arguments_or_urls(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
-    program = write(tmp_path / "Program Files" / "srv.exe", "")
     servers = {
         "args": {"command": "npx", "args": ["-y", "pkg", "--api-key", "sk-tok1"]},
         "inline": {"command": "srv --token tok2"},
-        "spaced": {"command": str(program)},
+        "spaced": {"command": "C:\\Program Files\\Srv\\srv.exe"},
         "query": {"url": "https://u:tok3@mcp.test:8443/tok4/sse?key=tok5"},
         "broken": {"url": "https://mcp.test:port/"},
     }

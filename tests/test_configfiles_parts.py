@@ -3,10 +3,12 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import NoReturn
 
 import pytest
 
 from beehaiive.configfiles.catalog import cut, walk
+from beehaiive.configfiles.effective import program
 from beehaiive.configfiles.frontmatter import frontmatter, head
 from beehaiive.configfiles.roots import (
     ClaudeSettings,
@@ -242,3 +244,34 @@ def test_a_state_file_with_a_project_list_names_none(tmp_path: Path) -> None:
 
     assert registry.projects() == []
     assert json.loads(state.read_text(encoding="utf-8")) == {"projects": []}
+
+
+def refuse_disk(*_args: object, **_kwargs: object) -> NoReturn:
+    raise AssertionError("program() looked at the disk")
+
+
+@pytest.mark.parametrize(
+    ("command", "name"),
+    [
+        (r"\\host.example\share\x.exe", "x.exe"),
+        (r"C:\Program Files\Srv\srv.exe", "srv.exe"),
+        (r"C:\tools\srv.exe --token tok", "srv.exe"),
+        ("srv --token tok", "srv"),
+        ("  ", ""),
+    ],
+)
+def test_a_server_program_is_read_from_the_text_alone(
+    monkeypatch: pytest.MonkeyPatch, command: str, name: str
+) -> None:
+    # A command from a cloned repository must not make Windows open a share.
+    for owner, attribute in (
+        (os, "stat"),
+        (os.path, "isfile"),
+        (os.path, "exists"),
+        (Path, "stat"),
+        (Path, "is_file"),
+        (Path, "exists"),
+    ):
+        monkeypatch.setattr(owner, attribute, refuse_disk)
+
+    assert program(command) == name

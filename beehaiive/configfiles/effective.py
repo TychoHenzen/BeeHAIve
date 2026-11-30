@@ -17,6 +17,10 @@ from .catalog import Catalog, described, entry, found, group, listing, static, w
 from .sources import Source, Target
 from .workspace import InstalledPlugin, read_json
 
+# A command that is one path to a program: a separator, and a program's suffix
+# at the very end.
+WHOLE_PATH = re.compile(r"[\\/].*\.(?:exe|cmd|bat|ps1|sh|py|js|mjs|cjs)$", re.I)
+
 PLUGIN_FILES = (
     ".claude-plugin/plugin.json",
     "hooks/hooks.json",
@@ -61,12 +65,17 @@ def hook_entries(hooks: object, target: Target) -> list[Record]:
 
 
 def program(command: str) -> str:
-    """The program a stdio server runs, without anything after it."""
+    """The program a stdio server runs, without anything after it.
+
+    Only the text decides. The command comes from files a cloned repository or
+    a plugin can write, and looking a path up on disk could reach a network
+    share and hand it the user's Windows credentials.
+    """
     command = command.strip()
     if not command:
         return ""
     # A whole path with spaces in it, such as one under Program Files.
-    if Path(command).is_file():
+    if WHOLE_PATH.search(command):
         return PureWindowsPath(command).name
     return PureWindowsPath(command.split()[0]).name
 
