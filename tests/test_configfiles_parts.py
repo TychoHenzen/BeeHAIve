@@ -200,7 +200,26 @@ def test_env_masking_hides_every_value() -> None:
     text = "A=1\nexport B = two words\n# C=3\nD=\nplain\n"
 
     assert (
-        mask_env(text) == "A=********\nexport B = ********\n# C=********\nD=\nplain\n"
+        mask_env(text)
+        == "A=********\nexport B = ********\n# C=********\nD=\n********\n"
+    )
+
+
+def test_env_masking_hides_a_value_over_several_lines() -> None:
+    text = (
+        'KEY="-----BEGIN KEY-----\r\nMIIEabc==\r\n-----END KEY-----"\r\n'
+        "NEXT=1\r\n"
+        "ONE='closed'\r\n"
+        'ESCAPED="a\\"\nb"\n'
+        "AFTER=2\n"
+    )
+
+    assert mask_env(text) == (
+        "KEY=********\r\n********\r\n********\r\n"
+        "NEXT=********\r\n"
+        "ONE=********\r\n"
+        "ESCAPED=********\n********\n"
+        "AFTER=********\n"
     )
 
 

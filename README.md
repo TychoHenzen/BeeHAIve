@@ -88,8 +88,9 @@ and edits it in place. It has one tab per kind:
   hook opens the file that declares it with the command selected.
 - **Plugins**: installed plugins, with a switch that turns one on or off.
 - **MCP servers**: the servers in `~/.claude.json`, each project's
-  `.mcp.json`, and each enabled plugin. The list never shows env or header
-  values.
+  `.mcp.json`, and each enabled plugin. The list shows each server's program
+  or host and the names of its env and header settings. It never shows their
+  values, a server's arguments or a URL's path, any of which can hold a token.
 - **Settings**: your and each project's `settings.json`.
 - **Archon**: `config.yaml`, `.env` with every value hidden, and the workflows.
 
@@ -102,8 +103,8 @@ Rules about saving:
   then, BeeHAIve refuses the save and offers to keep your text or load the
   disk version.
 - JSON and YAML must parse before they are written.
-- A save keeps the file's line endings and byte-order mark, and replaces the
-  file in one step.
+- A save keeps the file's line endings, byte-order mark and permissions, so a
+  hook script stays executable, and replaces the file in one step.
 - Unsaved edits survive switching tabs and pages, and the browser warns before
   you close the page with unsaved edits.
 
@@ -115,6 +116,8 @@ What the page will not change:
 - Archon's `.env`.
 - `~/.claude.json`, which Claude Code rewrites constantly.
 - Credentials: these are never listed.
+- A file that is a link to a place outside its folder, such as a `CLAUDE.md`
+  kept in a dotfiles repository. The tab lists it but does not open it.
 
 Saving an Archon workflow changes the live install at once. The change is not
 committed, and it skips archon-home's worktree and pull request flow.

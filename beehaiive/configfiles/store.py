@@ -6,8 +6,8 @@ save or delete must name the hash it started from; a file that changed since
 is refused with 409 and the current hash, so the page can offer a choice.
 
 A save keeps the file's line endings and byte-order mark, because hook scripts
-with CRLF line endings break bash, and it replaces the file in one step so a
-reader never sees half of it.
+with CRLF line endings break bash, and its permissions, so a hook script stays
+executable. It replaces the file in one step so a reader never sees half of it.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ import json
 import logging
 import os
 import re
+import stat
 import tempfile
 import time
 from collections.abc import Callable
@@ -32,8 +33,11 @@ logger = logging.getLogger(__name__)
 
 MAX_BYTES = 2_000_000
 MASK = "********"
-# A NAME=value assignment anywhere on a line, commented out or not.
-ASSIGNMENT = re.compile(r"(\b[A-Za-z_][A-Za-z0-9_]*\s*=\s*)\S.*")
+# A .env line that sets a name, exported or not; the value may be empty.
+ASSIGNMENT = re.compile(r"(\s*(?:export\s+)?[A-Za-z_][A-Za-z0-9_.]*\s*=\s*)(\S.*)?")
+# A NAME=value inside a comment, such as a value someone turned off.
+COMMENTED = re.compile(r"(\b[A-Za-z_][A-Za-z0-9_]*\s*=\s*)\S.*")
+QUOTES = "\"'`"
 OBJECT_KINDS = frozenset({"settings", "mcp", "plugin-manifest"})
 REPLACE_ATTEMPTS = 5
 
@@ -65,10 +69,41 @@ def decode(data: bytes) -> str | None:
 
 
 def mask_env(text: str) -> str:
-    return "\n".join(
-        ASSIGNMENT.sub(lambda m: m.group(1) + MASK, line, count=1)
-        for line in text.split("\n")
-    )
+    """The .env text with every value hidden; names and comments stay.
+
+    A quoted value can run over several lines (a private key, say), so every
+    line up to its closing quote is hidden whole. So is any other line that is
+    not a name, a comment or blank: it can only be part of a value.
+    """
+    out: list[str] = []
+    open_quote: str | None = None
+    for raw in text.split("\n"):
+        line = raw.removesuffix("\r")
+        ending = raw[len(line) :]
+        if open_quote is not None:
+            out.append(MASK + ending)
+            if _closes(line, open_quote):
+                open_quote = None
+            continue
+        assignment = ASSIGNMENT.fullmatch(line)
+        if not line.strip():
+            out.append(raw)
+        elif line.lstrip().startswith("#"):
+            hidden = COMMENTED.sub(lambda m: m.group(1) + MASK, line, count=1)
+            out.append(hidden + ending)
+        elif assignment is None:
+            out.append(MASK + ending)
+        else:
+            value = assignment.group(2) or ""
+            if value and value[0] in QUOTES and not _closes(value[1:], value[0]):
+                open_quote = value[0]
+            out.append(assignment.group(1) + (MASK if value else "") + ending)
+    return "\n".join(out)
+
+
+def _closes(text: str, quote: str) -> bool:
+    """Whether text holds the quote that ends a value; an escaped one does not."""
+    return re.search(rf"(?<!\\){re.escape(quote)}", text) is not None
 
 
 def view(target: Target) -> Record:
@@ -176,6 +211,26 @@ def delete(target: Target, base_hash: str) -> None:
     _retry(lambda: target.absolute.unlink())
 
 
+def _mode(path: Path) -> int:
+    """The permission bits a saved file gets: the ones it had before.
+
+    The owner's write bit always stays on. Windows maps a missing write bit to
+    the read-only flag, and a read-only temporary file could not be removed
+    when the swap fails.
+    """
+    try:
+        return stat.S_IMODE(path.stat().st_mode) | stat.S_IWUSR
+    except FileNotFoundError:
+        # ASSUMPTION: rw-r--r-- suits a new file. The umask can only be read by
+        # setting it, which is process-wide and races the server's other threads.
+        return 0o644
+
+
+def _write_failed(target: Target, error: OSError) -> ConfigFileError:
+    logger.warning("Could not write beside %s: %s", target.absolute, error)
+    return ConfigFileError("BeeHAIve could not write that file.", 500)
+
+
 def _replace(target: Target, data: bytes, expected: bytes | None) -> None:
     folder = target.absolute.parent
     try:
@@ -183,12 +238,17 @@ def _replace(target: Target, data: bytes, expected: bytes | None) -> None:
         handle, temporary = tempfile.mkstemp(
             dir=folder, prefix=f".{target.absolute.name}.", suffix=".beehaiive"
         )
-        with os.fdopen(handle, "wb") as file:
-            file.write(data)
     except OSError as error:
-        logger.warning("Could not write beside %s: %s", target.absolute, error)
-        raise ConfigFileError("BeeHAIve could not write that file.", 500) from error
+        raise _write_failed(target, error) from error
     try:
+        try:
+            with os.fdopen(handle, "wb") as file:
+                file.write(data)
+            # mkstemp makes the file rw------- whatever the old one was, and a
+            # hook script that lost its execute bit would stop running.
+            os.chmod(temporary, _mode(target.absolute))
+        except OSError as error:
+            raise _write_failed(target, error) from error
         # Look once more right before the swap: another writer may have saved
         # while this request was checking and encoding.
         now = load(target)

@@ -246,7 +246,7 @@ export default {
           conflict.hidden = true;
           await reopen(view.exists ? "Saved." : "Created.");
         } catch (error) {
-          if (error.status === 409) showConflict(error);
+          if (error.status === 409) showConflict(error, overwrite);
           else {
             status.className = "notice small error";
             status.textContent = error.message;
@@ -254,6 +254,33 @@ export default {
           save.disabled = !dirty();
         }
       }
+
+      async function removeFile(hash) {
+        try {
+          await ctx.api.deleteConfigFile(view.source, view.path, hash);
+          drafts.delete(key);
+          state.selected = null;
+          remember();
+          replace(pane, notice(`Deleted ${view.path}.`, "ok"));
+          loadListing();
+        } catch (error) {
+          if (error.status === 409) showConflict(error, deleteAnyway);
+          else window.alert(error.message);
+        }
+      }
+
+      // What a conflict offers besides loading the disk version: finish the save
+      // or the delete against the file as it is now.
+      const overwrite = {
+        question: "Keep your text and overwrite the file, or load what is on disk now and lose your changes.",
+        label: "Overwrite with mine",
+        run: store,
+      };
+      const deleteAnyway = {
+        question: "Delete the file as it is on disk now, or load it to see what changed.",
+        label: "Delete it anyway",
+        run: removeFile,
+      };
 
       async function reopen(message) {
         const fresh = await ctx.api.configFile(view.source, view.path);
@@ -267,17 +294,17 @@ export default {
         loadListing();
       }
 
-      function showConflict(error) {
+      function showConflict(error, choice) {
         status.className = "notice small error";
         status.textContent = error.message;
         const theirs = error.data?.hash ?? null;
         replace(
           conflict,
-          el("p", { class: "small" }, "Keep your text and overwrite the file, or load what is on disk now and lose your changes."),
+          el("p", { class: "small" }, choice.question),
           el(
             "div",
             { class: "row" },
-            el("button", { type: "button", class: "danger", onclick: () => store(theirs) }, "Overwrite with mine"),
+            el("button", { type: "button", class: "danger", onclick: () => choice.run(theirs) }, choice.label),
             el("button", { type: "button", onclick: () => (drafts.delete(key), reopen("Loaded the version on disk.")) }, "Load the disk version"),
           ),
         );
@@ -309,19 +336,9 @@ export default {
         refresh();
         renderList();
       });
-      remove?.addEventListener("click", async () => {
+      remove?.addEventListener("click", () => {
         if (!window.confirm(`Delete ${view.path}? It is removed from disk; git history, where the folder has one, is the only way back.`)) return;
-        try {
-          await ctx.api.deleteConfigFile(view.source, view.path, view.hash);
-          drafts.delete(key);
-          state.selected = null;
-          remember();
-          replace(pane, notice(`Deleted ${view.path}.`, "ok"));
-          loadListing();
-        } catch (error) {
-          if (error.status === 409) showConflict(error);
-          else window.alert(error.message);
-        }
+        removeFile(view.hash);
       });
 
       const stale = draft && draft.baseHash !== view.hash && view.exists;

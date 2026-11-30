@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+from urllib.parse import urlsplit
 
 from ..records import Record, as_dict, as_list, dig, get_str
-from .catalog import Catalog, described, entry, found, group, listing, walk
+from .catalog import Catalog, described, entry, found, group, listing, static, walk
 from .sources import Source, Target
 from .workspace import InstalledPlugin, read_json
 
@@ -59,35 +60,46 @@ def hook_entries(hooks: object, target: Target) -> list[Record]:
     return entries
 
 
+def program(command: str) -> str:
+    """The program a stdio server runs, without anything after it."""
+    command = command.strip()
+    if not command:
+        return ""
+    # A whole path with spaces in it, such as one under Program Files.
+    if Path(command).is_file():
+        return PureWindowsPath(command).name
+    return PureWindowsPath(command.split()[0]).name
+
+
+def host(url: str) -> str:
+    """Where an http server lives: scheme, host and port, never path or query."""
+    try:
+        parts = urlsplit(url)
+        port = f":{parts.port}" if parts.port else ""
+    except ValueError:
+        return "a URL"
+    return f"{parts.scheme}://{parts.hostname}{port}" if parts.hostname else "a URL"
+
+
 def server_entries(servers: object, target: Target | None, scope: str) -> list[Record]:
-    """One entry per MCP server. Env and header values are never shown."""
+    """One entry per MCP server: its program or host and its setting names.
+
+    Arguments, a URL's path and query, and env and header values can all hold a
+    token, so the list shows none of them. Opening the file shows everything.
+    """
     entries: list[Record] = []
     for name, raw in (as_dict(servers) or {}).items():
         config = as_dict(raw) or {}
         url = get_str(config, "url")
-        args = [a for a in as_list(config.get("args")) if isinstance(a, str)]
-        command = url or " ".join([get_str(config, "command") or "", *args]).strip()
+        where = host(url) if url else program(get_str(config, "command") or "")
         transport = get_str(config, "type") or ("http" if url else "stdio")
         secrets = sorted(
             (as_dict(config.get("env")) or {}) | (as_dict(config.get("headers")) or {})
         )
-        description = command + (f"\nenv: {', '.join(secrets)}" if secrets else "")
+        description = where + (f"\nenv: {', '.join(secrets)}" if secrets else "")
         badges = [transport, scope]
         if target is None:
-            entries.append(
-                {
-                    "source": None,
-                    "path": None,
-                    "title": name,
-                    "description": description,
-                    "kind": "mcp",
-                    "editable": False,
-                    "deletable": False,
-                    "exists": True,
-                    "badges": badges,
-                    "children": [],
-                }
-            )
+            entries.append(static(name, description, "mcp", badges))
         else:
             entries.append(entry(target, name, description, badges, find=f'"{name}"'))
     return entries
@@ -302,8 +314,10 @@ class Effective:
             "mcp",
             groups,
             [
-                "This list names a server's environment variables and headers "
-                "but not their values. Opening a .mcp.json file shows all of it."
+                "This list shows each server's program or host and the names of "
+                "its environment variables and headers. It leaves out their "
+                "values, arguments and URL paths, which can hold tokens. Opening "
+                "a .mcp.json file shows all of it."
             ],
         )
 

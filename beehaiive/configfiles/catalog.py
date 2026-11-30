@@ -17,7 +17,8 @@ from pathlib import Path
 from ..records import Record, as_dict
 from .frontmatter import frontmatter, head
 from .roots import Project
-from .sources import LIVE_WARNING, SKIPPED_FOLDERS, Source, Target
+from .sources import LIVE_WARNING, SKIPPED_FOLDERS, ConfigFileError, Source, Target
+from .store import MAX_BYTES
 from .workspace import ConfigFiles, InstalledPlugin
 
 WALK_LIMIT = 400
@@ -123,6 +124,38 @@ def entry(
     }
 
 
+def static(
+    title: str, description: str | None, kind: str, badges: Iterable[str] = ()
+) -> Record:
+    """An entry the editor cannot open, because there is no file it may show."""
+    return {
+        "source": None,
+        "path": None,
+        "title": title,
+        "description": description,
+        "kind": kind,
+        "editable": False,
+        "deletable": False,
+        "exists": True,
+        "badges": [b for b in badges if b],
+        "children": [],
+    }
+
+
+def pinned(source: Source, path: str, description: str | None = None) -> Record:
+    """An entry for a file a tab always lists, even one the rules refuse.
+
+    Such a file may be a link to a place outside its folder, such as a CLAUDE.md
+    kept in a dotfiles repository. The entry then says why it does not open,
+    instead of the whole tab failing.
+    """
+    try:
+        target = source.target(path)
+    except ConfigFileError as error:
+        return static(path, error.message, "refused", ["not opened here"])
+    return entry(target, path, description)
+
+
 def described(target: Target, title: str | None = None) -> Record:
     """An entry titled and described from the file's front matter."""
     fields = frontmatter(head(target.absolute))
@@ -203,13 +236,12 @@ class Catalog:
 
     def instructions(self) -> Record:
         user = self.files.user()
-        main = user.target("CLAUDE.md")
         rules = found(user, (f"rules/{n}" for n in names(user.root / "rules", ".md")))
         groups = [
             group(
                 "user",
                 "Every project",
-                [entry(main, "CLAUDE.md", "Your instructions for every session.")]
+                [pinned(user, "CLAUDE.md", "Your instructions for every session.")]
                 + [described(t, t.absolute.name) for t in rules],
                 detail=str(user.root),
                 create=create(user, "rules", "rule", "New rule"),
@@ -246,7 +278,10 @@ class Catalog:
                 continue
             base = f"projects/{folder}/memory"
             targets = found(user, (f"{base}/{n}" for n in files))
-            index_text = head(memory / "MEMORY.md") if "MEMORY.md" in files else ""
+            # The whole index: a link far down still lists its memory.
+            index_text = (
+                head(memory / "MEMORY.md", MAX_BYTES) if "MEMORY.md" in files else ""
+            )
             linked = set(MEMORY_LINK.findall(index_text))
             missing = sorted(link for link in linked if link not in files)
             entries: list[Record] = []
@@ -424,14 +459,12 @@ class Catalog:
 
     def settings(self) -> Record:
         user = self.files.user()
-        targets = [user.target("settings.json")] + found(
-            user, ("settings.local.json", "keybindings.json")
-        )
+        others = found(user, ("settings.local.json", "keybindings.json"))
         groups = [
             group(
                 "user",
                 "Every project",
-                [entry(t, t.path) for t in targets],
+                [pinned(user, "settings.json")] + [entry(t, t.path) for t in others],
                 detail=str(user.root),
                 open_=True,
             )
@@ -452,13 +485,7 @@ class Catalog:
 
     def archon(self) -> Record:
         archon = self.files.archon()
-        home = [
-            entry(
-                archon.target("config.yaml"),
-                "config.yaml",
-                "Archon's assistants and model tiers.",
-            )
-        ]
+        home = [pinned(archon, "config.yaml", "Archon's assistants and model tiers.")]
         home += [
             entry(t, ".env", "Archon's environment. Values are hidden.")
             for t in found(archon, [".env"])

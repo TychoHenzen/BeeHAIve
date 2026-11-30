@@ -140,7 +140,11 @@ class Source:
         # resolve() follows links, so a link that leads out of the source fails.
         resolved = absolute.resolve()
         if not inside(resolved, root) or resolved == root:
-            raise ConfigFileError("The Config page does not show that file.", 404)
+            raise ConfigFileError(
+                "This file is a link to a place outside its folder. The Config "
+                "page does not follow such links.",
+                404,
+            )
         if any(inside(resolved, folder) for folder in self.resolved_foreign):
             raise ConfigFileError("The Config page does not show that file.", 404)
         if absolute.exists() and not absolute.is_file():

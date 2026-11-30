@@ -15,11 +15,11 @@ HEAD_BYTES = 8192
 MAX_LINES = 80
 
 
-def head(path: Path) -> str:
-    """The start of a file, enough for its front matter."""
+def head(path: Path, size: int = HEAD_BYTES) -> str:
+    """The first size bytes of a file as text; by default enough for front matter."""
     try:
         with path.open("rb") as handle:
-            return handle.read(HEAD_BYTES).decode("utf-8-sig", errors="replace")
+            return handle.read(size).decode("utf-8-sig", errors="replace")
     except OSError:
         return ""
 

@@ -3,14 +3,16 @@ from __future__ import annotations
 import codecs
 import json
 import os
+import stat
 import sys
 from pathlib import Path
 
 import pytest
 
 from beehaiive.configfiles import catalog, store
+from beehaiive.configfiles.sources import USER_RULES, Source
 from tests.archon_fakes import ACTION
-from tests.config_fixture import config_setup, group, titles, write
+from tests.config_fixture import config_setup, group, titles, write, write_json
 
 # The tabs
 
@@ -45,6 +47,19 @@ def test_memory_groups_by_project_and_flags_index_gaps(tmp_path: Path) -> None:
     assert demo["entries"][2]["badges"] == ["feedback", "not in MEMORY.md"]
     assert demo["warning"] == "MEMORY.md links to files that are gone: gone.md"
     assert demo["create"]["dir"] == setup.memory
+
+
+def test_a_long_memory_index_still_lists_its_last_memories(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    filler = "".join(f"- A note about topic {n:03} that runs on.\n" for n in range(300))
+    index = "- [Fact](fact.md)\n" + filler + "- [Stray](stray.md)\n"
+    assert len(index) > 8192
+    write(setup.claude / setup.memory / "MEMORY.md", index)
+
+    demo = group(setup.tab("memory"), "Demo")
+
+    assert demo["entries"][2]["badges"] == ["feedback"]
+    assert demo["warning"] is None
 
 
 def test_skills_cover_yours_synced_projects_and_enabled_plugins(tmp_path: Path) -> None:
@@ -154,14 +169,38 @@ def test_mcp_names_servers_and_hides_values(tmp_path: Path) -> None:
 
     web = group(listing, "Your servers (~/.claude.json)")["entries"][0]
     assert web["badges"] == ["http", "user"] and web["source"] is None
-    assert web["description"] == "https://example.test/mcp\nenv: Authorization"
+    assert web["description"] == "https://example.test\nenv: Authorization"
     local = group(listing, "Demo (local, ~/.claude.json)")["entries"][0]
     assert local["title"] == "local-db"
     project = group(listing, "Demo (.mcp.json)")["entries"][0]
-    assert project["description"] == "proj-mcp --x\nenv: KEY"
+    assert project["description"] == "proj-mcp\nenv: KEY"
     assert project["find"] == '"proj"'
     assert titles(group(listing, "Plugin tool")["entries"]) == ["tool-server", "inline"]
     assert "secret" not in json.dumps(listing)
+
+
+def test_mcp_shows_no_token_from_arguments_or_urls(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    program = write(tmp_path / "Program Files" / "srv.exe", "")
+    servers = {
+        "args": {"command": "npx", "args": ["-y", "pkg", "--api-key", "sk-tok1"]},
+        "inline": {"command": "srv --token tok2"},
+        "spaced": {"command": str(program)},
+        "query": {"url": "https://u:tok3@mcp.test:8443/tok4/sse?key=tok5"},
+        "broken": {"url": "https://mcp.test:port/"},
+    }
+    write_json(setup.claude / ".claude.json", {"mcpServers": servers})
+
+    entries = group(setup.tab("mcp"), "Your servers (~/.claude.json)")["entries"]
+
+    assert [(e["title"], e["description"]) for e in entries] == [
+        ("args", "npx"),
+        ("inline", "srv"),
+        ("spaced", "srv.exe"),
+        ("query", "https://mcp.test:8443"),
+        ("broken", "a URL"),
+    ]
+    assert "tok" not in json.dumps(entries)
 
 
 def test_an_unknown_tab_is_404(tmp_path: Path) -> None:
@@ -295,7 +334,7 @@ def test_read_only_files_refuse_saves(tmp_path: Path) -> None:
 
     env = setup.read("archon", ".env")
     assert env["editable"] is False
-    assert env["content"] == "TOKEN=********\n# OLD=********\nplain line\n"
+    assert env["content"] == "TOKEN=********\n# OLD=********\n********\n"
     assert setup.save("archon", ".env", "TOKEN=x\n", env["hash"]).status_code == 403
     plugin = "plugin:tool@market"
     readme = setup.read(plugin, "README.md")
@@ -427,6 +466,48 @@ def test_a_link_out_of_the_source_is_refused(tmp_path: Path) -> None:
     assert response.status_code == 404
 
 
+@pytest.mark.parametrize(
+    ("tab", "folder", "name", "title"),
+    [
+        ("instructions", "claude", "CLAUDE.md", "Every project"),
+        ("settings", "claude", "settings.json", "Every project"),
+        ("archon", "archon", "config.yaml", "Archon home"),
+    ],
+)
+def test_a_main_file_linked_out_is_listed_not_opened(
+    tmp_path: Path, tab: str, folder: str, name: str, title: str
+) -> None:
+    setup = config_setup(tmp_path)
+    home: Path = getattr(setup, folder)
+    outside = write(tmp_path / "dotfiles" / name, "{}\n")
+    (home / name).unlink(missing_ok=True)
+    try:
+        os.symlink(outside, home / name)
+    except OSError:
+        pytest.skip("this machine cannot create symbolic links")
+
+    first = group(setup.tab(tab), title)["entries"][0]
+
+    assert first["title"] == name and first["source"] is None
+    assert first["badges"] == ["not opened here"]
+    assert "link to a place outside" in first["description"]
+
+
+def test_a_pinned_entry_explains_a_refusal(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    outside = tmp_path / "outside-skill"
+    write(outside / "SKILL.md", "---\nname: escape\n---\n")
+    link_folder(setup.claude / "skills" / "escape", outside)
+    source = Source("user", setup.claude, USER_RULES)
+
+    refused = catalog.pinned(source, "skills/escape/SKILL.md")
+    kept = catalog.pinned(source, "CLAUDE.md", "Yours")
+
+    assert refused["source"] is None and refused["badges"] == ["not opened here"]
+    assert "link to a place outside" in str(refused["description"])
+    assert kept["source"] == "user" and kept["description"] == "Yours"
+
+
 def test_writes_need_the_header_and_a_real_hash(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
     body = {"source": "user", "path": "CLAUDE.md", "content": "x", "baseHash": None}
@@ -495,6 +576,37 @@ def test_a_failed_write_answers_500(
     monkeypatch.setattr(store.os, "replace", broken)
 
     assert setup.save("user", "CLAUDE.md", "x", view["hash"]).status_code == 500
+
+
+def test_a_failed_mode_change_leaves_no_temporary_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    setup = config_setup(tmp_path)
+    view = setup.read("user", "CLAUDE.md")
+
+    def broken(_path: object, _mode: int) -> None:
+        raise OSError("not permitted")
+
+    monkeypatch.setattr(store.os, "chmod", broken)
+
+    assert setup.save("user", "CLAUDE.md", "x", view["hash"]).status_code == 500
+    assert [p.name for p in setup.claude.glob(".CLAUDE.md.*")] == []
+    assert (setup.claude / "CLAUDE.md").read_text(encoding="utf-8") == "# Everywhere\n"
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows has no mode bits")
+def test_a_save_keeps_the_file_mode(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    script = write(setup.claude / "hooks" / "run.sh", "echo hi\n")
+    script.chmod(0o755)
+    view = setup.read("user", "hooks/run.sh")
+
+    saved = setup.save("user", "hooks/run.sh", "echo bye\n", view["hash"])
+    created = setup.save("user", "rules/new.md", "# New\n", None)
+
+    assert saved.status_code == 200 and created.status_code == 200
+    assert stat.S_IMODE(script.stat().st_mode) == 0o755
+    assert stat.S_IMODE((setup.claude / "rules" / "new.md").stat().st_mode) == 0o644
 
 
 # Plugins
