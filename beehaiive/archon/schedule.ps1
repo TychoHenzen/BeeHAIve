@@ -2,13 +2,17 @@
 # BeeHAIve runs this file with a fixed argument list; it never builds a command string.
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('List', 'Install', 'Remove', 'Pause', 'Resume')]
+    [ValidateSet('List', 'Install', 'Remove', 'Apply')]
     [string] $Action,
     [string] $Name = '',
     [string] $Exe = '',
     [string] $Config = '',
     [string] $WorkingDirectory = '',
-    [int] $IntervalSeconds = 0
+    [int] $IntervalSeconds = 0,
+    # Apply only: base64 of a UTF-8 JSON array of { name, enabled, config,
+    # workingDirectory, intervalSeconds }. Base64 holds no quote or space, so
+    # the whole list passes through -File as one plain argument.
+    [string] $Spec = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,8 +23,48 @@ function ConvertTo-IsoTime($value) {
     return $value.ToUniversalTime().ToString('o')
 }
 
-function Assert-TaskName {
-    if (-not $Name.StartsWith($Prefix)) { throw "A task name must start with $Prefix" }
+function Assert-TaskName([string] $TaskName) {
+    if (-not $TaskName.StartsWith($Prefix)) { throw "A task name must start with $Prefix" }
+}
+
+function Find-ArchonTask([string] $TaskName) {
+    Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+}
+
+function Install-ArchonTask([string] $TaskName, [string] $BindingConfig, [string] $Folder, [int] $Interval, [int] $StartMinutes) {
+    Assert-TaskName $TaskName
+    if ($Interval -lt 60) { throw 'IntervalSeconds must be at least 60' }
+    $minutes = [int][Math]::Ceiling($Interval / 60)
+    # Register -Force replaces the task, so a reinstall after an edit would
+    # otherwise switch a disabled task back on.
+    $existing = Find-ArchonTask $TaskName
+    $disabled = $null -ne $existing -and [string] $existing.State -eq 'Disabled'
+    # conhost --headless runs the console program without opening a window
+    # every time the task fires.
+    $argument = '--headless "{0}" trigger fire --config "{1}"' -f $Exe, $BindingConfig
+    $taskAction = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument $argument -WorkingDirectory $Folder
+    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes($StartMinutes) -RepetitionInterval (New-TimeSpan -Minutes $minutes)
+    $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 2) -Disable:$disabled
+    Register-ScheduledTask -TaskName $TaskName -Action $taskAction -Trigger $trigger -Settings $settings -Description 'Fires an Archon trigger binding. Created by BeeHAIve.' -Force | Out-Null
+}
+
+# Switch one binding's task on or off. On resumes a disabled task and creates
+# a missing one; off disables the task and leaves it in place.
+function Set-ArchonTask($Change, [int] $StartMinutes) {
+    $taskName = [string] $Change.name
+    Assert-TaskName $taskName
+    $task = Find-ArchonTask $taskName
+    if ($Change.enabled -eq $true) {
+        if ($null -eq $task) {
+            Install-ArchonTask $taskName ([string] $Change.config) ([string] $Change.workingDirectory) ([int] $Change.intervalSeconds) $StartMinutes
+            return $true
+        }
+        if ([string] $task.State -eq 'Disabled') { Enable-ScheduledTask -InputObject $task | Out-Null }
+    }
+    elseif ($null -ne $task -and [string] $task.State -ne 'Disabled') {
+        Disable-ScheduledTask -InputObject $task | Out-Null
+    }
+    return $false
 }
 
 switch ($Action) {
@@ -39,52 +83,31 @@ switch ($Action) {
         ConvertTo-Json -InputObject @($rows) -Depth 3 -Compress
     }
     'Install' {
-        Assert-TaskName
-        if ($IntervalSeconds -lt 60) { throw 'IntervalSeconds must be at least 60' }
-        $minutes = [int][Math]::Ceiling($IntervalSeconds / 60)
-        # conhost --headless runs the console program without opening a window
-        # every time the task fires.
-        $argument = '--headless "{0}" trigger fire --config "{1}"' -f $Exe, $Config
-        $taskAction = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument $argument -WorkingDirectory $WorkingDirectory
-        $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes $minutes)
-        $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 2)
-        # Registering anew enables the task, so a reinstall while triggers are
-        # paused, after an edit to the interval or folder, disables it again.
-        $existing = Get-ScheduledTask -TaskName $Name -ErrorAction SilentlyContinue
-        $paused = $null -ne $existing -and [string] $existing.State -eq 'Disabled'
-        Register-ScheduledTask -TaskName $Name -Action $taskAction -Trigger $trigger -Settings $settings -Description 'Fires an Archon trigger binding. Created by BeeHAIve.' -Force | Out-Null
-        if ($paused) { Disable-ScheduledTask -TaskName $Name | Out-Null }
+        Install-ArchonTask $Name $Config $WorkingDirectory $IntervalSeconds 1
         'installed'
     }
     'Remove' {
-        Assert-TaskName
+        Assert-TaskName $Name
         Unregister-ScheduledTask -TaskName $Name -Confirm:$false
         'removed'
     }
-    # Pause and Resume answer with how many tasks they changed. Disabling a task
-    # only stops its later starts: a fire hands its run to a separate archon
-    # process and ends within seconds, so a run already going keeps going.
-    'Pause' {
-        $count = 0
-        foreach ($task in @(Get-ScheduledTask -TaskName "$Prefix*" -ErrorAction SilentlyContinue)) {
-            if ([string] $task.State -ne 'Disabled') {
-                Disable-ScheduledTask -InputObject $task | Out-Null
-                $count++
+    'Apply' {
+        $changes = ConvertFrom-Json -InputObject ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Spec)))
+        $rows = @()
+        # Tasks created together start a minute apart, so a project's queues
+        # do not all fire in the same minute.
+        $start = 1
+        foreach ($change in $changes) {
+            try {
+                if (Set-ArchonTask $change $start) { $start += 1 }
+                $after = Find-ArchonTask ([string] $change.name)
+                $state = if ($null -eq $after) { 'Absent' } else { [string] $after.State }
+                $rows += [pscustomobject]@{ name = [string] $change.name; state = $state }
+            }
+            catch {
+                $rows += [pscustomobject]@{ name = [string] $change.name; error = $_.Exception.Message }
             }
         }
-        "$count"
-    }
-    'Resume' {
-        # ASSUMPTION: every disabled Archon- task was disabled by Pause. BeeHAIve
-        # never disables a single task, so only a hand edit in Task Scheduler
-        # leaves one off, and Resume turns that one back on as well.
-        $count = 0
-        foreach ($task in @(Get-ScheduledTask -TaskName "$Prefix*" -ErrorAction SilentlyContinue)) {
-            if ([string] $task.State -eq 'Disabled') {
-                Enable-ScheduledTask -InputObject $task | Out-Null
-                $count++
-            }
-        }
-        "$count"
+        ConvertTo-Json -InputObject @($rows) -Depth 3 -Compress
     }
 }

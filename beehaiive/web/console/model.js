@@ -505,13 +505,16 @@ export function bindingInputs(rows, selfPath) {
   return inputs;
 }
 
-// Whether the Windows tasks that fire bindings are paused: "none" when there
-// are no tasks, "active", "partial" when some are disabled, or "paused".
-export function pauseState(tasks) {
-  const total = (tasks ?? []).length;
-  const disabled = (tasks ?? []).filter((task) => task?.state === "Disabled").length;
-  const state = total === 0 ? "none" : disabled === 0 ? "active" : disabled === total ? "paused" : "partial";
-  return { state, disabled, total };
+// Where a restart stands with the Windows tasks that fire bindings. Two
+// separate questions: `paused` is whether a pause is waiting for Resume, from
+// BeeHAIve's pause record (GET /api/archon/triggers/pause) alone, with `held`
+// the tasks Resume turns back on; `firing` counts the tasks that are on and
+// can start a run. A binding disabled on its own is neither.
+export function pauseState(pause, tasks) {
+  const list = tasks ?? [];
+  const firing = list.filter((task) => task?.state !== "Disabled").length;
+  const held = pause?.paused ? (pause.names ?? []).length : 0;
+  return { paused: pause?.paused === true, held, firing, total: list.length };
 }
 
 // A fire's run is claimed by its own archon process within seconds, so a run
@@ -550,11 +553,12 @@ function restartState(run, processes, nowMs) {
 }
 
 // Whether a restart is safe now: "busy" while a run is going, "unpaused" when
-// none is but a task can start one, "safe" when neither.
+// none is but a task can start one, "safe" when neither. `pause` is what
+// pauseState gave.
 export function restartVerdict(pause, entries) {
   const busy = entries.filter((entry) => entry.state === "running" || entry.state === "starting").length;
   if (busy > 0) return { verdict: "busy", busy };
-  return { verdict: pause.state === "active" || pause.state === "partial" ? "unpaused" : "safe", busy };
+  return { verdict: pause.firing > 0 ? "unpaused" : "safe", busy };
 }
 
 // One line for a run event in the timeline.

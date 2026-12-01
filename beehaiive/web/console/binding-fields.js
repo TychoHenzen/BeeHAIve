@@ -1,9 +1,11 @@
-// The fields of a trigger binding, as choices wherever Archon or the other
-// bindings already know the answer. The project sets the folder, the folder
-// lists its workflows, the workflow declares its inputs, and the resource is
-// a new one or one another binding already claims. Free text is left only for
-// a folder no project has and a resource no binding has.
-import { el, notice, replace } from "../dom.js";
+// A trigger binding's fields on the Triggers page: the controls a new binding
+// and an edit share, and the facts a binding's card shows. The controls are
+// choices wherever Archon or the other bindings already know the answer. The
+// project sets the folder, the folder lists its workflows, the workflow
+// declares its inputs, and the resource is a new one or one another binding
+// already claims. Free text is left only for a folder no project has and a
+// resource no binding has.
+import { el, notice, replace } from "./dom.js";
 import {
   bindingInputOptions,
   bindingInputs,
@@ -17,7 +19,7 @@ import {
   suggestedResource,
   workflowInputs,
   workflowSummary,
-} from "../model.js";
+} from "./model.js";
 
 const OTHER_FOLDER = "@folder";
 const OTHER_RESOURCE = "@resource";
@@ -288,4 +290,33 @@ export function bindingFields(page, { self, selfPath, onProject = null }) {
       inputsSlot,
     ],
   };
+}
+
+function inputsText(inputs) {
+  return Object.entries(inputs ?? {})
+    .map(([k, v]) => `${k}=${v}`)
+    .join("\n");
+}
+
+// What a binding's card shows when it is not being edited.
+export function facts(binding) {
+  const capacity = binding.capacity ?? "?";
+  const overlap = binding.overlap ?? "?";
+  const inputs = inputsText(binding.inputs) || "none";
+  return el(
+    "dl",
+    { class: "facts" },
+    el("dt", {}, "Runs in"),
+    el("dd", {}, el("code", {}, binding.cwd ?? "")),
+    el("dt", {}, "Resource"),
+    el(
+      "dd",
+      {},
+      `${binding.resource ?? ""} (capacity ${capacity}, overlap ${overlap})`,
+    ),
+    el("dt", {}, "Inputs"),
+    el("dd", {}, el("pre", { class: "inline" }, inputs)),
+    el("dt", {}, "File"),
+    el("dd", {}, el("code", {}, binding.path)),
+  );
 }

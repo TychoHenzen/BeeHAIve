@@ -18,6 +18,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from ..archon.cli import ArchonCli, ArchonCliError
+from ..archon.pause import NOT_PAUSED, PauseRecord, pause_triggers, resume_triggers
 from ..archon.pipeline import PipelineReader, pipelines
 from ..archon.receipts import (
     RECEIPT_ID,
@@ -31,14 +32,18 @@ from ..archon.triggers import (
     BindingError,
     NewBinding,
     Scheduler,
+    TaskSwitch,
     TriggerStore,
+    check_name,
     task_name,
 )
+from ..records import Record
 
 router = APIRouter(prefix="/api/archon")
 logger = logging.getLogger(__name__)
 
 FIRE_TIMEOUT = 300.0
+MAX_SWITCH = 500
 
 
 class BindingChanges(BaseModel):
@@ -107,6 +112,32 @@ def _receipts(request: Request) -> ReceiptReader:
     return cast(ReceiptReader, request.app.state.receipts)
 
 
+def _pause(request: Request) -> PauseRecord:
+    return cast(PauseRecord, request.app.state.pause_record)
+
+
+def _while_paused(request: Request) -> JSONResponse | None:
+    """A refusal for anything that would start a run or switch a task on
+    while triggers are paused for a restart."""
+    if _pause(request).read() is None:
+        return None
+    return JSONResponse(
+        {
+            "error": "Triggers are paused for a restart. Resume them first.",
+            "detail": "",
+        },
+        status_code=409,
+    )
+
+
+def _record_failed() -> JSONResponse:
+    logger.exception("The trigger pause record could not be written.")
+    return JSONResponse(
+        {"error": "The pause record could not be written. BeeHAIve's log has why."},
+        status_code=500,
+    )
+
+
 def _capacity(request: Request, binding: NewBinding) -> Verdict:
     """Validates the binding, then asks whether Archon will take its capacity."""
     binding.validate()
@@ -122,6 +153,28 @@ def _refused(verdict: Verdict) -> JSONResponse | None:
 
 class PipelineRead(BaseModel):
     repository: str
+
+
+class ScheduleSwitch(BaseModel):
+    """Bindings whose Windows tasks go on or off together."""
+
+    names: list[str] = Field(max_length=MAX_SWITCH)
+    enabled: bool
+
+
+def _switch_for(
+    summary: Record | None, enabled: bool, config: Path
+) -> TaskSwitch | str:
+    """The task switch for one binding, or why it cannot be switched."""
+    if summary is None:
+        return "No such binding."
+    name, cwd = str(summary["name"]), summary["cwd"]
+    interval = summary["intervalSeconds"]
+    if not enabled:
+        return TaskSwitch(name, False, config)
+    if not isinstance(cwd, str) or not isinstance(interval, int):
+        return "The binding needs launch.cwd and schedule.intervalSeconds."
+    return TaskSwitch(name, True, config, cwd, interval)
 
 
 def _failed(
@@ -278,6 +331,8 @@ def delete_binding(name: str, request: Request) -> dict[str, object] | JSONRespo
 
 @router.post("/triggers/bindings/{name}/fire", response_model=None)
 def fire(name: str, request: Request) -> dict[str, object] | JSONResponse:
+    if (paused := _while_paused(request)) is not None:
+        return paused
     try:
         path = _store(request).existing(name)
         # Run where the scheduled task runs: the binding's own folder.
@@ -332,6 +387,52 @@ def schedules(request: Request) -> dict[str, object] | JSONResponse:
         return _failed(error)
 
 
+@router.put("/triggers/schedules", response_model=None)
+def switch_schedules(
+    form: ScheduleSwitch, request: Request
+) -> dict[str, object] | JSONResponse:
+    """Turn many bindings' tasks on or off in one Task Scheduler call.
+
+    On resumes a disabled task and creates a missing one; off disables the
+    task and keeps it, with its cadence and last run. Only bindings that exist
+    are touched, so the browser cannot reach any other Archon- task. While
+    triggers are paused only off is allowed, and it also takes the bindings
+    out of the pause, so Resume leaves them off.
+    """
+    store = _store(request)
+    try:
+        names = list(dict.fromkeys(check_name(name) for name in form.names))
+    except BindingError as error:
+        return _failed(error, 400)
+    if form.enabled and (paused := _while_paused(request)) is not None:
+        return paused
+    known = {str(summary["name"]): summary for summary in store.summaries()}
+    outcomes: dict[str, Record] = {}
+    switches: list[TaskSwitch] = []
+    for name in names:
+        switch = _switch_for(known.get(name), form.enabled, store.path_for(name))
+        if isinstance(switch, str):
+            outcomes[name] = {"name": name, "error": switch}
+        else:
+            switches.append(switch)
+    if switches:
+        try:
+            for row in _scheduler(request).switch(switches):
+                outcomes[str(row["name"])] = row
+        except ArchonCliError as error:
+            return _failed(error)
+    silent: Record = {"error": "Task Scheduler did not report on this binding."}
+    results = [outcomes.get(name, {"name": name} | silent) for name in names]
+    if not form.enabled:
+        try:
+            _pause(request).forget(
+                str(row["name"]) for row in results if "error" not in row
+            )
+        except OSError:
+            return _record_failed()
+    return {"results": results}
+
+
 @router.put("/triggers/bindings/{name}/schedule", response_model=None)
 def install_schedule(name: str, request: Request) -> dict[str, object] | JSONResponse:
     try:
@@ -344,6 +445,9 @@ def install_schedule(name: str, request: Request) -> dict[str, object] | JSONRes
             {"error": "The binding needs launch.cwd and schedule.intervalSeconds."},
             status_code=400,
         )
+    # A new task starts on, so while paused it would fire behind the pause.
+    if (paused := _while_paused(request)) is not None:
+        return paused
     try:
         _scheduler(request).install(name, _store(request).existing(name), cwd, interval)
     except ArchonCliError as error:
@@ -396,25 +500,37 @@ def remove_schedule(name: str, request: Request) -> dict[str, object] | JSONResp
     return {"removed": True}
 
 
-# A safe restart: pause every task, wait until no run is left, restart, resume.
+# A safe restart: pause the tasks, wait until no run is left, restart, resume.
 # The console reads the runs from Archon's API and checks each one's
 # metadata.execution_owner against the processes listed here.
 
 
+@router.get("/triggers/pause")
+def pause_status(request: Request) -> dict[str, object]:
+    """Whether triggers are paused, and which bindings Resume turns back on.
+    Only reads BeeHAIve's own file, so every page can ask."""
+    pause = _pause(request).read()
+    return pause.as_record() if pause else dict(NOT_PAUSED)
+
+
 @router.post("/triggers/pause", response_model=None)
-def pause_triggers(request: Request) -> dict[str, object] | JSONResponse:
+def pause(request: Request) -> dict[str, object] | JSONResponse:
     try:
-        return {"paused": _scheduler(request).pause()}
+        return pause_triggers(_pause(request), _scheduler(request), _store(request))
     except ArchonCliError as error:
         return _failed(error)
+    except OSError:
+        return _record_failed()
 
 
 @router.post("/triggers/resume", response_model=None)
-def resume_triggers(request: Request) -> dict[str, object] | JSONResponse:
+def resume(request: Request) -> dict[str, object] | JSONResponse:
     try:
-        return {"resumed": _scheduler(request).resume()}
+        return resume_triggers(_pause(request), _scheduler(request), _store(request))
     except ArchonCliError as error:
         return _failed(error)
+    except OSError:
+        return _record_failed()
 
 
 @router.get("/triggers/processes", response_model=None)

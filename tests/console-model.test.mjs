@@ -465,11 +465,15 @@ test("a binding input offers this binding, the others, and a path no binding has
   assert.equal(bindingInputOptions([], { self: "x", required: true, value: "" })[0].value, SELF_BINDING);
 });
 
-test("pause state reads the tasks' Windows states", () => {
-  assert.deepEqual(pauseState([]), { state: "none", disabled: 0, total: 0 });
-  assert.equal(pauseState([{ state: "Ready" }, { state: "Running" }]).state, "active");
-  assert.equal(pauseState([{ state: "Ready" }, { state: "Disabled" }]).state, "partial");
-  assert.deepEqual(pauseState([{ state: "Disabled" }]), { state: "paused", disabled: 1, total: 1 });
+test("pause state takes paused from the record and firing from the tasks", () => {
+  const record = { paused: true, names: ["a", "b"], since: "2026-11-30T10:00:00Z" };
+  const tasks = [{ state: "Disabled" }, { state: "Disabled" }, { state: "Ready" }];
+  assert.deepEqual(pauseState(record, tasks), { paused: true, held: 2, firing: 1, total: 3 });
+  assert.deepEqual(pauseState(null, null), { paused: false, held: 0, firing: 0, total: 0 });
+  // Every binding disabled on its own, with no record, is not a pause.
+  const notPaused = { paused: false, names: [], since: null };
+  const allOff = pauseState(notPaused, [{ state: "Disabled" }, { state: "Disabled" }]);
+  assert.deepEqual(allOff, { paused: false, held: 0, firing: 0, total: 2 });
 });
 
 const NOW = Date.parse("2026-11-25T13:00:00Z");
@@ -520,12 +524,15 @@ test("a paused run waits, and a process this console cannot check counts as runn
 });
 
 test("a restart is safe only when nothing runs and no task can start a run", () => {
-  const paused = { state: "paused" };
-  assert.deepEqual(restartVerdict(paused, [{ state: "running" }, { state: "waiting" }]), { verdict: "busy", busy: 1 });
-  assert.deepEqual(restartVerdict({ state: "active" }, [{ state: "interrupted" }]), { verdict: "unpaused", busy: 0 });
-  assert.deepEqual(restartVerdict({ state: "partial" }, []), { verdict: "unpaused", busy: 0 });
-  assert.deepEqual(restartVerdict(paused, [{ state: "waiting" }]), { verdict: "safe", busy: 0 });
-  assert.deepEqual(restartVerdict({ state: "none" }, [{ state: "starting" }]), { verdict: "busy", busy: 1 });
+  const quiet = { paused: true, firing: 0 };
+  assert.deepEqual(restartVerdict(quiet, [{ state: "running" }, { state: "waiting" }]), { verdict: "busy", busy: 1 });
+  assert.deepEqual(restartVerdict({ paused: false, firing: 2 }, [{ state: "interrupted" }]), { verdict: "unpaused", busy: 0 });
+  // A task the pause could not turn off can still start a run.
+  assert.deepEqual(restartVerdict({ paused: true, firing: 1 }, []), { verdict: "unpaused", busy: 0 });
+  assert.deepEqual(restartVerdict(quiet, [{ state: "waiting" }]), { verdict: "safe", busy: 0 });
+  // Nothing on, even without a pause, is safe.
+  assert.deepEqual(restartVerdict({ paused: false, firing: 0 }, []), { verdict: "safe", busy: 0 });
+  assert.deepEqual(restartVerdict({ paused: false, firing: 0 }, [{ state: "starting" }]), { verdict: "busy", busy: 1 });
 });
 
 test("pipelineCounts names each nonzero state, stuck first", () => {

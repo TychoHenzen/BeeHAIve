@@ -7,7 +7,6 @@
 // (timers, live listeners).
 import { api, liveFeed } from "./api.js";
 import { el, link, replace } from "./dom.js";
-import { pauseState } from "./model.js";
 import attention from "./views/attention.js";
 import launch from "./views/launch.js";
 import pipeline from "./views/pipeline.js";
@@ -24,9 +23,9 @@ const nav = document.getElementById("nav");
 const liveState = document.getElementById("live-state");
 const archonLink = document.getElementById("archon-link");
 const pausedBanner = document.getElementById("paused-banner");
-// Task Scheduler is slow to ask, and a pause only changes through the
-// Triggers page (which refreshes at once) or by hand in Task Scheduler.
-const TRIGGER_POLL_MS = 120000;
+// The pause is a small file BeeHAIve keeps, cheap to read. It changes through
+// a Triggers page, which refreshes at once, or in another tab or checkout.
+const TRIGGER_POLL_MS = 30000;
 
 const LIVE_TEXT = { live: "Live", reconnecting: "Reconnecting...", offline: "Archon offline" };
 const live = liveFeed((state) => {
@@ -54,22 +53,23 @@ async function refreshAttention() {
 }
 
 // Triggers paused for a restart stay paused until someone resumes them, also
-// across the restart, so every page says so.
+// across the restart, so every page says so. Only a pause shows: a binding
+// disabled on its own is no pause.
 async function refreshTriggers() {
   let pause = null;
   try {
-    const schedules = await api.schedules();
-    if (schedules?.supported !== false) pause = pauseState(schedules?.tasks ?? []);
+    pause = await api.pauseStatus();
   } catch {
     pause = null;
   }
-  const paused = pause?.state === "paused" || pause?.state === "partial";
+  const paused = pause?.paused === true;
   pausedBanner.hidden = !paused;
   if (!paused) return replace(pausedBanner);
-  const what =
-    pause.state === "paused"
-      ? "Triggers are paused: no Archon task fires until you resume them."
-      : `${pause.disabled} of ${pause.total} trigger tasks are paused.`;
+  const held = pause.names?.length ?? 0;
+  const tasks = held === 1 ? "1 trigger task stays" : `${held} trigger tasks stay`;
+  const what = held
+    ? `Triggers are paused for a restart: ${tasks} off until you resume them.`
+    : "Triggers are paused for a restart: nothing is enabled or fired until you resume them.";
   replace(pausedBanner, `${what} `, link("/triggers", "Resume on the Triggers page"));
 }
 
