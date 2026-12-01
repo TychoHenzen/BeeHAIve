@@ -50,9 +50,9 @@ on the command line:
   resource's capacity the first time it runs, so a save that declares another
   capacity is refused; a save BeeHAIve cannot check against Archon goes ahead
   with a warning.
-  Unschedule and Delete also withdraw the starts Archon still has queued for
-  the binding, so no later fire admits them, and list the runs it already
-  started, with a button to cancel each.
+  Disable, Unschedule and Delete also withdraw the starts Archon still has
+  queued for the binding, so no later fire admits them, and list the runs it
+  already started, with a button to cancel each.
 
 Chat, the workflow builder, settings, metrics and adding projects are still in
 Archon's own console. The top bar links to it.

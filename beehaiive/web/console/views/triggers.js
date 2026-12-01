@@ -16,6 +16,7 @@ import {
   joinPath,
   liveRunNote,
   presetBinding,
+  quietStop,
   stopLines,
 } from "../model.js";
 
@@ -42,11 +43,13 @@ function withInput(text, key, value) {
 
 // Turn the named bindings' tasks on or off in one request. The list reloads
 // even when the request fails, since an earlier batch may have switched
-// already. The alert names each binding that did not switch.
-async function switchThenReload(api, reload, names, enabled) {
+// already. `keep` sees the results first, so the reloaded cards can show
+// them. The alert names each binding that did not switch.
+async function switchThenReload(api, reload, names, enabled, keep) {
   let results = [];
   try {
     ({ results } = await api.switchSchedules(names, enabled));
+    keep(results ?? [], enabled);
   } finally {
     await reload();
   }
@@ -234,8 +237,26 @@ export default {
       await loadBindings();
     }
 
+    // Disabling withdraws the starts Archon still has queued for each binding
+    // it switched off. A single binding's report always shows. Disable all
+    // keeps only the reports that say something, and opens their groups.
+    // Enabling drops a kept report, since its task is back on.
+    function keepSwitches(results, enabled) {
+      const single = results.length === 1;
+      for (const result of results) {
+        if (enabled && !result.error) state.stops.delete(result.name);
+        if (!result.stop || (!single && quietStop(result.stop))) continue;
+        const heading =
+          result.state === "Absent" ? "It has no Windows task." : `Its Windows task Archon-${result.name} is disabled.`;
+        const retry = () => switchBindings([result.name], false);
+        state.stops.set(result.name, { heading, tone: "ok", stop: result.stop, retry });
+        const binding = state.bindings.find((each) => each.name === result.name);
+        if (!single && binding) revealGroup(groups, binding.cwd);
+      }
+    }
+
     const switchBindings = (names, enabled) =>
-      switchThenReload(ctx.api, loadBindings, names, enabled);
+      switchThenReload(ctx.api, loadBindings, names, enabled, keepSwitches);
     const receiptRow = (receipt) => receiptItem(receipt, ctx.api);
     const groups = bindingGroups({
       card: bindingCard,
@@ -248,7 +269,13 @@ export default {
       if (!state.scheduling) return el("span", { class: "muted small" }, "Scheduling needs Windows.");
       const task = taskFor(binding.name);
       if (!task) {
-        return actionButton("Schedule it", async () => (await ctx.api.installSchedule(binding.name), loadBindings()), {
+        const install = async () => {
+          await ctx.api.installSchedule(binding.name);
+          // Its last stop report no longer holds: the task fires again.
+          state.stops.delete(binding.name);
+          await loadBindings();
+        };
+        return actionButton("Schedule it", install, {
           confirm: `Create the Windows task Archon-${binding.name}? It fires this binding ${formatInterval(binding.intervalSeconds)} while you are signed in.`,
           tone: "primary",
         });
@@ -263,7 +290,11 @@ export default {
         actionButton(
           disabled ? "Enable" : "Disable",
           () => switchBindings([binding.name], disabled),
-          disabled ? { tone: "primary" } : {},
+          disabled
+            ? { tone: "primary" }
+            : {
+                confirm: `Disable the Windows task Archon-${binding.name} and withdraw the starts Archon still has queued for it? The task keeps its interval and fires again once you enable it, but withdrawn starts do not come back. Runs it already started keep going, and the page lists them so you can cancel them.`,
+              },
         ),
         actionButton("Unschedule", () => unschedule(binding.name), {
           confirm: `Delete the Windows task Archon-${binding.name} and withdraw the starts Archon still has queued for it? The binding file stays. Runs it already started keep going, and the page lists them so you can cancel them.`,

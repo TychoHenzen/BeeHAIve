@@ -399,6 +399,20 @@ export function stopLines(stop) {
   return lines;
 }
 
+// Whether a stop has nothing to tell: no start was queued, nothing went wrong
+// and Archon says nothing the binding started is still live. Disable all
+// keeps a report only for the bindings where one of those is not so.
+export function quietStop(stop) {
+  const none = (list) => !list?.length;
+  return Boolean(
+    stop?.stopped &&
+      !stop.error &&
+      [stop.withdrawn, stop.moved, stop.failed, stop.warnings].every(none) &&
+      Array.isArray(stop.live) &&
+      stop.live.length === 0,
+  );
+}
+
 // Why a run a stopped binding started is still live.
 export function liveRunNote(run) {
   if (run?.status !== "paused") return run?.status ?? "unknown";

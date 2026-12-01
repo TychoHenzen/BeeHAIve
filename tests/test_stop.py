@@ -1,14 +1,20 @@
-"""Unscheduling or deleting a binding stops it: its Windows task goes, and so
-does every start Archon still holds queued for it. On 2026-11-26 the CardCleaner
-refine binding was unscheduled with eight starts queued, and the merge queue's
-fires kept starting them, one per fire."""
+"""Disabling, unscheduling or deleting a binding stops it: its Windows task stops
+firing, and every start Archon still holds queued for it is withdrawn. On
+2026-11-26 the CardCleaner refine binding was unscheduled with eight starts
+queued, and the merge queue's fires kept starting them, one per fire."""
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from beehaiive.archon.cli import ArchonCli, ArchonCliError, CliResult
-from beehaiive.archon.stop import LIST_LIMIT, MAX_INSPECTS, find_queued
+from beehaiive.archon.stop import (
+    LIST_LIMIT,
+    MAX_INSPECTS,
+    find_queued,
+    receipt_rows,
+)
 from tests.archon_fakes import (
     ACTION,
     ArchonHarness,
@@ -21,21 +27,20 @@ from tests.archon_fakes import (
 
 NAME = "repo-pbi-refine-queue"
 OTHER = "repo-pbi-merge-queue"
+MERGE = "pbi:github.com/o/repo:merge"
 BINDING = f"/api/archon/triggers/bindings/{NAME}"
 SCHEDULE = f"{BINDING}/schedule"
+SWITCH = "/api/archon/triggers/schedules"
 
 
-def with_queue(
-    tmp_path: Path, *, scheduled: bool = True
-) -> tuple[ArchonHarness, TriggerQueue]:
-    harness = archon_harness(tmp_path)
+def add_binding(harness: ArchonHarness, cwd: Path, name: str, resource: str) -> None:
     made = harness.client.post(
         "/api/archon/triggers/bindings",
         json={
-            "name": NAME,
-            "workflow": "pbi-refine-queue",
-            "cwd": str(tmp_path),
-            "resource": "pbi:github.com/o/repo:refine",
+            "name": name,
+            "workflow": name.removeprefix("repo-"),
+            "cwd": str(cwd),
+            "resource": resource,
             "hostId": "local",
             "runAsUserId": "u1",
             "intervalSeconds": 1800,
@@ -44,16 +49,39 @@ def with_queue(
         headers=ACTION,
     )
     assert made.status_code == 200
+    # Saving a binding reads Archon's receipts to check its capacity; a test
+    # sees only the commands its own request runs.
+    harness.runner.calls.clear()
+    harness.runner.cwds.clear()
+
+
+def with_queue(
+    tmp_path: Path, *, scheduled: bool = True
+) -> tuple[ArchonHarness, TriggerQueue]:
+    harness = archon_harness(tmp_path)
+    add_binding(harness, tmp_path, NAME, "pbi:github.com/o/repo:refine")
     tasks = [{"name": f"Archon-{NAME}"}] if scheduled else []
     harness.scheduler_runner.answers["-Action List"] = printed(tasks)
     harness.scheduler_runner.answers["-Action Remove"] = CliResult(0, "removed", "")
     queue = TriggerQueue()
     harness.runner.handler = queue.answer
-    # Saving a binding reads Archon's receipts to check its capacity; a test
-    # sees only the commands its own request runs.
-    harness.runner.calls.clear()
-    harness.runner.cwds.clear()
     return harness, queue
+
+
+def task_states(harness: ArchonHarness, states: dict[str, str]) -> None:
+    """What Task Scheduler reports each binding's task is after a switch."""
+    rows = [
+        {"name": f"Archon-{name}", "state": state} for name, state in states.items()
+    ]
+    harness.scheduler_runner.answers["-Action Apply"] = printed(rows)
+
+
+def switch(harness: ArchonHarness, enabled: bool, *names: str) -> list[dict[str, Any]]:
+    answer = harness.client.put(
+        SWITCH, json={"names": list(names), "enabled": enabled}, headers=ACTION
+    )
+    assert answer.status_code == 200
+    return answer.json()["results"]
 
 
 def live_run(binding: str, status: str, cause: str | None = None) -> dict[str, object]:
@@ -298,6 +326,96 @@ def test_a_delete_that_cannot_withdraw_keeps_the_file(tmp_path: Path) -> None:
     assert (harness.home / "triggers" / f"{NAME}.json").is_file()
 
 
+def test_disabling_withdraws_every_start_the_binding_queued(tmp_path: Path) -> None:
+    # A disabled task no longer fires, but the merge queue's fires would still
+    # start what the binding queued: the bug Disable was meant to stop.
+    harness, queue = with_queue(tmp_path)
+    for _ in range(3):
+        queue.add(NAME, "queued")
+    queue.add(NAME, "admitted")
+    queue.runs = [live_run(NAME, "paused", "quota")]
+    task_states(harness, {NAME: "Disabled"})
+
+    (row,) = switch(harness, False, NAME)
+
+    assert "queued" not in queue.statuses(NAME)
+    assert row["state"] == "Disabled"
+    stop = row["stop"]
+    assert stop["stopped"] is True
+    assert [s["requestId"] for s in stop["withdrawn"]] == [
+        "req-0000",
+        "req-0001",
+        "req-0002",
+    ]
+    assert [run["id"] for run in stop["live"]] == ["run-refine-queue-paused"]
+    # The task stays, disabled, with its interval.
+    assert not any("Remove" in call for call in harness.scheduler_runner.calls)
+
+
+def test_disable_all_reads_archon_once_for_every_binding(tmp_path: Path) -> None:
+    harness, queue = with_queue(tmp_path)
+    add_binding(harness, tmp_path, OTHER, MERGE)
+    for name, resource in ((NAME, "pbi:github.com/o/repo:refine"), (OTHER, MERGE)):
+        queue.add(name, "queued", resource=resource)
+        queue.add(name, "admitted", resource=resource)
+    task_states(harness, {NAME: "Disabled", OTHER: "Disabled"})
+
+    rows = switch(harness, False, NAME, OTHER)
+
+    assert queue.statuses(NAME) == queue.statuses(OTHER) == ["withdrawn", "admitted"]
+    assert [len(row["stop"]["withdrawn"]) for row in rows] == [1, 1]
+    commands = [call[1:3] for call in harness.runner.calls]
+    # Both bindings run in one folder, so its live runs are listed once too.
+    assert commands.count(["trigger", "list"]) == 1
+    assert commands.count(["workflow", "status"]) == 1
+
+
+def test_a_task_still_firing_keeps_its_queued_starts(tmp_path: Path) -> None:
+    # A task Task Scheduler would not disable still fires the binding, so
+    # nothing is withdrawn, as when Unschedule cannot remove the task.
+    harness, queue = with_queue(tmp_path)
+    queue.add(NAME, "queued")
+    harness.scheduler_runner.answers["-Action Apply"] = CliResult(1, "", "denied")
+
+    (refused_row,) = switch(harness, False, NAME)
+    task_states(harness, {NAME: "Ready"})
+    (ready_row,) = switch(harness, False, NAME)
+
+    assert refused_row["error"] == "Task Scheduler refused the change. denied"
+    assert "stop" not in refused_row and "stop" not in ready_row
+    assert queue.statuses(NAME) == ["queued"]
+    assert harness.runner.calls == []
+
+
+def test_enabling_withdraws_nothing(tmp_path: Path) -> None:
+    harness, queue = with_queue(tmp_path)
+    queue.add(NAME, "queued")
+    task_states(harness, {NAME: "Ready"})
+
+    (row,) = switch(harness, True, NAME)
+
+    assert row == {"name": NAME, "state": "Ready"}
+    assert queue.statuses(NAME) == ["queued"]
+    assert harness.runner.calls == []
+
+
+def test_disabling_again_retries_a_start_that_would_not_go(tmp_path: Path) -> None:
+    harness, queue = with_queue(tmp_path)
+    queue.add(NAME, "queued")
+    queue.add(NAME, "admitted")
+    queue.stuck.add("req-0000")
+    task_states(harness, {NAME: "Disabled"})
+
+    (first,) = switch(harness, False, NAME)
+    queue.stuck.clear()
+    (second,) = switch(harness, False, NAME)
+
+    assert first["stop"]["stopped"] is False
+    assert [s["requestId"] for s in first["stop"]["failed"]] == ["req-0000"]
+    assert second["stop"]["stopped"] is True
+    assert queue.statuses(NAME) == ["withdrawn", "admitted"]
+
+
 def test_a_request_id_that_could_read_as_an_option_is_never_withdrawn(
     tmp_path: Path,
 ) -> None:
@@ -382,7 +500,7 @@ def test_an_unreadable_receipt_is_counted_and_the_rest_still_read() -> None:
     queue.add(OTHER, "admitted")
     runner.answers["trigger inspect rcpt-0001"] = CliResult(1, "", "gone")
 
-    search = find_queued(cli, NAME, NAME)
+    search = find_queued(cli, receipt_rows(cli), NAME, NAME)
 
     assert [fire.request_id for fire in search.queued] == ["req-0000"]
     assert search.unread == 1 and search.complete is True
@@ -399,7 +517,7 @@ def test_a_full_listing_may_hide_older_starts() -> None:
     rows.insert(0, {"id": "rcpt-0000", "sourceInstanceId": NAME})
     runner.answers["trigger list"] = printed(rows)
 
-    search = find_queued(cli, NAME, NAME)
+    search = find_queued(cli, receipt_rows(cli), NAME, NAME)
 
     assert search.complete is False and search.inspected == 1
 
@@ -409,7 +527,7 @@ def test_a_listing_that_is_not_a_list_is_an_error() -> None:
     runner.answers["trigger list"] = printed({"rows": []})
 
     try:
-        find_queued(cli, NAME, NAME)
+        receipt_rows(cli)
     except ArchonCliError as error:
         assert error.message == "archon trigger list did not print a list of receipts."
     else:

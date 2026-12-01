@@ -30,6 +30,7 @@ import {
   questionGroups,
   questionParts,
   queueProblems,
+  quietStop,
   reasonHead,
   repoFromUrl,
   runActions,
@@ -291,6 +292,19 @@ test("stopLines does not say it found nothing when a start is still queued", () 
   const stuck = { withdrawn: [], moved: [], failed: [{ requestId: "req-9", error: "refused" }], live: null, error: null, warnings: [] };
 
   assert.deepEqual(stopLines(stuck), [{ tone: "error", text: "Start req-9 is still queued: refused" }]);
+});
+
+test("quietStop is true only when a stop has nothing to tell", () => {
+  const quiet = { stopped: true, withdrawn: [], moved: [], failed: [], live: [], error: null, warnings: [] };
+
+  assert.equal(quietStop(quiet), true);
+  assert.equal(quietStop({ ...quiet, withdrawn: [{ requestId: "r" }] }), false);
+  assert.equal(quietStop({ ...quiet, live: [{ id: "run-1" }] }), false);
+  // Archon could not say what is live, so it may be.
+  assert.equal(quietStop({ ...quiet, live: null }), false);
+  assert.equal(quietStop({ ...quiet, warnings: ["older starts may wait"] }), false);
+  assert.equal(quietStop({ ...quiet, stopped: false, failed: [{ requestId: "r" }] }), false);
+  assert.equal(quietStop(null), false);
 });
 
 test("liveRunNote says why a stopped binding's run is still live", () => {

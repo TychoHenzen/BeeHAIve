@@ -62,7 +62,18 @@ class Search:
     inspected: int = 0
 
 
-def _rows(cli: ArchonCli) -> list[Record]:
+@dataclass(frozen=True)
+class Target:
+    """A binding to stop: the ids its fires carry, and the folder its runs are
+    listed from."""
+
+    source_id: str
+    binding_id: str
+    cwd: Path | None
+
+
+def receipt_rows(cli: ArchonCli) -> list[Record]:
+    """Archon's newest receipts, as `trigger list` prints them."""
     loaded = cli.ask(["trigger", "list", "--limit", str(LIST_LIMIT)])
     rows = [row for row in map(as_dict, as_list(loaded)) if row is not None]
     if not rows and loaded != []:
@@ -100,8 +111,11 @@ def _fire(cli: ArchonCli, row: Record, binding_id: str) -> Fire | None:
     )
 
 
-def find_queued(cli: ArchonCli, source_id: str, binding_id: str) -> Search:
-    """The starts this binding asked for that Archon still holds in its queue.
+def find_queued(
+    cli: ArchonCli, rows: Sequence[Record], source_id: str, binding_id: str
+) -> Search:
+    """The starts this binding asked for that Archon still holds in its queue,
+    found from `rows`, the receipts `receipt_rows` listed.
 
     Archon admits a resource's queued requests in the order they came, and a
     new request is admitted at once only when nothing is queued ahead of it.
@@ -117,7 +131,6 @@ def find_queued(cli: ArchonCli, source_id: str, binding_id: str) -> Search:
     whose checkout is busy, so a start with another launch could be admitted
     ahead of it.
     """
-    rows = _rows(cli)
     mine = [row for row in rows if get_str(row, "sourceInstanceId") == source_id]
     mine.sort(key=lambda row: get_str(row, "receivedAt") or "", reverse=True)
     search = Search()
@@ -177,16 +190,26 @@ def withdraw(cli: ArchonCli, fire: Fire) -> tuple[str, str]:
     return "withdrawn", ""
 
 
-def live_runs(cli: ArchonCli, binding_id: str, cwd: Path | None) -> list[Record]:
-    """The binding's runs that are running or paused.
+def _live_listing(cli: ArchonCli, cwd: Path | None) -> list[Record] | str:
+    """The running and paused runs `workflow status` lists in `cwd`, or why
+    Archon could not list them.
 
     `workflow status` lists only those two, and it needs a git checkout as
     its folder even with --all, so it runs in the binding's own folder.
     A run Archon admitted seconds ago is still pending and not listed yet.
     """
-    loaded = cli.ask(["workflow", "status", "--all"], cwd)
+    try:
+        loaded = cli.ask(["workflow", "status", "--all"], cwd)
+    except ArchonCliError as problem:
+        return problem.message
+    return [
+        run for run in map(as_dict, as_list(dig(loaded, "runs"))) if run is not None
+    ]
+
+
+def _binding_runs(listing: Sequence[Record], binding_id: str) -> list[Record]:
     runs: list[Record] = []
-    for run in map(as_dict, as_list(dig(loaded, "runs"))):
+    for run in listing:
         metadata = as_dict(dig(run, "metadata"))
         if get_str(as_dict(dig(metadata, "resource_start")), "bindingId") != binding_id:
             continue
@@ -234,53 +257,73 @@ def _search_warnings(search: Search) -> Sequence[str]:
     return warnings
 
 
-def stop_binding(
-    cli: ArchonCli, source_id: str, binding_id: str, cwd: Path | None
-) -> Record:
-    """Withdraw every start this binding still has queued, then list its live runs.
+@dataclass
+class _Report:
+    withdrawn: list[Record] = field(default_factory=list[Record])
+    moved: list[Record] = field(default_factory=list[Record])
+    failed: list[Record] = field(default_factory=list[Record])
+    warnings: list[str] = field(default_factory=list[str])
+    error: str | None = None
+    # None, not an empty list, when Archon could not say.
+    live: list[Record] | None = None
+
+    def record(self) -> Record:
+        return {
+            "stopped": self.error is None and not self.failed,
+            "withdrawn": self.withdrawn,
+            "moved": self.moved,
+            "failed": self.failed,
+            "live": self.live,
+            "error": self.error,
+            "warnings": self.warnings,
+        }
+
+
+def _withdraw_queued(cli: ArchonCli, rows: Sequence[Record], target: Target) -> _Report:
+    report = _Report()
+    search = find_queued(cli, rows, target.source_id, target.binding_id)
+    report.warnings.extend(_search_warnings(search))
+    for fire in search.queued:
+        outcome, said = withdraw(cli, fire)
+        if outcome == "withdrawn":
+            report.withdrawn.append(_start(fire))
+        elif outcome == "moved":
+            report.moved.append(_start(fire, status=said))
+        else:
+            report.failed.append(_start(fire, error=said))
+    return report
+
+
+def stop_bindings(cli: ArchonCli, targets: Sequence[Target]) -> list[Record]:
+    """For each binding in turn, withdraw every start it still has queued, then
+    list its live runs.
 
     `error` is set when Archon's receipts could not be listed at all, and
     `failed` holds the starts that are still queued. Either means the binding
-    is not stopped yet; `stopped` says whether it is.
+    is not stopped yet; `stopped` says whether it is. Disable all can stop
+    every binding at once, so the receipts are listed once for all of them,
+    and the live runs once per folder.
     """
-    withdrawn: list[Record] = []
-    moved: list[Record] = []
-    failed: list[Record] = []
-    warnings: list[str] = []
-    error: str | None = None
     try:
-        search = find_queued(cli, source_id, binding_id)
+        rows = receipt_rows(cli)
     except ArchonCliError as problem:
         error = (
             "BeeHAIve could not read this binding's fires from Archon, so it "
             f"withdrew nothing: {problem.message}"
         )
+        reports = [_Report(error=error) for _ in targets]
     else:
-        warnings.extend(_search_warnings(search))
-        for fire in search.queued:
-            outcome, said = withdraw(cli, fire)
-            if outcome == "withdrawn":
-                withdrawn.append(_start(fire))
-            elif outcome == "moved":
-                moved.append(_start(fire, status=said))
-            else:
-                failed.append(_start(fire, error=said))
-    # Listed after withdrawing, so a start admitted in the meantime shows here.
-    # None, not an empty list, when Archon could not say.
-    live: list[Record] | None
-    try:
-        live = live_runs(cli, binding_id, cwd)
-    except ArchonCliError as problem:
-        live = None
-        warnings.append(
-            f"BeeHAIve could not list this binding's live runs: {problem.message}"
-        )
-    return {
-        "stopped": error is None and not failed,
-        "withdrawn": withdrawn,
-        "moved": moved,
-        "failed": failed,
-        "live": live,
-        "error": error,
-        "warnings": warnings,
-    }
+        reports = [_withdraw_queued(cli, rows, target) for target in targets]
+    # Listed after every withdrawal, so a start admitted meanwhile shows here.
+    listings: dict[Path | None, list[Record] | str] = {}
+    for target, report in zip(targets, reports, strict=True):
+        if target.cwd not in listings:
+            listings[target.cwd] = _live_listing(cli, target.cwd)
+        listing = listings[target.cwd]
+        if isinstance(listing, str):
+            report.warnings.append(
+                f"BeeHAIve could not list this binding's live runs: {listing}"
+            )
+        else:
+            report.live = _binding_runs(listing, target.binding_id)
+    return [report.record() for report in reports]

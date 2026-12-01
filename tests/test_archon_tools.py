@@ -391,12 +391,14 @@ def test_disabling_reaches_any_binding_file_and_names_a_silent_one(
         headers=ACTION,
     )
 
+    # A task with no report may still fire, so only the one now absent has
+    # its queued starts withdrawn.
     assert answer.json()["results"] == [
         {
             "name": "repo-build-queue",
             "error": "Task Scheduler did not report on this binding.",
         },
-        {"name": "loose", "state": "Absent"},
+        {"name": "loose", "state": "Absent", "stop": QUIET},
     ]
     specs = sent_specs(scheduler.calls[0])
     assert [(spec["name"], spec["enabled"]) for spec in specs] == [

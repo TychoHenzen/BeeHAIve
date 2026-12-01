@@ -26,7 +26,7 @@ from ..archon.receipts import (
     check_capacity,
 )
 from ..archon.settings import ArchonSettings
-from ..archon.stop import stop_binding
+from ..archon.stop import Target, stop_bindings
 from ..archon.triggers import (
     BindingError,
     NewBinding,
@@ -286,15 +286,19 @@ def _folder(summary: Record) -> Path | None:
     return Path(cwd) if isinstance(cwd, str) and Path(cwd).is_dir() else None
 
 
-def _stop(request: Request, name: str, summary: Record) -> Record:
+def _target(name: str, summary: Record) -> Target:
     # The ids come from the file, since a hand-written binding need not be
     # named after them. Without a file, the name is what the console writes.
-    return stop_binding(
-        _cli(request),
+    return Target(
         get_str(summary, "sourceInstanceId") or name,
         get_str(summary, "bindingId") or name,
         _folder(summary),
     )
+
+
+def _stop(request: Request, name: str, summary: Record) -> Record:
+    (stop,) = stop_bindings(_cli(request), [_target(name, summary)])
+    return stop
 
 
 def _not_stopped(stop: Record) -> JSONResponse:
@@ -406,8 +410,9 @@ def switch_schedules(
     """Turn many bindings' tasks on or off in one Task Scheduler call.
 
     On resumes a disabled task and creates a missing one; off disables the
-    task and keeps it, with its cadence and last run. Only bindings that exist
-    are touched, so the browser cannot reach any other Archon- task.
+    task and keeps it, with its cadence and last run, then withdraws the
+    starts Archon still has queued for it, as Unschedule does. Only bindings
+    that exist are touched, so the browser cannot reach any other Archon- task.
     """
     store = _store(request)
     try:
@@ -429,8 +434,35 @@ def switch_schedules(
                 outcomes[str(row["name"])] = row
         except ArchonCliError as error:
             return _failed(error)
+    if not form.enabled:
+        _withdraw_switched_off(request, known, [outcomes.get(name) for name in names])
     silent: Record = {"error": "Task Scheduler did not report on this binding."}
     return {"results": [outcomes.get(name, {"name": name} | silent) for name in names]}
+
+
+# A task that is disabled, or that is not there, no longer fires its binding.
+# Any other state, an error, or no report at all means it may still fire, so
+# its binding keeps its queued starts, as with a task Unschedule cannot remove.
+SWITCHED_OFF = frozenset({"Disabled", "Absent"})
+
+
+def _withdraw_switched_off(
+    request: Request, known: dict[str, Record], rows: list[Record | None]
+) -> None:
+    """Withdraws the queued starts of each binding whose task is now off, and
+    puts what that did on its row as `stop`."""
+    off = [
+        row
+        for row in rows
+        if row is not None
+        and row.get("state") in SWITCHED_OFF
+        and str(row["name"]) in known
+    ]
+    if not off:
+        return
+    targets = [_target(str(row["name"]), known[str(row["name"])]) for row in off]
+    for row, stop in zip(off, stop_bindings(_cli(request), targets), strict=True):
+        row["stop"] = stop
 
 
 @router.put("/triggers/bindings/{name}/schedule", response_model=None)
