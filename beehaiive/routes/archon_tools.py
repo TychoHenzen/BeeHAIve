@@ -16,10 +16,9 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from ..archon.cli import ArchonCli, ArchonCliError
+from ..archon.cli import ARCHON_ID, ArchonCli, ArchonCliError
 from ..archon.pipeline import PipelineReader, pipelines
 from ..archon.receipts import (
-    RECEIPT_ID,
     ReceiptReader,
     Verdict,
     binding_health,
@@ -380,7 +379,7 @@ def receipts(request: Request, limit: int = 50) -> dict[str, object] | JSONRespo
 @router.get("/triggers/receipts/{receipt_id}", response_model=None)
 def receipt(receipt_id: str, request: Request) -> dict[str, object] | JSONResponse:
     # The id becomes a CLI argument, so it may not look like an option.
-    if not RECEIPT_ID.fullmatch(receipt_id):
+    if not ARCHON_ID.fullmatch(receipt_id):
         return JSONResponse({"error": "That is not a receipt id."}, status_code=400)
     try:
         result = _cli(request).run(["trigger", "inspect", receipt_id])

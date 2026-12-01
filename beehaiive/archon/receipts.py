@@ -11,17 +11,15 @@ binding.
 
 from __future__ import annotations
 
-import re
 import threading
 from collections.abc import Collection, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 from ..records import Record, as_dict, as_list, get_str
-from .cli import ArchonCli, ArchonCliError
+from .cli import ARCHON_ID, ArchonCli, ArchonCliError
 from .triggers import NewBinding
 
-RECEIPT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_:.-]{0,127}")
 LIST_LIMIT = 1000
 # Archon checks a fire's capacity against the resource's when it takes a slot,
 # so a fire it admitted, skipped or queued declared the number Archon holds.
@@ -81,15 +79,6 @@ class Verdict:
     warning: str | None = None
 
 
-def _checked(value: object) -> object:
-    # Archon's JSON mode can report a failure as {"ok": false} with exit 0.
-    loaded = as_dict(value)
-    if loaded is not None and loaded.get("ok") is False:
-        said = get_str(loaded, "error") or "ok: false"
-        raise ArchonCliError(f"Archon refused the command: {said}")
-    return value
-
-
 def lookback(count: int) -> list[int]:
     """Which of `count` receipts, newest first, to inspect: the newest, then
     doubling distances back, then the oldest."""
@@ -116,9 +105,7 @@ class ReceiptReader:
 
     def recent(self) -> list[Record]:
         """Archon's latest receipts, newest first."""
-        loaded = _checked(
-            self._cli.json(["trigger", "list", "--limit", str(LIST_LIMIT)])
-        )
+        loaded = self._cli.json(["trigger", "list", "--limit", str(LIST_LIMIT)])
         rows = [row for row in map(as_dict, as_list(loaded)) if row is not None]
         rows.sort(key=lambda row: get_str(row, "receivedAt") or "", reverse=True)
         listed = {get_str(row, "id") for row in rows}
@@ -130,13 +117,13 @@ class ReceiptReader:
     def fire(self, receipt: Record, binding: str) -> Fire | None:
         """What `binding` declared in this receipt and what Archon did with it."""
         receipt_id = get_str(receipt, "id")
-        if receipt_id is None or not RECEIPT_ID.fullmatch(receipt_id):
+        if receipt_id is None or not ARCHON_ID.fullmatch(receipt_id):
             return None
         with self._guard:
             kept = self._fires.get((receipt_id, binding))
         if kept is not None:
             return kept
-        loaded = as_dict(_checked(self._cli.json(["trigger", "inspect", receipt_id])))
+        loaded = as_dict(self._cli.json(["trigger", "inspect", receipt_id]))
         rows = [as_dict(row) for row in as_list((loaded or {}).get("bindings"))]
         # ASSUMPTION: a binding's id is its file name, as the console writes it.
         entry = next(

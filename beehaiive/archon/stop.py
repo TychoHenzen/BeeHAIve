@@ -17,23 +17,19 @@ listed for the person to decide on.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..records import Record, as_dict, as_list, dig, get_str
-from .cli import ArchonCli, ArchonCliError
+from .cli import ARCHON_ID, ArchonCli, ArchonCliError
+from .receipts import INSPECT_WORKERS, LIST_LIMIT
 
-# A receipt or request id becomes a CLI argument, so it may not read as an option.
-ARCHON_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_:.-]{0,127}")
-LIST_LIMIT = 1000
 # ASSUMPTION: sixty receipts (about fifteen seconds at four at a time) is the
 # longest a click should wait. A binding reaches a started run well before
 # that unless every fire for half a day was refused or skipped.
 MAX_INSPECTS = 60
-INSPECT_WORKERS = 4
 
 
 @dataclass(frozen=True)
@@ -74,7 +70,7 @@ class Target:
 
 def receipt_rows(cli: ArchonCli) -> list[Record]:
     """Archon's newest receipts, as `trigger list` prints them."""
-    loaded = cli.ask(["trigger", "list", "--limit", str(LIST_LIMIT)])
+    loaded = cli.json(["trigger", "list", "--limit", str(LIST_LIMIT)])
     rows = [row for row in map(as_dict, as_list(loaded)) if row is not None]
     if not rows and loaded != []:
         raise ArchonCliError("archon trigger list did not print a list of receipts.")
@@ -87,7 +83,7 @@ def _fire(cli: ArchonCli, row: Record, binding_id: str) -> Fire | None:
     if receipt_id is None or not ARCHON_ID.fullmatch(receipt_id):
         return None
     try:
-        loaded = as_dict(cli.ask(["trigger", "inspect", receipt_id]))
+        loaded = as_dict(cli.json(["trigger", "inspect", receipt_id]))
     except ArchonCliError:
         return None
     entries = [as_dict(entry) for entry in as_list(dig(loaded, "bindings"))]
@@ -168,7 +164,7 @@ def find_queued(
 
 def _request_status(cli: ArchonCli, request_id: str) -> str | None:
     try:
-        return get_str(as_dict(cli.ask(["trigger", "inspect", request_id])), "status")
+        return get_str(as_dict(cli.json(["trigger", "inspect", request_id])), "status")
     except ArchonCliError:
         return None
 
@@ -179,7 +175,7 @@ def withdraw(cli: ArchonCli, fire: Fire) -> tuple[str, str]:
     if not ARCHON_ID.fullmatch(fire.request_id):
         return "failed", "Archon did not give this queued start a request id."
     try:
-        cli.ask(["trigger", "withdraw", fire.request_id])
+        cli.json(["trigger", "withdraw", fire.request_id])
     except ArchonCliError as error:
         # Another binding's fire drains the host and may admit it first;
         # Archon then refuses, since only untouched queued work can go.
@@ -199,7 +195,7 @@ def _live_listing(cli: ArchonCli, cwd: Path | None) -> list[Record] | str:
     A run Archon admitted seconds ago is still pending and not listed yet.
     """
     try:
-        loaded = cli.ask(["workflow", "status", "--all"], cwd)
+        loaded = cli.json(["workflow", "status", "--all"], cwd)
     except ArchonCliError as problem:
         return problem.message
     return [

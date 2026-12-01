@@ -9,12 +9,17 @@ validated names, so a browser cannot choose which command runs.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from ..records import as_dict, get_str
+
+# A receipt, request or run id that becomes a command's argument. It starts
+# with a letter or digit, so it can never read as an option.
+ARCHON_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_:.-]{0,127}")
 
 
 @dataclass(frozen=True)
@@ -85,36 +90,26 @@ class ArchonCli:
         return self._runner([str(self.binary), *args], cwd, timeout or self._timeout)
 
     def json(self, args: Sequence[str], cwd: Path | None = None) -> object:
-        """Run a command that prints JSON, and parse it.
+        """Run a command in Archon's --json mode and parse the document it prints.
 
         Archon prints notices such as "stripped 5 keys from .env" on stderr, so
-        stdout holds only the document.
-        """
-        result = self.run(args, cwd)
-        if not result.ok:
-            raise ArchonCliError(_first_line(result) or "archon failed.", result.output)
-        try:
-            return json.loads(result.stdout)
-        except ValueError as error:
-            raise ArchonCliError(
-                f"archon {' '.join(args[:2])} did not print JSON.", result.output
-            ) from error
-
-    def ask(self, args: Sequence[str], cwd: Path | None = None) -> object:
-        """Run a command in Archon's --json mode and parse its document.
-
-        In that mode Archon reports a failure as {"ok": false, "error": ...}
-        on stdout, and the exit code does not reliably agree: an unknown id
-        exits 1, a bad --limit exits 0. So the document decides, and a
-        nonzero exit counts only when the document does not say it failed.
+        stdout holds only the document. In --json mode Archon reports a failure
+        as {"ok": false, "error": ...}, and the exit code does not reliably
+        agree: an unknown id exits 1, a bad --limit exits 0. So the document
+        decides, and a nonzero exit counts only when the document does not say
+        it failed.
         """
         result = self.run([*args, "--json"], cwd)
         command = f"archon {' '.join(args[:2])}"
         try:
             loaded: object = json.loads(result.stdout)
         except ValueError as error:
+            # A command that fails before --json takes effect prints plain text.
+            if not result.ok:
+                said = _first_line(result) or f"{command} failed."
+                raise ArchonCliError(said, result.output) from error
             raise ArchonCliError(
-                _first_line(result) or f"{command} did not print JSON.", result.output
+                f"{command} did not print JSON.", result.output
             ) from error
         document = as_dict(loaded)
         if document is not None and document.get("ok") is False:

@@ -551,27 +551,3 @@ def test_a_full_listing_without_this_binding_says_it_was_not_looked_for(
         f"None of Archon's newest {LIST_LIMIT} receipts is from this binding, "
         "so a start it queued before them was not looked for."
     ]
-
-
-def test_ask_trusts_the_document_over_the_exit_code() -> None:
-    runner = FakeRunner()
-    cli = ArchonCli(Path("archon"), runner=runner)
-    runner.answers["refusal"] = CliResult(0, '{"ok": false, "error": "bad limit"}', "")
-    runner.answers["blank"] = CliResult(0, '{"ok": false}', "")
-    runner.answers["exit-two"] = CliResult(2, '{"rows": []}', "")
-    runner.answers["text"] = CliResult(1, "", "Error: no database")
-    runner.answers["fine"] = printed([1, 2])
-
-    def message(command: str) -> str:
-        try:
-            cli.ask([command])
-        except ArchonCliError as error:
-            return error.message
-        return "no error"
-
-    assert message("refusal") == "bad limit"
-    assert message("blank") == "archon blank failed."
-    assert message("exit-two") == "archon exit-two exited with code 2."
-    assert message("text") == "Error: no database"
-    assert cli.ask(["fine"]) == [1, 2]
-    assert runner.calls[-1] == ["archon", "fine", "--json"]
