@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi.testclient import TestClient
 
-from beehaiive.configfiles.roots import memory_folder_name, project_id
+from beehaiive.configfiles.project import memory_folder_name, project_id
 from tests.archon_fakes import ACTION, archon_harness
 
 

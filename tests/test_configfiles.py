@@ -9,7 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from beehaiive.configfiles import catalog, store
+from beehaiive.configfiles import skills_tab, store, walking
+from beehaiive.configfiles.entries import pinned
 from beehaiive.configfiles.sources import USER_RULES, Source
 from tests.archon_fakes import ACTION
 from tests.config_fixture import config_setup, group, titles, write, write_json
@@ -62,6 +63,18 @@ def test_a_long_memory_index_still_lists_its_last_memories(tmp_path: Path) -> No
     assert demo["warning"] is None
 
 
+def test_a_memory_folder_with_no_index_flags_every_memory(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    (setup.claude / setup.memory / "MEMORY.md").unlink()
+
+    demo = group(setup.tab("memory"), "Demo")
+
+    assert titles(demo["entries"]) == ["fact", "stray"]
+    assert demo["entries"][0]["badges"] == ["project", "not in MEMORY.md"]
+    assert demo["entries"][1]["badges"] == ["feedback", "not in MEMORY.md"]
+    assert demo["warning"] is None
+
+
 def test_skills_cover_yours_synced_projects_and_enabled_plugins(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
 
@@ -82,14 +95,14 @@ def test_a_skill_with_many_files_hides_no_other_skill(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
     big = setup.claude / "skills" / "big"
     write(big / "SKILL.md", "---\nname: big\n---\n")
-    for number in range(catalog.WALK_LIMIT + 5):
+    for number in range(walking.WALK_LIMIT + 5):
         write(big / "schemas" / f"part{number:03}.xsd", "<x/>")
     write(setup.claude / "skills" / "zzz" / "SKILL.md", "---\nname: zzz\n---\n")
 
     mine = group(setup.tab("skills"), "Your skills")["entries"]
 
     assert titles(mine) == ["big", "quiet", "zzz"]
-    assert len(mine[0]["children"]) == catalog.SKILL_FILES
+    assert len(mine[0]["children"]) == skills_tab.SKILL_FILES
 
 
 def test_agents_and_commands(tmp_path: Path) -> None:
@@ -499,8 +512,8 @@ def test_a_pinned_entry_explains_a_refusal(tmp_path: Path) -> None:
     link_folder(setup.claude / "skills" / "escape", outside)
     source = Source("user", setup.claude, USER_RULES)
 
-    refused = catalog.pinned(source, "skills/escape/SKILL.md")
-    kept = catalog.pinned(source, "CLAUDE.md", "Yours")
+    refused = pinned(source, "skills/escape/SKILL.md")
+    kept = pinned(source, "CLAUDE.md", "Yours")
 
     assert refused["source"] is None and refused["badges"] == ["not opened here"]
     assert "link to a place outside" in str(refused["description"])

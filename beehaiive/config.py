@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .archon.settings import ArchonSettings
-from .configfiles.roots import ClaudeSettings
+from .configfiles.claude_settings import ClaudeSettings
 
 
 class CoreConfigurationError(ValueError):

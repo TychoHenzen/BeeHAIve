@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-from .roots import inside
+from .project import inside
 
 SOURCE_ID = re.compile(
     r"user|archon|project:[0-9a-f]{12}|plugin:[A-Za-z0-9._-]{1,80}@[A-Za-z0-9._-]{1,80}"

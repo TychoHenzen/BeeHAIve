@@ -22,7 +22,7 @@ from beehaiive.archon.pipeline import PipelineReader
 from beehaiive.archon.scheduler import Scheduler
 from beehaiive.archon.settings import ArchonSettings
 from beehaiive.config import CoreConfig
-from beehaiive.configfiles.roots import ClaudeSettings
+from beehaiive.configfiles.claude_settings import ClaudeSettings
 from beehaiive.repos import RepoResolver
 from beehaiive.sessions import SessionIndex
 

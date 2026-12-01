@@ -8,7 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..records import Record, as_dict, as_list, get_str
-from .roots import ClaudeSettings, Project, ProjectRegistry
+from .claude_settings import ClaudeSettings
+from .project import Project
+from .registry import ProjectRegistry
 from .sources import (
     ARCHON_RULES,
     PLUGIN_RULES,

@@ -7,19 +7,14 @@ from typing import NoReturn
 
 import pytest
 
-from beehaiive.configfiles.catalog import cut, walk
-from beehaiive.configfiles.effective import program
+from beehaiive.configfiles.claude_settings import ClaudeSettings, default_claude_home
 from beehaiive.configfiles.frontmatter import frontmatter, head
-from beehaiive.configfiles.roots import (
-    ClaudeSettings,
-    ProjectRegistry,
-    default_claude_home,
-    inside,
-    memory_folder_name,
-    project_id,
-)
+from beehaiive.configfiles.mcp_tab import program
+from beehaiive.configfiles.project import inside, memory_folder_name, project_id
+from beehaiive.configfiles.registry import ProjectRegistry
 from beehaiive.configfiles.sources import ConfigFileError
 from beehaiive.configfiles.store import mask_env
+from beehaiive.configfiles.walking import cut, walk
 from beehaiive.configfiles.workspace import ConfigFiles
 from tests.config_fixture import write, write_json
 

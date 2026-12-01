@@ -31,44 +31,57 @@ def _unquote(value: str) -> str:
     return value
 
 
+BLOCK_MARKERS = ("|", ">", "|-", ">-", "|+", ">+")
+
+
+class _Reader:
+    """Reads front matter one line at a time, remembering its nesting."""
+
+    def __init__(self) -> None:
+        self.fields: dict[str, str] = {}
+        self.parent: str | None = None
+        self.block: str | None = None
+        self.block_indent = 0
+        self.block_lines: list[str] = []
+
+    def feed(self, line: str) -> None:
+        indent = len(line) - len(line.lstrip(" \t"))
+        if self.block is not None and (indent > self.block_indent or not line.strip()):
+            self.block_lines.append(line.strip())
+            return
+        self.finish_block()
+        key, colon, value = line.strip().partition(":")
+        if not colon or not key or key.startswith("#"):
+            return
+        self._field(key, value.strip(), indent)
+
+    def _field(self, key: str, value: str, indent: int) -> None:
+        indented = indent > 0
+        if not indented:
+            self.parent = None
+        name = f"{self.parent}.{key}" if indented and self.parent else key
+        if value in BLOCK_MARKERS:
+            self.block, self.block_indent = name, indent
+        elif value:
+            self.fields[name] = _unquote(value)
+        elif not indented:
+            self.parent = key
+
+    def finish_block(self) -> None:
+        if self.block is not None:
+            self.fields[self.block] = " ".join(p for p in self.block_lines if p)
+        self.block = None
+        self.block_lines.clear()
+
+
 def frontmatter(text: str) -> dict[str, str]:
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return {}
-    fields: dict[str, str] = {}
-    parent: str | None = None
-    block: str | None = None
-    block_indent = 0
-    block_lines: list[str] = []
-
-    def finish_block() -> None:
-        nonlocal block
-        if block is not None:
-            fields[block] = " ".join(part for part in block_lines if part)
-        block = None
-        block_lines.clear()
-
+    reader = _Reader()
     for line in lines[1:MAX_LINES]:
         if line.strip() == "---":
             break
-        indent = len(line) - len(line.lstrip(" \t"))
-        indented = indent > 0
-        if block is not None and (indent > block_indent or not line.strip()):
-            block_lines.append(line.strip())
-            continue
-        finish_block()
-        key, colon, value = line.strip().partition(":")
-        if not colon or not key or key.startswith("#"):
-            continue
-        if not indented:
-            parent = None
-        name = f"{parent}.{key}" if indented and parent else key
-        value = value.strip()
-        if value in ("|", ">", "|-", ">-", "|+", ">+"):
-            block, block_indent = name, indent
-        elif value:
-            fields[name] = _unquote(value)
-        elif not indented:
-            parent = key
-    finish_block()
-    return fields
+        reader.feed(line)
+    reader.finish_block()
+    return reader.fields
