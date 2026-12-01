@@ -19,11 +19,10 @@ from tests.archon_fakes import (
     ACTION,
     ArchonHarness,
     FakeRunner,
-    TriggerQueue,
     archon_harness,
     printed,
-    refused,
 )
+from tests.trigger_queue import TriggerQueue, refused
 
 NAME = "repo-pbi-refine-queue"
 OTHER = "repo-pbi-merge-queue"
