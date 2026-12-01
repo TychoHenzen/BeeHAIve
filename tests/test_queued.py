@@ -6,8 +6,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from beehaiive.archon.cli import ArchonCli, ArchonCliError, CliResult
-from beehaiive.archon.queued import MAX_INSPECTS, find_queued, receipt_rows
 from beehaiive.archon.receipts import LIST_LIMIT
+from beehaiive.archon.stop.queued import MAX_INSPECTS, find_queued, receipt_rows
+from beehaiive.archon.stop.target import Target
 from tests.archon_fakes import (
     ACTION,
     ArchonHarness,
@@ -104,7 +105,7 @@ def test_an_unreadable_receipt_is_counted_and_the_rest_still_read() -> None:
     queue.add(OTHER, "admitted")
     runner.answers["trigger inspect rcpt-0001"] = CliResult(1, "", "gone")
 
-    search = find_queued(cli, receipt_rows(cli), NAME, NAME)
+    search = find_queued(cli, receipt_rows(cli), Target(NAME, NAME, None))
 
     assert [fire.request_id for fire in search.queued] == ["req-0000"]
     assert search.unread == 1 and search.complete is True
@@ -121,7 +122,7 @@ def test_a_full_listing_may_hide_older_starts() -> None:
     rows.insert(0, {"id": "rcpt-0000", "sourceInstanceId": NAME})
     runner.answers["trigger list"] = printed(rows)
 
-    search = find_queued(cli, receipt_rows(cli), NAME, NAME)
+    search = find_queued(cli, receipt_rows(cli), Target(NAME, NAME, None))
 
     assert search.complete is False and search.inspected == 1
 

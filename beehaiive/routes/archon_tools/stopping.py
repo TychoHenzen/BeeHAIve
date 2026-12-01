@@ -7,7 +7,8 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 
 from ...archon.scheduler import Scheduler, task_name
-from ...archon.stop import Target, stop_bindings
+from ...archon.stop.bindings import stop_bindings
+from ...archon.stop.target import Target
 from ...records import Record, as_dict, as_list, get_str
 from .common import cli_of, folder_of
 
