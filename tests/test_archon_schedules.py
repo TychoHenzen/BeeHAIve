@@ -9,6 +9,7 @@ from beehaiive.archon.cli import CliResult
 from tests.archon_fakes import (
     ACTION,
     BINDING_FILE,
+    QUIET,
     archon_harness,
     form,
     printed,
@@ -29,7 +30,8 @@ def test_schedules_list_install_and_remove(tmp_path: Path) -> None:
     removed = harness.client.delete(path, headers=ACTION).json()
 
     assert listed == {"supported": True, "tasks": [{"name": "Archon-repo-build-queue"}]}
-    assert installed == {"installed": True} and removed == {"removed": True}
+    assert installed == {"installed": True}
+    assert removed == {"removed": True, "stop": QUIET}
     install = scheduler.calls[1]
     assert install[install.index("-IntervalSeconds") + 1] == "1800"
     assert install[install.index("-WorkingDirectory") + 1] == str(tmp_path)
@@ -126,12 +128,14 @@ def test_disabling_reaches_any_binding_file_and_names_a_silent_one(
         headers=ACTION,
     )
 
+    # A task with no report may still fire, so only the one now absent has
+    # its queued starts withdrawn.
     assert answer.json()["results"] == [
         {
             "name": "repo-build-queue",
             "error": "Task Scheduler did not report on this binding.",
         },
-        {"name": "loose", "state": "Absent"},
+        {"name": "loose", "state": "Absent", "stop": QUIET},
     ]
     specs = sent_specs(scheduler.calls[0])
     assert [(spec["name"], spec["enabled"]) for spec in specs] == [

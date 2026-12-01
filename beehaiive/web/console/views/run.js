@@ -1,9 +1,10 @@
 // One run: what it is doing, what it needs, its nodes, what its agent nodes
 // did, its events and artifacts.
+import { agentNodes } from "../activity-model.js";
 import { activityPanel } from "../activity-panel.js";
 import { attentionPanel } from "../attention-panel.js";
 import { actionButton, ago, badge, el, notice, replace, runDuration, section } from "../dom.js";
-import { agentNodes, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
+import { eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
 const ACTION_QUESTIONS = {

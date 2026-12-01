@@ -4,11 +4,11 @@
 // requires so another site cannot make the browser act here.
 
 export class ApiError extends Error {
+  // data: the parsed error body, for a page that reads more than its message.
   constructor(status, message, detail, data = null) {
     super(detail ? `${message}\n\n${detail}` : message);
     this.status = status;
     this.detail = detail;
-    // The whole error body, for callers that need more than the message.
     this.data = data;
   }
 }

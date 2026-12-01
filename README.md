@@ -51,6 +51,9 @@ on the command line:
   resource's capacity the first time it runs, so a save that declares another
   capacity is refused; a save BeeHAIve cannot check against Archon goes ahead
   with a warning.
+  Disable, Unschedule and Delete also withdraw the starts Archon still has
+  queued for the binding, so no later fire admits them, and list the runs it
+  already started, with a button to cancel each.
 - **Config**: Claude Code's and Archon's configuration, one tab per kind. See
   [The Config page](#the-config-page).
 

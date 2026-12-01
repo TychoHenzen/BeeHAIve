@@ -10,9 +10,9 @@ from pydantic import BaseModel, Field
 
 from ...archon.cli import ArchonCliError
 from ...archon.receipts import Verdict, check_capacity
-from ...archon.scheduler import task_name
 from ...archon.triggers import BindingError, NewBinding
 from .common import failed, receipts_of, scheduler_of, settings_of, store_of
+from .stopping import not_stopped, scheduled, stop_one
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -139,10 +139,7 @@ def update_binding(
     rescheduled = False
     if moved and scheduler.supported and isinstance(interval, int):
         try:
-            scheduled = any(
-                task.get("name") == task_name(name) for task in scheduler.list()
-            )
-            if scheduled and isinstance(cwd, str):
+            if scheduled(scheduler, name) and isinstance(cwd, str):
                 scheduler.install(name, path, cwd, interval)
                 rescheduled = True
         except ArchonCliError as error:
@@ -161,24 +158,30 @@ def update_binding(
 def delete_binding(name: str, request: Request) -> dict[str, object] | JSONResponse:
     # A Windows task left behind would keep firing a file that is gone, so the
     # task goes first, and a task that will not go keeps the file as well.
+    # Then the starts the binding queued are withdrawn, as Unschedule does.
+    # One that will not go keeps the file too: its ids are how they are found.
     # Archon's own history of past fires stays either way.
     store, scheduler = store_of(request), scheduler_of(request)
     try:
-        store.existing(name)
-        scheduled = scheduler.supported and any(
-            task.get("name") == task_name(name) for task in scheduler.list()
-        )
-        if scheduled:
+        summary = store.summary(name)
+        unscheduled = scheduled(scheduler, name)
+        if unscheduled:
             scheduler.remove(name)
-        store.delete(name)
     except (BindingError, KeyError) as error:
         return failed(error, 404)
     except ArchonCliError as error:
         return failed(error)
+    stop = stop_one(request, name, summary)
+    if stop["stopped"] is not True:
+        return not_stopped(stop)
+    try:
+        store.delete(name)
+    except (BindingError, KeyError) as error:
+        return failed(error, 404)
     except OSError:
         logger.exception("A binding file could not be deleted.")
         return JSONResponse(
             {"error": "The binding file could not be deleted. BeeHAIve's log has why."},
             status_code=500,
         )
-    return {"deleted": True, "unscheduled": scheduled}
+    return {"deleted": True, "unscheduled": unscheduled, "stop": stop}

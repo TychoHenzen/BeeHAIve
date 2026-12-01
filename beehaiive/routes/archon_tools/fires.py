@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
-from ...archon.cli import ArchonCliError
-from ...archon.receipts import RECEIPT_ID, binding_health
+from ...archon.cli import ARCHON_ID, ArchonCliError
+from ...archon.receipts import binding_health
 from ...archon.triggers import BindingError
-from .common import cli_of, failed, receipts_of, settings_of, store_of
+from .common import cli_of, failed, folder_of, receipts_of, settings_of, store_of
 
 router = APIRouter()
 
@@ -57,11 +56,9 @@ def fire(name: str, request: Request) -> dict[str, object] | JSONResponse:
     try:
         path = store_of(request).existing(name)
         # Run where the scheduled task runs: the binding's own folder.
-        cwd = store_of(request).summary(name)["cwd"]
-        folder = Path(cwd) if isinstance(cwd, str) and Path(cwd).is_dir() else None
         result = cli_of(request).run(
             ["trigger", "fire", "--config", str(path)],
-            cwd=folder,
+            cwd=folder_of(store_of(request).summary(name)),
             timeout=FIRE_TIMEOUT,
         )
     except (BindingError, KeyError) as error:
@@ -85,7 +82,7 @@ def receipts(request: Request, limit: int = 50) -> dict[str, object] | JSONRespo
 @router.get("/triggers/receipts/{receipt_id}", response_model=None)
 def receipt(receipt_id: str, request: Request) -> dict[str, object] | JSONResponse:
     # The id becomes a CLI argument, so it may not look like an option.
-    if not RECEIPT_ID.fullmatch(receipt_id):
+    if not ARCHON_ID.fullmatch(receipt_id):
         return JSONResponse({"error": "That is not a receipt id."}, status_code=400)
     try:
         result = cli_of(request).run(["trigger", "inspect", receipt_id])

@@ -92,7 +92,8 @@ def script(runner: FakeRunner, fires: list[tuple[Record, Record]]) -> None:
 
 
 def inspected(runner: FakeRunner) -> list[str]:
-    return [call[-1] for call in runner.calls if "inspect" in call]
+    # [archon, "trigger", "inspect", <id>, "--json"]
+    return [call[3] for call in runner.calls if "inspect" in call]
 
 
 def saved_capacity(harness: ArchonHarness) -> object:
@@ -209,7 +210,7 @@ def test_a_listing_archon_marks_failed_is_not_read_as_no_fires(tmp_path: Path) -
         f"{BINDINGS}/{NAME}", json=edit_form(tmp_path, capacity=2), headers=ACTION
     ).json()
 
-    assert "Archon refused the command: no db" in edited["warning"]
+    assert "(no db)" in edited["warning"]
 
 
 def test_fires_that_prove_nothing_leave_a_warning(tmp_path: Path) -> None:
