@@ -29,7 +29,9 @@ class Pause:
     def shown(self) -> Record:
         """What the console shows once this pause is written. A pause of no
         binding removes the record, so triggers are then not paused."""
-        return self.as_record() if self.names else dict(NOT_PAUSED)
+        if not self.names:
+            return dict(NOT_PAUSED)
+        return self.as_record()
 
     def adding(self, names: Iterable[str]) -> Pause:
         return Pause(tuple(dict.fromkeys([*self.names, *names])), self.since)

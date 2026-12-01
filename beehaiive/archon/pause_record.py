@@ -87,7 +87,9 @@ def _parsed(text: str) -> Pause | None:
         return None
     document = as_dict(loaded) or {}
     names = _names(as_list(document.get("names")))
-    return Pause(tuple(names), get_str(document, "since")) if names else None
+    if not names:
+        return None
+    return Pause(tuple(names), get_str(document, "since"))
 
 
 def _names(items: Iterable[object]) -> list[str]:

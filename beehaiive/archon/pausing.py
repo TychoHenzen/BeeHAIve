@@ -62,7 +62,9 @@ def _binding(task: Record) -> str | None:
     """The binding an Archon- task fires, or None for any other task."""
     name = get_str(task, "name") or ""
     binding = name.removeprefix(TASK_PREFIX)
-    return binding if binding != name and NAME.fullmatch(binding) else None
+    if binding == name or not NAME.fullmatch(binding):
+        return None
+    return binding
 
 
 def _task_states(scheduler: Scheduler) -> dict[str, str]:
