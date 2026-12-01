@@ -12,7 +12,7 @@ from fastapi import FastAPI
 
 from beehaiive.archon.cli import CliResult
 from beehaiive.archon.pause import Pause, PauseRecord, default_pause_path
-from beehaiive.archon.triggers import Scheduler
+from beehaiive.archon.scheduler import Scheduler
 from tests.archon_fakes import ACTION, ArchonHarness, FakeTasks, archon_harness, printed
 
 PAUSE = "/api/archon/triggers/pause"

@@ -17,7 +17,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from ..records import Record, as_dict, as_list, get_str
-from .triggers import NAME, TASK_PREFIX, Scheduler, TaskSwitch, TriggerStore
+from .scheduler import TASK_PREFIX, Scheduler, TaskSwitch
+from .triggers import NAME, TriggerStore
 
 
 def default_pause_path() -> Path:

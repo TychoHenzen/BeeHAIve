@@ -14,7 +14,8 @@ from .archon.cli import ArchonCli
 from .archon.pause import PauseRecord, default_pause_path
 from .archon.pipeline import PipelineReader
 from .archon.receipts import ReceiptReader
-from .archon.triggers import Scheduler, TriggerStore
+from .archon.scheduler import Scheduler
+from .archon.triggers import TriggerStore
 from .config import CoreConfig
 from .guard import LocalRequestGuard
 from .routes import ROUTERS
