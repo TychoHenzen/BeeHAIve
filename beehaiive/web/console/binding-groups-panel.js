@@ -36,6 +36,8 @@ function disableQuestion(plan, where) {
   return (
     `Disable ${bindingCount(plan.disable.length)} in ${where}? Their Windows` +
     " tasks stay, with their intervals, but do not fire until you enable them." +
+    " The starts Archon still has queued for them are withdrawn, and those do" +
+    " not come back. Runs they already started keep going." +
     held
   );
 }

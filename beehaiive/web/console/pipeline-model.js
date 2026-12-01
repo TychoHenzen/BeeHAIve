@@ -1,5 +1,5 @@
 // Pure decisions the Pipeline page makes about archon-home's ledger. No
-// DOM here, so node --test covers every rule (tests/pipeline-model.test.mjs).
+// DOM here, so node --test covers every rule (tests/console-pipeline-model.test.mjs).
 
 // The Pipeline page reads archon-home's ledger (/api/archon/pipeline): each
 // open issue is stuck, asking, working or queued, and each queue can run or

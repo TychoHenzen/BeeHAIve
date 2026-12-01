@@ -4,8 +4,12 @@
 // refresh, so an entry the person opened stays open. The panel fetches its own
 // node's events and polls while that node runs: Archon's run stream says
 // nothing while an agent node works, only when it starts and ends.
+import {
+  activityCursor,
+  activityEntries,
+  mergeActivity,
+} from "./activity-model.js";
 import { el, notice, replace } from "./dom.js";
-import { activityCursor, activityEntries, mergeActivity } from "./activity-model.js";
 
 const POLL_MS = 2500;
 const OUTPUT_SHOWN = 20000;
@@ -148,7 +152,7 @@ export function activityPanel(runId, ctx) {
 
   return {
     node,
-    // The run's agent nodes, newest first (activity-model.js agentNodes). Until the
+    // The run's agent nodes, newest first (model.js agentNodes). Until the
     // person picks one, the panel follows the running node, else the newest.
     update(agents) {
       const before = stateOf(chosen);

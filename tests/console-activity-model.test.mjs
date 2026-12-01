@@ -5,18 +5,10 @@ import {
   activityCursor,
   activityEntries,
   agentNodes,
-  eventLine,
   mergeActivity,
   toolDetail,
   toolOutput,
 } from "../beehaiive/web/console/activity-model.js";
-
-test("eventLine names the event, its step and the reason", () => {
-  assert.equal(eventLine({ event_type: "node_failed", step_name: "build", data: { error: "boom" } }), "node failed - build: boom");
-  assert.equal(eventLine({ event_type: "workflow_started" }), "workflow started");
-  assert.equal(eventLine({}), "event");
-  assert.equal(eventLine({ event_type: "x", data: { message: "m".repeat(300) } }).length, "x: ".length + 200);
-});
 
 // Provider event records in the shape Archon 0.14 serves them, trimmed from a
 // pbi-refine-queue run's refine node.

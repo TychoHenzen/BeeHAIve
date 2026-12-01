@@ -12,9 +12,9 @@ import {
   intervalSeconds,
   projectForFolder,
   resourceChoices,
-  suggestedResource,
 } from "./binding-model.js";
 import { workflowInputs, workflowSummary } from "./model.js";
+import { suggestedResource } from "./trigger-model.js";
 
 const OTHER_FOLDER = "@folder";
 const OTHER_RESOURCE = "@resource";

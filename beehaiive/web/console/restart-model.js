@@ -1,6 +1,6 @@
 // Pure decisions the Restart safely panel makes about trigger tasks and
 // live runs. No DOM here, so node --test covers every rule
-// (tests/restart-model.test.mjs).
+// (tests/console-restart-model.test.mjs).
 
 import { isLive, secondsBetween } from "./model.js";
 

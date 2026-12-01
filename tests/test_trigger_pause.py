@@ -86,7 +86,9 @@ def test_a_binding_disabled_during_the_pause_stays_off(tmp_path: Path) -> None:
         SWITCH, json={"names": ["keep"], "enabled": False}, headers=ACTION
     )
 
-    assert kept.json() == {"results": [{"name": "keep", "state": "Disabled"}]}
+    # Keep off is a Disable, so it also reports what it withdrew.
+    (row,) = kept.json()["results"]
+    assert row["name"] == "keep" and row["state"] == "Disabled"
     assert harness.client.get(PAUSE).json()["names"] == ["other"]
     harness.client.post(RESUME, headers=ACTION)
     assert tasks.states == {"Archon-keep": "Disabled", "Archon-other": "Ready"}

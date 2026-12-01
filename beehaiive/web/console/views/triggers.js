@@ -1,58 +1,187 @@
-// Trigger bindings and their schedules: the part of Archon its web UI leaves out.
-// A binding file says which workflow `archon trigger fire` starts. Archon only
-// installs schedules on macOS, so here each binding can get a Windows Task
-// Scheduler task named Archon-<binding> that fires it on its interval.
-import { actionButton, ago, el, notice, replace, section } from "../dom.js";
+// Trigger bindings and their schedules: the part of Archon its web UI leaves
+// out. A binding file says which workflow `archon trigger fire` starts. Archon
+// only installs schedules on macOS, so here each binding can get a Windows
+// Task Scheduler task named Archon-<binding> that fires it on its interval.
+// The parts of the page live beside model.js, each taking this page's state.
+import { bindingCard } from "../binding-card.js";
 import { workflowCache } from "../binding-fields.js";
-import { bindingGroups, renderGroups, revealGroup } from "../binding-groups-panel.js";
-import { bindingCards, fireNotice } from "./binding-card.js";
-import { newBindingForm } from "./binding-new.js";
+import { renderForm } from "../binding-form.js";
+import { bindingGroups, renderGroups } from "../binding-groups-panel.js";
+import { el, notice, replace, section } from "../dom.js";
+import { loadHealth, loadReceipts } from "../trigger-receipts.js";
+import { switchBindings } from "../trigger-stops.js";
 import { restartPanel } from "./restart-panel.js";
 
-// Turn the named bindings' tasks on or off in one request. The list reloads
-// even when the request fails, since an earlier batch may have switched
-// already. The alert names each binding that did not switch.
-async function switchThenReload(api, reload, names, enabled) {
-  let results = [];
-  try {
-    ({ results } = await api.switchSchedules(names, enabled));
-  } finally {
-    await reload();
-  }
-  const failed = (results ?? []).filter((result) => result.error);
-  if (!failed.length) return;
-  const lines = failed.map((result) => `${result.name}: ${result.error}`);
-  throw new Error(lines.join("\n"));
+const INTRO = [
+  "A binding is a JSON file that tells archon trigger fire which workflow" +
+    " to start, where and as whom. ",
+  "On Windows a scheduled task named Archon-<binding> fires it on its" +
+    " interval.",
+];
+const OTHER_HOME =
+  "ARCHON_HOME is not the default. Scheduled tasks run archon with the" +
+  " default home.";
+const PAUSE_UNKNOWN =
+  "BeeHAIve could not read whether triggers are paused, so enabling and" +
+  " firing wait until it can.";
+
+// saved: the binding a save just wrote, so its reloaded card can say so.
+// fireSlots: each card's place for how its newest fire went, by binding name.
+// stops: by binding name, what its last unschedule or failed delete did,
+// kept until hidden so its live runs stay at hand.
+// pause: the pause for a restart ({ paused, names, since }), or null while
+// unknown. While paused nothing may be enabled, scheduled or fired.
+function newState() {
+  return {
+    directory: "",
+    bindings: [],
+    tasks: new Map(),
+    scheduling: true,
+    scheduleError: null,
+    pause: null,
+    identity: null,
+    projects: [],
+    defaultHome: true,
+    saved: null,
+    fireSlots: new Map(),
+    stops: new Map(),
+  };
 }
 
-// Archon 0.14's `trigger list` rows: { id, sourceInstanceId, deliveryId,
-// outcome, reason, receivedAt }. A row without an id still shows as raw JSON.
-function receiptItem(receipt, api) {
-  const id = typeof receipt?.id === "string" ? receipt.id : null;
-  const detail = el("div", {});
-  const inspect = async () => {
-    const shown = await api.receipt(id);
-    const text = shown.text ?? JSON.stringify(shown.receipt, null, 2);
-    replace(detail, el("pre", { class: "json" }, text));
+// deletedSlot: what the last delete did, since its card is gone.
+function newSlots() {
+  const slot = () => el("div", {});
+  return {
+    healthNote: slot(),
+    deletedSlot: slot(),
+    bindingList: slot(),
+    formSlot: slot(),
+    receiptList: slot(),
   };
-  const source = receipt?.sourceInstanceId;
-  const when = receipt?.receivedAt;
-  return el(
-    "li",
-    {},
+}
+
+function layout(root, slots, restart) {
+  replace(
+    root,
     el(
       "div",
-      { class: "item-head" },
-      el("code", {}, id ? id.slice(0, 8) : "receipt"),
-      receipt?.outcome ? el("span", { class: "pill" }, receipt.outcome) : null,
-      source ? el("span", {}, source) : null,
-      when ? el("span", { class: "muted small" }, ago(when)) : null,
-      id ? actionButton("Inspect", inspect) : null,
+      { class: "page-head" },
+      el("h1", {}, "Triggers and schedules"),
+      el("p", { class: "muted" }, ...INTRO),
     ),
-    receipt?.reason ? el("p", { class: "muted small" }, receipt.reason) : null,
-    id ? null : el("pre", { class: "inline" }, JSON.stringify(receipt)),
-    detail,
+    section("Restart safely", restart.root),
+    section("Bindings", slots.healthNote, slots.deletedSlot, slots.bindingList),
+    section("New binding", slots.formSlot),
+    section("Recent trigger receipts", slots.receiptList),
   );
+}
+
+// A Task Scheduler failure still lists the bindings, without their tasks.
+const schedulesOf = (api) =>
+  api.schedules().catch((error) => ({ supported: true, error }));
+
+function keepListing(state, listing, schedules, pause) {
+  state.directory = listing.directory;
+  state.bindings = listing.bindings ?? [];
+  state.defaultHome = listing.defaultHome !== false;
+  state.scheduling = schedules.supported !== false;
+  state.scheduleError = schedules.error ?? null;
+  const tasks = (schedules.tasks ?? []).map((task) => [task.name, task]);
+  state.tasks = new Map(tasks);
+  state.pause = pause;
+  state.fireSlots = new Map();
+}
+
+function bindingsView(page) {
+  const { state } = page;
+  const error = state.scheduleError;
+  return [
+    error ? notice(`Task Scheduler: ${error.message}`, "error") : null,
+    state.pause ? null : notice(PAUSE_UNKNOWN, "error"),
+    state.defaultHome ? null : notice(OTHER_HOME, "error"),
+    state.bindings.length
+      ? renderGroups(page.groups, state.bindings, state.projects)
+      : notice(`No bindings yet. They live in ${state.directory}.`),
+  ];
+}
+
+// The restart panel reads the same tasks and pause as the bindings.
+function showRestart(page, schedules) {
+  const { message } = schedules.error ?? {};
+  page.restart.show({
+    tasks: schedules.error ? null : (schedules.tasks ?? []),
+    tasksError: message ?? null,
+    pause: page.state.pause,
+  });
+}
+
+async function loadBindings(page) {
+  const { api, state, slots } = page;
+  try {
+    const pause = api.pauseStatus().catch(() => null);
+    const asked = [api.bindings(), schedulesOf(api), pause];
+    const [listing, schedules, paused] = await Promise.all(asked);
+    keepListing(state, listing, schedules, paused);
+    showRestart(page, schedules);
+    replace(slots.bindingList, ...bindingsView(page));
+    if (state.bindings.length) loadHealth(page);
+    // A pause, a resume or a Keep off changes what every page's banner says.
+    page.refreshTriggers();
+  } catch (error) {
+    replace(slots.bindingList, notice(error.message, "error"));
+  }
+}
+
+function start(page) {
+  const { api, state } = page;
+  const projects = api.projects().catch(() => []);
+  const identity = api.identity().catch(() => ({ identity: null }));
+  Promise.all([projects, identity]).then(([listed, who]) => {
+    state.projects = Array.isArray(listed) ? listed : [];
+    state.identity = who.identity;
+    page.reload().then(() => renderForm(page));
+  });
+  loadReceipts(page);
+}
+
+// A task the pause turned off is held: Resume turns it back on.
+function taskOf(state, name) {
+  const task = state.tasks.get(`Archon-${name}`) ?? null;
+  const { pause } = state;
+  const held =
+    task?.state === "Disabled" && pause?.paused && pause.names.includes(name);
+  return held ? { ...task, held: true } : task;
+}
+
+// `page` is what every part of the page shares: the API client, the route's
+// params, the state, the slots it draws into, and the binding groups.
+function mount(root, params, ctx) {
+  const page = { api: ctx.api, params, state: newState(), slots: newSlots() };
+  const workflowsFor = workflowCache(ctx.api);
+  page.reload = () => loadBindings(page);
+  page.refreshTriggers = () => ctx.refreshTriggers();
+  page.switchTo = (names, enabled) => switchBindings(page, names, enabled);
+  page.taskFor = (name) => taskOf(page.state, name);
+  // Unknown counts as paused, so nothing starts behind a pause the page
+  // could not read.
+  page.paused = () => page.state.pause?.paused !== false;
+  // What the binding forms choose from, as the page last read it.
+  page.fieldChoices = () => ({
+    projects: page.state.projects,
+    bindings: page.state.bindings,
+    workflowsFor,
+  });
+  page.restart = restartPanel(ctx, { onChange: () => page.reload() });
+  page.groups = bindingGroups({
+    card: (binding) => bindingCard(page, binding),
+    taskFor: page.taskFor,
+    canSwitch: () => page.state.scheduling && !page.state.scheduleError,
+    canEnable: () => !page.paused(),
+    switchTo: page.switchTo,
+  });
+  layout(root, page.slots, page.restart);
+  start(page);
+  return () => page.restart.stop();
 }
 
 export default {
@@ -60,141 +189,5 @@ export default {
   title: "Triggers",
   nav: true,
   match: (path) => (path === "/triggers" ? {} : null),
-  mount(root, params, ctx) {
-    // saved: the binding a save just wrote, so its reloaded card can say so.
-    // fireSlots: each card's place for how its newest fire went, by binding name.
-    const state = {
-      directory: "",
-      bindings: [],
-      tasks: new Map(),
-      scheduling: true,
-      scheduleError: null,
-      // The pause for a restart ({ paused, names, since }), or null while
-      // unknown. While paused nothing may be enabled, scheduled or fired.
-      pause: null,
-      identity: null,
-      defaultHome: true,
-      saved: null,
-      fireSlots: new Map(),
-    };
-    // What the binding forms choose from.
-    const page = { projects: [], bindings: [], workflowsFor: workflowCache(ctx.api) };
-    const healthNote = el("div", {});
-    const bindingList = el("div", {});
-    const formSlot = el("div", {});
-    const receiptList = el("div", {});
-    const restart = restartPanel(ctx, { onChange: () => loadBindings() });
-    replace(
-      root,
-      el(
-        "div",
-        { class: "page-head" },
-        el("h1", {}, "Triggers and schedules"),
-        el(
-          "p",
-          { class: "muted" },
-          "A binding is a JSON file that tells archon trigger fire which workflow to start, where and as whom. ",
-          "On Windows a scheduled task named Archon-<binding> fires it on its interval.",
-        ),
-      ),
-      section("Restart safely", restart.root),
-      section("Bindings", healthNote, bindingList),
-      section("New binding", formSlot),
-      section("Recent trigger receipts", receiptList),
-    );
-
-    // Unknown counts as paused, so nothing starts behind a pause the page could not read.
-    const paused = () => state.pause?.paused !== false;
-
-    // A task the pause turned off is marked held: Resume turns it back on.
-    function taskFor(name) {
-      const task = state.tasks.get(`Archon-${name}`) ?? null;
-      const held = task?.state === "Disabled" && state.pause?.paused && state.pause.names.includes(name);
-      return held ? { ...task, held: true } : task;
-    }
-
-    const view = {
-      state,
-      paused,
-      taskFor,
-      switchTo: (names, enabled) => switchThenReload(ctx.api, loadBindings, names, enabled),
-      reload: () => loadBindings(),
-      fired: () => (loadReceipts(), loadHealth()),
-      reveal: (cwd) => revealGroup(groups, cwd),
-    };
-    const groups = bindingGroups({
-      card: bindingCards(ctx, page, view),
-      taskFor,
-      canSwitch: () => state.scheduling && !state.scheduleError,
-      canEnable: () => !paused(),
-      switchTo: view.switchTo,
-    });
-
-    // Each receipt takes Archon about a second to read, so the cards show first
-    // and fill in how their last fire went when that arrives.
-    async function loadHealth() {
-      const slots = state.fireSlots;
-      try {
-        const { bindings } = await ctx.api.triggerHealth();
-        if (state.fireSlots !== slots) return;
-        replace(healthNote);
-        for (const [name, slot] of slots) replace(slot, fireNotice(bindings?.[name]));
-      } catch (error) {
-        if (state.fireSlots === slots) replace(healthNote, notice(`How the last fires went is unknown: ${error.message}`, "error"));
-      }
-    }
-
-    async function loadBindings() {
-      try {
-        const [listing, schedules, pause] = await Promise.all([
-          ctx.api.bindings(),
-          ctx.api.schedules().catch((error) => ({ supported: true, error })),
-          ctx.api.pauseStatus().catch(() => null),
-        ]);
-        state.directory = listing.directory;
-        state.bindings = listing.bindings ?? [];
-        page.bindings = state.bindings;
-        state.defaultHome = listing.defaultHome !== false;
-        state.scheduling = schedules.supported !== false;
-        state.scheduleError = schedules.error ?? null;
-        const tasks = schedules.tasks ?? [];
-        state.tasks = new Map(tasks.map((t) => [t.name, t]));
-        state.pause = pause;
-        state.fireSlots = new Map();
-        restart.show({ tasks: schedules.error ? null : tasks, tasksError: schedules.error?.message ?? null, pause });
-        replace(
-          bindingList,
-          schedules.error ? notice(`Task Scheduler: ${schedules.error.message}`, "error") : null,
-          pause ? null : notice("BeeHAIve could not read whether triggers are paused, so enabling and firing wait until it can.", "error"),
-          state.defaultHome ? null : notice("ARCHON_HOME is not the default. Scheduled tasks run archon with the default home.", "error"),
-          state.bindings.length
-            ? renderGroups(groups, state.bindings, page.projects)
-            : notice(`No bindings yet. They live in ${state.directory}.`),
-        );
-        if (state.bindings.length) loadHealth();
-        // A pause, a resume or a Keep off changes what every page's banner says.
-        ctx.refreshTriggers();
-      } catch (error) {
-        replace(bindingList, notice(error.message, "error"));
-      }
-    }
-
-    async function loadReceipts() {
-      try {
-        const { receipts } = await ctx.api.receipts(25);
-        const rows = Array.isArray(receipts) ? receipts : [];
-        replace(receiptList, rows.length ? el("ul", { class: "receipts" }, rows.map((row) => receiptItem(row, ctx.api))) : notice("No trigger has fired yet."));
-      } catch (error) {
-        replace(receiptList, notice(error.message, "error"));
-      }
-    }
-
-    Promise.all([ctx.api.projects().catch(() => []), ctx.api.identity().catch(() => ({ identity: null }))]).then(([projects, who]) => {
-      page.projects = Array.isArray(projects) ? projects : [];
-      state.identity = who.identity;
-      loadBindings().then(() => newBindingForm(ctx, page, formSlot, view, params.project));
-    });
-    loadReceipts();
-    return () => restart.stop();
-  },
+  mount,
 };

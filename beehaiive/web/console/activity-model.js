@@ -1,15 +1,6 @@
-// Pure decisions the run page makes about a run's events and its agents'
-// live activity. No DOM here, so node --test covers every rule
-// (tests/activity-model.test.mjs).
-
-// One line for a run event in the timeline.
-export function eventLine(event) {
-  const type = String(event?.event_type ?? "event").replaceAll("_", " ");
-  const step = event?.step_name ? ` - ${event.step_name}` : "";
-  const data = event?.data ?? {};
-  const note = data.error ?? data.message ?? data.reason ?? data.status ?? "";
-  return `${type}${step}${note ? `: ${String(note).slice(0, 200)}` : ""}`;
-}
+// Pure decisions the run page makes about a node's agent activity. No DOM
+// here, so node --test covers every rule
+// (tests/console-activity-model.test.mjs).
 
 // Agent activity. Archon records each model session as provider events
 // (GET /api/workflows/runs/<id>/provider-events?step=<node>): text and
@@ -35,7 +26,8 @@ export function agentNodes(events, runLive) {
   return [...nodes.values()].reverse().map((node) => (node.state === "running" && !runLive ? { ...node, state: "stopped" } : node));
 }
 
-const recordKey = (record) => JSON.stringify([record.attemptId ?? null, record.seq]);
+const recordKey = (record) =>
+  JSON.stringify([record.attemptId ?? null, record.seq]);
 
 // Records merged without duplicates, attempts in the order first seen, each
 // attempt's events by seq.
@@ -105,7 +97,10 @@ export function toolOutput(output) {
   return output;
 }
 
-const CHUNKS = { agent_message_chunk: "message", agent_thought_chunk: "thought" };
+const CHUNKS = {
+  agent_message_chunk: "message",
+  agent_thought_chunk: "thought",
+};
 const QUIET = new Set(["heartbeat", "state_update"]);
 
 // A node's records as what a person reads: text and thinking joined across

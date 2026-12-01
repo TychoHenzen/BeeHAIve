@@ -6,9 +6,10 @@ import {
   answerReady,
   attentionText,
   collectSuppliedInputs,
+  eventLine,
   expectedGate,
-  gateDecisions,
   HEADLINE_LIMIT,
+  gateDecisions,
   isLive,
   missingRequiredInputs,
   needsPerson,
@@ -141,6 +142,13 @@ test("a workflow's summary is the first sentence of its hard-wrapped description
   const long = workflowSummary(`${"word ".repeat(60)}end.`);
   assert.ok(long.endsWith("word..."));
   assert.ok(long.length <= 203);
+});
+
+test("eventLine names the event, its step and the reason", () => {
+  assert.equal(eventLine({ event_type: "node_failed", step_name: "build", data: { error: "boom" } }), "node failed - build: boom");
+  assert.equal(eventLine({ event_type: "workflow_started" }), "workflow started");
+  assert.equal(eventLine({}), "event");
+  assert.equal(eventLine({ event_type: "x", data: { message: "m".repeat(300) } }).length, "x: ".length + 200);
 });
 
 // The shape the pbi resolver writes: what is stuck, what was tried, the

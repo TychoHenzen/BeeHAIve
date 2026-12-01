@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import cast
 
 from fastapi import Request
@@ -15,6 +16,7 @@ from ...archon.receipts import ReceiptReader
 from ...archon.scheduler import Scheduler
 from ...archon.settings import ArchonSettings
 from ...archon.triggers import BindingError, TriggerStore
+from ...records import Record
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +69,12 @@ def record_failed() -> JSONResponse:
         {"error": "The pause record could not be written. BeeHAIve's log has why."},
         status_code=500,
     )
+
+
+def folder_of(summary: Record) -> Path | None:
+    """The binding's folder, where its fires and `workflow status` run."""
+    cwd = summary.get("cwd")
+    return Path(cwd) if isinstance(cwd, str) and Path(cwd).is_dir() else None
 
 
 def failed(

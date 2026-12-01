@@ -20,6 +20,7 @@ from .common import (
     store_of,
     while_paused,
 )
+from .stopping import scheduled, stop_one, withdraw_switched_off
 
 router = APIRouter()
 
@@ -67,10 +68,11 @@ def switch_schedules(
     """Turn many bindings' tasks on or off in one Task Scheduler call.
 
     On resumes a disabled task and creates a missing one; off disables the
-    task and keeps it, with its cadence and last run. Only bindings that exist
-    are touched, so the browser cannot reach any other Archon- task. While
-    triggers are paused only off is allowed, and it also takes the bindings
-    out of the pause, so Resume leaves them off.
+    task and keeps it, with its cadence and last run, then withdraws the
+    starts Archon still has queued for it, as Unschedule does. Only bindings
+    that exist are touched, so the browser cannot reach any other Archon- task.
+    While triggers are paused only off is allowed, and it also takes the
+    bindings out of the pause, so Resume leaves them off.
     """
     store = store_of(request)
     try:
@@ -94,6 +96,8 @@ def switch_schedules(
                 outcomes[str(row["name"])] = row
         except ArchonCliError as error:
             return failed(error)
+    if not form.enabled:
+        withdraw_switched_off(request, known, [outcomes.get(name) for name in names])
     silent: Record = {"error": "Task Scheduler did not report on this binding."}
     results = [outcomes.get(name, {"name": name} | silent) for name in names]
     if not form.enabled:
@@ -132,10 +136,26 @@ def install_schedule(name: str, request: Request) -> dict[str, object] | JSONRes
 
 @router.delete("/triggers/bindings/{name}/schedule", response_model=None)
 def remove_schedule(name: str, request: Request) -> dict[str, object] | JSONResponse:
+    """Stop a binding: its Windows task, then the starts Archon queued for it.
+
+    Removing the task stops only this binding's own fires. A start it already
+    queued would still run, since any other binding's fire drains the whole
+    host. A task already gone goes straight to the withdrawal, so trying again
+    after a failed one is safe. A task that will not go stops here with
+    nothing withdrawn: the binding still fires, so it is not stopped.
+    """
+    scheduler = scheduler_of(request)
     try:
-        scheduler_of(request).remove(name)
+        check_name(name)
+        removed = scheduled(scheduler, name)
+        if removed:
+            scheduler.remove(name)
     except BindingError as error:
         return failed(error, 404)
     except ArchonCliError as error:
         return failed(error)
-    return {"removed": True}
+    try:
+        summary = store_of(request).summary(name)
+    except KeyError:
+        summary = {}
+    return {"removed": removed, "stop": stop_one(request, name, summary)}

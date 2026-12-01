@@ -1,0 +1,6 @@
+# Line widths the quality scanner reads. Python follows ruff, which wraps at
+# 88 (pyproject.toml line-length).
+root = true
+
+[*.py]
+max_line_length = 88

@@ -1,6 +1,5 @@
-// Pure decisions the console pages make about runs, attention and questions.
-// No DOM here, so node --test covers every rule (tests/console-model.test.mjs).
-// Bindings, restarts, run activity and the pipeline have modules beside it.
+// Pure decisions the console pages make about Archon data. No DOM here, so
+// node --test covers every rule (tests/console-model.test.mjs).
 
 // Archon writes some times as "2026-11-22 14:54:47" (UTC, no zone) and others
 // as ISO. Date.parse would read the first as local time.
@@ -252,4 +251,13 @@ export function collectSuppliedInputs(declared, values) {
     if (value.trim().length > 0) supplied[input.name] = value;
   }
   return supplied;
+}
+
+// One line for a run event in the timeline.
+export function eventLine(event) {
+  const type = String(event?.event_type ?? "event").replaceAll("_", " ");
+  const step = event?.step_name ? ` - ${event.step_name}` : "";
+  const data = event?.data ?? {};
+  const note = data.error ?? data.message ?? data.reason ?? data.status ?? "";
+  return `${type}${step}${note ? `: ${String(note).slice(0, 200)}` : ""}`;
 }

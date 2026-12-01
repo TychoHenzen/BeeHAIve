@@ -75,7 +75,7 @@ def test_cli_prefixes_the_binary_and_parses_json() -> None:
     cli = ArchonCli(Path("archon"), runner=runner)
 
     assert cli.json(["trigger", "whoami"]) == {"runAsUserId": "u1"}
-    assert runner.calls == [["archon", "trigger", "whoami"]]
+    assert runner.calls == [["archon", "trigger", "whoami", "--json"]]
 
 
 def test_cli_failure_names_the_first_real_line() -> None:
@@ -91,8 +91,31 @@ def test_cli_failure_names_the_first_real_line() -> None:
 def test_cli_failure_without_output_still_says_so() -> None:
     cli = ArchonCli(Path("archon"), runner=FakeRunner({"x": CliResult(1, "", "")}))
 
-    with pytest.raises(ArchonCliError, match="archon failed"):
+    with pytest.raises(ArchonCliError, match="archon x failed"):
         cli.json(["x"])
+
+
+def test_cli_trusts_the_document_over_the_exit_code() -> None:
+    # In --json mode Archon says {"ok": false} for a failure, and its exit
+    # code does not reliably agree: a bad --limit exits 0.
+    runner = FakeRunner()
+    cli = ArchonCli(Path("archon"), runner=runner)
+    runner.answers["refusal"] = CliResult(0, '{"ok": false, "error": "bad limit"}', "")
+    runner.answers["blank"] = CliResult(0, '{"ok": false}', "")
+    runner.answers["exit-two"] = CliResult(2, '{"rows": []}', "")
+    runner.answers["fine"] = printed([1, 2])
+
+    def message(command: str) -> str:
+        try:
+            cli.json([command])
+        except ArchonCliError as error:
+            return error.message
+        return "no error"
+
+    assert message("refusal") == "bad limit"
+    assert message("blank") == "archon blank failed."
+    assert message("exit-two") == "archon exit-two exited with code 2."
+    assert cli.json(["fine"]) == [1, 2]
 
 
 def test_cli_refuses_output_that_is_not_json() -> None:

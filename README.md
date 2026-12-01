@@ -53,9 +53,14 @@ on the command line:
   way. Archon fixes a resource's capacity the first time it runs, so a save
   that declares another capacity is refused; a save BeeHAIve cannot check
   against Archon goes ahead with a warning.
+  Disable, Unschedule and Delete also withdraw the starts Archon still has
+  queued for the binding, so no later fire admits them, and list the runs it
+  already started, with a button to cancel each.
 - **Restart safely**, on the Triggers page: before you restart the machine,
   Archon or BeeHAIve, pause the triggers. That disables every `Archon-` task
   that is on, so nothing new starts, while runs already going keep going.
+  Unlike Disable, a pause leaves Archon's queued starts in place, so the
+  first fire after Resume admits them.
   BeeHAIve writes down which tasks the pause turned off, in
   `%LOCALAPPDATA%\BeeHAIve\trigger-pause.json`, and Resume turns on only
   those: a binding you had disabled yourself stays off, and so does one you

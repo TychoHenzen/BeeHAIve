@@ -33,13 +33,18 @@ Handler = Callable[[httpx2.Request], httpx2.Response]
 
 @dataclass
 class FakeRunner:
-    """Answers each command with the first scripted result whose key it contains."""
+    """Answers each command with the first scripted result whose key it contains.
+
+    Without one, a `handler` answers when it returns a result, for a fake that
+    keeps state between commands.
+    """
 
     answers: dict[str, CliResult] = field(default_factory=dict[str, CliResult])
     calls: list[list[str]] = field(default_factory=list[list[str]])
     cwds: list[Path | None] = field(default_factory=list[Path | None])
     # Raised instead of answering, as run_process does when archon cannot start.
     error: ArchonCliError | None = None
+    handler: Callable[[list[str]], CliResult | None] | None = None
 
     def __call__(
         self, args: Sequence[str], cwd: Path | None, _timeout: float
@@ -53,6 +58,9 @@ class FakeRunner:
         for key, result in self.answers.items():
             if key in joined:
                 return result
+        handled = self.handler(command) if self.handler is not None else None
+        if handled is not None:
+            return handled
         return CliResult(1, "", f"unexpected command: {joined}")
 
 
@@ -210,13 +218,29 @@ def form(cwd: Path, **changes: object) -> dict[str, object]:
     return base | changes
 
 
-def with_binding(tmp_path: Path) -> ArchonHarness:
-    """A harness whose triggers folder holds the binding `form` makes."""
-    harness = archon_harness(tmp_path)
+# What stopping a binding reports when Archon holds nothing for it.
+QUIET: dict[str, object] = {
+    "stopped": True,
+    "withdrawn": [],
+    "moved": [],
+    "failed": [],
+    "live": [],
+    "error": None,
+    "warnings": [],
+}
+NO_RUNS = printed({"runs": [], "scopeFallback": False})
+
+
+def with_binding(tmp_path: Path, platform: str = "win32") -> ArchonHarness:
+    """A harness whose triggers folder holds the binding `form` makes, and an
+    Archon that holds nothing for it."""
+    harness = archon_harness(tmp_path, platform=platform)
     made = harness.client.post(
         "/api/archon/triggers/bindings", json=form(tmp_path), headers=ACTION
     )
     assert made.status_code == 200
+    harness.runner.answers["trigger list"] = printed([])
+    harness.runner.answers["workflow status"] = NO_RUNS
     return harness
 
 
