@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, cast
@@ -256,14 +257,23 @@ def test_scheduler_switches_tasks_in_one_apply_call(tmp_path: Path) -> None:
     ]
 
 
+def deep_switches(count: int) -> list[TaskSwitch]:
+    """Switches with long paths, so a few of them fill one command line."""
+    folder = "C:\\" + "deep\\" * 40
+    return [
+        TaskSwitch(f"binding-{n}", True, Path(folder, f"binding-{n}.json"), folder, 60)
+        for n in range(count)
+    ]
+
+
+def spec_names(call: list[str]) -> list[object]:
+    return [cast(dict[str, object], spec)["name"] for spec in sent_specs(call)]
+
+
 def test_scheduler_splits_a_list_too_long_for_one_command_line() -> None:
     runner = FakeRunner({"-Action Apply": printed([])})
     scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
-    folder = "C:\\" + "deep\\" * 40
-    switches = [
-        TaskSwitch(f"binding-{n}", True, Path(folder, f"binding-{n}.json"), folder, 60)
-        for n in range(120)
-    ]
+    switches = deep_switches(120)
 
     scheduler.switch(switches)
 
@@ -271,12 +281,47 @@ def test_scheduler_splits_a_list_too_long_for_one_command_line() -> None:
     assert all(
         len(call[call.index("-Spec") + 1]) <= SPEC_LIMIT for call in runner.calls
     )
-    names = [
-        cast(dict[str, object], spec)["name"]
-        for call in runner.calls
-        for spec in sent_specs(call)
-    ]
+    names = [name for call in runner.calls for name in spec_names(call)]
     assert names == [f"Archon-binding-{n}" for n in range(120)]
+
+
+class FirstBatchOnly:
+    """Runs the first Apply call, answering Ready for each task it carried,
+    and refuses every later one."""
+
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+
+    def __call__(
+        self, args: Sequence[str], _cwd: Path | None, _timeout: float
+    ) -> CliResult:
+        self.calls.append(list(args))
+        if len(self.calls) > 1:
+            return CliResult(1, "", "denied")
+        return printed(
+            [{"name": name, "state": "Ready"} for name in spec_names(self.calls[0])]
+        )
+
+
+def test_a_refused_batch_names_its_bindings_and_keeps_earlier_results() -> None:
+    runner = FirstBatchOnly()
+    scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
+
+    results = scheduler.switch(deep_switches(120))
+
+    # The refusal did not stop the batches after it.
+    assert len(runner.calls) > 2
+    ran = [str(name).removeprefix("Archon-") for name in spec_names(runner.calls[0])]
+    assert [r for r in results if "state" in r] == [
+        {"name": name, "state": "Ready"} for name in ran
+    ]
+    refused = [r for r in results if "state" not in r]
+    assert [r["name"] for r in refused] == [
+        f"binding-{n}" for n in range(len(ran), 120)
+    ]
+    assert {r["error"] for r in refused} == {
+        "Task Scheduler refused the change. denied"
+    }
 
 
 def test_scheduler_switches_nothing_off_windows() -> None:

@@ -412,7 +412,15 @@ def test_switch_errors_map_to_status_codes(tmp_path: Path) -> None:
     assert unknown_only.json() == {
         "results": [{"name": "nope", "error": "No such binding."}]
     }
-    assert denied.status_code == 502 and denied.json()["detail"] == "denied"
+    # A refused batch still answers per binding, naming each one it held.
+    assert denied.json() == {
+        "results": [
+            {
+                "name": "repo-build-queue",
+                "error": "Task Scheduler refused the change. denied",
+            }
+        ]
+    }
     assert too_many.status_code == 422
     # Only the denied request reached Task Scheduler.
     assert len(harness.scheduler_runner.calls) == 1

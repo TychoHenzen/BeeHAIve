@@ -68,7 +68,8 @@ reach yours.
 A page is a module in `beehaiive/web/console/views/` listed in
 `console/main.js`. It exports `{ id, title, nav, match, mount }`; `mount` gets
 the API client and the live feed, and returns a cleanup function. Rules that
-need no DOM go in `console/model.js`, which `node --test` covers.
+need no DOM go in `console/model.js`, or in a module beside it such as
+`console/binding-groups.js`, and `node --test` covers them.
 
 ## Claude Code sessions
 

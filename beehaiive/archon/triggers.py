@@ -251,20 +251,40 @@ class TaskSwitch:
         }
 
 
-def spec_batches(specs: Sequence[Record]) -> Iterator[str]:
-    """The specs as base64 JSON arguments, each short enough for one command line."""
+def spec_batches(specs: Sequence[Record]) -> Iterator[tuple[list[Record], str]]:
+    """The specs in batches, each with its base64 JSON argument, which is
+    short enough for one command line."""
     batch: list[Record] = []
     for spec in specs:
         if batch and len(_encoded([*batch, spec])) > SPEC_LIMIT:
-            yield _encoded(batch)
+            yield batch, _encoded(batch)
             batch = []
         batch.append(spec)
     if batch:
-        yield _encoded(batch)
+        yield batch, _encoded(batch)
 
 
 def _encoded(specs: Sequence[Record]) -> str:
     return base64.b64encode(json.dumps(specs).encode("utf-8")).decode("ascii")
+
+
+def _refused(batch: Sequence[Record], error: ArchonCliError) -> list[Record]:
+    """An error row for each task of a batch Task Scheduler would not run."""
+    reason = f"{error.message} {error.detail}".strip()
+    return [{"name": spec["name"], "error": reason} for spec in batch]
+
+
+def _switch_result(row: Record) -> Record | None:
+    """A script row as the binding's result, or None for a row that names no
+    Archon- task."""
+    name = get_str(row, "name")
+    if name is None or not name.startswith(TASK_PREFIX):
+        return None
+    result: Record = {"name": name.removeprefix(TASK_PREFIX)}
+    error = get_str(row, "error")
+    if error is not None:
+        return result | {"error": error}
+    return result | {"state": get_str(row, "state") or "Unknown"}
 
 
 class Scheduler:
@@ -282,9 +302,12 @@ class Scheduler:
         self.supported = platform == "win32"
         self._shell = shell
 
-    def _script(self, *args: str) -> str:
+    def _require_windows(self) -> None:
         if not self.supported:
             raise ArchonCliError("Scheduling from BeeHAIve works only on Windows.")
+
+    def _script(self, *args: str) -> str:
+        self._require_windows()
         command = [
             self._shell,
             "-NoProfile",
@@ -332,22 +355,16 @@ class Scheduler:
 
     def switch(self, switches: Sequence[TaskSwitch]) -> list[Record]:
         """Each task's state afterwards ("Ready", "Disabled", "Absent", ...) or
-        its error, by binding name. A batch starts PowerShell once, not per task."""
+        its error, by binding name. A batch starts PowerShell once, not per
+        task. A batch Task Scheduler refuses gives each of its tasks that
+        error, and the batches already run keep their results."""
+        self._require_windows()
         rows: list[Record] = []
-        for spec in spec_batches([item.spec() for item in switches]):
-            rows += self._rows(
-                "-Action", "Apply", "-Exe", str(self.binary), "-Spec", spec
-            )
-        results: list[Record] = []
-        for row in rows:
-            name = get_str(row, "name")
-            if name is None or not name.startswith(TASK_PREFIX):
-                continue
-            result: Record = {"name": name.removeprefix(TASK_PREFIX)}
-            error, state = get_str(row, "error"), get_str(row, "state")
-            if error is not None:
-                result["error"] = error
-            else:
-                result["state"] = state or "Unknown"
-            results.append(result)
-        return results
+        for batch, spec in spec_batches([item.spec() for item in switches]):
+            try:
+                rows += self._rows(
+                    "-Action", "Apply", "-Exe", str(self.binary), "-Spec", spec
+                )
+            except ArchonCliError as error:
+                rows += _refused(batch, error)
+        return [result for row in rows if (result := _switch_result(row)) is not None]

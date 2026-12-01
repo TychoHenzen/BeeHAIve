@@ -84,8 +84,12 @@ export const api = {
   schedules: () => request("/api/archon/triggers/schedules"),
   installSchedule: (name) => request(`/api/archon/triggers/bindings/${enc(name)}/schedule`, { method: "PUT" }),
   removeSchedule: (name) => request(`/api/archon/triggers/bindings/${enc(name)}/schedule`, { method: "DELETE" }),
-  // On resumes each disabled task and creates each missing one; off disables them.
-  switchSchedules: (names, enabled) => request("/api/archon/triggers/schedules", { method: "PUT", body: { names, enabled } }),
+  // On resumes each disabled task and creates each missing one; off disables
+  // them.
+  switchSchedules: (names, enabled) => {
+    const body = { names, enabled };
+    return request("/api/archon/triggers/schedules", { method: "PUT", body });
+  },
   // The repositories a pbi queue serves, with the last reading of `repository`
   // if one is under five minutes old. Only the POST reads again.
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),
