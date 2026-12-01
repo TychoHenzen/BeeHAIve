@@ -133,6 +133,7 @@ def test_settings_and_archon_tabs(tmp_path: Path) -> None:
     assert titles(group(archon, "Workflows")["entries"]) == ["workflows/top.yaml"]
     assert titles(group(archon, "Demo")["entries"]) == [".archon/workflows/flow.yaml"]
     assert "archon.db" not in json.dumps(archon)
+    assert any("Archon's live install" in note for note in archon["notes"])
 
 
 def test_hooks_list_each_command_and_the_scripts(tmp_path: Path) -> None:
