@@ -3,7 +3,7 @@
 // installs schedules on macOS, so here each binding can get a Windows Task
 // Scheduler task named Archon-<binding> that fires it on its interval.
 import { actionButton, ago, el, notice, replace, section } from "../dom.js";
-import { BINDING_PRESETS, formatInterval, joinPath, pauseState, presetBinding } from "../model.js";
+import { BINDING_PRESETS, fireSummary, formatInterval, joinPath, pauseState, presetBinding } from "../model.js";
 import { bindingFields, label, workflowCache } from "./binding-form.js";
 import { restartPanel } from "./restart-panel.js";
 
@@ -32,11 +32,13 @@ export default {
   nav: true,
   match: (path) => (path === "/triggers" ? {} : null),
   mount(root, params, ctx) {
-    // saved: the binding an edit just saved, so its reloaded card can say so.
+    // saved: the binding a save just wrote, so its reloaded card can say so.
     // paused: every Archon task is disabled, so nothing may fire or be scheduled.
-    const state = { directory: "", bindings: [], tasks: new Map(), scheduling: true, paused: false, identity: null, defaultHome: true, saved: null };
+    // fireSlots: each card's place for how its newest fire went, by binding name.
+    const state = { directory: "", bindings: [], tasks: new Map(), scheduling: true, paused: false, identity: null, defaultHome: true, saved: null, fireSlots: new Map() };
     // What the binding forms choose from.
     const page = { projects: [], bindings: [], workflowsFor: workflowCache(ctx.api) };
+    const healthNote = el("div", {});
     const bindingList = el("div", {});
     const formSlot = el("div", {});
     const receiptList = el("div", {});
@@ -60,7 +62,7 @@ export default {
         ),
       ),
       section("Restart safely", restart.root),
-      section("Bindings", bindingList),
+      section("Bindings", healthNote, bindingList),
       section("New binding", formSlot),
       section("Recent trigger receipts", receiptList),
     );
@@ -99,8 +101,8 @@ export default {
       const save = actionButton(
         "Save changes",
         async () => {
-          const { rescheduled } = await ctx.api.updateBinding(binding.name, settings.read());
-          state.saved = { name: binding.name, rescheduled };
+          const { rescheduled, warning } = await ctx.api.updateBinding(binding.name, settings.read());
+          state.saved = { name: binding.name, rescheduled, warning };
           await loadBindings();
         },
         { tone: "primary" },
@@ -133,11 +135,36 @@ export default {
       );
     }
 
+    // A save Archon may still refuse comes with a warning, shown until the next reload.
     function savedNotice(binding) {
       if (state.saved?.name !== binding.name) return null;
-      const { rescheduled } = state.saved;
+      const { rescheduled, warning } = state.saved;
       state.saved = null;
-      return notice(rescheduled ? `Saved. Its Windows task now fires ${formatInterval(binding.intervalSeconds)}.` : "Saved.");
+      return [
+        notice(rescheduled ? `Saved. Its Windows task now fires ${formatInterval(binding.intervalSeconds)}.` : "Saved."),
+        warning ? notice(warning, "error") : null,
+      ];
+    }
+
+    function fireNotice(health) {
+      const summary = fireSummary(health);
+      if (!summary) return null;
+      const lead = summary.lead ? [summary.lead, health.receivedAt ? [" ", ago(health.receivedAt)] : null, ": "] : null;
+      return el("p", { class: `notice ${summary.tone}` }, lead, summary.detail);
+    }
+
+    // Each receipt takes Archon about a second to read, so the cards show first
+    // and fill in how their last fire went when that arrives.
+    async function loadHealth() {
+      const slots = state.fireSlots;
+      try {
+        const { bindings } = await ctx.api.triggerHealth();
+        if (state.fireSlots !== slots) return;
+        replace(healthNote);
+        for (const [name, slot] of slots) replace(slot, fireNotice(bindings?.[name]));
+      } catch (error) {
+        if (state.fireSlots === slots) replace(healthNote, notice(`How the last fires went is unknown: ${error.message}`, "error"));
+      }
     }
 
     function fireButton(binding, output) {
@@ -151,6 +178,7 @@ export default {
           const result = await ctx.api.fire(binding.name);
           replace(output, el("pre", { class: `inline ${result.ok ? "" : "error"}` }, result.output || (result.ok ? "Fired." : `Exit ${result.code}`)));
           loadReceipts();
+          loadHealth();
         },
         { confirm: `Fire ${binding.name} now? It starts ${binding.workflow} the same way its schedule would.` },
       );
@@ -158,6 +186,8 @@ export default {
 
     function bindingCard(binding) {
       const output = el("div", {});
+      const fired = el("div", {});
+      state.fireSlots.set(binding.name, fired);
       const body = el("div", {}, binding.error ? notice(binding.error, "error") : facts(binding));
       const edit = binding.error
         ? null
@@ -189,6 +219,7 @@ export default {
           el("span", { class: "muted small" }, formatInterval(binding.intervalSeconds)),
         ),
         savedNotice(binding),
+        fired,
         body,
         el(
           "div",
@@ -216,6 +247,7 @@ export default {
         const tasks = schedules.tasks ?? [];
         state.tasks = new Map(tasks.map((t) => [t.name, t]));
         state.paused = pauseState(tasks).state === "paused";
+        state.fireSlots = new Map();
         restart.show(schedules.error ? null : tasks, schedules.error?.message);
         replace(
           bindingList,
@@ -223,6 +255,7 @@ export default {
           state.defaultHome ? null : notice("ARCHON_HOME is not the default. Scheduled tasks run archon with the default home.", "error"),
           state.bindings.length ? state.bindings.map(bindingCard) : notice(`No bindings yet. They live in ${state.directory}.`),
         );
+        if (state.bindings.length) loadHealth();
       } catch (error) {
         replace(bindingList, notice(error.message, "error"));
       }
@@ -296,7 +329,8 @@ export default {
         "Save binding",
         async () => {
           if (!state.identity?.runAsUserId) throw new Error("archon trigger whoami did not give a user id.");
-          await ctx.api.createBinding({ ...settings.read(), name: name.value.trim(), runAsUserId: state.identity.runAsUserId });
+          const { binding, warning } = await ctx.api.createBinding({ ...settings.read(), name: name.value.trim(), runAsUserId: state.identity.runAsUserId });
+          state.saved = { name: binding.name, rescheduled: false, warning };
           await loadBindings();
           renderForm();
         },

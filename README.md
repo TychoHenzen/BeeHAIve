@@ -44,7 +44,12 @@ on the command line:
   only on macOS. The form's fields are choices wherever Archon or the other
   bindings already know the answer: the project sets the folder, the folder
   lists its workflows, the workflow declares its inputs, and the resource is a
-  new one or one another binding claims.
+  new one or one another binding claims. Each binding card says how its last
+  fire went, read from its receipt, and calls it stuck when Archon refused it:
+  `archon trigger list` says "matched" either way. Archon fixes a resource's
+  capacity the first time it runs, so a save that declares another capacity is
+  refused; a save BeeHAIve cannot check against Archon goes ahead with a
+  warning.
 - **Restart safely**, on the Triggers page: before you restart the machine,
   Archon or BeeHAIve, pause the triggers. That disables every `Archon-` task, so
   nothing new starts, while runs already going keep going. The panel lists those
