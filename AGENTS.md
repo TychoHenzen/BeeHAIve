@@ -16,11 +16,20 @@
 
 ## Archon
 
-- The console acts on Archon: it starts, answers, cancels and resumes runs, writes binding files under Archon's `triggers/` folder, and installs, enables, disables and removes Windows scheduled tasks named `Archon-<binding>`, and withdraws a binding's queued start requests (`archon trigger withdraw`) when that binding is disabled, unscheduled or deleted. To undo a trigger pause it writes one file of its own, `%LOCALAPPDATA%\BeeHAIve\trigger-pause.json`, naming the tasks the pause turned off. Those are the only writes it makes. To tell a running run from one whose process is gone, it lists `archon*` processes with `tasklist.exe` and a fixed argument list.
+- The console acts on Archon: it starts, answers, cancels and resumes runs, writes binding files under Archon's `triggers/` folder, and installs, enables, disables and removes Windows scheduled tasks named `Archon-<binding>`, and withdraws a binding's queued start requests (`archon trigger withdraw`) when that binding is disabled, unscheduled or deleted. To undo a trigger pause it writes one file of its own, `%LOCALAPPDATA%\BeeHAIve\trigger-pause.json`, naming the tasks the pause turned off. Apart from the Config page (below), those are the only writes it makes. To tell a running run from one whose process is gone, it lists `archon*` processes with `tasklist.exe` and a fixed argument list.
 - `/archon/api/*` forwards Archon's own API unchanged. Anything Archon's API lacks goes in the `beehaiive/routes/archon_tools/` package, one module per Triggers or Pipeline concern.
 - Run the Archon CLI only through `ArchonCli` with a fixed argument list, never a shell string. The Pipeline page runs archon-home's `ledger.mjs` the same way, through `PipelineReader`, and only for a repository a pbi trigger binding names; the ledger only reads. Check every value that comes from the browser (names, ids) against a pattern before it becomes a path or an argument, and refuse one that could read as an option.
 - `beehaiive/guard.py` refuses any request whose Host is not this machine, any foreign Origin, and any non-GET request without `X-BeeHAIve: 1`. Keep that header in step with `web/console/api.js`, and test with `TestClient(app, base_url="http://127.0.0.1")`.
 - Tests never touch the real Archon install: build the app with `tests/archon_fakes.py`.
+
+## Config page
+
+- The Config page writes Claude Code's and Archon's configuration files. It writes nothing else, with one exception: its plugin switch changes only `enabledPlugins` in `~/.claude/settings.json`.
+- The browser names a file by source id and relative path, never an absolute path. Which files a source shows, and which it may save or delete, is the rule list in `beehaiive/configfiles/sources.py`. Widen that list deliberately; never accept a path no rule allows.
+- Every save and delete goes through `beehaiive/configfiles/store.py`. It checks the hash the editor loaded and answers 409 on a mismatch. It keeps line endings, the BOM and the file's permissions, and swaps the file in atomically.
+- Plugin files, synced skills, Archon's `.env` and `~/.claude.json` stay read-only. Credentials are never listed. MCP listings show a server's program or host and its env and header names, never their values, its arguments or a URL's path.
+- A file whose path leads outside its source through a link is refused, even when a tab always lists it; the tab shows it as not opened instead of failing.
+- Tests build the app with `tests/archon_fakes.py`, which points the Claude folder at `tmp_path`. `tests/config_fixture.py` lays out a sample home.
 
 ## Type checking
 

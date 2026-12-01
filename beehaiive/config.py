@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .archon.settings import ArchonSettings
+from .configfiles.claude_settings import ClaudeSettings
 
 
 class CoreConfigurationError(ValueError):
@@ -25,6 +26,9 @@ class CoreConfig:
     port: int = 8000
     archon: ArchonSettings = field(
         default_factory=lambda: ArchonSettings.from_values({})
+    )
+    claude: ClaudeSettings = field(
+        default_factory=lambda: ClaudeSettings.from_values({})
     )
 
     def __post_init__(self) -> None:
@@ -49,6 +53,7 @@ class CoreConfig:
             lookback_hours=_number(values, "BEEHAIIVE_LOOKBACK_HOURS", 24.0),
             port=int(_number(values, "BEEHAIIVE_PORT", 8000)),
             archon=ArchonSettings.from_values(values),
+            claude=ClaudeSettings.from_values(values),
         )
 
 

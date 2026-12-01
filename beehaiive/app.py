@@ -17,6 +17,7 @@ from .archon.receipts import ReceiptReader
 from .archon.scheduler import Scheduler
 from .archon.triggers import TriggerStore
 from .config import CoreConfig
+from .configfiles.workspace import ConfigFiles
 from .guard import LocalRequestGuard
 from .routes import ROUTERS
 from .routes.system import WEB_DIR
@@ -68,6 +69,7 @@ def create_app(
     app.state.pipeline = pipeline or PipelineReader(archon.home)
     app.state.pause_record = pause_record or PauseRecord(default_pause_path())
     app.state.receipts = ReceiptReader(app.state.archon_cli)
+    app.state.config_files = ConfigFiles(config.claude, archon.home)
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:
         app.include_router(router)

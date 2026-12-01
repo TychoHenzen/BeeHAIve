@@ -10,7 +10,8 @@ pages:
 - **The Archon console** (`/`) shows and drives the runs of a local
   [Archon](https://archon.diy) install: every run, what each one is waiting
   on, launching a workflow, and the trigger bindings and schedules that
-  Archon's own web UI does not expose.
+  Archon's own web UI does not expose. Its Config page shows and edits Claude
+  Code's and Archon's configuration.
 - **Claude Code sessions** (`/sessions`) is a read-only view of the Claude
   Code sessions you run from the desktop app or the CLI.
 
@@ -67,11 +68,12 @@ on the command line:
   binding wait for Resume. If that file cannot be read, triggers still count
   as paused, and Pause and Resume refuse and leave it as it is: repair it, or
   delete it and turn the bindings back on yourself. The panel lists the runs
-  still going and says when
-  a restart is safe. A run whose archon process is gone still holds its
-  binding's resource, so every later fire of that binding is skipped; the
-  panel marks it interrupted and offers to cancel it. Every page says when
-  triggers are paused, until you resume them.
+  still going and says when a restart is safe. A run whose archon process is
+  gone still holds its binding's resource, so every later fire of that binding
+  is skipped; the panel marks it interrupted and offers to cancel it. Every
+  page says when triggers are paused, until you resume them.
+- **Config**: Claude Code's and Archon's configuration, one tab per kind. See
+  [The Config page](#the-config-page).
 
 Chat, the workflow builder, settings, metrics and adding projects are still in
 Archon's own console. The top bar links to it.
@@ -84,6 +86,8 @@ How it talks to Archon:
   archon-home's `ledger.mjs`, Task Scheduler's PowerShell cmdlets or
   `tasklist.exe` with a fixed argument list, or reads and writes binding files. A name from the browser is checked before it becomes a file
   name or an argument.
+- `/api/config/*` lists, reads, saves and deletes configuration files for the
+  Config page.
 - Every request must name this machine in its Host header, and a request that
   changes something must carry the `X-BeeHAIve` header. Another website
   therefore cannot use your browser to start, answer or cancel a run.
@@ -97,6 +101,56 @@ A page is a module in `beehaiive/web/console/views/` listed in
 the API client and the live feed, and returns a cleanup function. Rules that
 need no DOM go in `console/model.js`, or in a module beside it such as
 `console/binding-groups.js`, and `node --test` covers them.
+
+## The Config page
+
+The Config page (`/#/config`) shows Claude Code's and Archon's configuration
+and edits it in place. It has one tab per kind:
+
+- **Instructions**: your `CLAUDE.md` and `rules/`, and each project's
+  `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` and `.claude/rules/`.
+- **Memory**: each project's memory folder, newest first. A memory missing
+  from `MEMORY.md`, and a `MEMORY.md` link to a file that is gone, are flagged.
+- **Skills**, **Agents and commands**: yours, each project's, and those of
+  every enabled plugin. A skill turned off in `skillOverrides` is marked off.
+- **Hooks**: every hook in effect, from your settings, each project's settings
+  and each enabled plugin, plus the scripts in `~/.claude/hooks/`. Picking a
+  hook opens the file that declares it with the command selected.
+- **Plugins**: installed plugins, with a switch that turns one on or off.
+- **MCP servers**: the servers in `~/.claude.json`, each project's
+  `.mcp.json`, and each enabled plugin. The list shows each server's program
+  or host and the names of its env and header settings. It never shows their
+  values, a server's arguments or a URL's path, any of which can hold a token.
+- **Settings**: your and each project's `settings.json`.
+- **Archon**: `config.yaml`, `.env` with every value hidden, and the workflows.
+
+The projects are the folders listed in `~/.claude.json` that still exist,
+leaving out session worktrees.
+
+Rules about saving:
+
+- A save names the version it started from. If the file changed on disk since
+  then, BeeHAIve refuses the save and offers to keep your text or load the
+  disk version.
+- JSON and YAML must parse before they are written.
+- A save keeps the file's line endings, byte-order mark and permissions, so a
+  hook script stays executable, and replaces the file in one step.
+- Unsaved edits survive switching tabs and pages, and the browser warns before
+  you close the page with unsaved edits.
+
+What the page will not change:
+
+- Plugin files: a plugin update would overwrite the change, so change the
+  plugin's source and publish it.
+- Skills synced from claude.ai.
+- Archon's `.env`.
+- `~/.claude.json`, which Claude Code rewrites constantly.
+- Credentials: these are never listed.
+- A file that is a link to a place outside its folder, such as a `CLAUDE.md`
+  kept in a dotfiles repository. The tab lists it but does not open it.
+
+Saving an Archon workflow changes the live install at once. The change is not
+committed, and it skips archon-home's worktree and pull request flow.
 
 ## Claude Code sessions
 
@@ -161,6 +215,9 @@ the environment, which wins over `.env`:
   home, or 3090.
 - `BEEHAIIVE_ARCHON_BIN`: the `archon` program. By default the `binary` named
   in `install.json` in Archon's home.
+- `BEEHAIIVE_CLAUDE_HOME`: the Claude Code folder the Config page shows. By
+  default `CLAUDE_CONFIG_DIR`, then `~/.claude`. With either set, the state
+  file is `.claude.json` inside that folder, otherwise `~/.claude.json`.
 
 Scheduled tasks run `archon` with its default home, so keep the default home
 if you schedule bindings; the Triggers page warns when it is not.
