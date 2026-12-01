@@ -144,7 +144,7 @@ def form(cwd: Path, **changes: object) -> dict[str, object]:
 
 
 def with_binding(tmp_path: Path) -> ArchonHarness:
-    """A harness whose triggers folder already holds the binding `form` makes."""
+    """A harness whose triggers folder holds the binding `form` makes."""
     harness = archon_harness(tmp_path)
     made = harness.client.post(
         "/api/archon/triggers/bindings", json=form(tmp_path), headers=ACTION

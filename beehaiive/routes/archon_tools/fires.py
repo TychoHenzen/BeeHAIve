@@ -1,4 +1,4 @@
-"""Firing a binding, how its fires went, and the Archon install it fires with."""
+"""Firing a binding, how its fires went, and the Archon install it uses."""
 
 from __future__ import annotations
 

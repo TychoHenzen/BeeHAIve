@@ -44,6 +44,8 @@ def failed(
 ) -> JSONResponse:
     # A reply carries only BeeHAIve's own sentences and what a command printed,
     # never the text of an exception from Python or a library.
-    message = "No such binding." if isinstance(error, KeyError) else error.message
+    missing = isinstance(error, KeyError)
+    message = "No such binding." if missing else error.message
     detail = error.detail if isinstance(error, ArchonCliError) else ""
-    return JSONResponse({"error": message, "detail": detail}, status_code=status)
+    body = {"error": message, "detail": detail}
+    return JSONResponse(body, status_code=status)
