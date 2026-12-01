@@ -59,8 +59,7 @@ on the command line:
 - **Restart safely**, on the Triggers page: before you restart the machine,
   Archon or BeeHAIve, pause the triggers. That disables every `Archon-` task
   that is on, so nothing new starts, while runs already going keep going.
-  Unlike Disable, a pause leaves Archon's queued starts in place, so the
-  first fire after Resume admits them.
+  Unlike Disable, a pause does not withdraw the starts Archon has queued.
   BeeHAIve writes down which tasks the pause turned off, in
   `%LOCALAPPDATA%\BeeHAIve\trigger-pause.json`, and Resume turns on only
   those: a binding you had disabled yourself stays off, and so does one you
