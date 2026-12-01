@@ -44,7 +44,12 @@ on the command line:
   project folder they run in. Enable all and Disable all switch a project's
   tasks, or every project's, in one go: disable keeps a task and its interval
   but stops it firing, and enable resumes it or creates a missing one.
-  Archon installs schedules itself only on macOS.
+  Archon installs schedules itself only on macOS. Each binding card says how
+  its last fire went, read from its receipt, and calls it stuck when Archon
+  refused it: `archon trigger list` says "matched" either way. Archon fixes a
+  resource's capacity the first time it runs, so a save that declares another
+  capacity is refused; a save BeeHAIve cannot check against Archon goes ahead
+  with a warning.
 
 Chat, the workflow builder, settings, metrics and adding projects are still in
 Archon's own console. The top bar links to it.

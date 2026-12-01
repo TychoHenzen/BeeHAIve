@@ -50,7 +50,9 @@ const HINTS = {
   resource: "Runs that share a resource share its capacity.",
   overlap:
     "skip drops a start while the resource is full; queue waits for a slot.",
-  capacity: "How many runs on this resource may run at once.",
+  capacity:
+    "How many runs on this resource may run at once. Archon fixes it the " +
+    "first time the resource runs.",
   isolation:
     "worktree gives each run its own checkout; default uses the project's " +
     "setting.",
