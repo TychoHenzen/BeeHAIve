@@ -268,7 +268,9 @@ def test_scheduler_splits_a_list_too_long_for_one_command_line() -> None:
     scheduler.switch(switches)
 
     assert len(runner.calls) > 1
-    assert all(len(call[call.index("-Spec") + 1]) <= SPEC_LIMIT for call in runner.calls)
+    assert all(
+        len(call[call.index("-Spec") + 1]) <= SPEC_LIMIT for call in runner.calls
+    )
     names = [
         cast(dict[str, object], spec)["name"]
         for call in runner.calls

@@ -335,7 +335,9 @@ class Scheduler:
         its error, by binding name. A batch starts PowerShell once, not per task."""
         rows: list[Record] = []
         for spec in spec_batches([item.spec() for item in switches]):
-            rows += self._rows("-Action", "Apply", "-Exe", str(self.binary), "-Spec", spec)
+            rows += self._rows(
+                "-Action", "Apply", "-Exe", str(self.binary), "-Spec", spec
+            )
         results: list[Record] = []
         for row in rows:
             name = get_str(row, "name")

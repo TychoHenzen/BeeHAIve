@@ -400,7 +400,9 @@ def test_switch_errors_map_to_status_codes(tmp_path: Path) -> None:
     harness.scheduler_runner.answers["-Action Apply"] = CliResult(1, "", "denied")
     client = harness.client
 
-    bad_name = client.put(SWITCH, json=off("repo-build-queue", "-Force"), headers=ACTION)
+    bad_name = client.put(
+        SWITCH, json=off("repo-build-queue", "-Force"), headers=ACTION
+    )
     unknown_only = client.put(SWITCH, json=off("nope"), headers=ACTION)
     denied = client.put(SWITCH, json=off("repo-build-queue"), headers=ACTION)
     many = off(*[f"b{n}" for n in range(501)])
