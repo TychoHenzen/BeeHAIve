@@ -51,6 +51,27 @@ test("a pending run nobody claimed is starting at first and interrupted after te
   assert.deepEqual(entries.map((entry) => entry.state), ["starting", "interrupted"]);
 });
 
+// Ten minutes is 600 seconds before NOW (13:00:00). Archon writes either
+// form of a start time, and the cut must fall at the same second in both.
+const UNCLAIMED_AGES = [
+  ["12:50:01", "starting"], // 599 seconds old
+  ["12:50:00", "starting"], // 600 seconds old
+  ["12:49:59", "interrupted"], // 601 seconds old
+];
+
+test("an unclaimed run turns interrupted only once it is over ten minutes old", () => {
+  const runs = UNCLAIMED_AGES.flatMap(([time]) => [
+    liveRun(`iso-${time}`, "pending", null, `2026-11-25T${time}Z`),
+    liveRun(`plain-${time}`, "pending", null, `2026-11-25 ${time}`),
+  ]);
+  const states = restartRuns(runs, HOST, NOW).map((entry) => [entry.run.id, entry.state]);
+  const expected = UNCLAIMED_AGES.flatMap(([time, state]) => [
+    [`iso-${time}`, state],
+    [`plain-${time}`, state],
+  ]);
+  assert.deepEqual(states, expected);
+});
+
 test("a paused run waits, and a process this console cannot check counts as running", () => {
   const owner = { host: "OtherPc", pid: 1 };
   const states = restartRuns(

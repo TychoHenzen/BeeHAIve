@@ -64,7 +64,10 @@ on the command line:
   `%LOCALAPPDATA%\BeeHAIve\trigger-pause.json`, and Resume turns on only
   those: a binding you had disabled yourself stays off, and so does one you
   disable during the pause. While paused, enabling, scheduling and firing a
-  binding wait for Resume. The panel lists the runs still going and says when
+  binding wait for Resume. If that file cannot be read, triggers still count
+  as paused, and Pause and Resume refuse and leave it as it is: repair it, or
+  delete it and turn the bindings back on yourself. The panel lists the runs
+  still going and says when
   a restart is safe. A run whose archon process is gone still holds its
   binding's resource, so every later fire of that binding is skipped; the
   panel marks it interrupted and offers to cancel it. Every page says when

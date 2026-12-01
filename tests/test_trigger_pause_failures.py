@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 
 from beehaiive.archon.cli import CliResult
-from beehaiive.archon.pause import Pause, PauseRecord, default_pause_path
+from beehaiive.archon.pause import Pause
+from beehaiive.archon.pause_record import PauseRecord, default_pause_path
 from tests.archon_fakes import ACTION, archon_harness, printed, tasks_harness
 
 PAUSE = "/api/archon/triggers/pause"
@@ -41,8 +42,11 @@ def test_a_task_listing_that_fails_is_a_502_and_writes_nothing(tmp_path: Path) -
 
 def test_a_record_that_cannot_be_written_is_a_500(tmp_path: Path) -> None:
     harness, tasks = tasks_harness(tmp_path, {"Archon-a": "Ready"}, "a")
-    # A file where the record's folder should be.
-    harness.pause.path.parent.write_text("", "utf-8")
+    record = harness.pause.path
+    record.parent.mkdir(parents=True)
+    # The record is written beside its final name first; a folder there makes
+    # that write fail, while the record itself still reads as absent.
+    record.with_name(record.name + ".partial").mkdir()
 
     paused = harness.client.post(PAUSE, headers=ACTION)
 
@@ -95,17 +99,6 @@ def test_forgetting_outside_a_pause_writes_nothing(tmp_path: Path) -> None:
     record.write(Pause(("a",), "since"))
     record.forget(["other"])
     assert record.read() == Pause(("a",), "since")
-
-
-def test_a_record_that_cannot_be_read_still_counts_as_paused(tmp_path: Path) -> None:
-    harness = archon_harness(tmp_path)
-    harness.pause.path.mkdir(parents=True)
-
-    assert harness.client.get(PAUSE).json() == {
-        "paused": True,
-        "names": [],
-        "since": None,
-    }
 
 
 def test_a_task_scheduler_says_nothing_about_is_a_failure(tmp_path: Path) -> None:

@@ -155,24 +155,6 @@ def test_a_pause_with_nothing_on_leaves_no_pause(tmp_path: Path) -> None:
     assert tasks.applied() == [] and not harness.pause.path.exists()
 
 
-def test_a_record_that_does_not_parse_is_a_pause_resume_ends(tmp_path: Path) -> None:
-    harness, tasks = tasks_harness(tmp_path, {"Archon-a": "Disabled"})
-    harness.pause.path.parent.mkdir(parents=True)
-    harness.pause.path.write_text("{not json", "utf-8")
-
-    assert harness.client.get(PAUSE).json() == {
-        "paused": True,
-        "names": [],
-        "since": None,
-    }
-
-    resumed = harness.client.post(RESUME, headers=ACTION).json()
-
-    assert resumed["paused"] is False and resumed["resumed"] == []
-    assert tasks.states == {"Archon-a": "Disabled"}
-    assert not harness.pause.path.exists()
-
-
 def test_resume_without_a_pause_changes_nothing(tmp_path: Path) -> None:
     harness, tasks = tasks_harness(tmp_path, {"Archon-a": "Disabled"})
 

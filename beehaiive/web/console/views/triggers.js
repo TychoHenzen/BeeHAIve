@@ -4,7 +4,7 @@
 // Task Scheduler task named Archon-<binding> that fires it on its interval.
 // The parts of the page live beside model.js, each taking this page's state.
 import { bindingCard } from "../binding-card.js";
-import { workflowCache } from "../binding-fields.js";
+import { workflowCache } from "../binding-workflow.js";
 import { renderForm } from "../binding-form.js";
 import { bindingGroups, renderGroups } from "../binding-groups-panel.js";
 import { el, notice, replace, section } from "../dom.js";

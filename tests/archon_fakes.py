@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 
 from beehaiive.app import create_app
 from beehaiive.archon.cli import ArchonCli, ArchonCliError, CliResult
-from beehaiive.archon.pause import PauseRecord
+from beehaiive.archon.pause_record import PauseRecord
 from beehaiive.archon.pipeline import PipelineReader
 from beehaiive.archon.scheduler import Scheduler
 from beehaiive.archon.settings import ArchonSettings

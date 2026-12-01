@@ -11,7 +11,7 @@ from starlette.responses import Response
 from starlette.types import Scope
 
 from .archon.cli import ArchonCli
-from .archon.pause import PauseRecord, default_pause_path
+from .archon.pause_record import PauseRecord, default_pause_path
 from .archon.pipeline import PipelineReader
 from .archon.receipts import ReceiptReader
 from .archon.scheduler import Scheduler

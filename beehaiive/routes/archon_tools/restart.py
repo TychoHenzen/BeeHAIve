@@ -12,8 +12,17 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from ...archon.cli import ArchonCliError
-from ...archon.pause import NOT_PAUSED, pause_triggers, resume_triggers
-from .common import failed, pause_of, record_failed, scheduler_of, store_of
+from ...archon.pause import NOT_PAUSED
+from ...archon.pause_unreadable import PauseUnreadable
+from ...archon.pausing import pause_triggers, resume_triggers
+from .common import (
+    failed,
+    pause_of,
+    record_failed,
+    record_unreadable,
+    scheduler_of,
+    store_of,
+)
 
 router = APIRouter()
 
@@ -32,6 +41,8 @@ def pause(request: Request) -> dict[str, object] | JSONResponse:
         return pause_triggers(
             pause_of(request), scheduler_of(request), store_of(request)
         )
+    except PauseUnreadable as error:
+        return record_unreadable(error)
     except ArchonCliError as error:
         return failed(error)
     except OSError:
@@ -44,6 +55,8 @@ def resume(request: Request) -> dict[str, object] | JSONResponse:
         return resume_triggers(
             pause_of(request), scheduler_of(request), store_of(request)
         )
+    except PauseUnreadable as error:
+        return record_unreadable(error)
     except ArchonCliError as error:
         return failed(error)
     except OSError:

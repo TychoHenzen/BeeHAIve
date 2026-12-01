@@ -1,7 +1,8 @@
 // The Triggers page's New binding form. A preset fills every field for the
 // chosen project; Custom leaves them for the person, who can change every
 // field before saving.
-import { bindingFields, label } from "./binding-fields.js";
+import { label } from "./binding-controls.js";
+import { bindingFields } from "./binding-fields.js";
 import { revealGroup } from "./binding-groups-panel.js";
 import { actionButton, el, replace } from "./dom.js";
 import { BINDING_PRESETS, joinPath, presetBinding } from "./trigger-model.js";
