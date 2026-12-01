@@ -56,22 +56,39 @@ def server_entries(servers: object, target: Target | None, scope: str) -> list[R
     Arguments, a URL's path and query, and env and header values can all hold a
     token, so the list shows none of them. Opening the file shows everything.
     """
-    entries: list[Record] = []
-    for name, raw in (as_dict(servers) or {}).items():
-        config = as_dict(raw) or {}
-        url = get_str(config, "url")
-        where = host(url) if url else program(get_str(config, "command") or "")
-        transport = get_str(config, "type") or ("http" if url else "stdio")
-        secrets = sorted(
-            (as_dict(config.get("env")) or {}) | (as_dict(config.get("headers")) or {})
-        )
-        description = where + (f"\nenv: {', '.join(secrets)}" if secrets else "")
-        badges = [transport, scope]
-        if target is None:
-            entries.append(static(name, description, "mcp", badges))
-        else:
-            entries.append(entry(target, name, description, badges, find=f'"{name}"'))
-    return entries
+    return [
+        _server_entry(name, as_dict(raw) or {}, target, scope)
+        for name, raw in (as_dict(servers) or {}).items()
+    ]
+
+
+def _server_entry(
+    name: str, config: Record, target: Target | None, scope: str
+) -> Record:
+    description = _where(config) + _setting_names(config)
+    badges = [_transport(config), scope]
+    if target is None:
+        return static(name, description, "mcp", badges)
+    return entry(target, name, description, badges, find=f'"{name}"')
+
+
+def _where(config: Record) -> str:
+    url = get_str(config, "url")
+    if url:
+        return host(url)
+    return program(get_str(config, "command") or "")
+
+
+def _transport(config: Record) -> str:
+    return get_str(config, "type") or ("http" if get_str(config, "url") else "stdio")
+
+
+def _setting_names(config: Record) -> str:
+    """The names of the server's env variables and headers, never their values."""
+    env = as_dict(config.get("env")) or {}
+    headers = as_dict(config.get("headers")) or {}
+    names = sorted(env | headers)
+    return f"\nenv: {', '.join(names)}" if names else ""
 
 
 def plugin_servers(data: object) -> object:

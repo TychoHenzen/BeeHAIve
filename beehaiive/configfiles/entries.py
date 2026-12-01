@@ -8,6 +8,7 @@ only; the editor fetches a file's text when it is picked.
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
+from typing import TypedDict, Unpack
 
 from ..records import Record
 from .frontmatter import frontmatter, head
@@ -79,24 +80,26 @@ def described(target: Target, title: str | None = None) -> Record:
     )
 
 
+class GroupOptions(TypedDict, total=False):
+    """How a group shows: a detail line, a warning, a New button, open at first."""
+
+    detail: str | None
+    warning: str | None
+    create: Record | None
+    open_: bool
+
+
 def group(
-    ident: str,
-    title: str,
-    entries: Sequence[Record],
-    *,
-    detail: str | None = None,
-    warning: str | None = None,
-    create: Record | None = None,
-    open_: bool = False,
+    ident: str, title: str, entries: Sequence[Record], **options: Unpack[GroupOptions]
 ) -> Record:
     return {
         "id": ident,
         "title": title,
-        "detail": detail,
-        "warning": warning,
+        "detail": options.get("detail"),
+        "warning": options.get("warning"),
         "entries": list(entries),
-        "create": create,
-        "open": open_,
+        "create": options.get("create"),
+        "open": options.get("open_", False),
     }
 
 

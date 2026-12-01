@@ -6,7 +6,7 @@ from ..records import Record, as_dict
 from .entries import create, entry, found, group, listing
 from .frontmatter import frontmatter, head
 from .scopes import plugin_sources, project_sources
-from .sources import Source
+from .sources import Source, Target
 from .walking import folders, walk
 from .workspace import ConfigFiles
 
@@ -87,20 +87,25 @@ def _skill_entry(
     main = source.find(f"{skill}/SKILL.md")
     if main is None:
         return None
-    nested = [s for s in skills if s != skill and s.startswith(f"{skill}/")]
-    others = found(
-        source,
-        (
-            p
-            for p in walk(source.root, skill, SKILL_FILES + 1)
-            if p != f"{skill}/SKILL.md"
-            and not any(p.startswith(f"{s}/") for s in nested)
-        ),
-    )
     fields = frontmatter(head(main.absolute))
     name = fields.get("name") or skill.rsplit("/", 1)[-1]
-    badge = "off" if name in off or f"{prefix}{name}" in off else ""
     children = [
-        entry(t, t.path.removeprefix(f"{skill}/")) for t in others[:SKILL_FILES]
+        entry(t, t.path.removeprefix(f"{skill}/"))
+        for t in _own_files(source, skills, skill)
     ]
+    badge = _badge(name, off, prefix)
     return entry(main, f"{prefix}{name}", fields.get("description"), [badge], children)
+
+
+def _own_files(source: Source, skills: list[str], skill: str) -> list[Target]:
+    """The skill's files besides its SKILL.md, leaving out skills nested in it."""
+    nested = tuple(f"{s}/" for s in skills if s != skill and s.startswith(f"{skill}/"))
+    main = f"{skill}/SKILL.md"
+    paths = walk(source.root, skill, SKILL_FILES + 1)
+    kept = (p for p in paths if p != main and not p.startswith(nested))
+    return found(source, kept)[:SKILL_FILES]
+
+
+def _badge(name: str, off: set[str], prefix: str) -> str:
+    """The badge off when skillOverrides turns the skill off by either name."""
+    return "off" if name in off or f"{prefix}{name}" in off else ""

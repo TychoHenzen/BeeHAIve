@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import NamedTuple
 
 from ..records import as_dict
+from .file_stamp import FileStamp
 from .project import (
     Project,
     inside,
@@ -19,13 +19,6 @@ from .project import (
 # (a session worktree or a desktop-app scratch folder), not a project whose
 # configuration the owner maintains.
 TEMPORARY_PARTS = frozenset({".claude", "worktrees", "scratch-workspaces"})
-
-
-class FileStamp(NamedTuple):
-    """What changes when the state file does."""
-
-    mtime_ns: int
-    size: int
 
 
 class ProjectRegistry:
