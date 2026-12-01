@@ -148,7 +148,7 @@ export function activityPanel(runId, ctx) {
 
   return {
     node,
-    // The run's agent nodes, newest first (model.js agentNodes). Until the
+    // The run's agent nodes, newest first (activity-model.js agentNodes). Until the
     // person picks one, the panel follows the running node, else the newest.
     update(agents) {
       const before = stateOf(chosen);
