@@ -40,12 +40,16 @@ on the command line:
   `archon trigger fire` reads, a form that writes a new one (with presets for
   the SDLC pack's build queue, merge queue, discoveries and worktree cleanup),
   Fire now, the recent trigger receipts, and on Windows a Task Scheduler task
-  per binding that fires it on its interval. Archon installs schedules itself
-  only on macOS. Each binding card says how its last fire went, read from its
-  receipt, and calls it stuck when Archon refused it: `archon trigger list`
-  says "matched" either way. Archon fixes a resource's capacity the first time
-  it runs, so a save that declares another capacity is refused; a save
-  BeeHAIve cannot check against Archon goes ahead with a warning.
+  per binding that fires it on its interval. Bindings are grouped by the
+  project folder they run in. Enable all and Disable all switch a project's
+  tasks, or every project's, in one go: disable keeps a task and its interval
+  but stops it firing, and enable resumes it or creates a missing one.
+  Archon installs schedules itself only on macOS. Each binding card says how
+  its last fire went, read from its receipt, and calls it stuck when Archon
+  refused it: `archon trigger list` says "matched" either way. Archon fixes a
+  resource's capacity the first time it runs, so a save that declares another
+  capacity is refused; a save BeeHAIve cannot check against Archon goes ahead
+  with a warning.
   Unschedule and Delete also withdraw the starts Archon still has queued for
   the binding, so no later fire admits them, and list the runs it already
   started, with a button to cancel each.
@@ -72,7 +76,8 @@ reach yours.
 A page is a module in `beehaiive/web/console/views/` listed in
 `console/main.js`. It exports `{ id, title, nav, match, mount }`; `mount` gets
 the API client and the live feed, and returns a cleanup function. Rules that
-need no DOM go in `console/model.js`, which `node --test` covers.
+need no DOM go in `console/model.js`, or in a module beside it such as
+`console/binding-groups.js`, and `node --test` covers them.
 
 ## Claude Code sessions
 

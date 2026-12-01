@@ -259,6 +259,25 @@ pre.error { color: var(--failed); }
 .stop-report .notice { margin: 0.2rem 0; }
 .live-runs { list-style: none; margin: 0.3rem 0; padding: 0; }
 .live-runs li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.2rem 0; }
+.group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+.group-head .bulk { display: flex; gap: 0.4rem; margin-left: auto; }
+.all-groups { margin-bottom: 0.9rem; }
+.binding-group { padding: 0.55rem 0.8rem; margin-bottom: 0.6rem; }
+.group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: none;
+  padding: 0.15rem 0.1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.group-toggle::before { content: "\25B8"; color: var(--muted); }
+.group-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.group-folder { display: block; margin: 0.1rem 0 0 1.25rem; color: var(--muted); overflow-wrap: anywhere; }
+.group-body { margin-top: 0.7rem; }
 
 /* Pipeline */
 .tone-stuck, .tone-stalled, .tone-blocked, .tone-silent, .tone-missing { color: var(--failed); }
