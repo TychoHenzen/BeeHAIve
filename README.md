@@ -40,19 +40,38 @@ on the command line:
   `archon trigger fire` reads, a form that writes a new one (with presets for
   the SDLC pack's build queue, merge queue, discoveries and worktree cleanup),
   Fire now, the recent trigger receipts, and on Windows a Task Scheduler task
-  per binding that fires it on its interval. Bindings are grouped by the
-  project folder they run in. Enable all and Disable all switch a project's
-  tasks, or every project's, in one go: disable keeps a task and its interval
-  but stops it firing, and enable resumes it or creates a missing one.
-  Archon installs schedules itself only on macOS. Each binding card says how
-  its last fire went, read from its receipt, and calls it stuck when Archon
-  refused it: `archon trigger list` says "matched" either way. Archon fixes a
-  resource's capacity the first time it runs, so a save that declares another
-  capacity is refused; a save BeeHAIve cannot check against Archon goes ahead
-  with a warning.
+  per binding that fires it on its interval. Archon installs schedules itself
+  only on macOS. Bindings are grouped by the project folder they run in.
+  Enable all and Disable all switch a project's tasks, or every project's, in
+  one go: disable keeps a task and its interval but stops it firing, and
+  enable resumes it or creates a missing one. The form's fields are choices
+  wherever Archon or the other bindings already know the answer: the project
+  sets the folder, the folder lists its workflows, the workflow declares its
+  inputs, and the resource is a new one or one another binding claims. Each
+  binding card says how its last fire went, read from its receipt, and calls
+  it stuck when Archon refused it: `archon trigger list` says "matched" either
+  way. Archon fixes a resource's capacity the first time it runs, so a save
+  that declares another capacity is refused; a save BeeHAIve cannot check
+  against Archon goes ahead with a warning.
   Disable, Unschedule and Delete also withdraw the starts Archon still has
   queued for the binding, so no later fire admits them, and list the runs it
   already started, with a button to cancel each.
+- **Restart safely**, on the Triggers page: before you restart the machine,
+  Archon or BeeHAIve, pause the triggers. That disables every `Archon-` task
+  that is on, so nothing new starts, while runs already going keep going.
+  Unlike Disable, a pause does not withdraw the starts Archon has queued.
+  BeeHAIve writes down which tasks the pause turned off, in
+  `%LOCALAPPDATA%\BeeHAIve\trigger-pause.json`, and Resume turns on only
+  those: a binding you had disabled yourself stays off, and so does one you
+  disable during the pause. While paused, enabling, scheduling and firing a
+  binding wait for Resume. If that file cannot be read, triggers still count
+  as paused, and Pause and Resume refuse and leave it as it is: repair it, or
+  delete it and turn the bindings back on yourself. The panel lists the runs
+  still going and says when
+  a restart is safe. A run whose archon process is gone still holds its
+  binding's resource, so every later fire of that binding is skipped; the
+  panel marks it interrupted and offers to cancel it. Every page says when
+  triggers are paused, until you resume them.
 
 Chat, the workflow builder, settings, metrics and adding projects are still in
 Archon's own console. The top bar links to it.
@@ -61,9 +80,9 @@ How it talks to Archon:
 
 - `/archon/api/*` is passed through to Archon's server unchanged, event
   streams included, so the page needs only one origin.
-- `/api/archon/*` is what BeeHAIve adds. Each route runs the Archon CLI or
-  archon-home's `ledger.mjs` with a fixed argument list, or reads and writes
-  binding files. A name from the browser is checked before it becomes a file
+- `/api/archon/*` is what BeeHAIve adds. Each route runs the Archon CLI,
+  archon-home's `ledger.mjs`, Task Scheduler's PowerShell cmdlets or
+  `tasklist.exe` with a fixed argument list, or reads and writes binding files. A name from the browser is checked before it becomes a file
   name or an argument.
 - Every request must name this machine in its Host header, and a request that
   changes something must carry the `X-BeeHAIve` header. Another website

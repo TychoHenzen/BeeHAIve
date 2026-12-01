@@ -11,6 +11,7 @@ import {
   quietStop,
   repoFromUrl,
   stopLines,
+  suggestedResource,
 } from "../beehaiive/web/console/trigger-model.js";
 
 test("repoFromUrl reads https and ssh remotes", () => {
@@ -92,6 +93,20 @@ test("each pbi queue preset gets its own resource, one run at a time and no inpu
     assert.equal(binding.cwd, "C:\\src\\cc");
     assert.deepEqual(binding.inputs, {});
   }
+});
+
+test("the suggested resource follows a preset, else the workflow on the repository", () => {
+  const project = { name: "CardCleaner", repository_url: "https://github.com/o/CardCleaner.git" };
+  assert.equal(suggestedResource("pbi-build-queue", project, "local"), "pbi:github.com/o/CardCleaner:build");
+  assert.equal(suggestedResource("worktree-cleanup", { name: "x" }, "pc1"), "worktree-cleanup:pc1");
+  assert.equal(suggestedResource("my-flow", project, "local"), "my-flow:github.com/o/CardCleaner");
+  assert.equal(suggestedResource("pbi-build-queue", { name: "No Repo" }, "local"), "pbi-build-queue:no-repo");
+  assert.equal(suggestedResource("", project, "local"), "");
+});
+
+test("a repository preset on a project without a repository claims the project's own resource", () => {
+  const filled = presetBinding("pbi-refine-queue", { project: { name: ".archon", default_cwd: "C:\\a" }, directory: "/t", hostId: "local" });
+  assert.equal(filled.resource, "pbi-refine-queue:archon");
 });
 
 test("fireSummary makes a refused fire the card's error and leaves the rest quiet", () => {

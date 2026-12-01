@@ -11,6 +11,7 @@ from starlette.responses import Response
 from starlette.types import Scope
 
 from .archon.cli import ArchonCli
+from .archon.pause_record import PauseRecord, default_pause_path
 from .archon.pipeline import PipelineReader
 from .archon.receipts import ReceiptReader
 from .archon.scheduler import Scheduler
@@ -39,6 +40,7 @@ def create_app(
     archon_cli: ArchonCli | None = None,
     scheduler: Scheduler | None = None,
     pipeline: PipelineReader | None = None,
+    pause_record: PauseRecord | None = None,
 ) -> FastAPI:
     config = config or CoreConfig.from_environment()
     session_index = index or SessionIndex(
@@ -64,6 +66,7 @@ def create_app(
     app.state.trigger_store = TriggerStore(archon.triggers_dir)
     app.state.scheduler = scheduler or Scheduler(archon.binary)
     app.state.pipeline = pipeline or PipelineReader(archon.home)
+    app.state.pause_record = pause_record or PauseRecord(default_pause_path())
     app.state.receipts = ReceiptReader(app.state.archon_cli)
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:

@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from . import bindings, fires, pipeline, schedules
+from . import bindings, fires, pipeline, restart, schedules
 
 router = APIRouter(prefix="/api/archon")
 router.include_router(bindings.router)
 router.include_router(fires.router)
 router.include_router(schedules.router)
+router.include_router(restart.router)
 router.include_router(pipeline.router)

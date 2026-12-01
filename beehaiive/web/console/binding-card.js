@@ -1,8 +1,8 @@
 // One binding's card on the Triggers page: its facts, or the form that edits
 // them, how its newest fire went, what its last stop did, and its buttons.
-import { facts, settingFields } from "./binding-fields.js";
+import { bindingFields } from "./binding-fields.js";
 import { revealGroup } from "./binding-groups-panel.js";
-import { scheduleCell } from "./binding-schedule.js";
+import { pausedButton, scheduleCell } from "./binding-schedule.js";
 import { actionButton, el, notice, replace } from "./dom.js";
 import { formatInterval } from "./trigger-model.js";
 import { loadHealth, loadReceipts } from "./trigger-receipts.js";
@@ -17,10 +17,38 @@ const deleteQuestion = (name) =>
   " still has queued for it are withdrawn, and then its file goes. Runs it" +
   " already started keep going. Archon keeps the history of past fires.";
 
+function inputsText(inputs) {
+  return Object.entries(inputs ?? {})
+    .map(([k, v]) => `${k}=${v}`)
+    .join("\n");
+}
+
+// What a binding's card shows when it is not being edited.
+function facts(binding) {
+  const capacity = binding.capacity ?? "?";
+  const overlap = binding.overlap ?? "?";
+  const inputs = inputsText(binding.inputs) || "none";
+  const resource = binding.resource ?? "";
+  return el(
+    "dl",
+    { class: "facts" },
+    el("dt", {}, "Runs in"),
+    el("dd", {}, el("code", {}, binding.cwd ?? "")),
+    el("dt", {}, "Resource"),
+    el("dd", {}, `${resource} (capacity ${capacity}, overlap ${overlap})`),
+    el("dt", {}, "Inputs"),
+    el("dd", {}, el("pre", { class: "inline" }, inputs)),
+    el("dt", {}, "File"),
+    el("dd", {}, el("code", {}, binding.path)),
+  );
+}
+
 // The card's facts, or in their place the same fields the New binding form
 // has, filled from the file. Saving keeps the name, ids and run-as user.
 function editForm(page, binding, close) {
-  const settings = settingFields();
+  const selfPath = () => binding.path;
+  const own = { self: binding.name, selfPath };
+  const settings = bindingFields(page.fieldChoices(), own);
   settings.fill(binding);
   const save = async () => {
     const changes = settings.read();
@@ -76,6 +104,7 @@ function fireOutput(result) {
 }
 
 function fireButton(page, binding, output) {
+  if (page.paused()) return pausedButton("Fire now");
   const fire = async () => {
     replace(output, notice("Firing..."));
     replace(output, fireOutput(await page.api.fire(binding.name)));

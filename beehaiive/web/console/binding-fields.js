@@ -1,126 +1,164 @@
 // A trigger binding's fields on the Triggers page: the controls a new binding
-// and an edit share, and the facts a binding's card shows.
-import { el } from "./dom.js";
+// and an edit share. The controls are choices wherever Archon or the other
+// bindings already know the answer. The project sets the folder, the folder
+// lists its workflows, the workflow declares its inputs, and the resource is a
+// new one or one another binding already claims. Free text is left only for a
+// folder no project has and a resource no binding has.
+import { label } from "./binding-controls.js";
+import { folderPicker } from "./binding-folder.js";
+import { inputsFieldset } from "./binding-inputs.js";
+import { resourcePicker } from "./binding-resource.js";
+import {
+  fillRunSettings,
+  intervalLabel,
+  intervalOf,
+  runLabels,
+  runSettings,
+} from "./binding-settings.js";
+import { workflowPicker } from "./binding-workflow.js";
+import { suggestedResource } from "./trigger-model.js";
 
-function parseInputs(text) {
-  const inputs = {};
-  for (const line of text.split("\n")) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    const at = trimmed.indexOf("=");
-    if (at <= 0) throw new Error(`"${trimmed}" is not name=value.`);
-    inputs[trimmed.slice(0, at).trim()] = trimmed.slice(at + 1).trim();
-  }
-  return inputs;
-}
+const PROJECT_HINT = "The binding's runs start in this project's folder.";
 
-function inputsText(inputs) {
-  return Object.entries(inputs ?? {})
-    .map(([k, v]) => `${k}=${v}`)
-    .join("\n");
-}
-
-export function label(text, control, hint) {
-  const note = hint ? el("span", { class: "muted small" }, hint) : null;
-  return el("label", { class: "field" }, el("span", {}, text), control, note);
-}
-
-function fieldControls() {
-  const option = (value) => el("option", { value }, value);
-  const isolations = ["worktree", "default", "in-place"];
+// page: { projects, bindings, workflowsFor }. self is the binding's name (null
+// while it has none), selfPath() its file ("" while it has no name).
+// onProject(project) runs when the person picks a project; when it returns
+// true it has refilled the fields itself.
+export function bindingFields(page, { self, selfPath, onProject = null }) {
+  const parts = {
+    cwd: "",
+    inputs: inputsFieldset(page.bindings, { self, selfPath }),
+    folders: folderPicker(page.projects),
+    settings: runSettings(page.bindings),
+  };
+  parts.workflow = workflowPicker(page.workflowsFor, () =>
+    workflowPicked(parts),
+  );
+  parts.resource = resourcePicker(page.bindings, {
+    self,
+    suggestion: () => suggestion(parts),
+  });
+  listen(parts, onProject);
   return {
-    workflow: el("input", { type: "text", required: true }),
-    cwd: el("input", { type: "text", required: true }),
-    resource: el("input", { type: "text", required: true }),
-    hostId: el("input", { type: "text", value: "local" }),
-    minutes: el("input", { type: "number", min: "1", value: "30" }),
-    overlap: el("select", {}, option("skip"), option("queue")),
-    capacity: el("input", { type: "number", min: "1", max: "32", value: "1" }),
-    isolation: el("select", {}, isolations.map(option)),
-    inputs: el("textarea", { rows: "5", spellcheck: "false" }),
+    fields: fieldsOf(parts),
+    project: parts.folders.chosen,
+    // Set every field from a binding or a preset. A saved binding's resource
+    // counts as picked, so a change of workflow does not replace it.
+    fill: (values, { picked = true } = {}) => fill(parts, values, picked),
+    // The request body without the name and run-as user.
+    read: () => read(parts),
+    // The binding's own file moved (a new name), so rows that point at it
+    // say so.
+    renamed: () => parts.inputs.render(),
+    labels: () => labels(parts),
   };
 }
 
-function minutesOf(seconds) {
-  return Number.isFinite(seconds) ? String(seconds / 60) : "30";
-}
+const fieldsOf = ({ folders, workflow, resource, settings }) => ({
+  project: folders.project,
+  folder: folders.folder,
+  workflow: workflow.select,
+  amount: settings.amount,
+  unit: settings.unit,
+  ...resource.fields,
+  overlap: settings.overlap,
+  isolation: settings.isolation,
+  hostId: settings.hostId,
+});
 
-const HINTS = {
-  cwd: "The folder the workflow starts in.",
-  resource: "Runs that share a resource share its capacity.",
-  overlap:
-    "skip drops a start while the resource is full; queue waits for a slot.",
-  capacity:
-    "How many runs on this resource may run at once. Archon fixes it the " +
-    "first time the resource runs.",
-  isolation:
-    "worktree gives each run its own checkout; default uses the project's " +
-    "setting.",
-  hostId: "Names this machine to archon trigger drain.",
-  inputs: "One name=value per line.",
-};
+const suggestion = ({ workflow, folders, settings }) =>
+  suggestedResource(
+    workflow.name(),
+    folders.chosen(),
+    settings.hostId.value.trim() || "local",
+  );
 
-// The controls a new binding and an edit share. fill() sets them from a
-// binding's values; read() gives the request body without the name and user.
-export function settingFields() {
-  const fields = fieldControls();
-  return {
-    fields,
-    fill: (values) => {
-      fields.workflow.value = values.workflow ?? "";
-      fields.cwd.value = values.cwd ?? "";
-      fields.resource.value = values.resource ?? "";
-      fields.hostId.value = values.hostId ?? "local";
-      fields.minutes.value = minutesOf(values.intervalSeconds);
-      fields.overlap.value = values.overlap ?? "skip";
-      fields.capacity.value = String(values.capacity ?? 1);
-      fields.isolation.value = values.isolation ?? "worktree";
-      fields.inputs.value = inputsText(values.inputs);
-    },
-    read: () => ({
-      workflow: fields.workflow.value,
-      cwd: fields.cwd.value,
-      resource: fields.resource.value,
-      hostId: fields.hostId.value,
-      intervalSeconds: Math.round(Number(fields.minutes.value) * 60),
-      overlap: fields.overlap.value,
-      capacity: Number(fields.capacity.value),
-      isolation: fields.isolation.value,
-      inputs: parseInputs(fields.inputs.value),
-    }),
-    labels: () => [
-      label("Workflow", fields.workflow),
-      label("Runs in", fields.cwd, HINTS.cwd),
-      label("Resource", fields.resource, HINTS.resource),
-      label("Every (minutes)", fields.minutes),
-      label("Overlap", fields.overlap, HINTS.overlap),
-      label("Capacity", fields.capacity, HINTS.capacity),
-      label("Isolation", fields.isolation, HINTS.isolation),
-      label("Host id", fields.hostId, HINTS.hostId),
-      label("Inputs", fields.inputs, HINTS.inputs),
-    ],
-  };
-}
-
-// What a binding's card shows when it is not being edited.
-export function facts(binding) {
-  const capacity = binding.capacity ?? "?";
-  const overlap = binding.overlap ?? "?";
-  const inputs = inputsText(binding.inputs) || "none";
-  return el(
-    "dl",
-    { class: "facts" },
-    el("dt", {}, "Runs in"),
-    el("dd", {}, el("code", {}, binding.cwd ?? "")),
-    el("dt", {}, "Resource"),
-    el(
-      "dd",
-      {},
-      `${binding.resource ?? ""} (capacity ${capacity}, overlap ${overlap})`,
-    ),
-    el("dt", {}, "Inputs"),
-    el("dd", {}, el("pre", { class: "inline" }, inputs)),
-    el("dt", {}, "File"),
-    el("dd", {}, el("code", {}, binding.path)),
+function listen(parts, onProject) {
+  const { folders } = parts;
+  folders.project.addEventListener("change", () => {
+    folders.showFolderField();
+    const chosen = folders.chosen();
+    if (chosen && onProject?.(chosen)) return;
+    moveTo(parts, folders.cwd());
+  });
+  folders.folder.addEventListener("change", () =>
+    moveTo(parts, folders.folder.value.trim()),
+  );
+  parts.settings.hostId.addEventListener("change", () =>
+    parts.resource.suggest(),
   );
 }
+
+function moveTo(parts, cwd) {
+  parts.cwd = cwd;
+  loadWorkflows(parts, parts.inputs.values());
+}
+
+// Another workflow declares other inputs and suggests another resource.
+function workflowPicked(parts) {
+  rebuildRows(parts, parts.inputs.values());
+  parts.resource.suggest();
+}
+
+// The rows for the current workflow, keeping whatever was already filled in.
+function rebuildRows({ inputs, workflow }, values) {
+  const shown = {
+    workflow: workflow.name(),
+    declared: workflow.declared(),
+    listed: workflow.listed(),
+  };
+  inputs.rebuild(shown, values);
+}
+
+async function loadWorkflows(parts, values) {
+  const listing = parts.workflow.load(parts.cwd);
+  rebuildRows(parts, values);
+  if (!(await listing)) return;
+  rebuildRows(parts, values);
+  parts.resource.suggest();
+}
+
+function fill(parts, values, picked) {
+  const { folders } = parts;
+  folders.show(values.cwd);
+  parts.cwd = values.cwd || folders.chosen()?.default_cwd || "";
+  parts.workflow.set(values.workflow ?? "");
+  fillRunSettings(parts.settings, values);
+  parts.resource.fill(values, picked);
+  return loadWorkflows(parts, values.inputs ?? {});
+}
+
+function read(parts) {
+  const { workflow, settings, resource } = parts;
+  checkFilled(parts);
+  return {
+    workflow: workflow.name(),
+    cwd: parts.cwd,
+    resource: resource.value(),
+    hostId: settings.hostId.value.trim(),
+    intervalSeconds: intervalOf(settings),
+    overlap: settings.overlap.value,
+    capacity: Number(resource.fields.capacity.value),
+    isolation: settings.isolation.value,
+    inputs: parts.inputs.values(),
+  };
+}
+
+// Throws what the person still has to pick or fill in.
+function checkFilled({ cwd, workflow, inputs, resource }) {
+  if (!cwd) throw new Error("Pick a project or a folder.");
+  if (!workflow.name()) throw new Error("Pick a workflow.");
+  const missing = inputs.missing();
+  if (missing.length) throw new Error(`Fill in: ${missing.join(", ")}`);
+  if (!resource.value()) throw new Error("Name the new resource.");
+}
+
+const labels = ({ folders, workflow, settings, resource, inputs }) => [
+  label("Project", folders.project, PROJECT_HINT),
+  folders.field,
+  label("Workflow", workflow.select, workflow.note),
+  intervalLabel(settings),
+  ...resource.labels(),
+  ...runLabels(settings),
+  inputs.slot,
+];

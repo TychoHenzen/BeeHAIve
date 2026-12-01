@@ -12,7 +12,14 @@ from ...archon.cli import ArchonCliError
 from ...archon.scheduler import TaskSwitch
 from ...archon.triggers import BindingError, check_name
 from ...records import Record
-from .common import failed, scheduler_of, store_of
+from .common import (
+    failed,
+    pause_of,
+    record_failed,
+    scheduler_of,
+    store_of,
+    while_paused,
+)
 from .stopping import scheduled, stop_one, withdraw_switched_off
 
 router = APIRouter()
@@ -64,12 +71,16 @@ def switch_schedules(
     task and keeps it, with its cadence and last run, then withdraws the
     starts Archon still has queued for it, as Unschedule does. Only bindings
     that exist are touched, so the browser cannot reach any other Archon- task.
+    While triggers are paused only off is allowed, and it also takes the
+    bindings out of the pause, so Resume leaves them off.
     """
     store = store_of(request)
     try:
         names = list(dict.fromkeys(check_name(name) for name in form.names))
     except BindingError as error:
         return failed(error, 400)
+    if form.enabled and (paused := while_paused(request)) is not None:
+        return paused
     known = {str(summary["name"]): summary for summary in store.summaries()}
     outcomes: dict[str, Record] = {}
     switches: list[TaskSwitch] = []
@@ -88,7 +99,15 @@ def switch_schedules(
     if not form.enabled:
         withdraw_switched_off(request, known, [outcomes.get(name) for name in names])
     silent: Record = {"error": "Task Scheduler did not report on this binding."}
-    return {"results": [outcomes.get(name, {"name": name} | silent) for name in names]}
+    results = [outcomes.get(name, {"name": name} | silent) for name in names]
+    if not form.enabled:
+        try:
+            pause_of(request).forget(
+                str(row["name"]) for row in results if "error" not in row
+            )
+        except OSError:
+            return record_failed()
+    return {"results": results}
 
 
 @router.put("/triggers/bindings/{name}/schedule", response_model=None)
@@ -103,6 +122,9 @@ def install_schedule(name: str, request: Request) -> dict[str, object] | JSONRes
             {"error": "The binding needs launch.cwd and schedule.intervalSeconds."},
             status_code=400,
         )
+    # A new task starts on, so while paused it would fire behind the pause.
+    if (paused := while_paused(request)) is not None:
+        return paused
     try:
         scheduler_of(request).install(
             name, store_of(request).existing(name), cwd, interval

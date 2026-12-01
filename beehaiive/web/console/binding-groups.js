@@ -58,20 +58,24 @@ export function groupBindings(bindings, projects) {
 }
 
 // A binding's schedule as a switch: "on" while its Windows task fires, "off"
-// while the task is disabled, "none" with no task, "broken" for a file that
-// is not a binding.
+// while the task is disabled, "held" while a trigger pause has it off and
+// Resume will turn it back on (the page marks such a task `held`), "none"
+// with no task, "broken" for a file that is not a binding.
 export function scheduleState(binding, task) {
   if (binding?.error) return "broken";
   if (!task) return "none";
+  if (task.held) return "held";
   return task.state === "Disabled" ? "off" : "on";
 }
 
 // What turning a set of bindings on or off would touch. `resume` and `create`
-// together are what Enable all does; `disable` is what Disable all does.
+// together are what Enable all does; `disable` is what Disable all does. A
+// held task is already off, so disabling it only keeps it off after Resume.
 export function switchPlan(bindings, taskFor) {
-  const plan = { on: [], resume: [], create: [], disable: [] };
+  const plan = { on: [], held: [], resume: [], create: [], disable: [] };
   const lists = {
     on: [plan.on, plan.disable],
+    held: [plan.held, plan.disable],
     off: [plan.resume],
     none: [plan.create],
   };
@@ -85,6 +89,7 @@ export function switchPlan(bindings, taskFor) {
 // "4 of 6 on, 1 disabled, 1 not scheduled" for a group's header.
 export function switchSummary(plan, total) {
   const parts = [`${plan.on.length} of ${total} on`];
+  if (plan.held.length) parts.push(`${plan.held.length} paused`);
   if (plan.resume.length) parts.push(`${plan.resume.length} disabled`);
   if (plan.create.length) parts.push(`${plan.create.length} not scheduled`);
   return parts.join(", ");
