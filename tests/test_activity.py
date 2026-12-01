@@ -168,7 +168,7 @@ def test_titles_last_message_and_pull_requests() -> None:
 
 def test_stop_reason_after_a_long_message_survives_the_display_cut() -> None:
     agent = Agent("s", "session")
-    agent.apply(text("Results. " * 200 + "Stop reason: CI is red.", 0))
+    agent.apply(text("Results. " * 200 + "\nStop reason: CI is red.", 0))
 
     assert "CI is red" not in agent.last_message
     assert agent.stop == "CI is red"

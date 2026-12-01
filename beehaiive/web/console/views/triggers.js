@@ -3,7 +3,19 @@
 // installs schedules on macOS, so here each binding can get a Windows Task
 // Scheduler task named Archon-<binding> that fires it on its interval.
 import { actionButton, ago, el, notice, replace, section } from "../dom.js";
-import { BINDING_PRESETS, formatInterval, joinPath, presetBinding } from "../model.js";
+import { facts, label, settingFields } from "../binding-fields.js";
+import {
+  bindingGroups,
+  renderGroups,
+  revealGroup,
+} from "../binding-groups-panel.js";
+import {
+  BINDING_PRESETS,
+  fireSummary,
+  formatInterval,
+  joinPath,
+  presetBinding,
+} from "../model.js";
 
 const SELF_INPUT = { "build-queue": "build_queue_binding", "merge-queue": "merge_queue_binding" };
 const PRESET_LABELS = {
@@ -19,77 +31,67 @@ const PRESET_LABELS = {
   discoveries: "SDLC pack discoveries (every 4 h)",
 };
 
-function parseInputs(text) {
-  const inputs = {};
-  for (const line of text.split("\n")) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    const at = trimmed.indexOf("=");
-    if (at <= 0) throw new Error(`"${trimmed}" is not name=value.`);
-    inputs[trimmed.slice(0, at).trim()] = trimmed.slice(at + 1).trim();
+// The inputs text with each `key=` line set to `value`. A queue binding
+// names its own file in its inputs, so that line follows the binding's name.
+function withInput(text, key, value) {
+  const set = (line) => (line.startsWith(`${key}=`) ? `${key}=${value}` : line);
+  return text.split("\n").map(set).join("\n");
+}
+
+// Turn the named bindings' tasks on or off in one request. The list reloads
+// even when the request fails, since an earlier batch may have switched
+// already. The alert names each binding that did not switch.
+async function switchThenReload(api, reload, names, enabled) {
+  let results = [];
+  try {
+    ({ results } = await api.switchSchedules(names, enabled));
+  } finally {
+    await reload();
   }
-  return inputs;
+  const failed = (results ?? []).filter((result) => result.error);
+  if (!failed.length) return;
+  const lines = failed.map((result) => `${result.name}: ${result.error}`);
+  throw new Error(lines.join("\n"));
 }
 
-function inputsText(inputs) {
-  return Object.entries(inputs ?? {})
-    .map(([k, v]) => `${k}=${v}`)
-    .join("\n");
+// Archon 0.14's `trigger list` rows: { id, sourceInstanceId, deliveryId,
+// outcome, reason, receivedAt }. A row without an id still shows as raw JSON.
+function receiptItem(receipt, api) {
+  const id = typeof receipt?.id === "string" ? receipt.id : null;
+  const detail = el("div", {});
+  const inspect = async () => {
+    const shown = await api.receipt(id);
+    const text = shown.text ?? JSON.stringify(shown.receipt, null, 2);
+    replace(detail, el("pre", { class: "json" }, text));
+  };
+  const source = receipt?.sourceInstanceId;
+  const when = receipt?.receivedAt;
+  return el(
+    "li",
+    {},
+    el(
+      "div",
+      { class: "item-head" },
+      el("code", {}, id ? id.slice(0, 8) : "receipt"),
+      receipt?.outcome ? el("span", { class: "pill" }, receipt.outcome) : null,
+      source ? el("span", {}, source) : null,
+      when ? el("span", { class: "muted small" }, ago(when)) : null,
+      id ? actionButton("Inspect", inspect) : null,
+    ),
+    receipt?.reason ? el("p", { class: "muted small" }, receipt.reason) : null,
+    id ? null : el("pre", { class: "inline" }, JSON.stringify(receipt)),
+    detail,
+  );
 }
 
-const label = (text, control, hint) =>
-  el("label", { class: "field" }, el("span", {}, text), control, hint ? el("span", { class: "muted small" }, hint) : null);
-
-// The controls a new binding and an edit share. fill() sets them from a
-// binding's values; read() gives the request body without the name and user.
-function settingFields() {
-  const fields = {
-    workflow: el("input", { type: "text", required: true }),
-    cwd: el("input", { type: "text", required: true }),
-    resource: el("input", { type: "text", required: true }),
-    hostId: el("input", { type: "text", value: "local" }),
-    minutes: el("input", { type: "number", min: "1", value: "30" }),
-    overlap: el("select", {}, el("option", { value: "skip" }, "skip"), el("option", { value: "queue" }, "queue")),
-    capacity: el("input", { type: "number", min: "1", max: "32", value: "1" }),
-    isolation: el("select", {}, ["worktree", "default", "in-place"].map((kind) => el("option", { value: kind }, kind))),
-    inputs: el("textarea", { rows: "5", spellcheck: "false" }),
-  };
-  return {
-    fields,
-    fill(values) {
-      fields.workflow.value = values.workflow ?? "";
-      fields.cwd.value = values.cwd ?? "";
-      fields.resource.value = values.resource ?? "";
-      fields.hostId.value = values.hostId ?? "local";
-      fields.minutes.value = Number.isFinite(values.intervalSeconds) ? String(values.intervalSeconds / 60) : "30";
-      fields.overlap.value = values.overlap ?? "skip";
-      fields.capacity.value = String(values.capacity ?? 1);
-      fields.isolation.value = values.isolation ?? "worktree";
-      fields.inputs.value = inputsText(values.inputs);
-    },
-    read: () => ({
-      workflow: fields.workflow.value,
-      cwd: fields.cwd.value,
-      resource: fields.resource.value,
-      hostId: fields.hostId.value,
-      intervalSeconds: Math.round(Number(fields.minutes.value) * 60),
-      overlap: fields.overlap.value,
-      capacity: Number(fields.capacity.value),
-      isolation: fields.isolation.value,
-      inputs: parseInputs(fields.inputs.value),
-    }),
-    labels: () => [
-      label("Workflow", fields.workflow),
-      label("Runs in", fields.cwd, "The folder the workflow starts in."),
-      label("Resource", fields.resource, "Runs that share a resource share its capacity."),
-      label("Every (minutes)", fields.minutes),
-      label("Overlap", fields.overlap, "skip drops a start while the resource is full; queue waits for a slot."),
-      label("Capacity", fields.capacity, "How many runs on this resource may run at once."),
-      label("Isolation", fields.isolation, "worktree gives each run its own checkout; default uses the project's setting."),
-      label("Host id", fields.hostId, "Names this machine to archon trigger drain."),
-      label("Inputs", fields.inputs, "One name=value per line."),
-    ],
-  };
+// How a binding's newest fire went, or nothing when no receipt says.
+function fireNotice(health) {
+  const summary = fireSummary(health);
+  if (!summary) return null;
+  const when = health.receivedAt ? [" ", ago(health.receivedAt)] : null;
+  const lead = summary.lead ? [summary.lead, when, ": "] : null;
+  const tone = `notice ${summary.tone}`;
+  return el("p", { class: tone }, lead, summary.detail);
 }
 
 export default {
@@ -98,8 +100,21 @@ export default {
   nav: true,
   match: (path) => (path === "/triggers" ? {} : null),
   mount(root, params, ctx) {
-    // saved: the binding an edit just saved, so its reloaded card can say so.
-    const state = { directory: "", bindings: [], tasks: new Map(), scheduling: true, identity: null, projects: [], defaultHome: true, saved: null };
+    // saved: the binding a save just wrote, so its reloaded card can say so.
+    // fireSlots: each card's place for how its newest fire went, by binding name.
+    const state = {
+      directory: "",
+      bindings: [],
+      tasks: new Map(),
+      scheduling: true,
+      scheduleError: null,
+      identity: null,
+      projects: [],
+      defaultHome: true,
+      saved: null,
+      fireSlots: new Map(),
+    };
+    const healthNote = el("div", {});
     const bindingList = el("div", {});
     const formSlot = el("div", {});
     const receiptList = el("div", {});
@@ -116,7 +131,7 @@ export default {
           "On Windows a scheduled task named Archon-<binding> fires it on its interval.",
         ),
       ),
-      section("Bindings", bindingList),
+      section("Bindings", healthNote, bindingList),
       section("New binding", formSlot),
       section("Recent trigger receipts", receiptList),
     );
@@ -124,6 +139,16 @@ export default {
     function taskFor(name) {
       return state.tasks.get(`Archon-${name}`) ?? null;
     }
+
+    const switchBindings = (names, enabled) =>
+      switchThenReload(ctx.api, loadBindings, names, enabled);
+    const receiptRow = (receipt) => receiptItem(receipt, ctx.api);
+    const groups = bindingGroups({
+      card: bindingCard,
+      taskFor,
+      canSwitch: () => state.scheduling && !state.scheduleError,
+      switchTo: switchBindings,
+    });
 
     function scheduleCell(binding) {
       if (!state.scheduling) return el("span", { class: "muted small" }, "Scheduling needs Windows.");
@@ -134,12 +159,18 @@ export default {
           tone: "primary",
         });
       }
+      const disabled = task.state === "Disabled";
       return el(
         "div",
         { class: "schedule" },
         el("span", { class: `pill tone-${task.state === "Ready" || task.state === "Running" ? "running" : "paused"}` }, task.state),
         task.nextRun ? el("span", { class: "small" }, " next ", new Date(task.nextRun).toLocaleTimeString()) : null,
         task.lastRun ? el("span", { class: "small muted" }, " last ", ago(task.lastRun), ` (result ${task.lastResult})`) : null,
+        actionButton(
+          disabled ? "Enable" : "Disable",
+          () => switchBindings([binding.name], disabled),
+          disabled ? { tone: "primary" } : {},
+        ),
         actionButton("Unschedule", async () => (await ctx.api.removeSchedule(binding.name), loadBindings()), {
           confirm: `Delete the Windows task Archon-${binding.name}? The binding file stays.`,
         }),
@@ -154,8 +185,12 @@ export default {
       const save = actionButton(
         "Save changes",
         async () => {
-          const { rescheduled } = await ctx.api.updateBinding(binding.name, settings.read());
-          state.saved = { name: binding.name, rescheduled };
+          const changes = settings.read();
+          const updated = ctx.api.updateBinding(binding.name, changes);
+          const { rescheduled, warning } = await updated;
+          state.saved = { name: binding.name, rescheduled, warning };
+          // A new folder moves the binding to another project; show it there.
+          revealGroup(groups, changes.cwd);
           await loadBindings();
         },
         { tone: "primary" },
@@ -173,30 +208,35 @@ export default {
       );
     }
 
-    function facts(binding) {
-      return el(
-        "dl",
-        { class: "facts" },
-        el("dt", {}, "Runs in"),
-        el("dd", {}, el("code", {}, binding.cwd ?? "")),
-        el("dt", {}, "Resource"),
-        el("dd", {}, `${binding.resource ?? ""} (capacity ${binding.capacity ?? "?"}, overlap ${binding.overlap ?? "?"})`),
-        el("dt", {}, "Inputs"),
-        el("dd", {}, el("pre", { class: "inline" }, inputsText(binding.inputs) || "none")),
-        el("dt", {}, "File"),
-        el("dd", {}, el("code", {}, binding.path)),
-      );
-    }
-
+    // A save Archon may still refuse comes with a warning, shown until the next reload.
     function savedNotice(binding) {
       if (state.saved?.name !== binding.name) return null;
-      const { rescheduled } = state.saved;
+      const { rescheduled, warning } = state.saved;
       state.saved = null;
-      return notice(rescheduled ? `Saved. Its Windows task now fires ${formatInterval(binding.intervalSeconds)}.` : "Saved.");
+      return [
+        notice(rescheduled ? `Saved. Its Windows task now fires ${formatInterval(binding.intervalSeconds)}.` : "Saved."),
+        warning ? notice(warning, "error") : null,
+      ];
+    }
+
+    // Each receipt takes Archon about a second to read, so the cards show first
+    // and fill in how their last fire went when that arrives.
+    async function loadHealth() {
+      const slots = state.fireSlots;
+      try {
+        const { bindings } = await ctx.api.triggerHealth();
+        if (state.fireSlots !== slots) return;
+        replace(healthNote);
+        for (const [name, slot] of slots) replace(slot, fireNotice(bindings?.[name]));
+      } catch (error) {
+        if (state.fireSlots === slots) replace(healthNote, notice(`How the last fires went is unknown: ${error.message}`, "error"));
+      }
     }
 
     function bindingCard(binding) {
       const output = el("div", {});
+      const fired = el("div", {});
+      state.fireSlots.set(binding.name, fired);
       const body = el("div", {}, binding.error ? notice(binding.error, "error") : facts(binding));
       const edit = binding.error
         ? null
@@ -224,6 +264,7 @@ export default {
           el("span", { class: "muted small" }, formatInterval(binding.intervalSeconds)),
         ),
         savedNotice(binding),
+        fired,
         body,
         el(
           "div",
@@ -236,6 +277,7 @@ export default {
               const result = await ctx.api.fire(binding.name);
               replace(output, el("pre", { class: `inline ${result.ok ? "" : "error"}` }, result.output || (result.ok ? "Fired." : `Exit ${result.code}`)));
               loadReceipts();
+              loadHealth();
             },
             { confirm: `Fire ${binding.name} now? It starts ${binding.workflow} the same way its schedule would.` },
           ),
@@ -256,44 +298,21 @@ export default {
         state.bindings = listing.bindings ?? [];
         state.defaultHome = listing.defaultHome !== false;
         state.scheduling = schedules.supported !== false;
+        state.scheduleError = schedules.error ?? null;
         state.tasks = new Map((schedules.tasks ?? []).map((t) => [t.name, t]));
+        state.fireSlots = new Map();
         replace(
           bindingList,
           schedules.error ? notice(`Task Scheduler: ${schedules.error.message}`, "error") : null,
           state.defaultHome ? null : notice("ARCHON_HOME is not the default. Scheduled tasks run archon with the default home.", "error"),
-          state.bindings.length ? state.bindings.map(bindingCard) : notice(`No bindings yet. They live in ${state.directory}.`),
+          state.bindings.length
+            ? renderGroups(groups, state.bindings, state.projects)
+            : notice(`No bindings yet. They live in ${state.directory}.`),
         );
+        if (state.bindings.length) loadHealth();
       } catch (error) {
         replace(bindingList, notice(error.message, "error"));
       }
-    }
-
-    // Archon 0.14's `trigger list` rows: { id, sourceInstanceId, deliveryId,
-    // outcome, reason, receivedAt }. A row without an id still shows as raw JSON.
-    function receiptRow(receipt) {
-      const id = typeof receipt?.id === "string" ? receipt.id : null;
-      const detail = el("div", {});
-      return el(
-        "li",
-        {},
-        el(
-          "div",
-          { class: "item-head" },
-          el("code", {}, id ? id.slice(0, 8) : "receipt"),
-          receipt?.outcome ? el("span", { class: "pill" }, receipt.outcome) : null,
-          receipt?.sourceInstanceId ? el("span", {}, receipt.sourceInstanceId) : null,
-          receipt?.receivedAt ? el("span", { class: "muted small" }, ago(receipt.receivedAt)) : null,
-          id
-            ? actionButton("Inspect", async () => {
-                const shown = await ctx.api.receipt(id);
-                replace(detail, el("pre", { class: "json" }, shown.text ?? JSON.stringify(shown.receipt, null, 2)));
-              })
-            : null,
-        ),
-        receipt?.reason ? el("p", { class: "muted small" }, receipt.reason) : null,
-        id ? null : el("pre", { class: "inline" }, JSON.stringify(receipt)),
-        detail,
-      );
     }
 
     async function loadReceipts() {
@@ -325,14 +344,10 @@ export default {
         settings.fill(filled);
       }
 
-      // A queue binding names its own file in its inputs; keep that in step with the name.
       fields.name.addEventListener("input", () => {
         const key = SELF_INPUT[preset.value];
-        if (!key) return;
-        const lines = fields.inputs.value.split("\n").map((line) =>
-          line.startsWith(`${key}=`) ? `${key}=${joinPath(state.directory, `${fields.name.value}.json`)}` : line,
-        );
-        fields.inputs.value = lines.join("\n");
+        const file = joinPath(state.directory, `${fields.name.value}.json`);
+        if (key) fields.inputs.value = withInput(fields.inputs.value, key, file);
       });
       project.addEventListener("change", apply);
       preset.addEventListener("change", apply);
@@ -342,7 +357,9 @@ export default {
         "Save binding",
         async () => {
           if (!state.identity?.runAsUserId) throw new Error("archon trigger whoami did not give a user id.");
-          await ctx.api.createBinding({ ...settings.read(), name: fields.name.value, runAsUserId: state.identity.runAsUserId });
+          const { binding, warning } = await ctx.api.createBinding({ ...settings.read(), name: fields.name.value, runAsUserId: state.identity.runAsUserId });
+          state.saved = { name: binding.name, rescheduled: false, warning };
+          revealGroup(groups, fields.cwd.value);
           await loadBindings();
         },
         { tone: "primary" },
