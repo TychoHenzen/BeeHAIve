@@ -15,8 +15,8 @@ from fastapi.testclient import TestClient
 from beehaiive.app import create_app
 from beehaiive.archon.cli import ArchonCli, ArchonCliError, CliResult
 from beehaiive.archon.pipeline import PipelineReader
+from beehaiive.archon.scheduler import Scheduler
 from beehaiive.archon.settings import ArchonSettings
-from beehaiive.archon.triggers import Scheduler
 from beehaiive.config import CoreConfig
 from beehaiive.repos import RepoResolver
 from beehaiive.sessions import SessionIndex
@@ -118,3 +118,36 @@ def archon_harness(
     # No context manager: the lifespan would start the session index thread.
     client = TestClient(app, base_url=LOCAL)
     return ArchonHarness(client, runner, scheduler_runner, pipeline_runner, home, seen)
+
+
+# Where the binding `form` makes lives, as a route and as a file under home.
+BINDING = "/api/archon/triggers/bindings/repo-build-queue"
+BINDING_FILE = Path("triggers") / "repo-build-queue.json"
+
+
+def form(cwd: Path, **changes: object) -> dict[str, object]:
+    """A binding form the Triggers page would send, with `changes` applied."""
+    base: dict[str, object] = {
+        "name": "repo-build-queue",
+        "workflow": "archon-build-queue",
+        "cwd": str(cwd),
+        "resource": "forge:github.com/o/repo:build",
+        "hostId": "local",
+        "runAsUserId": "u1",
+        "intervalSeconds": 1800,
+        "inputs": {"repo_host": "github.com"},
+        "overlap": "skip",
+        "capacity": 2,
+        "isolation": "worktree",
+    }
+    return base | changes
+
+
+def with_binding(tmp_path: Path) -> ArchonHarness:
+    """A harness whose triggers folder holds the binding `form` makes."""
+    harness = archon_harness(tmp_path)
+    made = harness.client.post(
+        "/api/archon/triggers/bindings", json=form(tmp_path), headers=ACTION
+    )
+    assert made.status_code == 200
+    return harness
