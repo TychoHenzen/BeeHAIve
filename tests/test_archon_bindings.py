@@ -10,6 +10,7 @@ from tests.archon_fakes import (
     ACTION,
     BINDING,
     BINDING_FILE,
+    QUIET,
     archon_harness,
     form,
     printed,
@@ -51,7 +52,7 @@ def test_deleting_a_binding_removes_its_task_then_its_file(tmp_path: Path) -> No
 
     deleted = harness.client.delete(BINDING, headers=ACTION).json()
 
-    assert deleted == {"deleted": True, "unscheduled": True}
+    assert deleted == {"deleted": True, "unscheduled": True, "stop": QUIET}
     assert not (harness.home / BINDING_FILE).exists()
     remove = scheduler.calls[-1]
     assert remove[remove.index("-Name") + 1] == "Archon-repo-build-queue"
@@ -66,7 +67,7 @@ def test_deleting_an_unscheduled_binding_touches_no_task(tmp_path: Path) -> None
 
     deleted = harness.client.delete(BINDING, headers=ACTION).json()
 
-    assert deleted == {"deleted": True, "unscheduled": False}
+    assert deleted == {"deleted": True, "unscheduled": False, "stop": QUIET}
     assert not (harness.home / BINDING_FILE).exists()
     assert not any("Remove" in call for call in scheduler.calls)
 
@@ -87,10 +88,7 @@ def test_a_binding_whose_task_will_not_go_stays(tmp_path: Path) -> None:
 def test_a_file_that_will_not_delete_is_logged_not_echoed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    harness = archon_harness(tmp_path, platform="linux")
-    harness.client.post(
-        "/api/archon/triggers/bindings", json=form(tmp_path), headers=ACTION
-    )
+    harness = with_binding(tmp_path, platform="linux")
 
     def refuse(_path: Path, missing_ok: bool = False) -> None:
         raise PermissionError(13, "Access is denied", "C:/hidden/binding.json")
@@ -117,14 +115,11 @@ def test_deleting_a_missing_or_misnamed_binding_is_a_404(tmp_path: Path) -> None
 
 
 def test_deleting_a_binding_off_windows_asks_no_scheduler(tmp_path: Path) -> None:
-    harness = archon_harness(tmp_path, platform="linux")
-    harness.client.post(
-        "/api/archon/triggers/bindings", json=form(tmp_path), headers=ACTION
-    )
+    harness = with_binding(tmp_path, platform="linux")
 
     deleted = harness.client.delete(BINDING, headers=ACTION).json()
 
-    assert deleted == {"deleted": True, "unscheduled": False}
+    assert deleted == {"deleted": True, "unscheduled": False, "stop": QUIET}
     assert harness.scheduler_runner.calls == []
 
 

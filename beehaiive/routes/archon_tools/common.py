@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import cast
 
 from fastapi import Request
@@ -13,6 +14,7 @@ from ...archon.receipts import ReceiptReader
 from ...archon.scheduler import Scheduler
 from ...archon.settings import ArchonSettings
 from ...archon.triggers import BindingError, TriggerStore
+from ...records import Record
 
 
 def settings_of(request: Request) -> ArchonSettings:
@@ -37,6 +39,12 @@ def pipeline_of(request: Request) -> PipelineReader:
 
 def receipts_of(request: Request) -> ReceiptReader:
     return cast(ReceiptReader, request.app.state.receipts)
+
+
+def folder_of(summary: Record) -> Path | None:
+    """The binding's folder, where its fires and `workflow status` run."""
+    cwd = summary.get("cwd")
+    return Path(cwd) if isinstance(cwd, str) and Path(cwd).is_dir() else None
 
 
 def failed(

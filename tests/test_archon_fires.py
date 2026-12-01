@@ -105,7 +105,7 @@ def test_receipts_are_listed_and_inspected(tmp_path: Path) -> None:
     missing = harness.client.get("/api/archon/triggers/receipts/b2").json()
 
     assert listed == {"receipts": [{"receiptId": "a1"}]}
-    assert harness.runner.calls[0][-2:] == ["--limit", "1000"]
+    assert harness.runner.calls[0][-3:] == ["--limit", "1000", "--json"]
     assert found == {"ok": True, "receipt": {"status": "admitted"}}
     assert missing == {"ok": False, "text": "No receipt b2"}
 
@@ -125,3 +125,18 @@ def test_a_receipt_failure_is_a_502(tmp_path: Path) -> None:
     assert harness.client.get("/api/archon/triggers/receipts").status_code == 502
     harness.runner.error = ArchonCliError("archon was not found.")
     assert harness.client.get("/api/archon/triggers/receipts/a1").status_code == 502
+
+
+def test_a_refusal_that_exits_0_is_an_error_not_an_answer(tmp_path: Path) -> None:
+    # Archon's --json mode can print {"ok": false} and still exit 0. Read as
+    # the answer, it would show as the receipt list or the run-as user.
+    harness = archon_harness(tmp_path)
+    refusal = CliResult(0, json.dumps({"ok": False, "error": "database is locked"}), "")
+    harness.runner.answers["trigger list"] = refusal
+    harness.runner.answers["trigger whoami"] = refusal
+
+    listed = harness.client.get("/api/archon/triggers/receipts")
+    identity = harness.client.get("/api/archon/identity")
+
+    assert listed.status_code == identity.status_code == 502
+    assert listed.json()["error"] == identity.json()["error"] == "database is locked"
