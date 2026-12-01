@@ -3,7 +3,7 @@
 // most of a minute, so the page shows the server's last reading (kept for
 // five minutes) and reads again only on load without one, or when asked.
 import { actionButton, ago, el, notice, replace, section, short } from "../dom.js";
-import { githubUrl, pipelineCounts, queueProblems, reasonHead, stuckGroups } from "../model.js";
+import { githubUrl, pipelineCounts, queueProblems, reasonHead, stuckGroups } from "../pipeline-model.js";
 
 const STATE_ORDER = ["asking", "working", "queued"];
 const HEADINGS = {

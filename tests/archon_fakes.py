@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import cast
 
 import httpx2
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from beehaiive.app import create_app
@@ -217,3 +218,23 @@ def with_binding(tmp_path: Path) -> ArchonHarness:
     )
     assert made.status_code == 200
     return harness
+
+
+def tasks_harness(
+    tmp_path: Path, states: dict[str, str], *names: str
+) -> tuple[ArchonHarness, FakeTasks]:
+    """A harness whose Task Scheduler holds these tasks, with a binding file
+    for each of `names`, each on its own resource."""
+    harness = archon_harness(tmp_path)
+    for name in names:
+        resource = f"forge:github.com/o/repo:{name}"
+        made = harness.client.post(
+            "/api/archon/triggers/bindings",
+            json=form(tmp_path, name=name, resource=resource, capacity=1, inputs={}),
+            headers=ACTION,
+        )
+        assert made.status_code == 200
+    tasks = FakeTasks(states)
+    app = cast(FastAPI, harness.client.app)
+    app.state.scheduler = Scheduler(Path("archon.exe"), runner=tasks, platform="win32")
+    return harness, tasks

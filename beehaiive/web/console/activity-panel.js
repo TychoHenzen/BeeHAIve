@@ -5,7 +5,7 @@
 // node's events and polls while that node runs: Archon's run stream says
 // nothing while an agent node works, only when it starts and ends.
 import { el, notice, replace } from "./dom.js";
-import { activityCursor, activityEntries, mergeActivity } from "./model.js";
+import { activityCursor, activityEntries, mergeActivity } from "./activity-model.js";
 
 const POLL_MS = 2500;
 const OUTPUT_SHOWN = 20000;

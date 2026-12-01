@@ -5,7 +5,7 @@
 // resource, and every later fire of that binding is skipped until it ends.
 // Pause records which tasks it turned off, and Resume turns on only those.
 import { actionButton, ago, el, link, notice, replace, short } from "../dom.js";
-import { pauseState, restartRuns, restartVerdict } from "../model.js";
+import { pauseState, restartRuns, restartVerdict } from "../restart-model.js";
 
 // Archon's process check reads the real processes, so it runs on a timer as
 // well as on the live feed, which only says when a run's status changes.

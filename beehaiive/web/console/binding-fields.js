@@ -1,25 +1,20 @@
 // A trigger binding's fields on the Triggers page: the controls a new binding
-// and an edit share, and the facts a binding's card shows. The controls are
-// choices wherever Archon or the other bindings already know the answer. The
-// project sets the folder, the folder lists its workflows, the workflow
-// declares its inputs, and the resource is a new one or one another binding
-// already claims. Free text is left only for a folder no project has and a
-// resource no binding has.
-import { el, notice, replace } from "./dom.js";
+// and an edit share. The controls are choices wherever Archon or the other
+// bindings already know the answer. The project sets the folder, the folder
+// lists its workflows, the workflow declares its inputs, and the resource is a
+// new one or one another binding already claims. Free text is left only for a
+// folder no project has and a resource no binding has.
+import { el, replace } from "./dom.js";
+import { inputsFieldset } from "./binding-inputs.js";
 import {
-  bindingInputOptions,
-  bindingInputs,
   capacityConflicts,
-  inputRows,
   intervalParts,
   intervalSeconds,
   projectForFolder,
   resourceChoices,
-  SELF_BINDING,
   suggestedResource,
-  workflowInputs,
-  workflowSummary,
-} from "./model.js";
+} from "./binding-model.js";
+import { workflowInputs, workflowSummary } from "./model.js";
 
 const OTHER_FOLDER = "@folder";
 const OTHER_RESOURCE = "@resource";
@@ -49,7 +44,7 @@ export function workflowCache(api) {
 // true it has refilled the fields itself.
 export function bindingFields(page, { self, selfPath, onProject = null }) {
   const { projects, bindings } = page;
-  const state = { cwd: "", workflow: "", workflows: null, loadError: null, rows: [], resourcePicked: false };
+  const state = { cwd: "", workflow: "", workflows: null, loadError: null, resourcePicked: false };
   const hosts = [...new Set(["local", ...bindings.map((b) => b.hostId).filter(Boolean)])];
   const hostList = `hosts-${Math.random().toString(36).slice(2)}`;
 
@@ -71,7 +66,7 @@ export function bindingFields(page, { self, selfPath, onProject = null }) {
   const customResourceField = label("New resource", fields.customResource);
   const resourceNote = el("span", { class: "muted small" });
   const capacityNote = el("span", { class: "small" });
-  const inputsSlot = el("fieldset", {});
+  const inputs = inputsFieldset(bindings, { self, selfPath });
 
   const project = () => projects.find((p) => p.id === fields.project.value) ?? null;
   const declared = () => {
@@ -139,46 +134,10 @@ export function bindingFields(page, { self, selfPath, onProject = null }) {
     );
   }
 
-  function renderInputs() {
-    const known = declared();
-    replace(
-      inputsSlot,
-      el("legend", {}, "Inputs"),
-      known === null && state.workflow && state.workflows !== null
-        ? notice("This workflow's inputs are not known here, so the file's inputs show as they are.")
-        : null,
-      state.rows.length ? null : notice(state.workflow ? "This workflow takes no inputs." : "Pick a workflow to see its inputs."),
-      state.rows.map(inputRow),
-    );
-  }
-
-  function inputRow(row) {
-    const name = el("span", {}, el("code", {}, row.name), row.required ? el("span", { class: "required" }, " required") : null);
-    let control;
-    if (row.kind === "binding") {
-      const file = selfPath().split(/[\\/]/).pop();
-      const choices = bindingInputOptions(bindings, { self, required: row.required, value: row.value }).map((choice) =>
-        choice.value === SELF_BINDING && file ? { ...choice, label: `This binding (${file})` } : choice,
-      );
-      control = el("select", { onchange: (event) => (row.value = event.target.value) }, options(choices, row.value));
-    } else {
-      const placeholder = row.default !== null && row.default !== undefined ? `default: ${row.default || "(empty)"}` : row.required ? "required" : "";
-      control = el("input", { type: "text", value: row.value, placeholder, oninput: (event) => (row.value = event.target.value) });
-    }
-    const remove = row.extra
-      ? el("button", { type: "button", class: "linklike", onclick: () => ((state.rows = state.rows.filter((r) => r !== row)), renderInputs()) }, "Remove")
-      : null;
-    const hint = row.extra ? `Not an input of ${state.workflow}. Kept as the file has it.` : row.description || (row.kind === "binding" ? "Another binding's file." : "");
-    return el("label", { class: "field" }, name, control, el("span", { class: "muted small" }, hint, remove ? " " : null, remove));
-  }
-
   // The rows for the current workflow, keeping whatever was already filled in.
-  function rebuildRows(values) {
-    state.rows = inputRows(declared(), values, selfPath());
-    renderInputs();
-  }
-
-  const currentValues = () => bindingInputs(state.rows, selfPath());
+  const rebuildRows = (values) =>
+    inputs.rebuild({ workflow: state.workflow, declared: declared(), listed: state.workflows !== null }, values);
+  const currentValues = () => inputs.values();
 
   async function loadWorkflows(values) {
     const cwd = state.cwd;
@@ -257,7 +216,7 @@ export function bindingFields(page, { self, selfPath, onProject = null }) {
     read() {
       if (!state.cwd) throw new Error("Pick a project or a folder.");
       if (!state.workflow) throw new Error("Pick a workflow.");
-      const missing = state.rows.filter((row) => row.required && !String(row.value ?? "").trim()).map((row) => row.name);
+      const missing = inputs.missing();
       if (missing.length) throw new Error(`Fill in: ${missing.join(", ")}`);
       if (!resource()) throw new Error("Name the new resource.");
       return {
@@ -273,9 +232,7 @@ export function bindingFields(page, { self, selfPath, onProject = null }) {
       };
     },
     // The binding's own file moved (a new name), so rows that point at it say so.
-    renamed() {
-      renderInputs();
-    },
+    renamed: () => inputs.render(),
     labels: () => [
       label("Project", fields.project, "The binding's runs start in this project's folder."),
       folderField,
@@ -287,36 +244,7 @@ export function bindingFields(page, { self, selfPath, onProject = null }) {
       label("Overlap", fields.overlap, "skip drops a start while the resource is full; queue waits for a slot."),
       label("Isolation", fields.isolation, "worktree gives each run its own checkout; default uses the project's setting."),
       label("Host id", el("span", {}, fields.hostId, el("datalist", { id: hostList }, hosts.map((h) => el("option", { value: h })))), "Names this machine to archon trigger drain."),
-      inputsSlot,
+      inputs.slot,
     ],
   };
-}
-
-function inputsText(inputs) {
-  return Object.entries(inputs ?? {})
-    .map(([k, v]) => `${k}=${v}`)
-    .join("\n");
-}
-
-// What a binding's card shows when it is not being edited.
-export function facts(binding) {
-  const capacity = binding.capacity ?? "?";
-  const overlap = binding.overlap ?? "?";
-  const inputs = inputsText(binding.inputs) || "none";
-  return el(
-    "dl",
-    { class: "facts" },
-    el("dt", {}, "Runs in"),
-    el("dd", {}, el("code", {}, binding.cwd ?? "")),
-    el("dt", {}, "Resource"),
-    el(
-      "dd",
-      {},
-      `${binding.resource ?? ""} (capacity ${capacity}, overlap ${overlap})`,
-    ),
-    el("dt", {}, "Inputs"),
-    el("dd", {}, el("pre", { class: "inline" }, inputs)),
-    el("dt", {}, "File"),
-    el("dd", {}, el("code", {}, binding.path)),
-  );
 }

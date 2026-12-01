@@ -3,7 +3,8 @@
 import { activityPanel } from "../activity-panel.js";
 import { attentionPanel } from "../attention-panel.js";
 import { actionButton, ago, badge, el, notice, replace, runDuration, section } from "../dom.js";
-import { agentNodes, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
+import { agentNodes, eventLine } from "../activity-model.js";
+import { isLive, pauseKey, runActions, toIso } from "../model.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
 const ACTION_QUESTIONS = {
