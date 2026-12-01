@@ -1,13 +1,15 @@
 """A stand-in for Archon's trigger queue: the receipts it keeps and the start
-requests it queues, admits and withdraws between commands."""
+requests it queues, admits and withdraws between commands. Also a harness with
+one queue binding wired to it, which the stop tests share."""
 
 from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from beehaiive.archon.cli import CliResult
-from tests.archon_fakes import printed
+from tests.archon_fakes import ACTION, ArchonHarness, archon_harness, printed
 
 
 def refused(error: str) -> CliResult:
@@ -138,3 +140,59 @@ class TriggerQueue:
         if verb == ["workflow", "status"]:
             return printed({"runs": self.runs, "scopeFallback": False})
         return None
+
+
+# The queue binding `with_queue` makes, another on the same host, and the
+# routes that stop it.
+NAME = "repo-pbi-refine-queue"
+OTHER = "repo-pbi-merge-queue"
+BINDING = f"/api/archon/triggers/bindings/{NAME}"
+SCHEDULE = f"{BINDING}/schedule"
+
+
+def add_binding(harness: ArchonHarness, cwd: Path, name: str, resource: str) -> None:
+    made = harness.client.post(
+        "/api/archon/triggers/bindings",
+        json={
+            "name": name,
+            "workflow": name.removeprefix("repo-"),
+            "cwd": str(cwd),
+            "resource": resource,
+            "hostId": "local",
+            "runAsUserId": "u1",
+            "intervalSeconds": 1800,
+            "overlap": "queue",
+        },
+        headers=ACTION,
+    )
+    assert made.status_code == 200
+    # Saving a binding reads Archon's receipts to check its capacity; a test
+    # sees only the commands its own request runs.
+    harness.runner.calls.clear()
+    harness.runner.cwds.clear()
+
+
+def with_queue(
+    tmp_path: Path, *, scheduled: bool = True
+) -> tuple[ArchonHarness, TriggerQueue]:
+    harness = archon_harness(tmp_path)
+    add_binding(harness, tmp_path, NAME, "pbi:github.com/o/repo:refine")
+    tasks = [{"name": f"Archon-{NAME}"}] if scheduled else []
+    harness.scheduler_runner.answers["-Action List"] = printed(tasks)
+    harness.scheduler_runner.answers["-Action Remove"] = CliResult(0, "removed", "")
+    queue = TriggerQueue()
+    harness.runner.handler = queue.answer
+    return harness, queue
+
+
+def live_run(binding: str, status: str, cause: str | None = None) -> dict[str, object]:
+    metadata: dict[str, object] = {"resource_start": {"bindingId": binding}}
+    if cause is not None:
+        metadata["pause_cause"] = cause
+    return {
+        "id": f"run-{binding.removeprefix('repo-pbi-')}-{status}",
+        "workflow_name": binding.removeprefix("repo-"),
+        "status": status,
+        "started_at": "2026-11-26T09:00:00Z",
+        "metadata": metadata,
+    }
