@@ -90,11 +90,19 @@ export const api = {
   installSchedule: (name) => request(`/api/archon/triggers/bindings/${enc(name)}/schedule`, { method: "PUT" }),
   removeSchedule: (name) => request(`/api/archon/triggers/bindings/${enc(name)}/schedule`, { method: "DELETE" }),
   // On resumes each disabled task and creates each missing one; off disables
-  // them.
+  // them. While triggers are paused only off is allowed, and it takes the
+  // bindings out of the pause.
   switchSchedules: (names, enabled) => {
     const body = { names, enabled };
     return request("/api/archon/triggers/schedules", { method: "PUT", body });
   },
+  // A pause for a safe restart: { paused, names, since }. Pause disables every
+  // Archon- task that is on and records which; Resume turns on only those.
+  pauseStatus: () => request("/api/archon/triggers/pause"),
+  pauseTriggers: () => request("/api/archon/triggers/pause", { method: "POST" }),
+  resumeTriggers: () => request("/api/archon/triggers/resume", { method: "POST" }),
+  // { supported, host, pids }: which archon processes are alive on this machine.
+  archonProcesses: () => request("/api/archon/triggers/processes"),
   // The repositories a pbi queue serves, with the last reading of `repository`
   // if one is under five minutes old. Only the POST reads again.
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),

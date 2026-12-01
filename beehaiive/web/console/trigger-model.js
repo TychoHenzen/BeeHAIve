@@ -45,6 +45,7 @@ const perHost = (workflow, intervalSeconds, inputs) => ({
   isolation: "default",
   resource: (_repo, hostId) => `${workflow}:${hostId}`,
   inputs: () => inputs,
+  perHost: true,
 });
 
 // The rest are the SDLC pack's schedules, from its README.
@@ -97,20 +98,39 @@ export const BINDING_PRESETS = {
   },
 };
 
+// A project's short name for binding names and resources: its repository's
+// name, else its own. A binding name must start with a letter or digit
+// (beehaiive/archon/triggers.py NAME).
+export function projectSlug(project) {
+  const repo = repoFromUrl(project?.repository_url);
+  const raw = (repo?.path || project?.name || "").split("/").pop().toLowerCase();
+  return raw.replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "") || "project";
+}
+
+// The resource a new binding claims unless it shares another's: a preset's
+// for a workflow a preset knows, else the workflow on its repository.
+export function suggestedResource(workflow, project, hostId) {
+  if (!workflow) return "";
+  const repo = repoFromUrl(project?.repository_url);
+  const preset = Object.values(BINDING_PRESETS).find((p) => p.workflow === workflow);
+  if (preset && (repo || preset.perHost)) return preset.resource(repo, hostId);
+  return `${workflow}:${repo ? `${repo.host}/${repo.path}` : projectSlug(project)}`;
+}
+
 // A binding form filled from a preset for one project.
 export function presetBinding(kind, { project, directory, hostId }) {
   const preset = BINDING_PRESETS[kind];
   const repo = repoFromUrl(project?.repository_url) ?? { host: "", path: "" };
-  // A binding name must start with a letter or digit (beehaiive/archon/triggers.py NAME).
-  const raw = (repo.path || project?.name || "").split("/").pop().toLowerCase();
-  const slug = raw.replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "") || "project";
+  const slug = projectSlug(project);
   const fileFor = (k) => joinPath(directory, `${slug}-${k}.json`);
   const name = `${slug}-${kind}`;
   return {
     name,
     workflow: preset.workflow,
     cwd: project?.default_cwd ?? "",
-    resource: preset.resource(repo, hostId),
+    // A repository's queue resource needs a repository; without one the
+    // project's own name stands in, as it does when no preset is chosen.
+    resource: suggestedResource(preset.workflow, project, hostId),
     hostId,
     intervalSeconds: preset.intervalSeconds,
     overlap: preset.overlap,

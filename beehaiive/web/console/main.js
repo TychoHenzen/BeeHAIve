@@ -2,10 +2,11 @@
 //
 // To add a page, write a module in views/ that exports
 //   { id, title, nav, match(path) -> params | null, mount(root, params, ctx) -> cleanup }
-// and list it in VIEWS. mount gets ctx = { api, live, navigate, refreshAttention }
-// and returns a function that undoes whatever it started (timers, live listeners).
+// and list it in VIEWS. mount gets ctx = { api, live, navigate, refreshAttention,
+// refreshTriggers } and returns a function that undoes whatever it started
+// (timers, live listeners).
 import { api, liveFeed } from "./api.js";
-import { el, replace } from "./dom.js";
+import { el, link, replace } from "./dom.js";
 import attention from "./views/attention.js";
 import config from "./views/config.js";
 import launch from "./views/launch.js";
@@ -22,6 +23,10 @@ const root = document.getElementById("view");
 const nav = document.getElementById("nav");
 const liveState = document.getElementById("live-state");
 const archonLink = document.getElementById("archon-link");
+const pausedBanner = document.getElementById("paused-banner");
+// The pause is a small file BeeHAIve keeps, cheap to read. It changes through
+// a Triggers page, which refreshes at once, or in another tab or checkout.
+const TRIGGER_POLL_MS = 30000;
 
 const LIVE_TEXT = { live: "Live", reconnecting: "Reconnecting...", offline: "Archon offline" };
 const live = liveFeed((state) => {
@@ -48,6 +53,27 @@ async function refreshAttention() {
   }
 }
 
+// Triggers paused for a restart stay paused until someone resumes them, also
+// across the restart, so every page says so. Only a pause shows: a binding
+// disabled on its own is no pause.
+async function refreshTriggers() {
+  let pause = null;
+  try {
+    pause = await api.pauseStatus();
+  } catch {
+    pause = null;
+  }
+  const paused = pause?.paused === true;
+  pausedBanner.hidden = !paused;
+  if (!paused) return replace(pausedBanner);
+  const held = pause.names?.length ?? 0;
+  const tasks = held === 1 ? "1 trigger task stays" : `${held} trigger tasks stay`;
+  const what = held
+    ? `Triggers are paused for a restart: ${tasks} off until you resume them.`
+    : "Triggers are paused for a restart: nothing is enabled or fired until you resume them.";
+  replace(pausedBanner, `${what} `, link("/triggers", "Resume on the Triggers page"));
+}
+
 function parseHash() {
   const raw = location.hash.replace(/^#/, "") || HOME;
   const at = raw.indexOf("?");
@@ -60,7 +86,7 @@ function navigate(path) {
   location.hash = `#${path}`;
 }
 
-const ctx = { api, live, navigate, refreshAttention };
+const ctx = { api, live, navigate, refreshAttention, refreshTriggers };
 let cleanup = () => {};
 
 function route() {
@@ -98,5 +124,7 @@ api
     if (settings?.url) archonLink.href = `${settings.url}/console`;
   })
   .catch(() => {});
+setInterval(refreshTriggers, TRIGGER_POLL_MS);
 refreshAttention();
+refreshTriggers();
 route();

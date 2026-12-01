@@ -30,15 +30,20 @@ function enableQuestion(plan, where) {
 }
 
 function disableQuestion(plan, where) {
+  const held = plan.held.length
+    ? ` ${plan.held.length} of them are paused now and stay off after Resume.`
+    : "";
   return (
     `Disable ${bindingCount(plan.disable.length)} in ${where}? Their Windows` +
     " tasks stay, with their intervals, but do not fire until you enable them." +
     " The starts Archon still has queued for them are withdrawn, and those do" +
-    " not come back. Runs they already started keep going."
+    " not come back. Runs they already started keep going." +
+    held
   );
 }
 
-// Each button stays visible but greyed out when it has nothing to change.
+// Each button stays visible but greyed out when it has nothing to change,
+// and Enable all also while triggers are paused.
 function bulkButtons(view, bindings, where) {
   if (!view.canSwitch()) return null;
   const plan = switchPlan(bindings, view.taskFor);
@@ -51,7 +56,10 @@ function bulkButtons(view, bindings, where) {
     () => view.switchTo(plan.disable, false),
     { confirm: disableQuestion(plan, where) },
   );
-  enable.disabled = turnOn.length === 0;
+  enable.disabled = turnOn.length === 0 || !view.canEnable();
+  if (!view.canEnable()) {
+    enable.title = "Triggers are paused for a restart. Resume them first.";
+  }
   disable.disabled = plan.disable.length === 0;
   return el("div", { class: "bulk" }, enable, disable);
 }
@@ -105,11 +113,13 @@ function allProjects(view, bindings) {
 }
 
 // `card` draws one binding, `taskFor` finds its Windows task, `canSwitch`
-// says whether Task Scheduler can be asked, and `switchTo` turns the named
-// bindings on or off. `open` holds the keys of the groups shown expanded, so
-// a re-render keeps them.
-export function bindingGroups({ card, taskFor, canSwitch, switchTo }) {
-  return { card, taskFor, canSwitch, switchTo, open: new Set(), drawn: false };
+// says whether Task Scheduler can be asked, `canEnable` whether anything may
+// be switched on (not while triggers are paused), and `switchTo` turns the
+// named bindings on or off. `open` holds the keys of the groups shown
+// expanded, so a re-render keeps them.
+export function bindingGroups({ card, taskFor, canSwitch, canEnable, switchTo }) {
+  const view = { card, taskFor, canSwitch, canEnable, switchTo };
+  return { ...view, open: new Set(), drawn: false };
 }
 
 // Open the group of this folder on the next render, as after a save that put

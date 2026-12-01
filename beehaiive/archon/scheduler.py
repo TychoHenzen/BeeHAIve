@@ -8,6 +8,7 @@ Scheduler task named Archon-<binding> runs `archon trigger fire --config
 from __future__ import annotations
 
 import base64
+import csv
 import json
 import sys
 from collections.abc import Iterator, Sequence
@@ -20,6 +21,9 @@ from .triggers import check_name
 
 TASK_PREFIX = "Archon-"
 SCRIPT = Path(__file__).resolve().parent / "schedule.ps1"
+# archon.exe (the CLI and each `trigger execute`) and archon-server-*.exe; a
+# run's metadata.execution_owner names the one that runs it.
+ARCHON_IMAGES = "IMAGENAME eq archon*"
 # Windows caps a command line at 32,767 characters; Apply splits a longer list.
 SPEC_LIMIT = 24_000
 
@@ -86,7 +90,11 @@ def _switch_result(row: Record) -> Record | None:
 
 
 class Scheduler:
-    """Windows Task Scheduler entries named Archon-<binding>."""
+    """The Windows side of trigger bindings: the Task Scheduler entries named
+    Archon-<binding>, and which archon processes are alive to run what they fire.
+
+    A fire starts a separate `archon trigger execute` process for its run and
+    exits, so a task is back to Ready while its run goes on."""
 
     def __init__(
         self,
@@ -166,3 +174,15 @@ class Scheduler:
             except ArchonCliError as error:
                 rows += _refused(batch, error)
         return [result for row in rows if (result := _switch_result(row)) is not None]
+
+    def archon_processes(self) -> list[int]:
+        """The process ids of every archon program alive on this machine."""
+        if not self.supported:
+            raise ArchonCliError("Checking processes works only on Windows.")
+        command = ["tasklist.exe", "/FI", ARCHON_IMAGES, "/FO", "CSV", "/NH"]
+        result = self._runner(command, None, 30.0)
+        if not result.ok:
+            raise ArchonCliError("tasklist did not list processes.", result.output)
+        # No match prints one INFO line, which has no id column.
+        rows = csv.reader(result.stdout.splitlines())
+        return [int(row[1]) for row in rows if len(row) > 1 and row[1].isdigit()]

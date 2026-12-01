@@ -2,7 +2,15 @@
 // attention queue. An "attention" pause is answered in its declared form; an
 // "awaiting_response" pause is a gate resolved with one of its decisions.
 import { actionButton, el, notice } from "./dom.js";
-import { answerBody, answerReady, attentionText, expectedGate, gateDecisions, questionParts, writesAnswer } from "./model.js";
+import {
+  answerBody,
+  answerReady,
+  attentionText,
+  expectedGate,
+  gateDecisions,
+  questionParts,
+  writesAnswer,
+} from "./model.js";
 
 // The message as a headline anyone can read at a glance, with the rest folded
 // under it. `parts` comes from questionParts.

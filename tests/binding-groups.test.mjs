@@ -49,15 +49,21 @@ test("scheduleState reads a binding's task as a switch", () => {
   assert.equal(scheduleState(binding, { state: "Ready" }), "on");
   assert.equal(scheduleState(binding, { state: "Running" }), "on");
   assert.equal(scheduleState(binding, { state: "Disabled" }), "off");
+  assert.equal(scheduleState(binding, { state: "Disabled", held: true }), "held");
   assert.equal(scheduleState(binding, null), "none");
   const broken = { name: "a", error: "bad" };
   assert.equal(scheduleState(broken, { state: "Ready" }), "broken");
 });
 
 test("switchPlan sorts bindings into what each bulk switch changes", () => {
-  const tasks = { on: { state: "Ready" }, off: { state: "Disabled" } };
+  const tasks = {
+    on: { state: "Ready" },
+    off: { state: "Disabled" },
+    held: { state: "Disabled", held: true },
+  };
   const bindings = [
     { name: "on" },
+    { name: "held" },
     { name: "off" },
     { name: "none" },
     { name: "bad", error: "x" },
@@ -65,16 +71,19 @@ test("switchPlan sorts bindings into what each bulk switch changes", () => {
 
   const plan = switchPlan(bindings, (name) => tasks[name] ?? null);
 
+  // Disabling a held binding keeps it off after Resume; Enable all leaves it
+  // to Resume.
   assert.deepEqual(plan, {
     on: ["on"],
+    held: ["held"],
     resume: ["off"],
     create: ["none"],
-    disable: ["on"],
+    disable: ["on", "held"],
   });
   assert.equal(
-    switchSummary(plan, 4),
-    "1 of 4 on, 1 disabled, 1 not scheduled",
+    switchSummary(plan, 5),
+    "1 of 5 on, 1 paused, 1 disabled, 1 not scheduled",
   );
-  const allOn = { on: ["a"], resume: [], create: [], disable: ["a"] };
+  const allOn = { on: ["a"], held: [], resume: [], create: [], disable: ["a"] };
   assert.equal(switchSummary(allOn, 1), "1 of 1 on");
 });

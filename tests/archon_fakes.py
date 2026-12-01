@@ -2,18 +2,22 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import timedelta
 from pathlib import Path
+from typing import cast
 
 import httpx2
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from beehaiive.app import create_app
 from beehaiive.archon.cli import ArchonCli, ArchonCliError, CliResult
+from beehaiive.archon.pause_record import PauseRecord
 from beehaiive.archon.pipeline import PipelineReader
 from beehaiive.archon.scheduler import Scheduler
 from beehaiive.archon.settings import ArchonSettings
@@ -65,6 +69,63 @@ def printed(value: object) -> CliResult:
     return CliResult(0, json.dumps(value), "")
 
 
+@dataclass
+class FakeTasks:
+    """Task Scheduler as schedule.ps1 answers List and Apply, over task states
+    by name. Switching on a missing task creates it, as Set-ArchonTask does,
+    and needs an interval of at least 60 seconds."""
+
+    states: dict[str, str]
+    # Task names whose every switch fails, as with access denied.
+    refuse: set[str] = field(default_factory=set[str])
+    # Called before each Apply, to see what was true when it began.
+    on_apply: Callable[[], None] | None = None
+    calls: list[list[str]] = field(default_factory=list[list[str]])
+
+    def __call__(
+        self, args: Sequence[str], _cwd: Path | None, _timeout: float
+    ) -> CliResult:
+        command = list(args)
+        self.calls.append(command)
+        action = command[command.index("-Action") + 1]
+        if action == "List":
+            return printed([{"name": n, "state": s} for n, s in self.states.items()])
+        if action != "Apply":
+            return CliResult(1, "", f"unexpected action: {action}")
+        if self.on_apply is not None:
+            self.on_apply()
+        spec = command[command.index("-Spec") + 1]
+        decoded: object = json.loads(base64.b64decode(spec))
+        changes = cast(list[dict[str, object]], decoded)
+        return printed([self._apply(change) for change in changes])
+
+    def applied(self) -> list[list[tuple[object, object]]]:
+        """Each Apply call's (task name, enabled) pairs."""
+        calls = [call for call in self.calls if "Apply" in call]
+        specs = [json.loads(base64.b64decode(c[c.index("-Spec") + 1])) for c in calls]
+        return [[(s["name"], s["enabled"]) for s in spec] for spec in specs]
+
+    def _apply(self, change: dict[str, object]) -> dict[str, object]:
+        name = str(change["name"])
+        if name in self.refuse:
+            return {"name": name, "error": "Access is denied."}
+        state = self.states.get(name)
+        if change["enabled"] is True:
+            if state is None:
+                interval = change["intervalSeconds"]
+                if not isinstance(interval, int) or interval < 60:
+                    return {
+                        "name": name,
+                        "error": "IntervalSeconds must be at least 60",
+                    }
+                self.states[name] = "Ready"
+            elif state == "Disabled":
+                self.states[name] = "Ready"
+        elif state is not None:
+            self.states[name] = "Disabled"
+        return {"name": name, "state": self.states.get(name, "Absent")}
+
+
 def no_commands(_args: object) -> str | None:
     return None
 
@@ -81,6 +142,7 @@ class ArchonHarness:
     pipeline_runner: FakeRunner
     home: Path
     seen: list[httpx2.Request]
+    pause: PauseRecord
 
 
 def archon_harness(
@@ -108,6 +170,8 @@ def archon_harness(
     runner = FakeRunner()
     scheduler_runner = FakeRunner()
     pipeline_runner = FakeRunner()
+    # Never the real %LOCALAPPDATA%: another checkout's pause would leak in.
+    pause = PauseRecord(tmp_path / "state" / "trigger-pause.json")
     pipeline = PipelineReader(
         home, runner=pipeline_runner, node="node", clock=clock or time.monotonic
     )
@@ -127,10 +191,13 @@ def archon_harness(
             settings.binary, runner=scheduler_runner, platform=platform
         ),
         pipeline=pipeline,
+        pause_record=pause,
     )
     # No context manager: the lifespan would start the session index thread.
     client = TestClient(app, base_url=LOCAL)
-    return ArchonHarness(client, runner, scheduler_runner, pipeline_runner, home, seen)
+    return ArchonHarness(
+        client, runner, scheduler_runner, pipeline_runner, home, seen, pause
+    )
 
 
 # Where the binding `form` makes lives, as a route and as a file under home.
@@ -180,3 +247,23 @@ def with_binding(tmp_path: Path, platform: str = "win32") -> ArchonHarness:
     harness.runner.answers["trigger list"] = printed([])
     harness.runner.answers["workflow status"] = NO_RUNS
     return harness
+
+
+def tasks_harness(
+    tmp_path: Path, states: dict[str, str], *names: str
+) -> tuple[ArchonHarness, FakeTasks]:
+    """A harness whose Task Scheduler holds these tasks, with a binding file
+    for each of `names`, each on its own resource."""
+    harness = archon_harness(tmp_path)
+    for name in names:
+        resource = f"forge:github.com/o/repo:{name}"
+        made = harness.client.post(
+            "/api/archon/triggers/bindings",
+            json=form(tmp_path, name=name, resource=resource, capacity=1, inputs={}),
+            headers=ACTION,
+        )
+        assert made.status_code == 200
+    tasks = FakeTasks(states)
+    app = cast(FastAPI, harness.client.app)
+    app.state.scheduler = Scheduler(Path("archon.exe"), runner=tasks, platform="win32")
+    return harness, tasks

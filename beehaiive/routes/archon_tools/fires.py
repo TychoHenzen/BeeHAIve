@@ -10,7 +10,15 @@ from fastapi.responses import JSONResponse
 from ...archon.cli import ARCHON_ID, ArchonCliError
 from ...archon.receipts import binding_health
 from ...archon.triggers import BindingError
-from .common import cli_of, failed, folder_of, receipts_of, settings_of, store_of
+from .common import (
+    cli_of,
+    failed,
+    folder_of,
+    receipts_of,
+    settings_of,
+    store_of,
+    while_paused,
+)
 
 router = APIRouter()
 
@@ -53,6 +61,8 @@ def health(request: Request) -> dict[str, object] | JSONResponse:
 
 @router.post("/triggers/bindings/{name}/fire", response_model=None)
 def fire(name: str, request: Request) -> dict[str, object] | JSONResponse:
+    if (paused := while_paused(request)) is not None:
+        return paused
     try:
         path = store_of(request).existing(name)
         # Run where the scheduled task runs: the binding's own folder.

@@ -1,14 +1,12 @@
-// The Triggers page's New binding form. A preset fills it for one project,
-// and the person can change every field before saving.
-import { label, settingFields } from "./binding-fields.js";
+// The Triggers page's New binding form. A preset fills every field for the
+// chosen project; Custom leaves them for the person, who can change every
+// field before saving.
+import { label } from "./binding-controls.js";
+import { bindingFields } from "./binding-fields.js";
 import { revealGroup } from "./binding-groups-panel.js";
 import { actionButton, el, replace } from "./dom.js";
 import { BINDING_PRESETS, joinPath, presetBinding } from "./trigger-model.js";
 
-const SELF_INPUT = {
-  "build-queue": "build_queue_binding",
-  "merge-queue": "merge_queue_binding",
-};
 const PRESET_LABELS = {
   "pbi-refine-queue": "PBI refine queue (every 30 min)",
   "pbi-build-queue": "PBI build queue (every 30 min)",
@@ -30,21 +28,6 @@ const NEEDS =
   " check to pass, a maintainers.json on the default branch and CI. Run each" +
   " queue once by hand before you schedule it.";
 
-// The inputs text with each `key=` line set to `value`. A queue binding
-// names its own file in its inputs, so that line follows the binding's name.
-function withInput(text, key, value) {
-  const set = (line) => (line.startsWith(`${key}=`) ? `${key}=${value}` : line);
-  return text.split("\n").map(set).join("\n");
-}
-
-function projectSelect(page) {
-  const chosen = page.params.project;
-  const option = (p) =>
-    el("option", { value: p.id, selected: p.id === chosen }, p.name);
-  const options = page.state.projects.map(option);
-  return el("select", { "aria-label": "Project" }, options);
-}
-
 function presetSelect() {
   const option = (key) => el("option", { value: key }, PRESET_LABELS[key]);
   return el(
@@ -55,47 +38,58 @@ function presetSelect() {
   );
 }
 
-function newForm(page) {
-  const settings = settingFields();
-  const name = el("input", { type: "text", required: true });
-  return {
-    project: projectSelect(page),
-    preset: presetSelect(),
-    settings,
-    fields: { ...settings.fields, name },
+// The file the binding will be once it has a name. An input that names this
+// binding's own file follows it.
+function selfPathOf(page, name) {
+  return () => {
+    const file = name.value.trim();
+    return file ? joinPath(page.state.directory, `${file}.json`) : "";
   };
 }
 
-// Fills the fields from the chosen preset for the chosen project.
-function apply(page, form) {
-  const { state } = page;
-  const chosen = state.projects.find((p) => p.id === form.project.value);
-  if (!form.preset.value || !chosen) return;
-  const hostId = form.fields.hostId.value || "local";
-  const where = { project: chosen, directory: state.directory, hostId };
-  const filled = presetBinding(form.preset.value, where);
-  form.fields.name.value = filled.name;
-  form.settings.fill(filled);
+function newForm(page) {
+  const name = el("input", { type: "text", required: true });
+  const form = { preset: presetSelect(), name, settings: null };
+  form.settings = bindingFields(page.fieldChoices(), {
+    self: null,
+    selfPath: selfPathOf(page, name),
+    onProject: (project) => apply(page, form, project),
+  });
+  return form;
 }
 
-function followName(page, form) {
-  const { fields } = form;
-  const key = SELF_INPUT[form.preset.value];
-  if (!key) return;
-  const file = joinPath(page.state.directory, `${fields.name.value}.json`);
-  fields.inputs.value = withInput(fields.inputs.value, key, file);
+// Fills the fields from the chosen preset for the project. False when there
+// is no preset or no project, so the fields stay as they are.
+function apply(page, form, project) {
+  if (!form.preset.value || !project) return false;
+  const hostId = form.settings.fields.hostId.value.trim() || "local";
+  const where = { project, directory: page.state.directory, hostId };
+  const filled = presetBinding(form.preset.value, where);
+  form.name.value = filled.name;
+  form.settings.fill(filled, { picked: false });
+  return true;
+}
+
+// The project the page was opened for, else the first one.
+function firstProject(page) {
+  const { projects } = page.state;
+  const asked = projects.find((p) => p.id === page.params.project);
+  return asked ?? projects[0] ?? null;
 }
 
 async function saveBinding(page, form) {
   const { state } = page;
   const user = state.identity?.runAsUserId;
   if (!user) throw new Error("archon trigger whoami did not give a user id.");
-  const name = form.fields.name.value;
-  const made = { ...form.settings.read(), name, runAsUserId: user };
+  const body = form.settings.read();
+  const name = form.name.value.trim();
+  const made = { ...body, name, runAsUserId: user };
   const { binding, warning } = await page.api.createBinding(made);
   state.saved = { name: binding.name, rescheduled: false, warning };
-  revealGroup(page.groups, form.fields.cwd.value);
+  revealGroup(page.groups, body.cwd);
   await page.reload();
+  // A fresh form, whose choices know the binding just saved.
+  renderForm(page);
 }
 
 function runsAs(identity) {
@@ -106,11 +100,15 @@ function runsAs(identity) {
 
 export function renderForm(page) {
   const form = newForm(page);
-  const { fields } = form;
-  fields.name.addEventListener("input", () => followName(page, form));
-  form.project.addEventListener("change", () => apply(page, form));
-  form.preset.addEventListener("change", () => apply(page, form));
-  apply(page, form);
+  form.name.addEventListener("input", () => form.settings.renamed());
+  form.preset.addEventListener("change", () =>
+    apply(page, form, form.settings.project()),
+  );
+  const first = firstProject(page);
+  if (!apply(page, form, first)) {
+    const blank = { cwd: first?.default_cwd ?? "", hostId: "local" };
+    form.settings.fill(blank, { picked: false });
+  }
   const save = () => saveBinding(page, form);
   const saveButton = actionButton("Save binding", save, { tone: "primary" });
   replace(
@@ -118,9 +116,8 @@ export function renderForm(page) {
     el(
       "div",
       { class: "binding-form" },
-      label("Project", form.project),
       label("Preset", form.preset, PRESET_HINT),
-      label("Name", fields.name, "The file name and the binding id."),
+      label("Name", form.name, "The file name and the binding id."),
       form.settings.labels(),
       runsAs(page.state.identity),
       el("p", { class: "muted small" }, NEEDS),
