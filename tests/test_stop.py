@@ -49,6 +49,10 @@ def with_queue(
     harness.scheduler_runner.answers["-Action Remove"] = CliResult(0, "removed", "")
     queue = TriggerQueue()
     harness.runner.handler = queue.answer
+    # Saving a binding reads Archon's receipts to check its capacity; a test
+    # sees only the commands its own request runs.
+    harness.runner.calls.clear()
+    harness.runner.cwds.clear()
     return harness, queue
 
 
