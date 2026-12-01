@@ -1,18 +1,21 @@
 from __future__ import annotations
 
+import base64
 import json
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
 from beehaiive.archon.cli import ArchonCliError, CliResult
 from beehaiive.archon.triggers import (
     SCRIPT,
+    SPEC_LIMIT,
     BindingError,
     NewBinding,
     Scheduler,
+    TaskSwitch,
     TriggerStore,
     task_name,
 )
@@ -199,6 +202,87 @@ def test_scheduler_is_windows_only() -> None:
     assert scheduler.supported is False
     with pytest.raises(ArchonCliError, match="only on Windows"):
         scheduler.list()
+    assert runner.calls == []
+
+
+def sent_specs(call: list[str]) -> list[object]:
+    """The task switches one Apply call carried, decoded from its -Spec."""
+    spec = call[call.index("-Spec") + 1]
+    decoded: object = json.loads(base64.b64decode(spec))
+    assert isinstance(decoded, list)
+    return cast(list[object], decoded)
+
+
+def test_scheduler_switches_tasks_in_one_apply_call(tmp_path: Path) -> None:
+    rows = [
+        {"name": "Archon-a", "state": "Disabled"},
+        {"name": "Archon-b", "error": "Access is denied."},
+        {"name": "Archon-c"},
+        {"name": "Other-d", "state": "Ready"},
+        "junk",
+    ]
+    runner = FakeRunner({"-Action Apply": printed(rows)})
+    scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
+
+    results = scheduler.switch(
+        [
+            TaskSwitch("a", False, tmp_path / "a.json"),
+            TaskSwitch("b", True, tmp_path / "b.json", str(tmp_path), 1800),
+        ]
+    )
+
+    assert results == [
+        {"name": "a", "state": "Disabled"},
+        {"name": "b", "error": "Access is denied."},
+        {"name": "c", "state": "Unknown"},
+    ]
+    (call,) = runner.calls
+    assert call[7:11] == ["-Action", "Apply", "-Exe", "archon.exe"]
+    assert sent_specs(call) == [
+        {
+            "name": "Archon-a",
+            "enabled": False,
+            "config": str(tmp_path / "a.json"),
+            "workingDirectory": "",
+            "intervalSeconds": 0,
+        },
+        {
+            "name": "Archon-b",
+            "enabled": True,
+            "config": str(tmp_path / "b.json"),
+            "workingDirectory": str(tmp_path),
+            "intervalSeconds": 1800,
+        },
+    ]
+
+
+def test_scheduler_splits_a_list_too_long_for_one_command_line() -> None:
+    runner = FakeRunner({"-Action Apply": printed([])})
+    scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
+    folder = "C:\\" + "deep\\" * 40
+    switches = [
+        TaskSwitch(f"binding-{n}", True, Path(folder, f"binding-{n}.json"), folder, 60)
+        for n in range(120)
+    ]
+
+    scheduler.switch(switches)
+
+    assert len(runner.calls) > 1
+    assert all(len(call[call.index("-Spec") + 1]) <= SPEC_LIMIT for call in runner.calls)
+    names = [
+        cast(dict[str, object], spec)["name"]
+        for call in runner.calls
+        for spec in sent_specs(call)
+    ]
+    assert names == [f"Archon-binding-{n}" for n in range(120)]
+
+
+def test_scheduler_switches_nothing_off_windows() -> None:
+    runner = FakeRunner()
+    scheduler = Scheduler(Path("a"), runner=runner, platform="linux")
+
+    with pytest.raises(ArchonCliError, match="only on Windows"):
+        scheduler.switch([TaskSwitch("a", False, Path("a.json"))])
     assert runner.calls == []
 
 

@@ -12,10 +12,12 @@ import {
   collectSuppliedInputs,
   eventLine,
   expectedGate,
+  folderKey,
   formatInterval,
   HEADLINE_LIMIT,
   githubUrl,
   gateDecisions,
+  groupBindings,
   isLive,
   joinPath,
   mergeActivity,
@@ -32,8 +34,11 @@ import {
   repoFromUrl,
   runActions,
   runTone,
+  scheduleState,
   secondsBetween,
   stuckGroups,
+  switchPlan,
+  switchSummary,
   toIso,
   toolDetail,
   toolOutput,
@@ -236,6 +241,60 @@ test("formatInterval picks the largest whole unit", () => {
   assert.equal(formatInterval(90), "every 90 s");
   assert.equal(formatInterval(0), "");
   assert.equal(formatInterval(null), "");
+});
+
+test("folderKey treats slashes, case and a trailing separator as one folder", () => {
+  assert.equal(folderKey("C:\\Dev\\Repo\\"), "c:/dev/repo");
+  assert.equal(folderKey(" c:/dev//repo "), "c:/dev/repo");
+  assert.equal(folderKey(null), "");
+});
+
+test("groupBindings groups by folder and names a group after its Archon project", () => {
+  const bindings = [
+    { name: "wo-build", cwd: "C:\\Dev\\write-off" },
+    { name: "broken", error: "This file is not a binding.", cwd: null },
+    { name: "ah-review", cwd: "C:\\Dev\\archon-home" },
+    { name: "wo-merge", cwd: "c:/dev/write-off/" },
+    { name: "loose", cwd: null },
+  ];
+  const projects = [
+    { name: "Write Off", default_cwd: "C:\\Dev\\write-off" },
+    { name: "Shadowed", default_cwd: "c:\\dev\\write-off" },
+    { name: 7, default_cwd: "C:\\Dev\\archon-home" },
+    null,
+  ];
+
+  const groups = groupBindings(bindings, projects);
+
+  assert.deepEqual(
+    groups.map((g) => [g.label, g.cwd, g.bindings.map((b) => b.name)]),
+    [
+      // Unnamed by any project: the folder's own name.
+      ["archon-home", "C:\\Dev\\archon-home", ["ah-review"]],
+      ["Write Off", "C:\\Dev\\write-off", ["wo-build", "wo-merge"]],
+      ["No project", null, ["broken", "loose"]],
+    ],
+  );
+  assert.deepEqual(groupBindings([], null), []);
+});
+
+test("scheduleState reads a binding's task as a switch", () => {
+  assert.equal(scheduleState({ name: "a" }, { state: "Ready" }), "on");
+  assert.equal(scheduleState({ name: "a" }, { state: "Running" }), "on");
+  assert.equal(scheduleState({ name: "a" }, { state: "Disabled" }), "off");
+  assert.equal(scheduleState({ name: "a" }, null), "none");
+  assert.equal(scheduleState({ name: "a", error: "bad" }, { state: "Ready" }), "broken");
+});
+
+test("switchPlan sorts bindings into what Enable all and Disable all change", () => {
+  const tasks = { on: { state: "Ready" }, off: { state: "Disabled" } };
+  const bindings = [{ name: "on" }, { name: "off" }, { name: "none" }, { name: "bad", error: "x" }];
+
+  const plan = switchPlan(bindings, (name) => tasks[name] ?? null);
+
+  assert.deepEqual(plan, { on: ["on"], resume: ["off"], create: ["none"], disable: ["on"] });
+  assert.equal(switchSummary(plan, 4), "1 of 4 on, 1 disabled, 1 not scheduled");
+  assert.equal(switchSummary({ on: ["a"], resume: [], create: [], disable: ["a"] }, 1), "1 of 1 on");
 });
 
 test("eventLine names the event, its step and the reason", () => {

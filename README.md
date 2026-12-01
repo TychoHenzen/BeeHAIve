@@ -40,8 +40,11 @@ on the command line:
   `archon trigger fire` reads, a form that writes a new one (with presets for
   the SDLC pack's build queue, merge queue, discoveries and worktree cleanup),
   Fire now, the recent trigger receipts, and on Windows a Task Scheduler task
-  per binding that fires it on its interval. Archon installs schedules itself
-  only on macOS.
+  per binding that fires it on its interval. Bindings are grouped by the
+  project folder they run in. Enable all and Disable all switch a project's
+  tasks, or every project's, in one go: disable keeps a task and its interval
+  but stops it firing, and enable resumes it or creates a missing one.
+  Archon installs schedules itself only on macOS.
 
 Chat, the workflow builder, settings, metrics and adding projects are still in
 Archon's own console. The top bar links to it.

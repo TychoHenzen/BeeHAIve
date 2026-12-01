@@ -1,5 +1,6 @@
 // Pure decisions the console pages make about Archon data. No DOM here, so
 // node --test covers every rule (tests/console-model.test.mjs).
+import { folderName } from "../format.js";
 
 // Archon writes some times as "2026-11-22 14:54:47" (UTC, no zone) and others
 // as ISO. Date.parse would read the first as local time.
@@ -360,6 +361,72 @@ export function formatInterval(seconds) {
   if (seconds % 3600 === 0) return `every ${seconds / 3600} h`;
   if (seconds % 60 === 0) return `every ${seconds / 60} min`;
   return `every ${seconds} s`;
+}
+
+// A folder as a grouping key, so C:\Repo\ and c:/repo name one project.
+// ASSUMPTION: folders compare without case, as on Windows, the only place
+// BeeHAIve schedules bindings.
+export function folderKey(path) {
+  if (typeof path !== "string") return "";
+  return path.trim().replace(/[\\/]+/g, "/").replace(/\/$/, "").toLowerCase();
+}
+
+// Bindings grouped by the folder they run in, each group named after the
+// Archon project whose default folder that is, else after the folder itself.
+// Files that are not bindings, or name no folder, come last as "No project".
+export function groupBindings(bindings, projects) {
+  const projectNames = new Map();
+  for (const project of projects ?? []) {
+    const key = folderKey(project?.default_cwd);
+    if (key && typeof project.name === "string" && !projectNames.has(key)) projectNames.set(key, project.name);
+  }
+  const groups = new Map();
+  for (const binding of bindings ?? []) {
+    const key = binding.error ? "" : folderKey(binding.cwd);
+    if (!groups.has(key)) {
+      groups.set(key, {
+        key,
+        label: key ? (projectNames.get(key) ?? folderName(binding.cwd.trim())) : "No project",
+        cwd: key ? binding.cwd : null,
+        bindings: [],
+      });
+    }
+    groups.get(key).bindings.push(binding);
+  }
+  const order = (a, b) => Number(a.key === "") - Number(b.key === "") || a.label.localeCompare(b.label, undefined, { sensitivity: "base" });
+  return [...groups.values()].sort(order);
+}
+
+// A binding's schedule as a switch: "on" while its Windows task fires, "off"
+// while the task is disabled, "none" with no task, "broken" for a file that is
+// not a binding.
+export function scheduleState(binding, task) {
+  if (binding?.error) return "broken";
+  if (!task) return "none";
+  return task.state === "Disabled" ? "off" : "on";
+}
+
+// What turning a set of bindings on or off would touch. `resume` and `create`
+// together are what Enable all does; `disable` is what Disable all does.
+export function switchPlan(bindings, taskFor) {
+  const plan = { on: [], resume: [], create: [], disable: [] };
+  for (const binding of bindings) {
+    const state = scheduleState(binding, taskFor(binding.name));
+    if (state === "on") {
+      plan.on.push(binding.name);
+      plan.disable.push(binding.name);
+    } else if (state === "off") plan.resume.push(binding.name);
+    else if (state === "none") plan.create.push(binding.name);
+  }
+  return plan;
+}
+
+// "4 of 6 on, 1 disabled, 1 not scheduled" for a group's header.
+export function switchSummary(plan, total) {
+  const parts = [`${plan.on.length} of ${total} on`];
+  if (plan.resume.length) parts.push(`${plan.resume.length} disabled`);
+  if (plan.create.length) parts.push(`${plan.create.length} not scheduled`);
+  return parts.join(", ");
 }
 
 // One line for a run event in the timeline.

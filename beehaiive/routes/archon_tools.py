@@ -24,15 +24,19 @@ from ..archon.triggers import (
     BindingError,
     NewBinding,
     Scheduler,
+    TaskSwitch,
     TriggerStore,
+    check_name,
     task_name,
 )
+from ..records import Record
 
 router = APIRouter(prefix="/api/archon")
 logger = logging.getLogger(__name__)
 
 RECEIPT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_:.-]{0,127}")
 FIRE_TIMEOUT = 300.0
+MAX_SWITCH = 500
 
 
 class BindingChanges(BaseModel):
@@ -99,6 +103,28 @@ def _pipeline(request: Request) -> PipelineReader:
 
 class PipelineRead(BaseModel):
     repository: str
+
+
+class ScheduleSwitch(BaseModel):
+    """Bindings whose Windows tasks go on or off together."""
+
+    names: list[str] = Field(max_length=MAX_SWITCH)
+    enabled: bool
+
+
+def _switch_for(
+    summary: Record | None, enabled: bool, config: Path
+) -> TaskSwitch | str:
+    """The task switch for one binding, or why it cannot be switched."""
+    if summary is None:
+        return "No such binding."
+    name, cwd = str(summary["name"]), summary["cwd"]
+    interval = summary["intervalSeconds"]
+    if not enabled:
+        return TaskSwitch(name, False, config)
+    if not isinstance(cwd, str) or not isinstance(interval, int):
+        return "The binding needs launch.cwd and schedule.intervalSeconds."
+    return TaskSwitch(name, True, config, cwd, interval)
 
 
 def _failed(
@@ -279,6 +305,40 @@ def schedules(request: Request) -> dict[str, object] | JSONResponse:
         return {"supported": True, "tasks": scheduler.list()}
     except ArchonCliError as error:
         return _failed(error)
+
+
+@router.put("/triggers/schedules", response_model=None)
+def switch_schedules(
+    form: ScheduleSwitch, request: Request
+) -> dict[str, object] | JSONResponse:
+    """Turn many bindings' tasks on or off in one Task Scheduler call.
+
+    On resumes a disabled task and creates a missing one; off disables the
+    task and keeps it, with its cadence and last run. Only bindings that exist
+    are touched, so the browser cannot reach any other Archon- task.
+    """
+    store = _store(request)
+    try:
+        names = list(dict.fromkeys(check_name(name) for name in form.names))
+    except BindingError as error:
+        return _failed(error, 400)
+    known = {str(summary["name"]): summary for summary in store.summaries()}
+    outcomes: dict[str, Record] = {}
+    switches: list[TaskSwitch] = []
+    for name in names:
+        switch = _switch_for(known.get(name), form.enabled, store.path_for(name))
+        if isinstance(switch, str):
+            outcomes[name] = {"name": name, "error": switch}
+        else:
+            switches.append(switch)
+    if switches:
+        try:
+            for row in _scheduler(request).switch(switches):
+                outcomes[str(row["name"])] = row
+        except ArchonCliError as error:
+            return _failed(error)
+    silent: Record = {"error": "Task Scheduler did not report on this binding."}
+    return {"results": [outcomes.get(name, {"name": name} | silent) for name in names]}
 
 
 @router.put("/triggers/bindings/{name}/schedule", response_model=None)

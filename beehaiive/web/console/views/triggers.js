@@ -3,7 +3,7 @@
 // installs schedules on macOS, so here each binding can get a Windows Task
 // Scheduler task named Archon-<binding> that fires it on its interval.
 import { actionButton, ago, el, notice, replace, section } from "../dom.js";
-import { BINDING_PRESETS, formatInterval, joinPath, presetBinding } from "../model.js";
+import { BINDING_PRESETS, folderKey, formatInterval, groupBindings, joinPath, presetBinding, switchPlan, switchSummary } from "../model.js";
 
 const SELF_INPUT = { "build-queue": "build_queue_binding", "merge-queue": "merge_queue_binding" };
 const PRESET_LABELS = {
@@ -36,6 +36,8 @@ function inputsText(inputs) {
     .map(([k, v]) => `${k}=${v}`)
     .join("\n");
 }
+
+const count = (n) => (n === 1 ? "1 binding" : `${n} bindings`);
 
 const label = (text, control, hint) =>
   el("label", { class: "field" }, el("span", {}, text), control, hint ? el("span", { class: "muted small" }, hint) : null);
@@ -99,7 +101,20 @@ export default {
   match: (path) => (path === "/triggers" ? {} : null),
   mount(root, params, ctx) {
     // saved: the binding an edit just saved, so its reloaded card can say so.
-    const state = { directory: "", bindings: [], tasks: new Map(), scheduling: true, identity: null, projects: [], defaultHome: true, saved: null };
+    // open: the keys of the project groups shown expanded, kept across reloads.
+    const state = {
+      directory: "",
+      bindings: [],
+      tasks: new Map(),
+      scheduling: true,
+      scheduleError: null,
+      identity: null,
+      projects: [],
+      defaultHome: true,
+      saved: null,
+      open: new Set(),
+      grouped: false,
+    };
     const bindingList = el("div", {});
     const formSlot = el("div", {});
     const receiptList = el("div", {});
@@ -125,6 +140,49 @@ export default {
       return state.tasks.get(`Archon-${name}`) ?? null;
     }
 
+    // Turn the named bindings' tasks on or off in one request, then reload.
+    // Any binding Task Scheduler would not switch is named in the alert.
+    async function switchBindings(names, enabled) {
+      const { results } = await ctx.api.switchSchedules(names, enabled);
+      await loadBindings();
+      const failed = (results ?? []).filter((result) => result.error);
+      if (failed.length) throw new Error(failed.map((result) => `${result.name}: ${result.error}`).join("\n"));
+    }
+
+    function enableQuestion(plan, where) {
+      const total = plan.resume.length + plan.create.length;
+      const plural = (n) => (n === 1 ? "" : "s");
+      return [
+        `Enable ${count(total)} in ${where}?`,
+        plan.resume.length ? `${plan.resume.length} disabled task${plural(plan.resume.length)} resume.` : "",
+        plan.create.length
+          ? `${plan.create.length} without a task get${plan.create.length === 1 ? "s" : ""} a new Windows task, started a minute apart, that fires while you are signed in.`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+    }
+
+    // Enable all and Disable all for a set of bindings. Each stays visible but
+    // greyed out when it has nothing to change.
+    function bulkButtons(bindings, where) {
+      if (!state.scheduling || state.scheduleError) return null;
+      const plan = switchPlan(bindings, taskFor);
+      const turnOn = [...plan.resume, ...plan.create];
+      const enable = actionButton("Enable all", () => switchBindings(turnOn, true), { confirm: enableQuestion(plan, where) });
+      const disable = actionButton("Disable all", () => switchBindings(plan.disable, false), {
+        confirm: `Disable ${count(plan.disable.length)} in ${where}? Their Windows tasks stay, with their intervals, but do not fire until you enable them.`,
+      });
+      enable.disabled = turnOn.length === 0;
+      disable.disabled = plan.disable.length === 0;
+      return el("div", { class: "bulk" }, enable, disable);
+    }
+
+    function switchText(bindings) {
+      if (!state.scheduling || state.scheduleError) return count(bindings.length);
+      return switchSummary(switchPlan(bindings, taskFor), bindings.length);
+    }
+
     function scheduleCell(binding) {
       if (!state.scheduling) return el("span", { class: "muted small" }, "Scheduling needs Windows.");
       const task = taskFor(binding.name);
@@ -134,16 +192,64 @@ export default {
           tone: "primary",
         });
       }
+      const disabled = task.state === "Disabled";
       return el(
         "div",
         { class: "schedule" },
         el("span", { class: `pill tone-${task.state === "Ready" || task.state === "Running" ? "running" : "paused"}` }, task.state),
         task.nextRun ? el("span", { class: "small" }, " next ", new Date(task.nextRun).toLocaleTimeString()) : null,
         task.lastRun ? el("span", { class: "small muted" }, " last ", ago(task.lastRun), ` (result ${task.lastResult})`) : null,
+        actionButton(disabled ? "Enable" : "Disable", () => switchBindings([binding.name], disabled), disabled ? { tone: "primary" } : {}),
         actionButton("Unschedule", async () => (await ctx.api.removeSchedule(binding.name), loadBindings()), {
           confirm: `Delete the Windows task Archon-${binding.name}? The binding file stays.`,
         }),
       );
+    }
+
+    // One project's bindings under a header that folds them away and carries
+    // its Enable all and Disable all.
+    function groupPanel(group) {
+      const open = state.open.has(group.key);
+      const body = el("div", { class: "group-body", hidden: !open }, group.bindings.map(bindingCard));
+      const toggle = el("button", { type: "button", class: "group-toggle", "aria-expanded": String(open) }, group.label);
+      toggle.addEventListener("click", () => {
+        const opening = body.hidden;
+        body.hidden = !opening;
+        toggle.setAttribute("aria-expanded", String(opening));
+        if (opening) state.open.add(group.key);
+        else state.open.delete(group.key);
+      });
+      return el(
+        "div",
+        { class: "panel binding-group" },
+        el(
+          "div",
+          { class: "group-head" },
+          toggle,
+          el("span", { class: "muted small" }, switchText(group.bindings)),
+          bulkButtons(group.bindings, group.label),
+        ),
+        group.cwd ? el("code", { class: "group-folder small" }, group.cwd) : null,
+        body,
+      );
+    }
+
+    function groupList() {
+      const groups = groupBindings(state.bindings, state.projects);
+      // A single project opens on the first load; after that, what the person opened stays open.
+      if (!state.grouped && groups.length === 1) state.open.add(groups[0].key);
+      state.grouped = true;
+      const everything =
+        groups.length > 1
+          ? el(
+              "div",
+              { class: "group-head all-groups" },
+              el("strong", {}, "All projects"),
+              el("span", { class: "muted small" }, switchText(state.bindings)),
+              bulkButtons(state.bindings, "all projects"),
+            )
+          : null;
+      return [everything, groups.map(groupPanel)];
     }
 
     // The card's facts, or in their place the same fields the New binding form
@@ -154,8 +260,11 @@ export default {
       const save = actionButton(
         "Save changes",
         async () => {
-          const { rescheduled } = await ctx.api.updateBinding(binding.name, settings.read());
+          const changes = settings.read();
+          const { rescheduled } = await ctx.api.updateBinding(binding.name, changes);
           state.saved = { name: binding.name, rescheduled };
+          // A new folder moves the binding to another project; show it there.
+          state.open.add(folderKey(changes.cwd));
           await loadBindings();
         },
         { tone: "primary" },
@@ -256,12 +365,13 @@ export default {
         state.bindings = listing.bindings ?? [];
         state.defaultHome = listing.defaultHome !== false;
         state.scheduling = schedules.supported !== false;
+        state.scheduleError = schedules.error ?? null;
         state.tasks = new Map((schedules.tasks ?? []).map((t) => [t.name, t]));
         replace(
           bindingList,
           schedules.error ? notice(`Task Scheduler: ${schedules.error.message}`, "error") : null,
           state.defaultHome ? null : notice("ARCHON_HOME is not the default. Scheduled tasks run archon with the default home.", "error"),
-          state.bindings.length ? state.bindings.map(bindingCard) : notice(`No bindings yet. They live in ${state.directory}.`),
+          state.bindings.length ? groupList() : notice(`No bindings yet. They live in ${state.directory}.`),
         );
       } catch (error) {
         replace(bindingList, notice(error.message, "error"));
@@ -342,7 +452,9 @@ export default {
         "Save binding",
         async () => {
           if (!state.identity?.runAsUserId) throw new Error("archon trigger whoami did not give a user id.");
-          await ctx.api.createBinding({ ...settings.read(), name: fields.name.value, runAsUserId: state.identity.runAsUserId });
+          const values = settings.read();
+          await ctx.api.createBinding({ ...values, name: fields.name.value, runAsUserId: state.identity.runAsUserId });
+          state.open.add(folderKey(values.cwd));
           await loadBindings();
         },
         { tone: "primary" },

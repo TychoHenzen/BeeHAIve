@@ -7,12 +7,13 @@ only on macOS, so on Windows a Task Scheduler task runs that command on a timer.
 
 from __future__ import annotations
 
+import base64
 import copy
 import json
 import os
 import re
 import sys
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -27,6 +28,8 @@ OVERLAPS = ("skip", "queue")
 ISOLATIONS = ("worktree", "default", "in-place")
 TASK_PREFIX = "Archon-"
 SCRIPT = Path(__file__).resolve().parent / "schedule.ps1"
+# Windows caps a command line at 32,767 characters; Apply splits a longer list.
+SPEC_LIMIT = 24_000
 
 
 class BindingError(ValueError):
@@ -227,6 +230,43 @@ def task_name(binding_name: str) -> str:
     return TASK_PREFIX + check_name(binding_name)
 
 
+@dataclass(frozen=True)
+class TaskSwitch:
+    """One binding's task to switch on or off. Switching on a binding that has
+    no task creates one, which needs the folder and interval."""
+
+    binding_name: str
+    enabled: bool
+    config: Path
+    cwd: str = ""
+    interval_seconds: int = 0
+
+    def spec(self) -> Record:
+        return {
+            "name": task_name(self.binding_name),
+            "enabled": self.enabled,
+            "config": str(self.config),
+            "workingDirectory": self.cwd,
+            "intervalSeconds": self.interval_seconds,
+        }
+
+
+def spec_batches(specs: Sequence[Record]) -> Iterator[str]:
+    """The specs as base64 JSON arguments, each short enough for one command line."""
+    batch: list[Record] = []
+    for spec in specs:
+        if batch and len(_encoded([*batch, spec])) > SPEC_LIMIT:
+            yield _encoded(batch)
+            batch = []
+        batch.append(spec)
+    if batch:
+        yield _encoded(batch)
+
+
+def _encoded(specs: Sequence[Record]) -> str:
+    return base64.b64encode(json.dumps(specs).encode("utf-8")).decode("ascii")
+
+
 class Scheduler:
     """Windows Task Scheduler entries named Archon-<binding>."""
 
@@ -260,13 +300,16 @@ class Scheduler:
             raise ArchonCliError("Task Scheduler refused the change.", result.output)
         return result.stdout
 
-    def list(self) -> list[Record]:
+    def _rows(self, *args: str) -> list[Record]:
         try:
-            loaded: object = json.loads(self._script("-Action", "List") or "[]")
+            loaded: object = json.loads(self._script(*args) or "[]")
         except ValueError as error:
             raise ArchonCliError("Task Scheduler did not answer in JSON.") from error
         rows = [as_dict(row) for row in as_list(loaded)]
         return [row for row in rows if row is not None]
+
+    def list(self) -> list[Record]:
+        return self._rows("-Action", "List")
 
     def install(self, binding_name: str, config: Path, cwd: str, interval: int) -> None:
         self._script(
@@ -286,3 +329,23 @@ class Scheduler:
 
     def remove(self, binding_name: str) -> None:
         self._script("-Action", "Remove", "-Name", task_name(binding_name))
+
+    def switch(self, switches: Sequence[TaskSwitch]) -> list[Record]:
+        """Each task's state afterwards ("Ready", "Disabled", "Absent", ...) or
+        its error, by binding name. A batch starts PowerShell once, not per task."""
+        rows: list[Record] = []
+        for spec in spec_batches([item.spec() for item in switches]):
+            rows += self._rows("-Action", "Apply", "-Exe", str(self.binary), "-Spec", spec)
+        results: list[Record] = []
+        for row in rows:
+            name = get_str(row, "name")
+            if name is None or not name.startswith(TASK_PREFIX):
+                continue
+            result: Record = {"name": name.removeprefix(TASK_PREFIX)}
+            error, state = get_str(row, "error"), get_str(row, "state")
+            if error is not None:
+                result["error"] = error
+            else:
+                result["state"] = state or "Unknown"
+            results.append(result)
+        return results
