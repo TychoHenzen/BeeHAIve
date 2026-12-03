@@ -1,0 +1,208 @@
+/* What every BeeHAIve page shares: the palette, the type, and the side bar
+   that links the console and the sessions page. Each page's own sheet styles
+   its components; the two pages use some class names differently, so
+   component rules stay out of this file. */
+:root {
+  color-scheme: light dark;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --sunken: #f9f7f3;
+  --line: #e6e1d6;
+  --line-strong: #d3ccbc;
+  --text: #1c1a15;
+  --muted: #67625a;
+  --faint: #948e82;
+  --accent: #b7791f;
+  --accent-text: #ffffff;
+  --link: #8d5a12;
+  --tint: rgba(183, 121, 31, 0.11);
+  /* Status colors. Running means a run is live now; ok means it finished
+     and did something; done is a plain finish nobody could read. */
+  --running: #1f63c4;
+  --ok: #2b7a4b;
+  --paused: #c0560f;
+  --failed: #c4302f;
+  --done: #566070;
+  --idle: #7b7f87;
+  --info: #5a52c4;
+  --shadow-1: 0 1px 2px rgba(60, 45, 20, 0.06), 0 1px 1px rgba(60, 45, 20, 0.04);
+  --shadow-2: 0 4px 14px rgba(60, 45, 20, 0.08), 0 1px 3px rgba(60, 45, 20, 0.06);
+  --radius: 10px;
+  --radius-sm: 7px;
+  --side: 224px;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131210;
+    --surface: #1c1b18;
+    --sunken: #171613;
+    --line: #2e2c26;
+    --line-strong: #3d3a32;
+    --text: #ece9e2;
+    --muted: #a6a195;
+    --faint: #7f7a6f;
+    --accent: #d69e2e;
+    --accent-text: #1c1a15;
+    --link: #e3b35c;
+    --tint: rgba(214, 158, 46, 0.14);
+    --running: #5c9df0;
+    --ok: #4cb879;
+    --paused: #ec8a3c;
+    --failed: #f07373;
+    --done: #9aa3b2;
+    --idle: #8f8c85;
+    --info: #9d97f0;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* { box-sizing: border-box; }
+/* A display rule elsewhere would otherwise show an element a script hid. */
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: var(--link); text-underline-offset: 2px; }
+code, pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.88em; }
+h1, h2, h3, h4 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.005em; }
+time, .count { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The side bar */
+.shell {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  overflow-y: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.2rem 0.55rem 1rem;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.brand-mark {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  background: var(--accent);
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  background: var(--surface);
+  clip-path: inherit;
+}
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a::before, .shell-link::after {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.nav a:hover { background: var(--sunken); color: var(--text); }
+.nav a[aria-current="page"] { background: var(--tint); color: var(--text); }
+.nav a[aria-current="page"]::before { background: var(--accent); }
+.nav .count {
+  margin-left: auto;
+  min-width: 1.5em;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.nav-divider { height: 1px; margin: 0.5rem 0.6rem; background: var(--line); }
+.shell-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.8rem 0.6rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.shell-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); text-decoration: none; }
+.shell-link:hover { color: var(--text); }
+.shell-link::after { width: 0.85rem; height: 0.85rem; }
+.live-state { display: flex; align-items: center; gap: 0.45rem; color: var(--muted); }
+.live-state::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--faint); }
+.live-state[data-state="live"]::before { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+.live-state[data-state="offline"]::before { background: var(--failed); }
+
+/* Icons are masks, so they take the link's color. Paths are 24px line art. */
+[data-icon="runs"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1'/%3E%3Ccircle cx='4.5' cy='12' r='1'/%3E%3Ccircle cx='4.5' cy='18' r='1'/%3E%3C/svg%3E"); }
+[data-icon="attention"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z'/%3E%3Cpath d='M10 21h4'/%3E%3C/svg%3E"); }
+[data-icon="pipeline"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='18' r='2.5'/%3E%3Ccircle cx='18' cy='12' r='2.5'/%3E%3Cpath d='M8.5 6h2a5 5 0 0 1 5 5M8.5 18h2a5 5 0 0 0 5-5'/%3E%3C/svg%3E"); }
+[data-icon="launch"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E"); }
+[data-icon="projects"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); }
+[data-icon="triggers"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+[data-icon="config"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='10' cy='17' r='2'/%3E%3C/svg%3E"); }
+[data-icon="sessions"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 9l3 3-3 3M13 15h4'/%3E%3C/svg%3E"); }
+[data-icon="external"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E"); }
+
+/* Narrow windows: the side bar folds into a bar across the top. */
+@media (max-width: 900px) {
+  body { display: block; }
+  .shell {
+    z-index: 5;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    padding: 0.55rem 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+  .brand { padding: 0; }
+  .nav { order: 3; width: 100%; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .nav-divider { width: 1px; height: auto; margin: 0.3rem 0.2rem; }
+  .shell-foot { margin: 0 0 0 auto; flex-direction: row; gap: 0.9rem; padding: 0; border-top: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav a, .shell-link { transition: background-color 0.12s, color 0.12s; }
+}

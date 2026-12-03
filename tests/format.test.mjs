@@ -6,6 +6,7 @@ import {
   folderName,
   formatAgo,
   formatClock,
+  formatCost,
   formatDuration,
   formatTokens,
   plural,
@@ -44,6 +45,14 @@ test("formatTokens shortens large counts", () => {
   assert.equal(formatTokens(1234), "1.2k");
   assert.equal(formatTokens(45_600), "46k");
   assert.equal(formatTokens(2_500_000), "2.5M");
+});
+
+test("formatCost shows dollars and leaves out a cost nobody recorded", () => {
+  assert.equal(formatCost(0.834), "$0.83");
+  assert.equal(formatCost(0), "$0.00");
+  assert.equal(formatCost(undefined), "");
+  assert.equal(formatCost(Number.NaN), "");
+  assert.equal(formatCost("1.5"), "");
 });
 
 test("shortStage shortens goal-sdlc skills and keeps the rest", () => {

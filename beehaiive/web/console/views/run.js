@@ -1,10 +1,12 @@
-// One run: what it is doing, what it needs, its nodes, what its agent nodes
-// did, its events and artifacts.
+// One run: what it did or is doing, what it needs, its nodes, what its agent
+// nodes did, its artifacts and events.
+import { formatCost, formatTokens } from "../../format.js";
 import { agentNodes } from "../activity-model.js";
 import { activityPanel } from "../activity-panel.js";
 import { attentionPanel } from "../attention-panel.js";
-import { actionButton, ago, badge, el, notice, replace, runDuration, section } from "../dom.js";
+import { actionButton, ago, el, notice, replace, runDuration, section } from "../dom.js";
 import { answerBody, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
+import { collapsible, outcomePanel, runHead } from "../run-summary.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
 const ACTION_QUESTIONS = {
@@ -14,23 +16,14 @@ const ACTION_QUESTIONS = {
 };
 const EVENTS_SHOWN = 150;
 
-function money(value) {
-  return typeof value === "number" ? `$${value.toFixed(2)}` : "";
-}
-
-function tokens(count) {
-  if (typeof count !== "number") return "";
-  return count >= 1e6 ? `${(count / 1e6).toFixed(1)}M` : count >= 1e3 ? `${Math.round(count / 1e3)}k` : String(count);
-}
-
 function facts(run, projectName) {
   const meta = run.metadata ?? {};
   const rows = [
     ["Project", projectName ?? run.codebase_name ?? run.codebase_id ?? ""],
     ["Started", ago(run.started_at)],
     ["Duration", runDuration(run)],
-    ["Cost", money(meta.total_cost_usd)],
-    ["Tokens", meta.total_tokens_in ? `${tokens(meta.total_tokens_in)} in, ${tokens(meta.total_tokens_out)} out` : ""],
+    ["Cost", formatCost(meta.total_cost_usd)],
+    ["Tokens", meta.total_tokens_in ? `${formatTokens(meta.total_tokens_in)} in, ${formatTokens(meta.total_tokens_out)} out` : ""],
     ["Worktree", run.working_path ? el("code", {}, run.working_path) : ""],
     ["Run id", el("code", {}, run.id)],
   ];
@@ -38,18 +31,6 @@ function facts(run, projectName) {
     "dl",
     { class: "facts" },
     rows.filter(([, v]) => v !== "" && v !== null).map(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]),
-  );
-}
-
-function result(run) {
-  const record = run.terminal_record;
-  if (!record) return null;
-  const value = record.returns?.value;
-  return section(
-    "Result",
-    record.error ? notice(record.error, "error") : null,
-    record.first_failed_node ? el("p", {}, "First failed node: ", el("code", {}, record.first_failed_node)) : null,
-    value !== undefined ? el("pre", { class: "json" }, JSON.stringify(value, null, 2)) : null,
   );
 }
 
@@ -65,17 +46,22 @@ function nodes(run) {
   );
 }
 
-function events(list) {
+function events(list, open) {
   if (!list?.length) return null;
   const recent = [...list].sort((a, b) => b.event_order - a.event_order).filter((e) => e.event_type !== "node_skipped");
-  return section(
-    "Events",
-    el(
+  return collapsible(
+    open,
+    "events",
+    [el("h2", {}, "Events"), el("span", { class: "muted small" }, String(recent.length))],
+    [
+      el(
       "ol",
       { class: "events" },
       recent.slice(0, EVENTS_SHOWN).map((e) => el("li", {}, el("time", { class: "muted small" }, new Date(toIso(e.created_at)).toLocaleTimeString()), " ", eventLine(e))),
     ),
-    recent.length > EVENTS_SHOWN ? el("p", { class: "muted small" }, `Showing the newest ${EVENTS_SHOWN} of ${recent.length}.`) : null,
+      recent.length > EVENTS_SHOWN ? el("p", { class: "muted small" }, `Showing the newest ${EVENTS_SHOWN} of ${recent.length}.`) : null,
+    ],
+    "panel",
   );
 }
 
@@ -121,7 +107,10 @@ export default {
   mount(root, { id }, ctx) {
     const head = el("div", { class: "page-head" });
     const body = el("div", { class: "run-body" });
-    replace(root, el("p", {}, el("a", { href: "#/runs" }, "All runs")), head, body);
+    replace(root, head, body);
+    // Which folded sections the reader opened, kept across refreshes.
+    const open = new Set();
+    let outcome = null;
     let files = [];
     let filesFinal = false;
     let projectNames = null;
@@ -143,6 +132,11 @@ export default {
             filesFinal = !isLive(run);
           }
         }
+        // An ended run's outcome never changes, so it is read once.
+        if (!isLive(run) && !outcome) {
+          const reply = await ctx.api.outcomes([id]).catch(() => null);
+          outcome = reply?.outcomes?.[id] ?? null;
+        }
         // The run detail names its project only by id.
         if (projectNames === null) {
           const projects = await ctx.api.projects().catch(() => []);
@@ -158,12 +152,8 @@ export default {
             { confirm: ACTION_QUESTIONS[action], tone: action === "resume" ? "primary" : "danger" },
           ),
         );
-        replace(
-          head,
-          el("h1", {}, run.workflow_name, " ", badge(run)),
-          run.user_message ? el("p", { class: "run-message" }, run.user_message) : null,
-          el("div", { class: "row" }, actions),
-        );
+        const projectName = projectNames.get(run.codebase_id);
+        replace(head, runHead(run, outcome, { projectName, actions, open }));
         // Keep the same panel while the pause is the same one, so a refresh does
         // not wipe an answer that is half typed.
         const key = pauseKey(run.attention, run.metadata?.approval);
@@ -190,15 +180,15 @@ export default {
         replace(
           body,
           attentionNode,
-          section("Run", facts(run, projectNames.get(run.codebase_id))),
-          result(run),
+          outcomePanel(run, outcome, open),
           nodes(run),
           agents.length ? activity.node : null,
           artifacts(id, files, ctx),
-          events(detail.events),
+          events(detail.events, open),
+          section("Details", facts(run, projectName)),
         );
       } catch (error) {
-        replace(head, el("h1", {}, "Run"), notice(error.message, "error"));
+        replace(head, el("a", { class: "back", href: "#/runs" }, "All runs"), el("h1", {}, "Run"), notice(error.message, "error"));
       }
     }
 
