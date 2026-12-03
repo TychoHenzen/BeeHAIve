@@ -43,11 +43,28 @@ on the command line:
   it cost.
 - **Run detail**: the page opens with what the run did: the same outcome the
   runs list shows, and the steps a pbi queue reported as a numbered list, with
-  long reports folded to three lines until you open them. Below that come the
-  nodes, the activity, artifacts, events and the run's details, and Cancel,
-  Abandon or Resume. The raw result and Archon's full error stay on the page,
-  folded away. A paused run shows its question with the answer form or the
-  gate's decisions.
+  long reports folded to three lines until you open them. Below that the run is
+  drawn as a flowchart. Each step is a card that says how long it took, what
+  it cost and how many turns its agent used, and an arrow joins each step to
+  the step it waited on. A branch the run did not take sits beside the step
+  that decided it, labelled with its condition. A loop's card opens its rounds
+  below the chart, one flowchart per round, starting on the round that is
+  running, failed or did the work. An agent step links to the flow of its
+  Claude Code session. The arrows come from the workflow's definition as the
+  project has it today, because Archon's API does not serve the copy the run
+  used, so a step that a newer definition dropped just follows the step before
+  it. Below the flowchart come the activity, artifacts, events and the run's
+  details, and Cancel, Abandon or Resume. The raw result and Archon's full
+  error stay on the page, folded away. A paused run shows its question with
+  the answer form or the gate's decisions.
+- **Session flow**: one Claude Code session, or one subagent in it, drawn as a
+  flowchart. Steps of one sort in a row share a card: the files it read, the
+  files it changed, the commands it ran with what each was for, and its calls
+  to each MCP server. Each subagent gets a card that opens the subagent's own
+  flow. Subagents that ran at the same time sit side by side, and more than
+  three of them share one card that links each. A session you prompted more
+  than once shows one turn at a time. This page opens a session of any age by
+  its id, while the Sessions page lists only recent ones.
 - **Attention**: every run paused on a person, the same queue as
   `archon workflow attention --all`, answerable in place.
 - **Pipeline**: for each repository a pbi queue binding serves, where every
@@ -203,7 +220,8 @@ tool call by tool call:
   are only counted.
 
 Clicking a stage or subagent opens its result, its stop reason, its own
-subagents and, folded away, every tool call it made.
+subagents and, folded away, every tool call it made. The session and each
+subagent also link to their flowchart on the console's Session flow page.
 
 This page never starts, stops or steers a Claude Code session, and never
 writes to git or GitHub. It only reads what Claude Code writes to disk.
@@ -259,7 +277,10 @@ Claude Code writes each session to
 names the tool call that launched it. A background thread reads only the bytes
 added since its last pass, every two seconds, and skips record types the
 dashboard does not use. The first pass over a day of heavy use takes some
-seconds; the page says so while it runs.
+seconds; the page says so while it runs. A session that went quiet before
+`BEEHAIIVE_LOOKBACK_HOURS` is read only when someone opens it by its id, which
+is how an old run's agent step still opens its flow, and BeeHAIve keeps the
+last eight it opened this way.
 
 A thread counts as working when it wrote something in the last two minutes,
 when a tool call it started less than fifteen minutes ago has not returned, or

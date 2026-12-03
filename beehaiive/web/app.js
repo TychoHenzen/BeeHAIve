@@ -42,6 +42,12 @@ function link(href, text) {
   return el("a", { href, target: "_blank", rel: "noreferrer", onclick: (e) => e.stopPropagation() }, text);
 }
 
+// The console draws a session, or one agent in it, as a flowchart.
+function flowLink(sessionId, agentId = null) {
+  const agent = agentId && agentId !== sessionId ? `/${encodeURIComponent(agentId)}` : "";
+  return el("a", { href: `/#/session/${encodeURIComponent(sessionId)}${agent}` }, "See it as a flow");
+}
+
 function issueLink(issue, url) {
   if (!issue) return null;
   return url ? link(url, `#${issue}`) : `#${issue}`;
@@ -275,6 +281,7 @@ function sessionHead(detail) {
       detail.branch ? el("span", { class: "muted" }, detail.branch) : null,
       ...detail.projects.map((project) => link(project.url, `Project: ${project.title}`)),
       ...detail.pull_requests.map((pr) => link(pr.url, `PR #${pr.number}`)),
+      flowLink(detail.id),
     ),
     el(
       "div",
@@ -482,6 +489,8 @@ function agentPanel(agent, repoUrl, now) {
       ` - ${formatDuration(agent.duration_s)}`,
       ` - ${[agent.agent_type, agent.model].filter(Boolean).join(", ")}`,
       ` - ${formatTokens(agent.tokens.input)} in / ${formatTokens(agent.tokens.output)} out`,
+      " - ",
+      flowLink(state.sessionId, agent.id),
     ),
     agent.doing ? el("div", { class: "now" }, el("strong", {}, agent.status === "working" ? "Doing now: " : "Never finished: "), ...linkedText(agent.doing, repoUrl)) : null,
     agent.stop_reason ? el("div", { class: "stop" }, el("strong", {}, "Stop reason: "), agent.stop_reason) : null,

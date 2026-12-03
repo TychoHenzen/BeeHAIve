@@ -15,9 +15,12 @@ import pipeline from "./views/pipeline.js";
 import projects from "./views/projects.js";
 import run from "./views/run.js";
 import runs from "./views/runs.js";
+import session from "./views/session.js";
 import triggers from "./views/triggers.js";
 
-const VIEWS = [runs, attention, pipeline, launch, projects, triggers, config, run];
+const VIEWS = [runs, attention, pipeline, launch, projects, triggers, config, run, session];
+// Pages with no side bar link of their own light up the one they belong to.
+const NAV_PARENT = { run: "runs", session: "runs" };
 const HOME = "/runs";
 
 const root = document.getElementById("view");
@@ -110,7 +113,7 @@ function route() {
   }
   cleanup();
   for (const [id, link] of navLinks) {
-    if (id === view.id || (view.id === "run" && id === "runs")) link.setAttribute("aria-current", "page");
+    if (id === (NAV_PARENT[view.id] ?? view.id)) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   document.title = `${view.title} - BeeHAIve`;

@@ -1,9 +1,10 @@
-// One run: what it did or is doing, what it needs, its nodes, what its agent
-// nodes did, its artifacts and events.
+// One run: what it did or is doing, what it needs, its steps as a flowchart,
+// what its agent nodes did, its artifacts and events.
 import { formatCost, formatTokens } from "../../format.js";
 import { agentNodes } from "../activity-model.js";
 import { activityPanel } from "../activity-panel.js";
 import { attentionPanel } from "../attention-panel.js";
+import { flowPanel } from "../flow-panel.js";
 import { actionButton, ago, el, notice, replace, runDuration, section } from "../dom.js";
 import { answerBody, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
 import { collapsible, outcomePanel, runHead } from "../run-summary.js";
@@ -31,18 +32,6 @@ function facts(run, projectName) {
     "dl",
     { class: "facts" },
     rows.filter(([, v]) => v !== "" && v !== null).map(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]),
-  );
-}
-
-function nodes(run) {
-  const list = run.nodes ?? [];
-  if (!list.length) return null;
-  const shown = list.filter((n) => n.state !== "skipped");
-  const skipped = list.length - shown.length;
-  return section(
-    "Nodes",
-    el("ol", { class: "nodes" }, shown.map((n) => el("li", { class: `node state-${n.state}` }, el("span", { class: "dot" }), el("code", {}, n.node_id), el("span", { class: "muted" }, n.state)))),
-    skipped ? el("p", { class: "muted small" }, `${skipped} skipped node${skipped === 1 ? "" : "s"} hidden.`) : null,
   );
 }
 
@@ -117,6 +106,7 @@ export default {
     let attentionKey = null;
     let attentionNode = null;
     const activity = activityPanel(id, ctx);
+    const flow = flowPanel(ctx);
 
     async function load() {
       try {
@@ -177,11 +167,12 @@ export default {
         }
         const agents = agentNodes(detail.events, isLive(run));
         activity.update(agents);
+        await flow.update(run, detail.events, { node: outcome?.causeNode, text: outcome?.headline });
         replace(
           body,
           attentionNode,
           outcomePanel(run, outcome, open),
-          nodes(run),
+          flow.empty ? null : flow.node,
           agents.length ? activity.node : null,
           artifacts(id, files, ctx),
           events(detail.events, open),
@@ -199,6 +190,7 @@ export default {
     return () => {
       unsubscribe();
       activity.stop();
+      flow.stop();
     };
   },
 };
