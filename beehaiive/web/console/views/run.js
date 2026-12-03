@@ -4,7 +4,7 @@ import { agentNodes } from "../activity-model.js";
 import { activityPanel } from "../activity-panel.js";
 import { attentionPanel } from "../attention-panel.js";
 import { actionButton, ago, badge, el, notice, replace, runDuration, section } from "../dom.js";
-import { eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
+import { answerBody, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
 const ACTION_QUESTIONS = {
@@ -170,7 +170,19 @@ export default {
         if (key !== attentionKey) {
           attentionKey = key;
           attentionNode = key
-            ? section("Needs you", attentionPanel(id, run.attention, run.metadata?.approval, ctx, () => (load(), ctx.refreshAttention())))
+            ? section(
+                "Needs you",
+                attentionPanel(
+                  {
+                    attention: run.attention,
+                    send: (picked, text) => ctx.api.answer(id, answerBody(run.attention, picked, text)),
+                    runId: id,
+                    approval: run.metadata?.approval,
+                  },
+                  ctx,
+                  () => (load(), ctx.refreshAttention()),
+                ),
+              )
             : null;
         }
         const agents = agentNodes(detail.events, isLive(run));
