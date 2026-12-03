@@ -2,7 +2,8 @@
 // that offer the same choices are grouped, so one tap answers all of them.
 import { attentionPanel, choiceButtons } from "../attention-panel.js";
 import { ago, el, notice, replace, short } from "../dom.js";
-import { answerBody, pauseKey, questionGroups, questionParts, writesAnswer } from "../model.js";
+import { questionParts, writesAnswer } from "../model.js";
+import { itemAnswerBody, itemKey, itemRefusal, itemRun, itemText, itemWorkflow, questionGroups } from "../queue-model.js";
 
 export default {
   id: "attention",
@@ -22,24 +23,33 @@ export default {
       list,
     );
 
-    // One card per pause or group, kept across refreshes. Each run's answer
-    // panel is kept on its own, by run and pause, so a run that joins or
-    // leaves a group keeps whatever was typed into it.
+    // One card per item or group, kept across refreshes. Each item's answer
+    // panel is kept on its own, by its ref, so an item that joins or leaves a
+    // group keeps whatever was typed into it. A panel is rebuilt when Archon
+    // revises its item or starts or stops refusing an answer to it.
     let cards = new Map();
     let panels = new Map();
-    const pauseOf = (item) => JSON.stringify([item.runId, pauseKey(item)]);
-    const panelOf = (item) => panels.get(pauseOf(item));
+    let queue = {};
+    const keyOf = (item) => itemKey(item, itemRefusal(queue, item));
+    const panelOf = (item) => panels.get(keyOf(item));
     const refresh = () => (load(), ctx.refreshAttention());
+    const send = (item) => (picked, text) => ctx.api.answerItem(itemAnswerBody(item, picked, text));
+    const newPanel = (item) =>
+      attentionPanel(
+        { attention: item, text: itemText(item), send: send(item), runId: itemRun(item)?.id, refusal: itemRefusal(queue, item) },
+        ctx,
+        refresh,
+      );
 
     async function load() {
       try {
-        const queue = await ctx.api.attention();
+        queue = await ctx.api.attention();
         const items = queue.items ?? [];
         const degraded = queue.degraded ?? [];
-        panels = new Map(items.map((item) => [pauseOf(item), panelOf(item) ?? attentionPanel(item.runId, item, null, ctx, refresh)]));
+        panels = new Map(items.map((item) => [keyOf(item), panelOf(item) ?? newPanel(item)]));
         const next = new Map();
-        for (const group of questionGroups(items)) {
-          const key = JSON.stringify(group.items.map(pauseOf));
+        for (const group of questionGroups(items, queue)) {
+          const key = JSON.stringify(group.items.map(keyOf));
           next.set(key, cards.get(key) ?? (group.items.length > 1 ? groupCard(group.items) : card(group.items[0])));
         }
         cards = next;
@@ -54,8 +64,11 @@ export default {
       }
     }
 
+    // The run an item is about, or just its workflow when no run holds it.
     function runLink(item) {
-      return el("a", { href: `#/runs/${item.runId}` }, el("strong", {}, item.workflow ?? "run"), " ", el("code", {}, short(item.runId)));
+      const run = itemRun(item);
+      const name = el("strong", {}, itemWorkflow(item) ?? "run");
+      return run ? el("a", { href: `#/runs/${run.id}` }, name, " ", el("code", {}, short(run.id))) : name;
     }
 
     function card(item) {
@@ -96,9 +109,9 @@ export default {
           for (const [at, item] of items.entries()) {
             const choice = parts[at].choices.find((own) => own.key === picked.key);
             try {
-              await ctx.api.answer(item.runId, answerBody(item, [], choice.line));
+              await send(item)([], choice.line);
             } catch (error) {
-              failed.push(`${short(item.runId)}: ${error.message}`);
+              failed.push(`${short(itemRun(item)?.id ?? item.ref)}: ${error.message}`);
             }
           }
         } finally {

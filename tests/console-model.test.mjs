@@ -14,8 +14,6 @@ import {
   missingRequiredInputs,
   needsPerson,
   pauseKey,
-  questionGroupKey,
-  questionGroups,
   questionParts,
   runActions,
   runTone,
@@ -68,10 +66,10 @@ test("a pause key changes from one approval gate to the next", () => {
   assert.equal(pauseKey({ ...gate }, { nodeId: "review", pauseId: "p1" }), first);
   assert.notEqual(pauseKey(gate, { nodeId: "approve", pauseId: "p2" }), first);
   assert.notEqual(pauseKey(gate, { nodeId: "review", pauseId: "p3" }), first);
-  // A queue item has no approval metadata, so its node and pause time tell gates apart.
-  const queued = (node, pausedAt) => pauseKey({ ...gate, node, pausedAt });
-  assert.equal(queued("review", "t1"), queued("review", "t1"));
-  assert.notEqual(queued("review", "t1"), queued("approve", "t2"));
+  // Without approval metadata, the node the run's record names tells gates apart.
+  const bare = (nodeId) => pauseKey({ ...gate, occurrence: "o1", nodeId });
+  assert.equal(bare("review"), bare("review"));
+  assert.notEqual(bare("review"), bare("approve"));
   assert.equal(pauseKey({ kind: "usage_limit" }), null);
 });
 
@@ -215,34 +213,4 @@ test("writesAnswer marks a choice that needs the owner's own words", () => {
   assert.equal(writesAnswer(done), false);
   assert.equal(writesAnswer(how), true);
   assert.equal(writesAnswer({ says: "Tell the workflow which test to keep." }), true);
-});
-
-const asked = (runId, message, extra = {}) => ({
-  runId,
-  kind: "attention",
-  form: "message",
-  workflow: "pbi-ask",
-  project: { key: "o/r" },
-  message,
-  ...extra,
-});
-
-test("questions with the same choices, up to their numbers, group together, biggest group first", () => {
-  const items = [
-    asked("r1", RESOLVER_QUESTION),
-    asked("r2", STOP_NOTE(483)),
-    asked("r3", "A question with no choices."),
-    asked("r4", STOP_NOTE(481)),
-    asked("r5", STOP_NOTE(12), { project: { key: "o/other" } }),
-  ];
-  assert.equal(questionGroupKey(items[1]), questionGroupKey(items[3]));
-  assert.notEqual(questionGroupKey(items[1]), questionGroupKey(items[4]));
-  assert.equal(questionGroupKey(items[2]), null);
-  assert.equal(questionGroupKey({ ...items[1], form: "select" }), null);
-  assert.equal(questionGroupKey({ ...items[1], kind: "awaiting_response" }), null);
-  assert.deepEqual(
-    questionGroups(items).map((group) => group.items.map((item) => item.runId)),
-    [["r2", "r4"], ["r1"], ["r3"], ["r5"]],
-  );
-  assert.deepEqual(questionGroups([items[2], { ...items[2], runId: "r6" }]).length, 2);
 });

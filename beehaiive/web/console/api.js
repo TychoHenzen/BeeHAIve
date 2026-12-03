@@ -66,6 +66,8 @@ export const api = {
   abandon: (id) => request(archon(`/workflows/runs/${enc(id)}/abandon`), { method: "POST" }),
   respond: (id, body) => request(archon(`/workflows/runs/${enc(id)}/respond`), { method: "POST", body }),
   answer: (id, body) => request(archon(`/workflows/runs/${enc(id)}/answer`), { method: "POST", body }),
+  // An attention queue item, answered by its ref (body from itemAnswerBody).
+  answerItem: (body) => request(archon("/attention/answer"), { method: "POST", body }),
   async startRun({ projectId, workflow, message, inputs }) {
     const conversation = await request(archon("/conversations"), { method: "POST", body: { codebaseId: projectId } });
     const body = { conversationId: conversation.conversationId, message };
