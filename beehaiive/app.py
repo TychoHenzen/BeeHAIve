@@ -11,6 +11,7 @@ from starlette.responses import Response
 from starlette.types import Scope
 
 from .archon.cli import ArchonCli
+from .archon.outcome_reader import OutcomeReader
 from .archon.pause_record import PauseRecord, default_pause_path
 from .archon.pipeline import PipelineReader
 from .archon.receipts import ReceiptReader
@@ -69,6 +70,7 @@ def create_app(
     app.state.pipeline = pipeline or PipelineReader(archon.home)
     app.state.pause_record = pause_record or PauseRecord(default_pause_path())
     app.state.receipts = ReceiptReader(app.state.archon_cli)
+    app.state.outcomes = OutcomeReader(http)
     app.state.config_files = ConfigFiles(config.claude, archon.home)
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:

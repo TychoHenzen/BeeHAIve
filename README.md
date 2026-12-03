@@ -21,7 +21,16 @@ It covers what Archon's own console does for runs, plus what Archon offers only
 on the command line:
 
 - **Runs**: every run across every project, filtered by status, project and
-  text, updated live from Archon's event stream.
+  text, updated live from Archon's event stream. Archon marks a queue check
+  that found nothing as "completed", just as it does a run that moved an
+  issue, so BeeHAIve labels each finished run with what it actually did. A run
+  that did work says what it did and links its issue. A run that found nothing
+  says "nothing to do". A failed run gives the cause and the node it failed in,
+  and says so when GitHub's rate limit or the network was to blame. A run that
+  did work and then stopped to wait for your answer says "did work, held".
+  BeeHAIve folds consecutive idle checks into one line, which you can open to
+  see them. It reads all of this from each run's terminal record and keeps it
+  once a run has ended, so it reads each run's record only once.
 - **Run detail**: nodes, events, cost, artifacts, the run's result, and Cancel,
   Abandon or Resume. A paused run shows its question with the answer form or
   the gate's decisions.
@@ -30,12 +39,14 @@ on the command line:
 - **Pipeline**: for each repository a pbi queue binding serves, where every
   open issue stands: worked by a live run, waiting in a queue, waiting on your
   answer, or stuck, with the reason it is stuck. It also says whether each
-  queue's trigger can start a run, calls a run stalled when its step has
-  logged nothing for half an hour or run for three hours, or when the run has
-  gone three hours with no commit, and lists pull requests no issue owns. It runs `ledger.mjs` from archon-home's pbi
-  workflows, which reads GitHub and takes about a minute, so the page keeps a
-  reading for five minutes and reads again on Read again.
-- **Launch**: pick a project and a workflow, fill its declared inputs, start it.
+  queue's trigger can start a run. It calls a run stalled when its current
+  step has logged nothing for half an hour, when that step has been running
+  for three hours, or when the run has gone three hours without a commit. It
+  also lists pull requests that no issue owns. It runs `ledger.mjs` from
+  archon-home's pbi workflows, which reads GitHub and takes about a minute, so
+  the page keeps a reading for five minutes and reads again on Read again.
+- **Launch**: you pick a project and a workflow, fill in the workflow's
+  declared inputs, and start it.
 - **Projects**: the projects Archon knows, with links to launch or schedule.
 - **Triggers**: the binding files in `~/.archon/triggers/` that
   `archon trigger fire` reads, a form that writes a new one (with presets for
@@ -49,14 +60,15 @@ on the command line:
   wherever Archon or the other bindings already know the answer: the project
   sets the folder, the folder lists its workflows, the workflow declares its
   inputs, and the resource is a new one or one another binding claims. Each
-  binding card says how its last fire went, read from its receipt, and calls
-  it stuck when Archon refused it: `archon trigger list` says "matched" either
-  way. Archon fixes a resource's capacity the first time it runs, so a save
-  that declares another capacity is refused; a save BeeHAIve cannot check
-  against Archon goes ahead with a warning.
-  Disable, Unschedule and Delete also withdraw the starts Archon still has
-  queued for the binding, so no later fire admits them, and list the runs it
-  already started, with a button to cancel each.
+  binding card says how its last fire went, read from its receipt, and marks
+  the binding stuck when Archon refused the fire, because
+  `archon trigger list` says "matched" whether or not Archon refused it.
+  Archon fixes a resource's capacity the first time the resource is used, so
+  BeeHAIve refuses a save that declares a different capacity. A save that
+  BeeHAIve cannot check against Archon goes ahead with a warning.
+  Disable, Unschedule and Delete also withdraw any starts Archon still has
+  queued for the binding, so no later fire admits them. They also list the
+  runs Archon already started, each with a button to cancel it.
 - **Restart safely**, on the Triggers page: before you restart the machine,
   Archon or BeeHAIve, pause the triggers. That disables every `Archon-` task
   that is on, so nothing new starts, while runs already going keep going.

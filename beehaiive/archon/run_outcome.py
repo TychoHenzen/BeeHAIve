@@ -1,0 +1,185 @@
+"""Say what an Archon run did: real work, an idle check, or a failure.
+
+Most runs on this machine are queue checks that fire every few minutes and
+find nothing to do, and Archon calls those "completed" just like a run that
+moved an issue to the merge queue. The difference lives in the value the
+workflow's last node returns, which Archon keeps in the run's terminal record.
+
+That value has no shape shared by every workflow, so the rules below run in
+order and fall back to "unclear" rather than guess. Every field is read
+through the records helpers, so an unexpected shape reads as unclear, never
+as an exception.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Literal
+
+from ..records import Record, as_dict, as_list, dig, get_str
+from .failure import failure_cause
+
+Kind = Literal["worked", "idle", "failed", "cancelled", "active", "unclear"]
+TERMINAL = frozenset({"completed", "failed", "cancelled"})
+# ASSUMPTION: the pbi queues return state "idle" when they found nothing, and
+# the build and merge queues, which return no state, start their reason with
+# "idle:". Both come from archon-home's workflows, not from Archon itself.
+_IDLE_PREFIX = re.compile(r"^\s*idle\b\s*:?\s*", re.I)
+# ASSUMPTION: a pbi queue that worked on an issue and then had to stop says
+# "#N is held: <why>", or returns parked true. It did work, and now waits.
+_HELD = re.compile(r"#\d+ is held\b", re.I)
+_SUMMARY_LIMIT = 2000
+
+
+@dataclass(frozen=True)
+class Step:
+    """One stage a pbi queue run carried an issue through."""
+
+    owner: str
+    outcome: str
+    summary: str
+    issue: int | None
+    blocked: str
+
+    def to_json(self) -> Record:
+        return {
+            "owner": self.owner,
+            "outcome": self.outcome,
+            "summary": self.summary,
+            "issue": self.issue,
+            "blocked": self.blocked,
+        }
+
+
+@dataclass(frozen=True)
+class RunOutcome:
+    kind: Kind
+    headline: str
+    issue: int | None = None
+    cause_node: str | None = None
+    transient: bool = False
+    cost: float | None = None
+    held: bool = False
+    steps: tuple[Step, ...] = field(default=())
+
+    def to_json(self) -> Record:
+        return {
+            "kind": self.kind,
+            "headline": self.headline,
+            "issue": self.issue,
+            "causeNode": self.cause_node,
+            "transient": self.transient,
+            "cost": self.cost,
+            "held": self.held,
+            "steps": [step.to_json() for step in self.steps],
+        }
+
+
+def run_outcome(run: Record) -> RunOutcome:
+    """Classify one run from Archon's run detail (the `run` object)."""
+    status = get_str(run, "status") or ""
+    record = as_dict(run.get("terminal_record")) or {}
+    value = as_dict(dig(record, "returns", "value"))
+    cost = _cost(run)
+    if status not in TERMINAL:
+        return RunOutcome("active", "", cost=cost)
+    if status in ("failed", "cancelled"):
+        cause = failure_cause(
+            get_str(record, "error") or get_str(as_dict(run.get("metadata")), "error"),
+            get_str(record, "first_failed_node"),
+        )
+        kind: Kind = "failed" if status == "failed" else "cancelled"
+        if cause is None:
+            return RunOutcome(kind, "", cost=cost)
+        return RunOutcome(
+            kind,
+            cause.text,
+            cause_node=cause.node,
+            transient=cause.transient,
+            cost=cost,
+        )
+    return _completed(value, cost)
+
+
+def _completed(value: Record | None, cost: float | None) -> RunOutcome:
+    if value is None:
+        # Nothing returned. A run that paid for a model did something with it.
+        return RunOutcome("worked" if cost else "unclear", "", cost=cost)
+    reason = get_str(value, "reason") or ""
+    issue = _issue(value.get("issue"))
+    steps = tuple(_steps(value.get("steps")))
+    if get_str(value, "state") == "idle" or _IDLE_PREFIX.match(reason):
+        return RunOutcome("idle", _IDLE_PREFIX.sub("", reason, count=1), cost=cost)
+    cleaned = _cleaned_worktrees(value)
+    if cleaned is not None:
+        if cleaned == 0:
+            return RunOutcome("idle", "No worktree was ready to clean up", cost=cost)
+        noun = "worktree" if cleaned == 1 else "worktrees"
+        return RunOutcome("worked", f"Cleaned up {cleaned} {noun}", cost=cost)
+    if reason or steps or issue is not None or cost:
+        held = value.get("parked") is True or bool(_HELD.search(reason))
+        return RunOutcome(
+            "worked", reason, issue=issue, cost=cost, held=held, steps=steps
+        )
+    flags = [key for key, flag in value.items() if flag is True]
+    if flags or any(_filled(item) for item in value.values()):
+        return RunOutcome("worked", ", ".join(flags), cost=cost)
+    # Every field it returned is empty, false or zero: it found nothing to do.
+    return RunOutcome("idle", "Returned nothing", cost=cost)
+
+
+def _filled(value: object) -> bool:
+    record = as_dict(value)
+    if record is not None:
+        return len(record) > 0
+    if as_list(value):
+        return True
+    return isinstance(value, str | int | float) and bool(value)
+
+
+def _cleaned_worktrees(value: Record) -> int | None:
+    """How many worktrees a worktree-cleanup run removed, or None for a run
+    that returned something else."""
+    worktrees = as_dict(value.get("worktrees"))
+    if worktrees is None:
+        return None
+    return sum(
+        len(as_list(dig(group, "cleaned")))
+        for group in worktrees.values()
+        if as_dict(group) is not None
+    )
+
+
+def _steps(raw: object) -> list[Step]:
+    steps: list[Step] = []
+    for item in as_list(raw):
+        step = as_dict(item)
+        if step is None:
+            continue
+        summary = get_str(step, "summary") or ""
+        if len(summary) > _SUMMARY_LIMIT:
+            summary = summary[: _SUMMARY_LIMIT - 3].rstrip() + "..."
+        steps.append(
+            Step(
+                owner=get_str(step, "owner") or "",
+                outcome=get_str(step, "outcome") or "",
+                summary=summary,
+                issue=_issue(step.get("issue")),
+                blocked=get_str(step, "blocked") or "",
+            )
+        )
+    return steps
+
+
+def _issue(value: object) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+        return value
+    return None
+
+
+def _cost(run: Record) -> float | None:
+    value = dig(run, "metadata", "total_cost_usd")
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0:
+        return float(value)
+    return None

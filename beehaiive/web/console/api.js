@@ -75,6 +75,8 @@ export const api = {
     return request(archon(`/workflows/${enc(workflow)}/run`), { method: "POST", body });
   },
 
+  // What each run did (idle check, work, failure), read from its terminal record.
+  outcomes: (ids) => request(`/api/archon/runs/outcomes${query({ ids: ids.join(",") })}`),
   settings: () => request("/api/archon/settings"),
   identity: () => request("/api/archon/identity"),
   bindings: () => request("/api/archon/triggers/bindings"),

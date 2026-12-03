@@ -1,8 +1,10 @@
-// Every run across every project, filtered by status, project and text.
-import { ago, badge, el, notice, replace, runDuration, short } from "../dom.js";
+// Every run across every project, filtered by status, project and text. Each
+// finished run says what it did, and runs of idle checks fold into one row.
+import { ago, el, linkedText, notice, replace, runDuration, short } from "../dom.js";
 import { attentionText, needsPerson, STATUS_FILTERS } from "../model.js";
+import { extraIssue, foldIdle, idleSummary, outcomeBadge, outcomeLine, outcomesToRead, repositoryUrl } from "../run-outcomes.js";
 
-const PAGE = 50;
+const PAGE = 100;
 const POLL_MS = 15000;
 
 export default {
@@ -11,15 +13,21 @@ export default {
   nav: true,
   match: (path) => (path === "/" || path === "/runs" ? {} : null),
   mount(root, _params, ctx) {
-    const state = { status: "all", search: "", project: "", limit: PAGE, projects: [] };
+    const state = { status: "all", search: "", project: "", limit: PAGE, projects: [], runs: [], fold: true, open: new Set() };
+    const outcomes = {};
     const chips = el("div", { class: "chips", role: "group", "aria-label": "Status" });
     const search = el("input", { type: "search", placeholder: "Search workflow, project, run id...", "aria-label": "Search runs" });
     const projectSelect = el("select", { "aria-label": "Project" });
+    const foldToggle = el("input", { type: "checkbox", checked: true });
+    foldToggle.addEventListener("change", () => {
+      state.fold = foldToggle.checked;
+      render();
+    });
     const list = el("div", { class: "run-list", "aria-live": "polite" });
     const more = el("div", { class: "more" });
     replace(
       root,
-      el("div", { class: "page-head" }, el("h1", {}, "Runs"), el("div", { class: "filters" }, chips, projectSelect, search)),
+      el("div", { class: "page-head" }, el("h1", {}, "Runs"), el("div", { class: "filters" }, chips, projectSelect, search, el("label", { class: "toggle small" }, foldToggle, " Fold idle checks"))),
       list,
       more,
     );
@@ -70,21 +78,84 @@ export default {
       );
     }
 
-    function row(run) {
+    function outcomeText(run, outcome) {
+      const line = outcomeLine(outcome);
+      if (!line) return null;
+      const repo = repositoryUrl(run.codebase_name);
+      const extra = extraIssue(outcome);
+      return el(
+        "div",
+        { class: `run-outcome tone-${line.tone}` },
+        linkedText(line.text, repo),
+        extra && repo ? [" ", linkedText(`#${extra}`, repo)] : null,
+        line.tone === "transient" ? el("span", { class: "pill tone-transient small" }, "network") : null,
+      );
+    }
+
+    function row(run, outcome) {
       const attention = needsPerson(run.attention) ? el("div", { class: "run-attention" }, attentionText(run.attention)) : null;
+      const { tone, label } = outcomeBadge(run, outcome);
       return el(
         "a",
-        { class: "run-row", href: `#/runs/${run.id}` },
-        badge(run),
+        { class: `run-row kind-${outcome?.kind ?? "unread"}`, href: `#/runs/${run.id}` },
+        el("span", { class: `pill tone-${tone}` }, label),
         el(
           "div",
           { class: "run-main" },
           el("div", { class: "run-title" }, el("strong", {}, run.workflow_name), el("span", { class: "muted" }, run.codebase_name ?? "")),
           run.user_message ? el("div", { class: "run-message muted" }, run.user_message) : null,
+          outcomeText(run, outcome),
           attention,
         ),
         el("div", { class: "run-meta muted small" }, ago(run.started_at), el("div", {}, runDuration(run)), el("code", {}, short(run.id))),
       );
+    }
+
+    // "1h 05m ago to 35m ago", or one time when both read the same.
+    function span(oldest, newest) {
+      const from = ago(oldest);
+      const to = ago(newest);
+      return from && from.textContent !== to.textContent ? [from, " to ", to] : to;
+    }
+
+    function idleRow(group) {
+      const key = group.runs[0].id;
+      const open = state.open.has(key);
+      const { title, detail } = idleSummary(group.runs);
+      const toggle = el(
+        "button",
+        {
+          type: "button",
+          class: "idle-fold",
+          "aria-expanded": open ? "true" : "false",
+          onclick: () => {
+            if (open) state.open.delete(key);
+            else state.open.add(key);
+            render();
+          },
+        },
+        el("span", { class: "pill tone-idle" }, title),
+        el("span", { class: "muted small" }, detail),
+        el("span", { class: "muted small idle-span" }, span(group.runs.at(-1).started_at, group.runs[0].started_at)),
+      );
+      return el("div", { class: "idle-group" }, toggle, open ? group.runs.map((run) => row(run, outcomes[run.id])) : null);
+    }
+
+    function render() {
+      const entries = foldIdle(state.runs, outcomes, state.fold);
+      replace(list, entries.length ? entries.map((entry) => (entry.type === "idle" ? idleRow(entry) : row(entry.run, entry.outcome))) : notice("No runs match."));
+    }
+
+    async function readOutcomes() {
+      const ids = outcomesToRead(state.runs, outcomes);
+      if (!ids.length) return;
+      try {
+        const reply = await ctx.api.outcomes(ids);
+        Object.assign(outcomes, reply.outcomes ?? {});
+        render();
+      } catch {
+        // Without outcomes the list still shows every run with its status.
+      }
     }
 
     let loading = false;
@@ -100,7 +171,8 @@ export default {
         });
         renderChips(page.counts);
         const runs = page.runs ?? [];
-        replace(list, runs.length ? runs.map(row) : notice("No runs match."));
+        state.runs = runs;
+        render();
         replace(
           more,
           runs.length < (page.total ?? 0) && runs.length >= state.limit
@@ -112,6 +184,7 @@ export default {
       } finally {
         loading = false;
       }
+      await readOutcomes();
     }
 
     ctx.api

@@ -1,5 +1,5 @@
 // Small DOM helpers shared by every console page.
-import { formatAgo, formatDuration } from "../format.js";
+import { formatAgo, formatDuration, splitIssueRefs } from "../format.js";
 import { runTone, secondsBetween, toIso } from "./model.js";
 
 export function el(tag, attrs = {}, ...children) {
@@ -75,4 +75,11 @@ export function actionButton(label, action, { tone = "", confirm: question = nul
 
 export function short(id) {
   return typeof id === "string" ? id.slice(0, 8) : "";
+}
+
+// Text whose "#123" references link to the repository's issues, when known.
+export function linkedText(text, repoUrl) {
+  return splitIssueRefs(text, repoUrl).map((piece) =>
+    piece.href ? el("a", { href: piece.href, target: "_blank", rel: "noreferrer", onclick: (e) => e.stopPropagation() }, piece.text) : piece.text,
+  );
 }
