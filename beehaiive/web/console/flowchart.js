@@ -1,7 +1,7 @@
 // Draws one flow, from run-graph.js or session-flow.js: a row of step cards
 // per rank, top to bottom, joined by arrows. A loop's card opens its rounds
 // below the chart, each round a flowchart of its own (flow-panel.js keeps
-// which are open).
+// which are open, and keeps the reader's place in each chart by its key).
 import { formatCost, formatDuration, plural } from "../format.js";
 import { el } from "./dom.js";
 
@@ -68,8 +68,9 @@ function stubCard(stub) {
 // The steps that ran fill the first column, one row per rank, so the main
 // line stays straight; the branches not taken sit in a second column beside
 // the step that decided them. groups(card) answers {open, toggle} for a
-// loop's card.
-export function flowChart(flow, groups) {
+// loop's card. key names the chart, so a redraw of the same chart can put
+// the reader back where they were.
+export function flowChart(flow, groups, key) {
   const ranks = [...new Set(flow.cards.map((card) => card.rank))].sort((a, b) => a - b);
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("class", "flow-edges");
@@ -84,7 +85,7 @@ export function flowChart(flow, groups) {
     ]),
   );
   EDGES.set(canvas, [...flow.edges, ...flow.stubs.map((s) => ({ from: s.parent, to: `stub:${s.parent}`, stub: true }))]);
-  return el("div", { class: "flow-scroll" }, canvas);
+  return el("div", { class: "flow-scroll", "data-key": key }, canvas);
 }
 
 function svgNode(tag, attrs) {

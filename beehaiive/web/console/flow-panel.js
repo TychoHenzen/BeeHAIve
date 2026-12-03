@@ -7,23 +7,58 @@ import { drawEdges, flowChart } from "./flowchart.js";
 import { isLive } from "./model.js";
 import { openingRound, runFlow, workflowsNeeded } from "./run-graph.js";
 
-// A box for charts that redraws their arrows whenever it changes size. A
-// chart wider than the box opens scrolled to its middle, where its main
-// line runs.
+// Where the reader is in each chart, by the chart's key: how far it is
+// scrolled sideways, and which cards' "N more" lists are open.
+function placeOf(body) {
+  const scroll = new Map();
+  const open = new Set();
+  for (const box of body.querySelectorAll(".flow-scroll")) {
+    scroll.set(box.dataset.key, box.scrollLeft);
+    for (const more of box.querySelectorAll("details.flow-more[open]")) open.add(`${box.dataset.key} ${more.closest("[data-node]").dataset.node}`);
+  }
+  return { scroll, open };
+}
+
+// A chart drawn again keeps its open lists.
+function reopen(body, open) {
+  for (const box of body.querySelectorAll(".flow-scroll")) {
+    for (const more of box.querySelectorAll("details.flow-more")) {
+      if (open.has(`${box.dataset.key} ${more.closest("[data-node]").dataset.node}`)) more.open = true;
+    }
+  }
+}
+
+// A chart drawn again keeps its scroll. A chart new to the box opens scrolled
+// to its middle, where its main line runs. This runs after the arrows are
+// drawn, because an arrow layer not yet sized counts as 300px wide.
+function scrollBack(body, scroll) {
+  for (const box of body.querySelectorAll(".flow-scroll")) {
+    box.scrollLeft = scroll.get(box.dataset.key) ?? (box.scrollWidth - box.clientWidth) / 2;
+  }
+}
+
+// A box for charts that redraws their arrows whenever it changes size. Each
+// show replaces the charts, so a live page can redraw without losing the
+// reader's place.
 export function flowHost() {
   const body = el("div", { class: "flow" });
   const redraw = () => body.querySelectorAll(".flow-canvas").forEach(drawEdges);
-  const center = () => body.querySelectorAll(".flow-scroll").forEach((box) => (box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2));
   const observer = new ResizeObserver(redraw);
   observer.observe(body);
   return {
     body,
     show(...children) {
+      const place = placeOf(body);
       replace(body, children);
-      requestAnimationFrame(() => {
-        center();
+      const settle = () => {
+        reopen(body, place.open);
         redraw();
-      });
+        scrollBack(body, place.scroll);
+      };
+      // Settling at once avoids a frame drawn at the wrong scroll; a box not
+      // yet on the page has no layout until the next frame.
+      if (body.isConnected) settle();
+      else requestAnimationFrame(settle);
     },
     stop: () => observer.disconnect(),
   };
@@ -76,7 +111,7 @@ function chart(part, prefix, view) {
     };
     return { open, toggle };
   };
-  const drawn = flowChart(part, groups);
+  const drawn = flowChart(part, groups, prefix || "run");
   const hidden = part.hidden ? el("p", { class: "muted small" }, `${plural(part.hidden, "more step")} skipped because a step before ${part.hidden === 1 ? "it" : "them"} did not run or failed.`) : null;
   return [drawn, hidden, below];
 }

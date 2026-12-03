@@ -45,7 +45,7 @@ function pageHead(detail, where) {
 function turnView(flow, turn, choose) {
   const picker = flow.turns.length > 1 ? el("div", { class: "flow-rounds-head" }, el("h3", {}, plural(flow.turns.length, "turn")), roundPicker("Turns", flow.turns, turn, choose, "Turn")) : null;
   const cut = flow.total > flow.shown ? el("p", { class: "muted small flow-note" }, `Showing the last ${flow.shown} of ${flow.total} steps, so earlier turns are left out.`) : null;
-  return [picker, flowChart(turn.flow, () => null), cut];
+  return [picker, flowChart(turn.flow, () => null, `turn ${turn.iteration}`), cut];
 }
 
 export default {
@@ -63,11 +63,17 @@ export default {
     let picked = null;
     let timer = null;
     let stopped = false;
+    let drawn = "";
 
+    // The head shows the time so far, so it is drawn on every refresh; the
+    // chart only when what it shows changed, so a reader's focus survives.
     function render(detail) {
       const flow = sessionFlow(detail, where.session);
       const turn = flow.turns.find((t) => t.iteration === picked) ?? openingRound(flow.turns);
       replace(head, pageHead(detail, where));
+      const text = JSON.stringify([flow, turn?.iteration]);
+      if (text === drawn) return;
+      drawn = text;
       if (!turn) return host.show(notice("This session has no steps yet."));
       const choose = (t) => {
         picked = t.iteration;
