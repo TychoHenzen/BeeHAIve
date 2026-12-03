@@ -25,13 +25,16 @@ export default {
 
     // One card per item or group, kept across refreshes. Each item's answer
     // panel is kept on its own, by its ref, so an item that joins or leaves a
-    // group keeps whatever was typed into it.
+    // group keeps whatever was typed into it. A panel is rebuilt when Archon
+    // revises its item or starts or stops refusing an answer to it.
     let cards = new Map();
     let panels = new Map();
-    const panelOf = (item) => panels.get(itemKey(item));
+    let queue = {};
+    const keyOf = (item) => itemKey(item, itemRefusal(queue, item));
+    const panelOf = (item) => panels.get(keyOf(item));
     const refresh = () => (load(), ctx.refreshAttention());
     const send = (item) => (picked, text) => ctx.api.answerItem(itemAnswerBody(item, picked, text));
-    const newPanel = (queue, item) =>
+    const newPanel = (item) =>
       attentionPanel(
         { attention: item, text: itemText(item), send: send(item), runId: itemRun(item)?.id, refusal: itemRefusal(queue, item) },
         ctx,
@@ -40,13 +43,13 @@ export default {
 
     async function load() {
       try {
-        const queue = await ctx.api.attention();
+        queue = await ctx.api.attention();
         const items = queue.items ?? [];
         const degraded = queue.degraded ?? [];
-        panels = new Map(items.map((item) => [itemKey(item), panelOf(item) ?? newPanel(queue, item)]));
+        panels = new Map(items.map((item) => [keyOf(item), panelOf(item) ?? newPanel(item)]));
         const next = new Map();
-        for (const group of questionGroups(items)) {
-          const key = JSON.stringify(group.items.map(itemKey));
+        for (const group of questionGroups(items, queue)) {
+          const key = JSON.stringify(group.items.map(keyOf));
           next.set(key, cards.get(key) ?? (group.items.length > 1 ? groupCard(group.items) : card(group.items[0])));
         }
         cards = next;

@@ -68,6 +68,7 @@ test("an item keeps its key across refreshes until Archon revises it", () => {
   assert.equal(itemKey({ ...SPEC_APPROVAL }), itemKey(SPEC_APPROVAL));
   assert.notEqual(itemKey({ ...SPEC_APPROVAL, revision: 2 }), itemKey(SPEC_APPROVAL));
   assert.notEqual(itemKey({ ...SPEC_APPROVAL, ref: "other" }), itemKey(SPEC_APPROVAL));
+  assert.notEqual(itemKey(SPEC_APPROVAL, "Only the owner may answer."), itemKey(SPEC_APPROVAL));
 });
 
 test("Archon's refusal to take an answer is read by the item's ref", () => {
@@ -86,6 +87,8 @@ test("every kind of item has a sentence", () => {
   assert.match(itemText({ kind: "overdue_wait", deadline: "noon", waits: [{ event: "e", about: "CI on #4" }] }), /past noon for CI on #4/);
   assert.equal(itemText({ kind: "stopped", stoppedIn: { outcome: "parked" }, summary: "Tests failed." }), "Stopped (parked): Tests failed.");
   assert.match(itemText({ kind: "refused_start", start: { workflow: "pbi-build", itemKey: "#7", reason: "full" } }), /pbi-build for #7: full/);
+  assert.doesNotMatch(itemText({ kind: "refused_start", start: { workflow: "pbi-build", itemKey: null } }), /undefined/);
+  assert.doesNotMatch(itemText({ kind: "overdue_wait" }), /undefined/);
   assert.match(itemText({ kind: "preparation_lost", start: { workflow: null, itemKey: null } }), /a run for an item/);
   assert.match(itemText({ kind: "unreadable_start", start: { resource: "r", behind: 1 } }), /1 request behind/);
   assert.equal(itemText({ kind: "new_kind" }), "");
@@ -125,5 +128,11 @@ test("questions with the same choices, up to their numbers, group together, bigg
   assert.deepEqual(
     questionGroups(items).map((group) => group.items.map((item) => itemRun(item).id)),
     [["r2", "r4"], ["r1"], ["r3"], ["r5"], ["r6"]],
+  );
+  // An item Archon will not take an answer to from here stands alone.
+  const refusing = { answerRefusals: { [items[3].ref]: "Only the owner may answer." } };
+  assert.deepEqual(
+    questionGroups(items, refusing).map((group) => group.items.map((item) => itemRun(item).id)),
+    [["r1"], ["r2"], ["r3"], ["r4"], ["r5"], ["r6"]],
   );
 });
