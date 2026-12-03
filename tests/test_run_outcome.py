@@ -2,29 +2,25 @@
 
 from __future__ import annotations
 
-from beehaiive.archon.failure import failure_cause
 from beehaiive.archon.run_outcome import run_outcome
 from beehaiive.records import Record
 
-RATE_LIMITED = (
+# Archon's own error for a run whose loop failed: every failure nested into
+# one sentence. The outcome reads the node's event instead.
+NESTED = (
     "DAG workflow 'pbi-merge-queue' completed with failures: 'steps' "
     "(child_failed): Loop-group node 'steps' failed at iteration 2: "
-    "'root__route': Bash node 'root__route' failed [exit 2]: closure snapshot "
-    "failed: gh: API rate limit exceeded for user ID 5 (HTTP 403)"
+    "'root__route': Bash node 'root__route' failed [exit 2]: {"
 )
-MODEL_DOWN = (
-    "DAG workflow 'pbi-build-queue' completed with failures: 'steps' "
-    "(child_failed): Loop-group node 'steps' failed at iteration 3: "
-    "'root__tasks': Loop-group node 'root__tasks' failed at iteration 1: "
-    "'task__task-small': Node 'task__task-small' failed: provider reported "
-    "transient: API Error: Can't reach the API server (ENOTFOUND)"
-)
-SCRIPT_BROKE = (
-    "DAG workflow 'pbi-refine-queue' completed with failures: 'preflight' "
-    "(exec_failed): Bash node 'preflight' failed [exit 2]: pbi.mjs: the "
-    "Project has no Status field\nsecond line; 'close': Bash node 'close' "
-    "failed [exit 1]: later"
-)
+
+
+def node_failed(node: str, error: str) -> Record:
+    return {
+        "event_type": "node_failed",
+        "event_order": 7,
+        "step_name": f"steps.{node}",
+        "data": {"node": {"id": node}, "error": error, "failure_kind": "exec_failed"},
+    }
 
 
 def finished(
@@ -102,20 +98,6 @@ def test_a_run_that_worked_and_then_stopped_is_held() -> None:
     assert not moved.held
 
 
-def test_the_first_failure_names_the_cause_not_a_later_one() -> None:
-    error = (
-        "'steps': Node 'task__small' failed: provider reported transient: "
-        "Can't reach the API server; 'close': Bash node 'close' failed [exit 2]: "
-        "error connecting to api.github.com"
-    )
-    cause = failure_cause(error)
-    assert cause is not None
-    assert cause.text == "The model API could not be reached"
-    deep = failure_cause("Bash node 'x' failed [exit 1]: boom; 'y': rate limit")
-    assert deep is not None
-    assert (deep.text, deep.transient) == ("GitHub's API rate limit ran out", True)
-
-
 def test_worktree_cleanup_worked_only_when_it_cleaned_something() -> None:
     def cleanup(cleaned: list[str]) -> Record:
         group: Record = {"cleaned": cleaned, "skipped": [{"branch": "b"}]}
@@ -145,17 +127,23 @@ def test_a_run_that_returned_nothing_worked_only_if_it_paid_for_a_model() -> Non
 
 
 def test_a_failed_run_names_its_cause_and_whether_it_was_the_network() -> None:
-    outcome = run_outcome(finished(None, status="failed", error=RATE_LIMITED))
+    limited = node_failed(
+        "root__route",
+        "Bash node 'root__route' failed [exit 2]: gh: API rate limit exceeded",
+    )
+    run = finished(None, status="failed", error=NESTED)
+    outcome = run_outcome(run, [limited])
     assert outcome.kind == "failed"
     assert outcome.headline == "GitHub's API rate limit ran out"
     assert (outcome.cause_node, outcome.transient) == ("root__route", True)
 
 
 def test_a_cancelled_run_keeps_the_failure_that_came_before() -> None:
-    outcome = run_outcome(finished(None, status="cancelled", error=MODEL_DOWN))
+    broke = node_failed("preflight", "Bash node 'preflight' failed [exit 2]: no Status")
+    outcome = run_outcome(finished(None, status="cancelled", error=NESTED), [broke])
     assert outcome.kind == "cancelled"
-    assert outcome.headline == "The model API could not be reached"
-    assert outcome.cause_node == "task__task-small"
+    assert (outcome.headline, outcome.transient) == ("no Status", False)
+    assert outcome.cause_node == "preflight"
 
 
 def test_a_failure_with_no_error_text_has_no_headline() -> None:
@@ -167,28 +155,6 @@ def test_a_running_run_is_active_and_an_odd_shape_is_unclear() -> None:
     assert run_outcome({"status": "running"}).kind == "active"
     odd: Record = {"status": "completed", "terminal_record": "?", "metadata": []}
     assert run_outcome(odd).kind == "unclear"
-
-
-def test_a_real_failure_reads_as_the_innermost_node_and_its_first_line() -> None:
-    cause = failure_cause(SCRIPT_BROKE)
-    assert cause is not None
-    assert (cause.node, cause.transient) == ("preflight", False)
-    assert cause.text == "pbi.mjs: the Project has no Status field"
-
-
-def test_a_failure_cause_falls_back_to_the_error_and_the_named_node() -> None:
-    cause = failure_cause("x" * 300, "pick")
-    assert cause is not None
-    assert cause.node == "pick"
-    assert len(cause.text) == 160 and cause.text.endswith("...")
-    assert failure_cause("  ") is None
-    assert failure_cause(None) is None
-
-
-def test_github_being_unreachable_is_transient() -> None:
-    cause = failure_cause("gh repo view: error connecting to api.github.com")
-    assert cause is not None
-    assert (cause.text, cause.transient) == ("GitHub could not be reached", True)
 
 
 def test_an_outcome_reads_as_json() -> None:

@@ -14,6 +14,7 @@ as an exception.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -76,8 +77,9 @@ class RunOutcome:
         }
 
 
-def run_outcome(run: Record) -> RunOutcome:
-    """Classify one run from Archon's run detail (the `run` object)."""
+def run_outcome(run: Record, events: Iterable[object] = ()) -> RunOutcome:
+    """Classify one run from Archon's run detail: the `run` object and its
+    `events`, which say which node failed and why."""
     status = get_str(run, "status") or ""
     record = as_dict(run.get("terminal_record")) or {}
     value = as_dict(dig(record, "returns", "value"))
@@ -85,10 +87,7 @@ def run_outcome(run: Record) -> RunOutcome:
     if status not in TERMINAL:
         return RunOutcome("active", "", cost=cost)
     if status in ("failed", "cancelled"):
-        cause = failure_cause(
-            get_str(record, "error") or get_str(as_dict(run.get("metadata")), "error"),
-            get_str(record, "first_failed_node"),
-        )
+        cause = failure_cause(run, events)
         kind: Kind = "failed" if status == "failed" else "cancelled"
         if cause is None:
             return RunOutcome(kind, "", cost=cost)

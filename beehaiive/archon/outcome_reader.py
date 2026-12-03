@@ -17,7 +17,7 @@ from urllib.parse import quote
 
 import httpx2
 
-from ..records import Record, as_dict
+from ..records import Record, as_dict, as_list
 from .run_outcome import TERMINAL, run_outcome
 
 logger = logging.getLogger(__name__)
@@ -77,8 +77,8 @@ class OutcomeReader:
         except ValueError:
             return None
         detail = as_dict(body.get("run")) if body is not None else None
-        if detail is None:
+        if body is None or detail is None:
             return None
-        outcome = run_outcome(detail).to_json()
+        outcome = run_outcome(detail, as_list(body.get("events"))).to_json()
         outcome["status"] = detail.get("status")
         return outcome

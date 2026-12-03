@@ -26,11 +26,15 @@ on the command line:
   issue, so BeeHAIve labels each finished run with what it actually did. A run
   that did work says what it did and links its issue. A run that found nothing
   says "nothing to do". A failed run gives the cause and the node it failed in,
-  and says so when GitHub's rate limit or the network was to blame. A run that
-  did work and then stopped to wait for your answer says "did work, held".
-  BeeHAIve folds consecutive idle checks into one line, which you can open to
-  see them. It reads all of this from each run's terminal record and keeps it
-  once a run has ended, so it reads each run's record only once.
+  and says so when GitHub's rate limit or the network was to blame. The cause
+  comes from the first node that failed on its own account, not from the
+  failures that followed. When that node's output gives no message, for
+  example because Archon kept only its tail, the run says which exit code the
+  command ended with. A run that did work and then stopped to wait for your
+  answer says "did work, held". BeeHAIve folds consecutive idle checks into one
+  line, which you can open to see them. It reads all of this from each run's
+  terminal record and failure events, and keeps it once a run has ended, so it
+  reads each run only once.
 - **Run detail**: nodes, events, cost, artifacts, the run's result, and Cancel,
   Abandon or Resume. A paused run shows its question with the answer form or
   the gate's decisions.

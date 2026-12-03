@@ -18,6 +18,20 @@ IDLE: dict[str, object] = {
     },
 }
 RUNNING: dict[str, object] = {"status": "running"}
+FAILED: dict[str, object] = {
+    "status": "failed",
+    "terminal_record": {"error": "DAG workflow 'q' completed with failures: {"},
+}
+PICK_FAILED: dict[str, object] = {
+    "event_type": "node_failed",
+    "event_order": 3,
+    "step_name": "pick",
+    "data": {
+        "node": {"id": "pick"},
+        "error": "Bash node 'pick' failed [exit 2]: {\n}\npbi.mjs: no Status field",
+        "exit_code": 2,
+    },
+}
 
 
 def archon(runs: dict[str, dict[str, object]]) -> Handler:
@@ -32,7 +46,8 @@ def archon(runs: dict[str, dict[str, object]]) -> Handler:
         run = runs.get(run_id)
         if run is None:
             return httpx2.Response(404, json={"error": "no such run"})
-        return httpx2.Response(200, content=json.dumps({"run": run, "events": []}))
+        events = [PICK_FAILED] if run is FAILED else []
+        return httpx2.Response(200, content=json.dumps({"run": run, "events": events}))
 
     return handle
 
@@ -56,6 +71,13 @@ def test_each_run_gets_its_outcome_and_a_finished_one_is_read_once(
     assert again.json()["outcomes"]["r1"]["kind"] == "idle"
     # The finished run is kept; the running one is read again.
     assert [r.url.path for r in h.seen] == ["/api/workflows/runs/r2"]
+
+
+def test_a_failed_run_says_why_from_the_node_that_failed(tmp_path: Path) -> None:
+    h = archon_harness(tmp_path, archon({"r3": FAILED}))
+    outcome = h.client.get("/api/archon/runs/outcomes?ids=r3").json()["outcomes"]["r3"]
+    assert (outcome["kind"], outcome["causeNode"]) == ("failed", "pick")
+    assert outcome["headline"] == "pbi.mjs: no Status field"
 
 
 def test_a_run_archon_cannot_describe_is_left_out(tmp_path: Path) -> None:
