@@ -13,13 +13,11 @@ import re
 import threading
 from collections import OrderedDict
 from collections.abc import Callable
-from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from .activity import RECORD_MARKERS, Agent
-from .records import TranscriptTail, get_str, read_json_file
 from .repos import RepoResolver
+from .session_tracker import SessionTracker
 from .view import GOAL_SDLC, SessionView
 
 Clock = Callable[[], datetime]
@@ -33,92 +31,6 @@ ARCHIVE_KEEP = 8
 
 def utc_now() -> datetime:
     return datetime.now(UTC)
-
-
-@dataclass
-class _AgentFile:
-    agent: Agent
-    tail: TranscriptTail
-    meta_path: Path | None = None
-    meta_loaded: bool = False
-
-    def refresh(self) -> None:
-        records = self.tail.read_new()
-        if self.tail.was_reset:
-            fresh = Agent(self.agent.id, self.agent.kind)
-            fresh.agent_type = self.agent.agent_type
-            fresh.description = self.agent.description
-            fresh.parent_tool_use_id = self.agent.parent_tool_use_id
-            self.agent = fresh
-        for record in records:
-            self.agent.apply(record)
-        if self.meta_path is not None and not self.agent.finished:
-            self._load_meta(self.meta_path)
-
-    def _load_meta(self, path: Path) -> None:
-        meta = read_json_file(path)
-        if meta is None:
-            return
-        self.agent.agent_type = get_str(meta, "agentType") or self.agent.agent_type
-        self.agent.description = get_str(meta, "description") or self.agent.description
-        self.agent.parent_tool_use_id = (
-            get_str(meta, "toolUseId") or self.agent.parent_tool_use_id
-        )
-        self.agent.finished = meta.get("finished") is True
-        self.meta_loaded = True
-
-
-@dataclass
-class SessionTracker:
-    session_id: str
-    main_path: Path
-    main: _AgentFile = field(init=False)
-    subagents: dict[str, _AgentFile] = field(default_factory=lambda: {})
-
-    def __post_init__(self) -> None:
-        self.main = _AgentFile(
-            Agent(self.session_id, "session"),
-            TranscriptTail(self.main_path, RECORD_MARKERS),
-        )
-
-    @property
-    def subagent_dir(self) -> Path:
-        return self.main_path.with_suffix("") / "subagents"
-
-    def refresh(self, lock: threading.Lock) -> None:
-        """Read new records, taking the lock per file so readers never wait long."""
-        with lock:
-            self.main.refresh()
-        directory = self.subagent_dir
-        if not directory.is_dir():
-            return
-        # New files are shown only after the whole pass, so a reader never
-        # sees a subagent whose launching parent has not been read yet.
-        found: dict[str, _AgentFile] = {}
-        for path in directory.glob("agent-*.jsonl"):
-            agent_id = path.stem.removeprefix("agent-")
-            tracked = self.subagents.get(agent_id)
-            if tracked is None:
-                tracked = _AgentFile(
-                    Agent(agent_id, "subagent"),
-                    TranscriptTail(path, RECORD_MARKERS),
-                    path.with_suffix(".meta.json"),
-                )
-                tracked.refresh()
-                found[agent_id] = tracked
-                continue
-            with lock:
-                tracked.refresh()
-        with lock:
-            self.subagents.update(found)
-
-    def agents(self) -> list[Agent]:
-        return [self.main.agent, *(t.agent for t in self.subagents.values())]
-
-    def unreadable(self) -> int:
-        return self.main.tail.unreadable + sum(
-            t.tail.unreadable for t in self.subagents.values()
-        )
 
 
 class SessionIndex:

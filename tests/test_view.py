@@ -1,23 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import cast
 
 from beehaiive.activity import Agent
 from beehaiive.records import Record
 from beehaiive.repos import RepoResolver
 from beehaiive.view import SessionView
-from tests.transcripts import at, human, text, tool_result, tool_use
-
-
-def obj(value: object) -> Record:
-    assert isinstance(value, dict)
-    return cast(Record, value)
-
-
-def items(value: object) -> list[Record]:
-    assert isinstance(value, list)
-    return [obj(item) for item in cast(list[object], value)]
+from tests.transcripts import at, human, items, obj, text, tool_result, tool_use
 
 
 def resolver(open_numbers: list[int] | None = None) -> RepoResolver:

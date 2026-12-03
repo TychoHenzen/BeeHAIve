@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from beehaiive.sessions import ARCHIVE_KEEP
-from tests.test_sessions import Clock, Runner, Tree, make_index
+from tests.session_fixture import Clock, Runner, Tree, make_index
 from tests.transcripts import human
 
 OLD = "0123abcd-0000-4000-8000-00000000000a"

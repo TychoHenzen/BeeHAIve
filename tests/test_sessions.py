@@ -1,137 +1,19 @@
+"""What the session index shows: titles, links, statuses and details."""
+
 from __future__ import annotations
 
-import json
-import os
-import threading
-import time
-from collections.abc import Sequence
-from datetime import datetime, timedelta
 from pathlib import Path
-from typing import cast
 
-from beehaiive.records import Record
-from beehaiive.repos import RepoResolver
-from beehaiive.sessions import SessionIndex, SessionTracker
-from beehaiive.view import STEP_LIMIT
+from tests.session_fixture import SESSION, Clock, Runner, Tree, make_index
+from tests.session_fixture.goal_sdlc import goal_sdlc_tree
 from tests.transcripts import (
-    append_jsonl,
-    at,
     human,
+    items,
     notification,
-    text,
+    obj,
     tool_result,
     tool_use,
-    write_jsonl,
 )
-
-SESSION = "11111111-aaaa"
-PROJECTS = json.dumps([{"number": 10, "title": "R", "state": "open"}])
-
-
-def obj(value: object) -> Record:
-    assert isinstance(value, dict)
-    return cast(Record, value)
-
-
-def items(value: object) -> list[Record]:
-    assert isinstance(value, list)
-    return [obj(item) for item in cast(list[object], value)]
-
-
-class Runner:
-    def __init__(self) -> None:
-        self.calls: list[str] = []
-
-    def __call__(self, args: Sequence[str]) -> str | None:
-        self.calls.append(args[0])
-        if args[0] == "git":
-            return "https://github.com/o/r.git\n"
-        if "projectsV2" in " ".join(args):
-            return PROJECTS
-        return "405\n"
-
-
-class Clock:
-    def __init__(self, seconds: float) -> None:
-        self.now = at(seconds)
-
-    def __call__(self) -> datetime:
-        return self.now
-
-
-class Tree:
-    """A projects folder holding one session and its subagents."""
-
-    def __init__(self, root: Path, session: str = SESSION) -> None:
-        self.folder = root / "C--work-repo"
-        self.main = self.folder / f"{session}.jsonl"
-        self.subagents = self.folder / session / "subagents"
-
-    def write_main(self, records: list[Record], mtime: float) -> None:
-        write_jsonl(self.main, records)
-        touch(self.main, mtime)
-
-    def write_subagent(
-        self, agent_id: str, records: list[Record], meta: Record | None = None
-    ) -> Path:
-        path = self.subagents / f"agent-{agent_id}.jsonl"
-        write_jsonl(path, records)
-        if meta is not None:
-            meta_path = path.with_suffix(".meta.json")
-            meta_path.write_text(json.dumps(meta), encoding="utf-8")
-        return path
-
-
-def touch(path: Path, seconds: float) -> None:
-    stamp = at(seconds).timestamp()
-    os.utime(path, (stamp, stamp))
-
-
-def make_index(root: Path, clock: Clock, runner: Runner | None = None) -> SessionIndex:
-    return SessionIndex(
-        root, timedelta(hours=1), resolver=RepoResolver(runner or Runner()), clock=clock
-    )
-
-
-def goal_sdlc_tree(root: Path) -> Tree:
-    tree = Tree(root)
-    tree.write_main(
-        [
-            human("/goal-sdlc", 0, uuid="p1"),
-            tool_use("k1", "Skill", {"skill": "dod-guard:goal-sdlc"}, 1),
-            tool_result("k1", 2),
-            tool_use("a1", "Agent", {"description": "next-ticket 405"}, 3),
-            tool_result("a1", 4, result={"status": "async_launched", "agentId": "c1"}),
-            {"type": "custom-title", "customTitle": "Goal run"},
-        ],
-        mtime=4,
-    )
-    tree.write_subagent(
-        "c1",
-        [
-            human("Skill: dod-guard:next-ticket 405\nImplement it.", 4),
-            tool_use("a2", "Agent", {"description": "Write the tests"}, 10),
-            tool_result("a2", 50),
-            tool_use("t1", "Bash", {"command": "pytest"}, 60),
-            {
-                "type": "pr-link",
-                "prNumber": 12,
-                "prUrl": "https://github.com/o/r/pull/12",
-                "prRepository": "o/r",
-            },
-        ],
-        {
-            "agentType": "stage-standard",
-            "description": "next-ticket 405",
-            "toolUseId": "a1",
-        },
-    )
-    tree.write_subagent(
-        "c2",
-        [human("Write the tests for #405", 10), text("Tests written for #405", 49)],
-        {"agentType": "tdd", "description": "Write the tests", "toolUseId": "a2"},
-    )
-    return tree
 
 
 def test_goal_sdlc_session_links_stage_issue_project_and_subagents(
@@ -273,77 +155,6 @@ def test_a_long_running_tool_keeps_an_agent_working(tmp_path: Path) -> None:
     assert summary["status"] == "idle"
 
 
-def test_refresh_reads_appended_records_and_restarts_after_truncation(
-    tmp_path: Path,
-) -> None:
-    tree = Tree(tmp_path)
-    tree.write_main([human("one", 0)], mtime=0)
-    index = make_index(tmp_path, Clock(10))
-    index.refresh()
-
-    append_jsonl(tree.main, [human("two", 5)])
-    touch(tree.main, 5)
-    index.refresh()
-    detail = index.agent_detail(SESSION, SESSION)
-    assert detail is not None and detail["step_count"] == 2
-
-    tree.write_main([human("fresh", 6)], mtime=6)
-    index.refresh()
-    detail = index.agent_detail(SESSION, SESSION)
-    assert detail is not None
-    assert [s["detail"] for s in items(detail["steps"])] == ["fresh"]
-
-
-def test_new_subagents_appear_only_after_the_whole_pass(tmp_path: Path) -> None:
-    goal_sdlc_tree(tmp_path)
-    index = make_index(tmp_path, Clock(70))
-    tracker = SessionTracker(SESSION, Tree(tmp_path).main)
-    seen: list[int] = []
-
-    class SpyLock:
-        def __enter__(self) -> None:
-            seen.append(len(tracker.subagents))
-
-        def __exit__(self, *_: object) -> None:
-            return None
-
-    tracker.refresh(cast(threading.Lock, SpyLock()))
-    assert seen == [0, 0] and set(tracker.subagents) == {"c1", "c2"}
-    index.refresh()
-    detail = index.session_detail(SESSION)
-    assert detail is not None and obj(detail["upkeep"])["runs"] == 0
-
-
-def test_subagent_truncation_keeps_its_meta(tmp_path: Path) -> None:
-    tree = Tree(tmp_path)
-    tree.write_main([human("go", 0)], mtime=0)
-    path = tree.write_subagent(
-        "c", [human("a", 0), human("b", 1)], {"agentType": "worker", "finished": True}
-    )
-    index = make_index(tmp_path, Clock(10))
-    index.refresh()
-    write_jsonl(path, [human("c", 2)])
-    index.refresh()
-
-    detail = index.agent_detail(SESSION, "c")
-    assert detail is not None
-    assert detail["agent_type"] == "worker" and detail["step_count"] == 1
-
-
-def test_sessions_outside_the_lookback_are_skipped_and_dropped(tmp_path: Path) -> None:
-    old = Tree(tmp_path, "old")
-    old.write_main([human("old", 0)], mtime=0)
-    new = Tree(tmp_path, "new")
-    new.write_main([human("new", 3500)], mtime=3500)
-    index = make_index(tmp_path, Clock(3590))
-    index.refresh()
-    assert [s["id"] for s in items(index.list_sessions()["sessions"])] == ["new", "old"]
-
-    index.clock = Clock(3700)
-    index.refresh()
-    assert [s["id"] for s in items(index.list_sessions()["sessions"])] == ["new"]
-
-
 def test_working_sessions_sort_first(tmp_path: Path) -> None:
     # "busy" is older but still inside a long tool call; "recent" has gone quiet.
     busy = [tool_use("t1", "Bash", {"command": "make"}, 3000)]
@@ -367,55 +178,3 @@ def test_titles_fall_back_to_folder_then_id(tmp_path: Path) -> None:
 
     titles = {s["id"]: s["title"] for s in items(index.list_sessions()["sessions"])}
     assert titles == {"with-cwd": "repo", "no-cwd": "no-cwd"}
-
-
-def test_unreadable_records_and_step_limit(tmp_path: Path) -> None:
-    tree = Tree(tmp_path)
-    records: list[Record] = []
-    for n in range(STEP_LIMIT + 5):
-        records.append(tool_use(f"t{n}", "Bash", {"command": str(n)}, n / 100))
-        records.append(tool_result(f"t{n}", n / 100))
-    tree.write_main(records, mtime=10)
-    with tree.main.open("a", encoding="utf-8") as handle:
-        handle.write('{"type":"user", broken\n')
-    index = make_index(tmp_path, Clock(20))
-    index.refresh()
-
-    detail = index.agent_detail(SESSION, SESSION)
-    assert detail is not None
-    assert detail["step_count"] == STEP_LIMIT + 5
-    assert len(items(detail["steps"])) == STEP_LIMIT
-    session = index.session_detail(SESSION)
-    assert session is not None
-    assert obj(session["background"])["unreadable_records"] == 1
-
-
-def test_background_thread_indexes_and_stops(tmp_path: Path) -> None:
-    Tree(tmp_path).write_main([human("x", 0)], mtime=0)
-    index = SessionIndex(
-        tmp_path,
-        timedelta(hours=1),
-        resolver=RepoResolver(Runner()),
-        clock=Clock(10),
-        interval_seconds=0.01,
-    )
-    index.start()
-    index.start()
-    deadline = time.monotonic() + 5
-    while not index.indexed_once and time.monotonic() < deadline:
-        time.sleep(0.01)
-    index.stop()
-
-    assert index.indexed_once
-    assert len(items(index.list_sessions()["sessions"])) == 1
-    index.stop()
-
-
-def test_stop_interrupts_a_refresh(tmp_path: Path) -> None:
-    Tree(tmp_path).write_main([human("x", 0)], mtime=0)
-    index = make_index(tmp_path, Clock(10))
-    index.stop()
-    index.refresh()
-
-    assert not index.indexed_once
-    assert index.list_sessions()["sessions"] == []
