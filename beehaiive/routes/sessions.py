@@ -15,7 +15,7 @@ def _index(request: Request) -> SessionIndex:
 
 def _found(value: dict[str, object] | None, what: str) -> dict[str, object]:
     if value is None:
-        raise HTTPException(status_code=404, detail=f"No recent {what} has that id.")
+        raise HTTPException(status_code=404, detail=f"No {what} has that id.")
     return value
 
 

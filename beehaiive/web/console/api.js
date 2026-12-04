@@ -1,5 +1,6 @@
 // How the console talks to its server. /archon/api/* is Archon's own API passed
-// through BeeHAIve; /api/archon/* is what BeeHAIve adds through the Archon CLI.
+// through BeeHAIve; /api/archon/* is what BeeHAIve adds through the Archon CLI;
+// /api/sessions/* is BeeHAIve's reading of Claude Code's transcripts.
 // Every request that changes something carries X-BeeHAIve, which the server
 // requires so another site cannot make the browser act here.
 
@@ -31,8 +32,11 @@ async function request(url, { method = "GET", body } = {}) {
     data = null;
   }
   if (!response.ok) {
-    const message = data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`);
-    throw new ApiError(response.status, String(message), typeof data?.detail === "string" ? data.detail : "", data);
+    const message = String(data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`));
+    // BeeHAIve's own routes put their whole error in detail, so detail is
+    // added below the message only when it says something more.
+    const detail = typeof data?.detail === "string" && data.detail !== message ? data.detail : "";
+    throw new ApiError(response.status, message, detail, data);
   }
   return data;
 }
@@ -61,6 +65,11 @@ export const api = {
   attention: () => request(archon("/runs/attention?all=true")),
   projects: () => request(archon("/codebases")),
   workflows: (cwd) => request(archon(`/workflows${query({ cwd })}`)),
+  // One workflow's definition, as the project at cwd has it.
+  workflow: (name, cwd) => request(archon(`/workflows/${enc(name)}${query({ cwd })}`)),
+  // One agent of a Claude Code session, with its steps; the session's own id
+  // names its main thread.
+  sessionAgent: (session, agent) => request(`/api/sessions/${enc(session)}/agents/${enc(agent)}`),
   cancel: (id) => request(archon(`/workflows/runs/${enc(id)}/cancel`), { method: "POST" }),
   resume: (id) => request(archon(`/workflows/runs/${enc(id)}/resume`), { method: "POST" }),
   abandon: (id) => request(archon(`/workflows/runs/${enc(id)}/abandon`), { method: "POST" }),

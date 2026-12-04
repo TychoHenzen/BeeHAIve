@@ -138,10 +138,7 @@ details.panel[open] > summary::before { content: "\25BE"; }
 details.panel > summary h2 { margin: 0; }
 details.panel[open] > summary { margin-bottom: 0.75rem; }
 
-/* Nodes as a timeline: a line down the left with a dot per node. */
-.nodes { list-style: none; margin: 0 0 0 0.3rem; padding: 0 0 0 1.1rem; border-left: 2px solid var(--line); }
-.node { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.22rem 0; }
-.node > .dot { position: absolute; left: calc(-1.1rem - 0.3rem - 1px); width: 0.6rem; height: 0.6rem; box-shadow: 0 0 0 3px var(--surface); }
+/* Status dots for steps, rounds and agent tools. */
 .state-running .dot { background: var(--running); }
 .state-completed .dot { background: var(--ok); }
 .state-failed .dot { background: var(--failed); }
