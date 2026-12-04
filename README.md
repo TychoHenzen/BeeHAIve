@@ -141,6 +141,15 @@ on the command line:
 Chat, the workflow builder, settings, metrics and adding projects are still in
 Archon's own console. The side bar links to it.
 
+The side bar's pace monitor shows how the weekly pace gate holds Claude Code
+sessions now. The gate is the `pace_gate.py` hook in Claude Code's folder: after
+each tool batch it holds a session while weekly usage runs ahead of an even
+curve. The card shows weekly usage against even pace and the cap, the hold per
+batch, and how much the holds of the last half hour slowed work. That slowdown
+is the time sessions spent held, divided by that time plus the time they worked
+between holds. Its details add the hold for each model, the weekly reset and the
+age of the usage feed. The card stays hidden when no gate is installed.
+
 How it talks to Archon:
 
 - `/archon/api/*` is passed through to Archon's server unchanged, event
@@ -151,6 +160,8 @@ How it talks to Archon:
   name or an argument.
 - `/api/config/*` lists, reads, saves and deletes configuration files for the
   Config page.
+- `/api/pace` runs `pace_gate.py --status --json` and reads the gate's log of
+  holds for the pace monitor. It writes nothing.
 - Every request must name this machine in its Host header, and a request that
   changes something must carry the `X-BeeHAIve` header. Another website
   therefore cannot use your browser to start, answer or cancel a run.

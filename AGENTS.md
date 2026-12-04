@@ -31,6 +31,13 @@
 - A file whose path leads outside its source through a link is refused, even when a tab always lists it; the tab shows it as not opened instead of failing.
 - Tests build the app with `tests/archon_fakes.py`, which points the Claude folder at `tmp_path`. `tests/config_fixture.py` lays out a sample home.
 
+## Pace monitor
+
+- The console's side bar shows how the weekly pace gate holds Claude Code sessions right now. The gate is the `pace_gate.py` hook in Claude Code's folder. `GET /api/pace` only reads, so it writes nothing and never switches the gate off.
+- The gate's policy, meaning the even pace, the cap and how long each model is held, lives only in the hook. BeeHAIve runs `pace_gate.py --status --json` through `GateReader` with a fixed argument list, and passes on only the fields it has checked. Never repeat the policy in BeeHAIve, because the hook keeps changing it.
+- `beehaiive/pace/holds.py` works out the slowdown from the hook's log, `hook-state/pace-gate.log`. The slowdown is the time held divided by the time held plus the time worked between holds, over the last half hour.
+- Tests build the app with `tests/archon_fakes.py`, whose `pace_runner` stands in for the hook, so no test runs the real one.
+
 ## Type checking
 
 - `uv run pyright` checks both `beehaiive/` and `tests/` under strict mode; `reportPrivateUsage` is off only for `tests/` (see `pyproject.toml`). Do not add `type: ignore` to silence it.
