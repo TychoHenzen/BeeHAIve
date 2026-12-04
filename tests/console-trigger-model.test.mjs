@@ -15,7 +15,10 @@ import {
 } from "../beehaiive/web/console/trigger-model.js";
 
 test("repoFromUrl reads https and ssh remotes", () => {
-  assert.deepEqual(repoFromUrl("https://github.com/TychoHenzen/BeeHAIve.git"), { host: "github.com", path: "TychoHenzen/BeeHAIve" });
+  assert.deepEqual(repoFromUrl("https://github.com/TychoHenzen/BeeHAIve.git"), {
+    host: "github.com",
+    path: "TychoHenzen/BeeHAIve",
+  });
   assert.deepEqual(repoFromUrl("git@github.com:o/r.git"), { host: "github.com", path: "o/r" });
   assert.equal(repoFromUrl("not a url"), null);
   assert.equal(repoFromUrl(undefined), null);
@@ -27,7 +30,11 @@ test("joinPath keeps the folder's own separator", () => {
 });
 
 test("a build queue preset names its own file and the repository", () => {
-  const project = { name: "BeeHAIve", default_cwd: "C:\\src\\BeeHAIve", repository_url: "https://github.com/o/BeeHAIve" };
+  const project = {
+    name: "BeeHAIve",
+    default_cwd: "C:\\src\\BeeHAIve",
+    repository_url: "https://github.com/o/BeeHAIve",
+  };
   const filled = presetBinding("build-queue", { project, directory: "C:\\h\\triggers", hostId: "local" });
   assert.equal(filled.name, "beehaive-build-queue");
   assert.equal(filled.workflow, "archon-build-queue");
@@ -55,24 +62,56 @@ test("the cleanup and daily review presets are per machine and every preset has 
   assert.equal(filled.resource, "worktree-cleanup:pc1");
   assert.equal(filled.name, "my-repo-worktree-cleanup");
   assert.deepEqual(filled.inputs, { include_closed: "false" });
-  const project = { name: "archon-home", default_cwd: "C:\\src\\archon-home", repository_url: "https://github.com/o/archon-home" };
+  const project = {
+    name: "archon-home",
+    default_cwd: "C:\\src\\archon-home",
+    repository_url: "https://github.com/o/archon-home",
+  };
   const review = presetBinding("daily-review", { project, directory: "/t", hostId: "pc1" });
   assert.deepEqual(
-    [review.name, review.workflow, review.resource, review.intervalSeconds, review.capacity, review.overlap, review.isolation, review.cwd],
-    ["archon-home-daily-review", "daily-review", "daily-review:pc1", 86400, 1, "skip", "default", "C:\\src\\archon-home"],
+    [
+      review.name,
+      review.workflow,
+      review.resource,
+      review.intervalSeconds,
+      review.capacity,
+      review.overlap,
+      review.isolation,
+      review.cwd,
+    ],
+    [
+      "archon-home-daily-review",
+      "daily-review",
+      "daily-review:pc1",
+      86400,
+      1,
+      "skip",
+      "default",
+      "C:\\src\\archon-home",
+    ],
   );
   assert.deepEqual(review.inputs, {});
-  assert.equal(presetBinding("discoveries", { project: { name: "--" }, directory: "/t", hostId: "h" }).name, "project-discoveries");
+  assert.equal(
+    presetBinding("discoveries", { project: { name: "--" }, directory: "/t", hostId: "h" }).name,
+    "project-discoveries",
+  );
   assert.equal(filled.cwd, "");
   for (const preset of Object.values(BINDING_PRESETS)) {
     assert.match(preset.workflow, /^[a-z][a-z0-9-]+$/);
     assert.ok(preset.intervalSeconds >= 60);
   }
-  assert.equal(presetBinding("discoveries", { project: null, directory: "/t", hostId: "h" }).name, "project-discoveries");
+  assert.equal(
+    presetBinding("discoveries", { project: null, directory: "/t", hostId: "h" }).name,
+    "project-discoveries",
+  );
 });
 
 test("each pbi queue preset gets its own resource, one run at a time and no inputs", () => {
-  const project = { name: "CardCleaner", default_cwd: "C:\\src\\cc", repository_url: "https://github.com/o/CardCleaner" };
+  const project = {
+    name: "CardCleaner",
+    default_cwd: "C:\\src\\cc",
+    repository_url: "https://github.com/o/CardCleaner",
+  };
   const filled = ["refine", "build", "merge", "discovery", "upkeep"].map((queue) =>
     presetBinding(`pbi-${queue}-queue`, { project, directory: "C:\\h\\triggers", hostId: "local" }),
   );
@@ -105,19 +144,33 @@ test("the suggested resource follows a preset, else the workflow on the reposito
 });
 
 test("a repository preset on a project without a repository claims the project's own resource", () => {
-  const filled = presetBinding("pbi-refine-queue", { project: { name: ".archon", default_cwd: "C:\\a" }, directory: "/t", hostId: "local" });
+  const filled = presetBinding(
+    "pbi-refine-queue",
+    { project: { name: ".archon", default_cwd: "C:\\a" }, directory: "/t", hostId: "local" },
+  );
   assert.equal(filled.resource, "pbi-refine-queue:archon");
 });
 
 test("fireSummary makes a refused fire the card's error and leaves the rest quiet", () => {
   const stuck = { state: "stuck", detail: "Archon holds r at capacity 1.", receivedAt: "2026-11-25T18:58:30.267Z" };
-  assert.deepEqual(fireSummary(stuck), { tone: "error", lead: "Stuck: Archon refused its last fire", detail: "Archon holds r at capacity 1." });
-  assert.deepEqual(fireSummary({ state: "ok", detail: "Archon started its workflow.", receivedAt: "2026-11-25T18:58:30.267Z" }), {
-    tone: "muted",
-    lead: "Last fire",
-    detail: "Archon started its workflow.",
+  assert.deepEqual(fireSummary(stuck), {
+    tone: "error",
+    lead: "Stuck: Archon refused its last fire",
+    detail: "Archon holds r at capacity 1.",
   });
-  assert.deepEqual(fireSummary({ state: "quiet", detail: "No recent fire." }), { tone: "muted", lead: "", detail: "No recent fire." });
+  assert.deepEqual(
+    fireSummary({ state: "ok", detail: "Archon started its workflow.", receivedAt: "2026-11-25T18:58:30.267Z" }),
+    {
+      tone: "muted",
+      lead: "Last fire",
+      detail: "Archon started its workflow.",
+    },
+  );
+  assert.deepEqual(fireSummary({ state: "quiet", detail: "No recent fire." }), {
+    tone: "muted",
+    lead: "",
+    detail: "No recent fire.",
+  });
   assert.equal(fireSummary(undefined), null);
 });
 

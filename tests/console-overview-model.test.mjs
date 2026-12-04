@@ -22,7 +22,10 @@ const NOW = Date.parse("2026-12-04T12:00:00Z");
 const HOUR = 60 * 60 * 1000;
 const at = (hoursAgo) => new Date(NOW - hoursAgo * HOUR).toISOString();
 
-const run = (id, { hoursAgo = 1, ranMinutes = 5, status = "completed", project = "o/a", workflow = "pbi-merge-queue", cost } = {}) => ({
+const run = (
+  id,
+  { hoursAgo = 1, ranMinutes = 5, status = "completed", project = "o/a", workflow = "pbi-merge-queue", cost } = {},
+) => ({
   id,
   status,
   codebase_name: project,
@@ -36,7 +39,9 @@ const run = (id, { hoursAgo = 1, ranMinutes = 5, status = "completed", project =
 // a test names another.
 const entriesOf = (runs, outcomes = {}) => {
   const status = (id) => runs.find((r) => r.id === id)?.status;
-  const read = Object.fromEntries(Object.entries(outcomes).map(([id, outcome]) => [id, { status: status(id), ...outcome }]));
+  const read = Object.fromEntries(
+    Object.entries(outcomes).map(([id, outcome]) => [id, { status: status(id), ...outcome }]),
+  );
   return overviewEntries(runs, read, NOW);
 };
 
@@ -52,7 +57,10 @@ test("paging stops at the first page that reaches back past the window", () => {
 
 test("the window keeps runs started in the last day, each once, newest first", () => {
   const older = run("old", { hoursAgo: 25 });
-  const kept = windowRuns([run("b", { hoursAgo: 3 }), run("a", { hoursAgo: 1 }), older, run("b", { hoursAgo: 3 }), { id: "x" }], NOW);
+  const kept = windowRuns(
+    [run("b", { hoursAgo: 3 }), run("a", { hoursAgo: 1 }), older, run("b", { hoursAgo: 3 }), { id: "x" }],
+    NOW,
+  );
   assert.deepEqual(
     kept.map((r) => r.id),
     ["a", "b"],
@@ -117,7 +125,10 @@ test("the tally counts every kind and the total", () => {
 
 test("an outcome read while the run had another status counts as not read yet", () => {
   // The run failed, then the owner abandoned it, which cancelled it.
-  const [abandoned] = entriesOf([run("a", { status: "cancelled" })], { a: { kind: "failed", status: "failed", headline: "Timed out" } });
+  const [abandoned] = entriesOf(
+    [run("a", { status: "cancelled" })],
+    { a: { kind: "failed", status: "failed", headline: "Timed out" } },
+  );
   assert.equal(abandoned.kind, "unread");
   assert.equal(abandoned.outcome, null);
   assert.deepEqual(failureCauses([abandoned]), { transient: [], real: [] });
@@ -197,7 +208,14 @@ test("a lane puts idle runs on its floor and stacks runs whose marks would touch
     run("z", { project: null, hoursAgo: 1 }),
     run("b", { project: "o/b", hoursAgo: 24 }),
   ];
-  const outcomes = { w1: { kind: "worked" }, w2: { kind: "failed" }, w3: { kind: "worked" }, i1: { kind: "idle" }, z: { kind: "worked" }, b: { kind: "worked" } };
+  const outcomes = {
+    w1: { kind: "worked" },
+    w2: { kind: "failed" },
+    w3: { kind: "worked" },
+    i1: { kind: "idle" },
+    z: { kind: "worked" },
+    b: { kind: "worked" },
+  };
   const drawn = lanes(entriesOf(runs, outcomes), NOW);
   assert.deepEqual(
     drawn.map((lane) => lane.name),

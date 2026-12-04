@@ -15,7 +15,8 @@ const POLL_MS = 2500;
 const OUTPUT_SHOWN = 20000;
 const ENTRIES_SHOWN = 300;
 
-const clip = (text, limit) => (text.length > limit ? `${text.slice(0, limit)}\n... ${text.length - limit} more characters` : text);
+const clip = (text, limit) =>
+  (text.length > limit ? `${text.slice(0, limit)}\n... ${text.length - limit} more characters` : text);
 
 // Tool output is repository and issue text: el() only ever makes text nodes.
 function entryNode(entry) {
@@ -30,8 +31,16 @@ function entryNode(entry) {
       return el(
         "details",
         { class: `activity-tool state-${entry.status}` },
-        el("summary", {}, el("span", { class: "dot" }), el("code", {}, entry.name), el("span", { class: "activity-detail" }, entry.detail)),
-        entry.subtasks.length ? el("ul", { class: "activity-subtasks small" }, entry.subtasks.map((task) => el("li", {}, task.text))) : null,
+        el(
+          "summary",
+          {},
+          el("span", { class: "dot" }),
+          el("code", {}, entry.name),
+          el("span", { class: "activity-detail" }, entry.detail),
+        ),
+        entry.subtasks.length
+          ? el("ul", { class: "activity-subtasks small" }, entry.subtasks.map((task) => el("li", {}, task.text)))
+          : null,
         entry.output
           ? el("pre", { class: "json" }, clip(entry.output, OUTPUT_SHOWN))
           : el("p", { class: "muted small" }, entry.status === "running" ? "Running..." : "No output."),
@@ -43,7 +52,13 @@ function entryNode(entry) {
 
 // What an entry shows now. Its node is drawn again only when this changes.
 const signature = (entry) =>
-  [entry.kind, entry.text?.length, entry.status, entry.output?.length, entry.subtasks?.map((task) => task.text).join("\n")].join("|");
+  [
+    entry.kind,
+    entry.text?.length,
+    entry.status,
+    entry.output?.length,
+    entry.subtasks?.map((task) => task.text).join("\n"),
+  ].join("|");
 
 export function activityPanel(runId, ctx) {
   const picker = el("div", { class: "row activity-picker" });
@@ -68,7 +83,10 @@ export function activityPanel(runId, ctx) {
     if (entries.length > shown.length) {
       replace(status, `Showing the newest ${ENTRIES_SHOWN} of ${entries.length} entries.`);
     } else if (records.length === 0) {
-      replace(status, stateOf(chosen) === "running" ? "Waiting for the session's first event..." : "This node recorded no session.");
+      replace(
+        status,
+        stateOf(chosen) === "running" ? "Waiting for the session's first event..." : "This node recorded no session.",
+      );
     } else {
       replace(status);
     }
@@ -129,7 +147,12 @@ export function activityPanel(runId, ctx) {
       nodes.map((n) =>
         el(
           "button",
-          { type: "button", class: n.step === chosen ? "chip active" : "chip", "aria-pressed": String(n.step === chosen), onclick: () => choose(n.step, true) },
+          {
+            type: "button",
+            class: n.step === chosen ? "chip active" : "chip",
+            "aria-pressed": String(n.step === chosen),
+            onclick: () => choose(n.step, true),
+          },
           el("code", {}, n.step),
           " ",
           el("span", { class: `pill tone-${n.state}` }, n.state),

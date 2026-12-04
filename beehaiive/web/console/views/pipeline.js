@@ -19,7 +19,9 @@ function pill(state) {
 // A reason, with a long one cut to its opening and the rest behind a toggle.
 function reason(tag, attrs, text) {
   const head = reasonHead(text);
-  return head ? el(tag, attrs, head, el("details", {}, el("summary", {}, "Full reason"), el("pre", { class: "inline" }, text))) : el(tag, attrs, text);
+  return head
+    ? el(tag, attrs, head, el("details", {}, el("summary", {}, "Full reason"), el("pre", { class: "inline" }, text)))
+    : el(tag, attrs, text);
 }
 
 function runLink(id) {
@@ -33,7 +35,17 @@ function issueRef(repository, row) {
     el("a", { href: githubUrl(repository, "issue", row.issue), target: "_blank", rel: "noreferrer" }, `#${row.issue}`),
     " ",
     row.title,
-    row.pull ? [" (", el("a", { href: githubUrl(repository, "pull", row.pull), target: "_blank", rel: "noreferrer" }, `PR #${row.pull}`), ")"] : null,
+    row.pull
+      ? [
+          " (",
+          el(
+            "a",
+            { href: githubUrl(repository, "pull", row.pull), target: "_blank", rel: "noreferrer" },
+            `PR #${row.pull}`,
+          ),
+          ")",
+        ]
+      : null,
   );
 }
 
@@ -42,7 +54,19 @@ function queueList(queues) {
     "ul",
     { class: "ledger" },
     queues.map((queue) =>
-      el("li", {}, pill(queue.state), el("div", {}, el("strong", {}, queue.queue), " ", runLink(queue.run), el("div", { class: "why" }, queue.detail))),
+      el(
+        "li",
+        {},
+        pill(queue.state),
+        el(
+          "div",
+          {},
+          el("strong", {}, queue.queue),
+          " ",
+          runLink(queue.run),
+          el("div", { class: "why" }, queue.detail),
+        ),
+      ),
     ),
   );
 }
@@ -54,7 +78,11 @@ function stuckList(repository, issues) {
     el(
       "div",
       { class: "cause" },
-      reason("div", { class: "cause-why" }, group.rows.length > 1 ? `${group.rows.length} issues: ${group.detail}` : group.detail),
+      reason(
+        "div",
+        { class: "cause-why" },
+        group.rows.length > 1 ? `${group.rows.length} issues: ${group.detail}` : group.detail,
+      ),
       el(
         "ul",
         { class: "issue-refs" },
@@ -68,7 +96,14 @@ function stateList(repository, rows) {
   return el(
     "ul",
     { class: "ledger" },
-    rows.map((row) => el("li", {}, pill(row.state), el("div", {}, issueRef(repository, row), " ", runLink(row.run), reason("div", { class: "why" }, row.detail)))),
+    rows.map((row) =>
+      el(
+        "li",
+        {},
+        pill(row.state),
+        el("div", {}, issueRef(repository, row), " ", runLink(row.run), reason("div", { class: "why" }, row.detail)),
+      ),
+    ),
   );
 }
 
@@ -82,7 +117,13 @@ function render(ledger) {
       "p",
       { class: "summary" },
       el("strong", {}, pipelineCounts(ledger.counts)),
-      broken.length ? el("span", { class: "tone-stuck" }, ` - ${broken.length === 1 ? "1 queue cannot" : `${broken.length} queues cannot`} run`) : null,
+      broken.length
+        ? el(
+            "span",
+            { class: "tone-stuck" },
+            ` - ${broken.length === 1 ? "1 queue cannot" : `${broken.length} queues cannot`} run`,
+          )
+        : null,
       el("span", { class: "muted small" }, " - read ", ago(ledger.at)),
     ),
     section("Queues", queueList(ledger.queues ?? [])),
@@ -105,7 +146,11 @@ function render(ledger) {
                 el(
                   "div",
                   {},
-                  el("a", { href: githubUrl(repository, "pull", pull.number), target: "_blank", rel: "noreferrer" }, `PR #${pull.number}`),
+                  el(
+                    "a",
+                    { href: githubUrl(repository, "pull", pull.number), target: "_blank", rel: "noreferrer" },
+                    `PR #${pull.number}`,
+                  ),
                   " ",
                   el("code", {}, pull.headRef),
                   el("div", { class: "why" }, pull.detail),
@@ -132,7 +177,11 @@ export default {
         "div",
         { class: "page-head" },
         el("h1", {}, "Pipeline"),
-        el("p", { class: "muted" }, "Where every open issue stands. Stuck means no run, queue or question will move it until someone acts."),
+        el(
+          "p",
+          { class: "muted" },
+          "Where every open issue stands. Stuck means no run, queue or question will move it until someone acts.",
+        ),
       ),
       bar,
       body,
@@ -155,7 +204,10 @@ export default {
         repositories.length > 1
           ? el(
               "select",
-              { "aria-label": "Repository", onchange: (event) => ctx.navigate(`/pipeline?repo=${encodeURIComponent(event.target.value)}`) },
+              {
+                "aria-label": "Repository",
+                onchange: (event) => ctx.navigate(`/pipeline?repo=${encodeURIComponent(event.target.value)}`),
+              },
               repositories.map((name) => el("option", { value: name, selected: name === repository }, name)),
             )
           : el("strong", {}, repository);

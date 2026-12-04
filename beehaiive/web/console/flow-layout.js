@@ -34,7 +34,10 @@ function parentsOf(drawn, byId) {
   const parents = new Map();
   drawn.forEach((item, index) => {
     // With no definition, the step follows the one that started before it.
-    const found = item.deps === null ? drawn.slice(index - 1, index).map((d) => d.id) : item.deps.flatMap((dep) => through(dep, new Set()));
+    const found =
+      item.deps === null
+        ? drawn.slice(index - 1, index).map((d) => d.id)
+        : item.deps.flatMap((dep) => through(dep, new Set()));
     parents.set(item.id, [...new Set(found)].filter((id) => id !== item.id));
   });
   return parents;
@@ -55,7 +58,9 @@ function shortestEdges(drawn, parents) {
   }
   return drawn.flatMap((item) => {
     const own = parents.get(item.id);
-    return own.filter((parent) => !own.some((other) => other !== parent && above(other).has(parent))).map((parent) => ({ from: parent, to: item.id }));
+    return own
+      .filter((parent) => !own.some((other) => other !== parent && above(other).has(parent)))
+      .map((parent) => ({ from: parent, to: item.id }));
   });
 }
 
@@ -90,7 +95,11 @@ function notTaken(items, byId, rank) {
     labels.set(item.branch, [...(labels.get(item.branch) ?? []), item.name]);
     branches.set(parent, labels);
   }
-  const stubs = [...branches].map(([parent, labels]) => ({ parent, rank: rank.get(parent), branches: [...labels].map(([when, names]) => ({ when, names })) }));
+  const stubs = [...branches].map(([parent, labels]) => ({
+    parent,
+    rank: rank.get(parent),
+    branches: [...labels].map(([when, names]) => ({ when, names })),
+  }));
   return { stubs, hidden };
 }
 

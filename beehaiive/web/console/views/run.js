@@ -25,7 +25,12 @@ function facts(run, projectName) {
     ["Started", ago(run.started_at)],
     ["Duration", runDuration(run)],
     ["Cost", formatCost(meta.total_cost_usd)],
-    ["Tokens", meta.total_tokens_in ? `${formatTokens(meta.total_tokens_in)} in, ${formatTokens(meta.total_tokens_out)} out` : ""],
+    [
+      "Tokens",
+      meta.total_tokens_in
+        ? `${formatTokens(meta.total_tokens_in)} in, ${formatTokens(meta.total_tokens_out)} out`
+        : "",
+    ],
     ["Worktree", run.working_path ? el("code", {}, run.working_path) : ""],
     ["Run id", el("code", {}, run.id)],
   ];
@@ -47,9 +52,19 @@ function events(list, open) {
       el(
       "ol",
       { class: "events" },
-      recent.slice(0, EVENTS_SHOWN).map((e) => el("li", {}, el("time", { class: "muted small" }, new Date(toIso(e.created_at)).toLocaleTimeString()), " ", eventLine(e))),
+      recent.slice(0, EVENTS_SHOWN).map((e) =>
+        el(
+          "li",
+          {},
+          el("time", { class: "muted small" }, new Date(toIso(e.created_at)).toLocaleTimeString()),
+          " ",
+          eventLine(e),
+        ),
+      ),
     ),
-      recent.length > EVENTS_SHOWN ? el("p", { class: "muted small" }, `Showing the newest ${EVENTS_SHOWN} of ${recent.length}.`) : null,
+      recent.length > EVENTS_SHOWN
+        ? el("p", { class: "muted small" }, `Showing the newest ${EVENTS_SHOWN} of ${recent.length}.`)
+        : null,
     ],
     "panel",
   );
@@ -72,7 +87,11 @@ function artifacts(runId, files, ctx) {
             try {
               const response = await fetch(ctx.api.artifactUrl(runId, file.path));
               const text = await response.text();
-              replace(viewer, el("h3", {}, file.path), el("pre", { class: "json" }, text.length > 400000 ? `${text.slice(0, 400000)}\n...` : text));
+              replace(
+                viewer,
+                el("h3", {}, file.path),
+                el("pre", { class: "json" }, text.length > 400000 ? `${text.slice(0, 400000)}\n...` : text),
+              );
             } catch (error) {
               replace(viewer, notice(error.message, "error"));
             }
@@ -106,7 +125,11 @@ export default {
     const outcomeSlot = el("div");
     const restSlot = el("div");
     activity.node.hidden = true;
-    replace(root, head, el("div", { class: "run-body" }, attentionSlot, outcomeSlot, flow.node, activity.node, restSlot));
+    replace(
+      root,
+      head,
+      el("div", { class: "run-body" }, attentionSlot, outcomeSlot, flow.node, activity.node, restSlot),
+    );
     // Which folded sections the reader opened, kept across refreshes.
     const open = new Set();
     const outcomes = {};
@@ -203,9 +226,19 @@ export default {
         const agents = agentNodes(detail.events, isLive(run));
         activity.update(agents);
         activity.node.hidden = !agents.length;
-        replace(restSlot, artifacts(id, files, ctx), events(detail.events, open), section("Details", facts(run, projectName)));
+        replace(
+          restSlot,
+          artifacts(id, files, ctx),
+          events(detail.events, open),
+          section("Details", facts(run, projectName)),
+        );
       } catch (error) {
-        replace(head, el("a", { class: "back", href: "#/runs" }, "All runs"), el("h1", {}, "Run"), notice(error.message, "error"));
+        replace(
+          head,
+          el("a", { class: "back", href: "#/runs" }, "All runs"),
+          el("h1", {}, "Run"),
+          notice(error.message, "error"),
+        );
       }
     }
 

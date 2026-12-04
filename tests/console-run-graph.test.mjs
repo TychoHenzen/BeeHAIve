@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { openingRound, readableCondition, readDefinitions, runFlow, workflowsNeeded } from "../beehaiive/web/console/run-graph.js";
+import {
+  openingRound,
+  readableCondition,
+  readDefinitions,
+  runFlow,
+  workflowsNeeded,
+} from "../beehaiive/web/console/run-graph.js";
 
 // Trimmed from a real pbi-build-queue run: a top level with a loop "steps"
 // whose rounds run the included workflow pbi-step, and a nested loop
@@ -16,7 +22,12 @@ let order = 100;
 function event(type, id, path, { kind = "exec", composed, ...data } = {}) {
   order += 1;
   const node = { id, kind, ...(composed ? { composed: { ...composed, nodeId: id.split("__").at(-1) } } : {}) };
-  return { event_order: order, event_type: type, step_name: id, data: { node, invocation: { loopPath: path }, ...data } };
+  return {
+    event_order: order,
+    event_type: type,
+    step_name: id,
+    data: { node, invocation: { loopPath: path }, ...data },
+  };
 }
 const step = (type, id, path, extra) => event(type, id, path, { composed: STEP, ...extra });
 
@@ -28,15 +39,29 @@ const EVENTS = [
   event("node_started", "steps", [], { kind: "loop_group" }),
   step("node_started", "root__route", R1),
   step("node_completed", "root__route", R1),
-  step("node_skipped", "root__refine", R1, { kind: "agent", reason: "when_condition", expr: "$root__pick.output.owner == 'refine'" }),
+  step("node_skipped", "root__refine", R1, {
+    kind: "agent",
+    reason: "when_condition",
+    expr: "$root__pick.output.owner == 'refine'",
+  }),
   step("node_started", "root__examples", R1, { kind: "loop_group" }),
   event("node_started", "example__tester", E1, { kind: "agent", composed: EXAMPLE }),
-  event("node_completed", "example__tester", E1, { kind: "agent", composed: EXAMPLE, session_id: "a6d8c0c7", cost_usd: 0.37, num_turns: 12, model: "opus" }),
+  event("node_completed", "example__tester", E1, {
+    kind: "agent",
+    composed: EXAMPLE,
+    session_id: "a6d8c0c7",
+    cost_usd: 0.37,
+    num_turns: 12,
+    model: "opus",
+  }),
   step("node_completed", "root__examples", R1, { kind: "loop_group", cost_usd: 0.37 }),
   step("node_started", "root__resolve", R1, { kind: "agent" }),
   step("node_completed", "root__resolve", R1, { kind: "agent", session_id: "096585bb", cost_usd: 0.51 }),
   step("node_started", "root__route", R2),
-  step("node_failed", "root__route", R2, { failure_kind: "exec_failed", error: "Bash node 'root__route' failed [exit 2]: no Status" }),
+  step("node_failed", "root__route", R2, {
+    failure_kind: "exec_failed",
+    error: "Bash node 'root__route' failed [exit 2]: no Status",
+  }),
   event("node_failed", "steps", [], { kind: "loop_group", failure_kind: "child_failed" }),
 ];
 
@@ -64,7 +89,16 @@ const RUN = {
 };
 
 const DEFINITIONS = new Map([
-  ["pbi-build-queue", { nodes: [{ id: "preflight" }, { id: "pick", depends_on: ["preflight"] }, { id: "steps", depends_on: ["pick"], loop_group: { nodes: [{ id: "root", kind: "include" }] } }] }],
+  [
+    "pbi-build-queue",
+    {
+      nodes: [
+        { id: "preflight" },
+        { id: "pick", depends_on: ["preflight"] },
+        { id: "steps", depends_on: ["pick"], loop_group: { nodes: [{ id: "root", kind: "include" }] } },
+      ],
+    },
+  ],
   [
     "pbi-step",
     {
@@ -99,12 +133,19 @@ test("each loop round is its own flow, matched to its events by loop path", () =
   assert.deepEqual(arrows(first), ["root__route>root__examples", "root__examples>root__resolve"]);
   assert.deepEqual(first.cards.map((c) => c.name), ["route", "examples", "resolve"]);
   const resolve = first.cards[2];
-  assert.deepEqual([resolve.kind, resolve.sessionId, resolve.cost, resolve.durationMs], ["agent", "096585bb", 0.51, 456417]);
+  assert.deepEqual(
+    [resolve.kind, resolve.sessionId, resolve.cost, resolve.durationMs],
+    ["agent", "096585bb", 0.51, 456417],
+  );
 });
 
 test("a branch not taken is labelled with the definition's condition", () => {
   const [stub] = flow.cards[2].rounds[0].flow.stubs;
-  assert.deepEqual(stub, { parent: "root__route", rank: 0, branches: [{ when: "route.owner == 'refine'", names: ["refine"] }] });
+  assert.deepEqual(stub, {
+    parent: "root__route",
+    rank: 0,
+    branches: [{ when: "route.owner == 'refine'", names: ["refine"] }],
+  });
 });
 
 test("a nested round finds its agent session, and a missing definition still draws the step", () => {
@@ -127,7 +168,13 @@ test("a step still running is stopped once the run is over", () => {
 });
 
 test("without events or definitions the steps follow each other in run order", () => {
-  const run = { nodes: [{ node_id: "a", state: "completed" }, { node_id: "b", state: "completed" }, { node_id: "c", state: "skipped" }] };
+  const run = {
+    nodes: [
+      { node_id: "a", state: "completed" },
+      { node_id: "b", state: "completed" },
+      { node_id: "c", state: "skipped" },
+    ],
+  };
   const plain = runFlow(run, null);
   assert.deepEqual(arrows(plain), ["a>b"]);
   assert.equal(plain.hidden, 1);
@@ -181,6 +228,9 @@ test("a loop opens on the running round, else the last failure, else the last pa
 });
 
 test("a condition reads without its output plumbing", () => {
-  assert.equal(readableCondition("$pick.output.owner == 'refine' && $root__x.output.ok"), "pick.owner == 'refine' && root__x.ok");
+  assert.equal(
+    readableCondition("$pick.output.owner == 'refine' && $root__x.output.ok"),
+    "pick.owner == 'refine' && root__x.ok",
+  );
   assert.equal(readableCondition(undefined), "");
 });

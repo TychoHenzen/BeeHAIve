@@ -3,7 +3,15 @@
 import { attentionPanel, choiceButtons } from "../attention-panel.js";
 import { ago, el, notice, replace, short } from "../dom.js";
 import { questionParts, writesAnswer } from "../model.js";
-import { itemAnswerBody, itemKey, itemRefusal, itemRun, itemText, itemWorkflow, questionGroups } from "../queue-model.js";
+import {
+  itemAnswerBody,
+  itemKey,
+  itemRefusal,
+  itemRun,
+  itemText,
+  itemWorkflow,
+  questionGroups,
+} from "../queue-model.js";
 
 export default {
   id: "attention",
@@ -18,7 +26,12 @@ export default {
         "div",
         { class: "page-head" },
         el("h1", {}, "Attention"),
-        el("p", { class: "muted" }, "Runs paused until someone answers. Questions that offer the same choices are grouped, so one tap answers them all."),
+        el(
+          "p",
+          { class: "muted" },
+          "Runs paused until someone answers. " +
+            "Questions that offer the same choices are grouped, so one tap answers them all.",
+        ),
       ),
       list,
     );
@@ -36,7 +49,13 @@ export default {
     const send = (item) => (picked, text) => ctx.api.answerItem(itemAnswerBody(item, picked, text));
     const newPanel = (item) =>
       attentionPanel(
-        { attention: item, text: itemText(item), send: send(item), runId: itemRun(item)?.id, refusal: itemRefusal(queue, item) },
+        {
+          attention: item,
+          text: itemText(item),
+          send: send(item),
+          runId: itemRun(item)?.id,
+          refusal: itemRefusal(queue, item),
+        },
         ctx,
         refresh,
       );
@@ -130,7 +149,13 @@ export default {
           el(
             "details",
             {},
-            el("summary", {}, parts[at].headline, " ", el("span", { class: "muted small" }, "paused ", ago(item.pausedAt))),
+            el(
+              "summary",
+              {},
+              parts[at].headline,
+              " ",
+              el("span", { class: "muted small" }, "paused ", ago(item.pausedAt)),
+            ),
             el("div", { class: "item-head" }, runLink(item)),
             panelOf(item),
           ),

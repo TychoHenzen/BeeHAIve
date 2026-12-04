@@ -12,11 +12,23 @@ import {
 
 // Provider event records in the shape Archon 0.14 serves them, trimmed from a
 // pbi-refine-queue run's refine node.
-const record = (seq, event, attemptId = "a1") => ({ runId: "r", stepName: "steps.root__refine", attemptId, seq, observedAt: "", event });
+const record = (seq, event, attemptId = "a1") => ({
+  runId: "r",
+  stepName: "steps.root__refine",
+  attemptId,
+  seq,
+  observedAt: "",
+  event,
+});
 const quiet = { type: "heartbeat" };
 
 test("agentNodes lists the agent nodes newest first from their start events", () => {
-  const event = (order, type, step, kind) => ({ event_order: order, event_type: type, step_name: step, data: kind ? { node: { kind } } : {} });
+  const event = (order, type, step, kind) => ({
+    event_order: order,
+    event_type: type,
+    step_name: step,
+    data: kind ? { node: { kind } } : {},
+  });
   const events = [
     event(6, "node_started", "steps.root__finish", "agent"),
     event(1, "node_started", "steps.root__route", "exec"),
@@ -38,11 +50,33 @@ test("activityEntries joins chunks and pairs each tool call with its result and 
     record(0, { type: "state_update", state: "running" }),
     record(1, { type: "agent_message_chunk", text: "I'll start by reading " }),
     record(2, { type: "agent_message_chunk", text: "the stage rules." }),
-    record(3, { type: "tool_call", toolCallId: "t1", name: "Bash", rawInput: { command: "gh issue view 452\n  --json body", description: "Read it" } }),
+    record(3, {
+      type: "tool_call",
+      toolCallId: "t1",
+      name: "Bash",
+      rawInput: { command: "gh issue view 452\n  --json body", description: "Read it" },
+    }),
     record(4, quiet),
-    record(5, { type: "subtask", taskId: "k1", status: "started", description: "Check linked PRs", parentToolCallId: "t1" }),
-    record(6, { type: "tool_call_update", toolCallId: "t1", status: "completed", output: JSON.stringify({ stdout: "body", stderr: "warn" }) }),
-    record(7, { type: "subtask", taskId: "k1", status: "completed", description: "Check linked PRs", parentToolCallId: "t1" }),
+    record(5, {
+      type: "subtask",
+      taskId: "k1",
+      status: "started",
+      description: "Check linked PRs",
+      parentToolCallId: "t1",
+    }),
+    record(6, {
+      type: "tool_call_update",
+      toolCallId: "t1",
+      status: "completed",
+      output: JSON.stringify({ stdout: "body", stderr: "warn" }),
+    }),
+    record(7, {
+      type: "subtask",
+      taskId: "k1",
+      status: "completed",
+      description: "Check linked PRs",
+      parentToolCallId: "t1",
+    }),
     record(8, { type: "agent_thought_chunk", text: "Entries 2 and 3 are fixed." }),
     record(9, { type: "tool_call", toolCallId: "t2", name: "Grep", rawInput: { pattern: "select-next", path: "src" } }),
   ];
@@ -58,12 +92,23 @@ test("activityEntries joins chunks and pairs each tool call with its result and 
       subtasks: [{ key: "s:k1", kind: "note", text: "Check linked PRs (completed)" }],
     },
     { key: "m:a1:8", kind: "thought", text: "Entries 2 and 3 are fixed." },
-    { key: "t:t2", kind: "tool", name: "Grep", detail: "select-next in src", status: "running", output: "", subtasks: [] },
+    {
+      key: "t:t2",
+      kind: "tool",
+      name: "Grep",
+      detail: "select-next in src",
+      status: "running",
+      output: "",
+      subtasks: [],
+    },
   ]);
 });
 
 test("a node a loop ran twice shows each pass as an attempt", () => {
-  const records = [record(0, { type: "agent_message_chunk", text: "one" }, "a1"), record(0, { type: "agent_message_chunk", text: "two" }, "a2")];
+  const records = [
+    record(0, { type: "agent_message_chunk", text: "one" }, "a1"),
+    record(0, { type: "agent_message_chunk", text: "two" }, "a2"),
+  ];
   assert.deepEqual(
     activityEntries(records).map(({ key, kind }) => `${kind} ${key}`),
     ["attempt a:a1", "message m:a1:0", "attempt a:a2", "message m:a2:0"],
@@ -71,7 +116,13 @@ test("a node a loop ran twice shows each pass as an attempt", () => {
 });
 
 test("the next fetch starts before a missing event, and merging drops what is already held", () => {
-  const held = [record(0, quiet), record(1, quiet), record(0, quiet, "a2"), record(1, quiet, "a2"), record(3, quiet, "a2")];
+  const held = [
+    record(0, quiet),
+    record(1, quiet),
+    record(0, quiet, "a2"),
+    record(1, quiet, "a2"),
+    record(3, quiet, "a2"),
+  ];
   assert.deepEqual(activityCursor(held), { attemptId: "a2", seq: 1 });
   assert.equal(activityCursor([]), null);
   assert.equal(activityCursor([record(2, quiet)]), null);
@@ -94,7 +145,10 @@ test("a tool call reads as what it works on, and shell output as its text", () =
   assert.equal(toolOutput("Structured output provided successfully"), "Structured output provided successfully");
   assert.equal(toolOutput(JSON.stringify({ stdout: "", stderr: "boom" })), "boom");
   assert.equal(toolOutput(JSON.stringify({ type: "text", file: { filePath: "a.md", content: "# A" } })), "# A");
-  assert.equal(toolOutput(JSON.stringify({ mode: "files_with_matches", content: "", filenames: ["a.js", "b.js"] })), "a.js\nb.js");
+  assert.equal(
+    toolOutput(JSON.stringify({ mode: "files_with_matches", content: "", filenames: ["a.js", "b.js"] })),
+    "a.js\nb.js",
+  );
   assert.equal(toolOutput(JSON.stringify({ mode: "content", content: "a.js:3: hit", filenames: [] })), "a.js:3: hit");
   assert.equal(toolOutput("[1, 2]"), "[1, 2]");
   assert.equal(toolOutput({ ok: true }), '{\n  "ok": true\n}');

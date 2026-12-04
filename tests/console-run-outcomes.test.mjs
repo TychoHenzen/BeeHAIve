@@ -26,11 +26,17 @@ test("a finished run is named by what it did, a live one by its status", () => {
 });
 
 test("a failure line names its node and says when the network was to blame", () => {
-  assert.deepEqual(outcomeLine({ kind: "failed", headline: "GitHub could not be reached", causeNode: "pick", transient: true }), {
-    tone: "transient",
-    text: "GitHub could not be reached (in pick)",
-  });
-  assert.deepEqual(outcomeLine({ kind: "cancelled", headline: "boom", causeNode: null, transient: false }), { tone: "failed", text: "boom" });
+  assert.deepEqual(
+    outcomeLine({ kind: "failed", headline: "GitHub could not be reached", causeNode: "pick", transient: true }),
+    {
+      tone: "transient",
+      text: "GitHub could not be reached (in pick)",
+    },
+  );
+  assert.deepEqual(
+    outcomeLine({ kind: "cancelled", headline: "boom", causeNode: null, transient: false }),
+    { tone: "failed", text: "boom" },
+  );
   assert.deepEqual(outcomeLine({ kind: "worked", headline: "#5 moved" }), { tone: "worked", text: "#5 moved" });
   assert.equal(outcomeLine({ kind: "idle", headline: "" }), null);
   assert.equal(outcomeLine(null), null);

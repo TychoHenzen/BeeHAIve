@@ -42,7 +42,8 @@ export default {
     const state = {
       listing: null,
       filter: "",
-      selected: params.source && params.path ? { source: params.source, path: params.path, find: params.find ?? "" } : null,
+      selected:
+        params.source && params.path ? { source: params.source, path: params.path, find: params.find ?? "" } : null,
     };
     // The open file: the server's view of it and what the textarea started from.
     let editor = null;
@@ -50,14 +51,22 @@ export default {
     const filter = el("input", { type: "search", placeholder: "Filter this tab", "aria-label": "Filter this tab" });
     const notes = el("div", { class: "config-notes" });
     const list = el("div", { class: "config-groups" }, notice("Loading..."));
-    const pane = el("section", { class: "config-editor panel", "aria-label": "Editor" }, notice("Pick a file on the left."));
+    const pane = el(
+      "section",
+      { class: "config-editor panel", "aria-label": "Editor" },
+      notice("Pick a file on the left."),
+    );
     const tabs = el(
       "nav",
       { class: "chips config-tabs", "aria-label": "Config sections" },
       CONFIG_TABS.map((tab) =>
         el(
           "a",
-          { class: `chip${tab.id === params.tab ? " active" : ""}`, href: `#/config/${tab.id}`, "aria-current": tab.id === params.tab ? "page" : null },
+          {
+            class: `chip${tab.id === params.tab ? " active" : ""}`,
+            href: `#/config/${tab.id}`,
+            "aria-current": tab.id === params.tab ? "page" : null,
+          },
           tab.title,
         ),
       ),
@@ -71,7 +80,12 @@ export default {
           "div",
           { class: "page-head" },
           el("h1", {}, "Config"),
-          el("p", { class: "muted" }, "Claude Code's and Archon's configuration on this machine. Save writes the file on disk; sessions read it when they start."),
+          el(
+            "p",
+            { class: "muted" },
+            "Claude Code's and Archon's configuration on this machine. " +
+              "Save writes the file on disk; sessions read it when they start.",
+          ),
         ),
         tabs,
         el("div", { class: "config-body" }, el("aside", { class: "config-list" }, filter, notes, list), pane),
@@ -87,7 +101,13 @@ export default {
 
     function remember() {
       const selected = state.selected;
-      const query = selected ? `?${new URLSearchParams({ source: selected.source, path: selected.path, ...(selected.find ? { find: selected.find } : {}) })}` : "";
+      const query = selected
+        ? `?${new URLSearchParams({
+            source: selected.source,
+            path: selected.path,
+            ...(selected.find ? { find: selected.find } : {}),
+          })}`
+        : "";
       history.replaceState(null, "", `#/config/${params.tab}${query}`);
     }
 
@@ -108,7 +128,12 @@ export default {
       if (!state.listing) return;
       replace(notes, (state.listing.notes ?? []).map((text) => el("p", { class: "muted small" }, text)));
       const groups = filterGroups(state.listing.groups, state.filter);
-      replace(list, groups.length > 0 ? groups.map(renderGroup) : notice(state.filter ? "Nothing matches the filter." : "Nothing here yet."));
+      replace(
+        list,
+        groups.length > 0
+          ? groups.map(renderGroup)
+          : notice(state.filter ? "Nothing matches the filter." : "Nothing here yet."),
+      );
     }
 
     function renderGroup(group) {
@@ -117,11 +142,22 @@ export default {
       return el(
         "details",
         { class: "config-group", open },
-        el("summary", {}, el("span", { class: "group-title" }, group.title), el("span", { class: "count" }, String(group.entries.length))),
+        el(
+          "summary",
+          {},
+          el("span", { class: "group-title" }, group.title),
+          el("span", { class: "count" }, String(group.entries.length)),
+        ),
         group.detail ? el("p", { class: "muted small group-detail" }, group.detail) : null,
         group.warning ? el("p", { class: "notice warn small" }, group.warning) : null,
         el("ul", { class: "config-entries" }, group.entries.map((entry) => renderEntry(entry))),
-        group.create ? el("button", { type: "button", class: "linklike small", onclick: () => createIn(group.create) }, `+ ${group.create.label}`) : null,
+        group.create
+          ? el(
+              "button",
+              { type: "button", class: "linklike small", onclick: () => createIn(group.create) },
+              `+ ${group.create.label}`,
+            )
+          : null,
       );
     }
 
@@ -134,14 +170,25 @@ export default {
           "span",
           { class: "entry-title" },
           el("span", {}, entry.title),
-          (entry.badges ?? []).map((badge) => el("span", { class: `pill${badge === "off" ? " tone-paused" : ""}` }, badge)),
+          (entry.badges ?? []).map((badge) =>
+            el("span", { class: `pill${badge === "off" ? " tone-paused" : ""}` }, badge),
+          ),
           key && drafts.has(key) ? el("span", { class: "pill tone-paused" }, "unsaved") : null,
           key && entry.exists === false ? el("span", { class: "pill" }, "not created yet") : null,
         ),
         entry.description ? el("span", { class: "entry-description" }, entry.description) : null,
       ];
       const item = key
-        ? el("button", { type: "button", class: "config-entry", "aria-current": current ? "true" : null, onclick: () => openFile(entry.source, entry.path, find) }, body)
+        ? el(
+            "button",
+            {
+              type: "button",
+              class: "config-entry",
+              "aria-current": current ? "true" : null,
+              onclick: () => openFile(entry.source, entry.path, find),
+            },
+            body,
+          )
         : el("div", { class: "config-entry static" }, body);
       const children = entry.children ?? [];
       const showChildren = children.length > 0 && holdsSelection(entry, selectedKey());
@@ -149,12 +196,17 @@ export default {
         "li",
         {},
         el("div", { class: "entry-row" }, item, entry.toggle ? pluginSwitch(entry.toggle) : null),
-        showChildren ? el("ul", { class: "config-entries config-children" }, children.map((child) => renderEntry(child))) : null,
+        showChildren
+          ? el("ul", { class: "config-entries config-children" }, children.map((child) => renderEntry(child)))
+          : null,
       );
     }
 
     function pluginSwitch(toggle) {
-      const box = el("input", { type: "checkbox", checked: toggle.enabled, "aria-label": `Turn ${toggle.plugin} on for every project` });
+      const box = el(
+        "input",
+        { type: "checkbox", checked: toggle.enabled, "aria-label": `Turn ${toggle.plugin} on for every project` },
+      );
       box.addEventListener("change", async () => {
         box.disabled = true;
         try {
@@ -180,7 +232,8 @@ export default {
       }
       try {
         const existing = await ctx.api.configFile(create.source, path);
-        if (!existing.exists) drafts.set(fileKey(create.source, path), { content: newFileText(create.kind, name), baseHash: null });
+        if (!existing.exists)
+          drafts.set(fileKey(create.source, path), { content: newFileText(create.kind, name), baseHash: null });
         else window.alert("That file already exists, so it is opened instead.");
       } catch (error) {
         window.alert(error.message);
@@ -214,7 +267,13 @@ export default {
       // creating: a new file opened from "+ New ...", which stays a draft until
       // it is created or discarded, even while its text matches the template.
       const loaded = editorText(view.content);
-      editor = { view, key, baseHash: draft ? draft.baseHash : view.hash, loaded, creating: Boolean(draft) && !view.exists };
+      editor = {
+        view,
+        key,
+        baseHash: draft ? draft.baseHash : view.hash,
+        loaded,
+        creating: Boolean(draft) && !view.exists,
+      };
       const status = el("p", { class: "notice small", role: "status" });
       const conflict = el("div", { class: "config-conflict", hidden: true });
       const text = el("textarea", {
@@ -305,7 +364,11 @@ export default {
             "div",
             { class: "row" },
             el("button", { type: "button", class: "danger", onclick: () => choice.run(theirs) }, choice.label),
-            el("button", { type: "button", onclick: () => (drafts.delete(key), reopen("Loaded the version on disk.")) }, "Load the disk version"),
+            el(
+              "button",
+              { type: "button", onclick: () => (drafts.delete(key), reopen("Loaded the version on disk.")) },
+              "Load the disk version",
+            ),
           ),
         );
         conflict.hidden = false;
@@ -314,7 +377,8 @@ export default {
       text.addEventListener("input", () => {
         refresh();
         const badge = list.querySelector(`[aria-current="true"] .entry-title`);
-        if (badge && drafts.has(key) && !badge.querySelector(".unsaved")) badge.append(el("span", { class: "pill tone-paused unsaved" }, "unsaved"));
+        if (badge && drafts.has(key) && !badge.querySelector(".unsaved"))
+          badge.append(el("span", { class: "pill tone-paused unsaved" }, "unsaved"));
       });
       text.addEventListener("keydown", (event) => {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
@@ -337,7 +401,13 @@ export default {
         renderList();
       });
       remove?.addEventListener("click", () => {
-        if (!window.confirm(`Delete ${view.path}? It is removed from disk; git history, where the folder has one, is the only way back.`)) return;
+        if (
+          !window.confirm(
+            `Delete ${view.path}? It is removed from disk; ` +
+              `git history, where the folder has one, is the only way back.`,
+          )
+        )
+          return;
         removeFile(view.hash);
       });
 
@@ -354,10 +424,28 @@ export default {
         el("p", { class: "muted small editor-path" }, view.absolute),
         view.reason ? el("p", { class: "notice warn small" }, view.reason) : null,
         view.warning ? el("p", { class: "notice warn small" }, view.warning) : null,
-        draft ? el("p", { class: "notice warn small" }, stale ? "These are your unsaved changes. The file changed on disk since you made them, so saving will ask what to keep." : "These are your unsaved changes.") : null,
+        draft
+          ? el(
+              "p",
+              { class: "notice warn small" },
+              stale
+                ? "These are your unsaved changes. " +
+                  "The file changed on disk since you made them, so saving will ask what to keep."
+                : "These are your unsaved changes.",
+            )
+          : null,
         view.exists ? null : el("p", { class: "notice small" }, "This file does not exist yet. Create writes it."),
         // The actions sit above the text so no notice can push them out of view.
-        view.editable ? el("div", { class: "row editor-actions" }, save, revert, remove, el("span", { class: "muted small" }, "Ctrl+S saves.")) : null,
+        view.editable
+          ? el(
+              "div",
+              { class: "row editor-actions" },
+              save,
+              revert,
+              remove,
+              el("span", { class: "muted small" }, "Ctrl+S saves."),
+            )
+          : null,
         status,
         conflict,
         text,

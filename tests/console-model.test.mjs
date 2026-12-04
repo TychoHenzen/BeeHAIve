@@ -133,7 +133,8 @@ test("workflow inputs keep declaration order and leave untouched fields out", ()
 });
 
 test("a workflow's summary is the first sentence of its hard-wrapped description", () => {
-  const wrapped = "Refine one PBI, or mend a Todo PBI, on\nthe linked Project. The PBIs are\nthe issues.\n\npick takes a Todo root.";
+  const wrapped =
+    "Refine one PBI, or mend a Todo PBI, on\nthe linked Project. The PBIs are\nthe issues.\n\npick takes a Todo root.";
   assert.equal(workflowSummary(wrapped), "Refine one PBI, or mend a Todo PBI, on the linked Project.");
   assert.equal(workflowSummary("No full stop here"), "No full stop here");
   assert.equal(workflowSummary(null), "");
@@ -143,7 +144,10 @@ test("a workflow's summary is the first sentence of its hard-wrapped description
 });
 
 test("eventLine names the event, its step and the reason", () => {
-  assert.equal(eventLine({ event_type: "node_failed", step_name: "build", data: { error: "boom" } }), "node failed - build: boom");
+  assert.equal(
+    eventLine({ event_type: "node_failed", step_name: "build", data: { error: "boom" } }),
+    "node failed - build: boom",
+  );
   assert.equal(eventLine({ event_type: "workflow_started" }), "workflow started");
   assert.equal(eventLine({}), "event");
   assert.equal(eventLine({ event_type: "x", data: { message: "m".repeat(300) } }).length, "x: ".length + 200);
@@ -154,7 +158,9 @@ test("eventLine names the event, its step and the reason", () => {
 const RESOLVER_QUESTION = [
   "Issue #546 is stuck. It asks to fix the quality scanner, which lives in another repository.",
   "The workflow sent it back to refinement twice, and the stop came back each time.",
-  "(a) Reply \"keep\", and the workflow keeps the old API.\n(b) Reply \"drop\", and the workflow removes it.\n(c) Reply with how the workflow should go on instead.",
+  "(a) Reply \"keep\", and the workflow keeps the old API.\n" +
+    "(b) Reply \"drop\", and the workflow removes it.\n" +
+    "(c) Reply with how the workflow should go on instead.",
   "I recommend (b): nothing calls the old API any more.",
 ].join("\n\n");
 
@@ -162,12 +168,17 @@ const RESOLVER_QUESTION = [
 const STOP_NOTE = (issue) =>
   [
     `The refine queue's run ended after 0 steps on #${issue}.`,
-    "(a) Reply \"retry\", and the workflow tries the issue again.\n(b) Fix what stopped it, then reply \"done\".\n(c) Reply with how the workflow should go on instead.",
+    "(a) Reply \"retry\", and the workflow tries the issue again.\n" +
+      "(b) Fix what stopped it, then reply \"done\".\n" +
+      "(c) Reply with how the workflow should go on instead.",
   ].join("\n\n");
 
 test("questionParts splits a resolver question into headline, details, choices and recommendation", () => {
   const parts = questionParts(RESOLVER_QUESTION);
-  assert.equal(parts.headline, "Issue #546 is stuck. It asks to fix the quality scanner, which lives in another repository.");
+  assert.equal(
+    parts.headline,
+    "Issue #546 is stuck. It asks to fix the quality scanner, which lives in another repository.",
+  );
   assert.equal(parts.more, "The workflow sent it back to refinement twice, and the stop came back each time.");
   assert.deepEqual(
     parts.choices.map(({ key, says }) => [key, says]),

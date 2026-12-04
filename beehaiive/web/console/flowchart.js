@@ -17,7 +17,9 @@ const elapsed = (started) => `${formatDuration(Math.max(0, Date.now() - started)
 function timing(card) {
   if (card.durationMs != null) return card.durationMs < 1000 ? "<1s" : formatDuration(card.durationMs / 1000);
   const started = Date.parse(card.startedAt ?? "");
-  return card.state === "running" && !Number.isNaN(started) ? el("span", { "data-since": String(started) }, elapsed(started)) : "";
+  return card.state === "running" && !Number.isNaN(started)
+    ? el("span", { "data-since": String(started) }, elapsed(started))
+    : "";
 }
 
 export function tickElapsed(root) {
@@ -36,40 +38,77 @@ function clipped(items, shown = LINES_SHOWN) {
   const rest = items.slice(shown);
   return [
     el("ul", { class: "flow-list" }, items.slice(0, shown)),
-    rest.length ? el("details", { class: "flow-more" }, el("summary", {}, `${rest.length} more`), el("ul", { class: "flow-list" }, rest)) : null,
+    rest.length
+      ? el(
+          "details",
+          { class: "flow-more" },
+          el("summary", {}, `${rest.length} more`),
+          el("ul", { class: "flow-list" }, rest),
+        )
+      : null,
   ];
 }
 
 // The session flow page: a whole session, or one subagent in it.
-const sessionHref = (session, agent) => `#/session/${encodeURIComponent(session)}${agent ? `/${encodeURIComponent(agent)}` : ""}`;
+const sessionHref = (session, agent) =>
+  `#/session/${encodeURIComponent(session)}${agent ? `/${encodeURIComponent(agent)}` : ""}`;
 
 function stepCard(card, group) {
   const meta = facts(card);
   return el(
     "div",
     { class: `flow-card state-${card.state} kind-${card.kind}`, "data-node": card.id },
-    el("div", { class: "flow-card-head" }, el("span", { class: "dot", title: card.state }), el("strong", {}, card.name), KINDS[card.kind] ? el("span", { class: "flow-kind" }, KINDS[card.kind]) : null),
+    el(
+      "div",
+      { class: "flow-card-head" },
+      el("span", { class: "dot", title: card.state }),
+      el("strong", {}, card.name),
+      KINDS[card.kind] ? el("span", { class: "flow-kind" }, KINDS[card.kind]) : null,
+    ),
     meta.length ? el("div", { class: "flow-meta" }, meta) : null,
     // A line is text, or {text, sessionId, agentId} for a subagent to open.
-    clipped((card.lines ?? []).map((line) => el("li", {}, typeof line === "string" ? line : el("a", { href: sessionHref(line.sessionId, line.agentId) }, line.text)))),
+    clipped(
+      (card.lines ?? []).map((line) =>
+        el(
+          "li",
+          {},
+          typeof line === "string" ? line : el("a", { href: sessionHref(line.sessionId, line.agentId) }, line.text),
+        ),
+      ),
+    ),
     card.error ? el("p", { class: "flow-error" }, card.error) : null,
-    card.sessionId ? el("a", { class: "flow-link", href: sessionHref(card.sessionId, card.agentId) }, "See what it did") : null,
+    card.sessionId
+      ? el("a", { class: "flow-link", href: sessionHref(card.sessionId, card.agentId) }, "See what it did")
+      : null,
     card.rounds && group
       ? el(
           "button",
           { type: "button", class: "linklike flow-link", "aria-expanded": String(group.open), onclick: group.toggle },
-          card.rounds.length ? `${group.open ? "Hide" : "Show"} ${plural(card.rounds.length, "round")}` : "No rounds yet",
+          card.rounds.length
+            ? `${group.open ? "Hide" : "Show"} ${plural(card.rounds.length, "round")}`
+            : "No rounds yet",
         )
       : null,
   );
 }
 
 function branchLine(branch) {
-  return el("li", {}, el("span", { class: "flow-skip-names" }, branch.names.join(", ")), " if ", el("code", {}, branch.when));
+  return el(
+    "li",
+    {},
+    el("span", { class: "flow-skip-names" }, branch.names.join(", ")),
+    " if ",
+    el("code", {}, branch.when),
+  );
 }
 
 function stubCard(stub) {
-  return el("div", { class: "flow-card flow-stub", "data-node": `stub:${stub.parent}` }, el("div", { class: "flow-meta" }, "Not taken"), clipped(stub.branches.map(branchLine)));
+  return el(
+    "div",
+    { class: "flow-card flow-stub", "data-node": `stub:${stub.parent}` },
+    el("div", { class: "flow-meta" }, "Not taken"),
+    clipped(stub.branches.map(branchLine)),
+  );
 }
 
 // The steps that ran fill the first column, one row per rank, so the main
@@ -87,11 +126,24 @@ export function flowChart(flow, groups, key) {
     { class: `flow-canvas${flow.stubs.length ? " has-side" : ""}` },
     svg,
     ranks.map((rank, row) => [
-      el("div", { class: "flow-rank", style: `grid-row: ${row + 1}` }, flow.cards.filter((c) => c.rank === rank).map((c) => stepCard(c, c.rounds ? groups(c) : null))),
-      flow.stubs.length ? el("div", { class: "flow-side", style: `grid-row: ${row + 1}` }, flow.stubs.filter((s) => s.rank === rank).map(stubCard)) : null,
+      el(
+        "div",
+        { class: "flow-rank", style: `grid-row: ${row + 1}` },
+        flow.cards.filter((c) => c.rank === rank).map((c) => stepCard(c, c.rounds ? groups(c) : null)),
+      ),
+      flow.stubs.length
+        ? el(
+            "div",
+            { class: "flow-side", style: `grid-row: ${row + 1}` },
+            flow.stubs.filter((s) => s.rank === rank).map(stubCard),
+          )
+        : null,
     ]),
   );
-  EDGES.set(canvas, [...flow.edges, ...flow.stubs.map((s) => ({ from: s.parent, to: `stub:${s.parent}`, stub: true }))]);
+  EDGES.set(canvas, [
+    ...flow.edges,
+    ...flow.stubs.map((s) => ({ from: s.parent, to: `stub:${s.parent}`, stub: true })),
+  ]);
   return el("div", { class: "flow-scroll", "data-key": key }, canvas);
 }
 
@@ -108,9 +160,19 @@ export function drawEdges(canvas) {
   const svg = canvas.firstElementChild;
   const box = canvas.getBoundingClientRect();
   if (!edges || !box.width) return;
-  const cards = new Map([...canvas.querySelectorAll(":scope > div > [data-node]")].map((n) => [n.dataset.node, n.getBoundingClientRect()]));
+  const cards = new Map(
+    [...canvas.querySelectorAll(":scope > div > [data-node]")].map((n) => [n.dataset.node, n.getBoundingClientRect()]),
+  );
   markers += 1;
-  const marker = svgNode("marker", { id: `flow-arrow-${markers}`, viewBox: "0 0 8 8", refX: "7", refY: "4", markerWidth: "7", markerHeight: "7", orient: "auto" });
+  const marker = svgNode("marker", {
+    id: `flow-arrow-${markers}`,
+    viewBox: "0 0 8 8",
+    refX: "7",
+    refY: "4",
+    markerWidth: "7",
+    markerHeight: "7",
+    orient: "auto",
+  });
   marker.append(svgNode("path", { d: "M0,0 L8,4 L0,8 z" }));
   const defs = svgNode("defs", {});
   defs.append(marker);
@@ -135,7 +197,13 @@ export function drawEdges(canvas) {
       const bend = Math.max(12, (y2 - y1) / 2);
       d = `M${x1},${y1} C${x1},${y1 + bend} ${x2},${y2 - bend} ${x2},${y2}`;
     }
-    return [svgNode("path", { d, class: stub ? "flow-edge flow-edge-stub" : "flow-edge", "marker-end": `url(#flow-arrow-${markers})` })];
+    return [
+      svgNode("path", {
+        d,
+        class: stub ? "flow-edge flow-edge-stub" : "flow-edge",
+        "marker-end": `url(#flow-arrow-${markers})`,
+      }),
+    ];
   });
   svg.setAttribute("width", String(box.width));
   svg.setAttribute("height", String(box.height));

@@ -3,7 +3,17 @@
 import { formatCost } from "../../format.js";
 import { ago, el, linkedText, notice, replace, runDuration, short } from "../dom.js";
 import { attentionText, needsPerson, questionParts, STATUS_FILTERS } from "../model.js";
-import { batches, extraIssue, foldIdle, idleSummary, outcomeBadge, outcomeLine, outcomeOf, outcomesToRead, repositoryUrl } from "../run-outcomes.js";
+import {
+  batches,
+  extraIssue,
+  foldIdle,
+  idleSummary,
+  outcomeBadge,
+  outcomeLine,
+  outcomeOf,
+  outcomesToRead,
+  repositoryUrl,
+} from "../run-outcomes.js";
 import { runIcon } from "../run-summary.js";
 
 const PAGE = 100;
@@ -15,10 +25,22 @@ export default {
   nav: true,
   match: (path) => (path === "/runs" ? {} : null),
   mount(root, _params, ctx) {
-    const state = { status: "all", search: "", project: "", limit: PAGE, projects: [], runs: [], fold: true, open: new Set() };
+    const state = {
+      status: "all",
+      search: "",
+      project: "",
+      limit: PAGE,
+      projects: [],
+      runs: [],
+      fold: true,
+      open: new Set(),
+    };
     const outcomes = {};
     const chips = el("div", { class: "chips", role: "group", "aria-label": "Status" });
-    const search = el("input", { type: "search", placeholder: "Search workflow, project, run id...", "aria-label": "Search runs" });
+    const search = el(
+      "input",
+      { type: "search", placeholder: "Search workflow, project, run id...", "aria-label": "Search runs" },
+    );
     const projectSelect = el("select", { "aria-label": "Project" });
     const foldToggle = el("input", { type: "checkbox", checked: true });
     foldToggle.addEventListener("change", () => {
@@ -29,7 +51,19 @@ export default {
     const more = el("div", { class: "more" });
     replace(
       root,
-      el("div", { class: "page-head" }, el("h1", {}, "Runs"), el("div", { class: "filters" }, chips, projectSelect, search, el("label", { class: "toggle small" }, foldToggle, " Fold idle checks"))),
+      el(
+        "div",
+        { class: "page-head" },
+        el("h1", {}, "Runs"),
+        el(
+          "div",
+          { class: "filters" },
+          chips,
+          projectSelect,
+          search,
+          el("label", { class: "toggle small" }, foldToggle, " Fold idle checks"),
+        ),
+      ),
       list,
       more,
     );
@@ -96,7 +130,9 @@ export default {
 
     function row(run, outcome) {
       // The list shows the question's first sentence; the run page shows all of it.
-      const attention = needsPerson(run.attention) ? el("div", { class: "run-attention" }, questionParts(attentionText(run.attention)).headline) : null;
+      const attention = needsPerson(run.attention)
+        ? el("div", { class: "run-attention" }, questionParts(attentionText(run.attention)).headline)
+        : null;
       const { tone, label } = outcomeBadge(run, outcome);
       const spent = [runDuration(run), formatCost(run.metadata?.total_cost_usd)].filter(Boolean).join(", ");
       return el(
@@ -117,7 +153,13 @@ export default {
           attention,
           run.user_message ? el("div", { class: "run-message" }, run.user_message) : null,
         ),
-        el("div", { class: "run-meta" }, ago(run.started_at), spent ? el("span", {}, spent) : null, el("code", {}, short(run.id))),
+        el(
+          "div",
+          { class: "run-meta" },
+          ago(run.started_at),
+          spent ? el("span", {}, spent) : null,
+          el("code", {}, short(run.id)),
+        ),
       );
     }
 
@@ -150,12 +192,22 @@ export default {
         el("span", { class: "muted small" }, detail),
         el("span", { class: "muted small idle-span" }, span(group.runs.at(-1).started_at, group.runs[0].started_at)),
       );
-      return el("div", { class: "idle-group" }, toggle, open ? group.runs.map((run) => row(run, outcomeOf(run, outcomes))) : null);
+      return el(
+        "div",
+        { class: "idle-group" },
+        toggle,
+        open ? group.runs.map((run) => row(run, outcomeOf(run, outcomes))) : null,
+      );
     }
 
     function render() {
       const entries = foldIdle(state.runs, outcomes, state.fold);
-      replace(list, entries.length ? entries.map((entry) => (entry.type === "idle" ? idleRow(entry) : row(entry.run, entry.outcome))) : notice("No runs match."));
+      replace(
+        list,
+        entries.length
+          ? entries.map((entry) => (entry.type === "idle" ? idleRow(entry) : row(entry.run, entry.outcome)))
+          : notice("No runs match."),
+      );
     }
 
     // One read at a time: a run read twice at once costs Archon twice, and a

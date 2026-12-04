@@ -5,7 +5,17 @@
 import { formatCost } from "../format.js";
 import { el, link, notice, section, short } from "./dom.js";
 import { chartTip, countsText, laneTable, legend, MARK_PX, pricedText, spendBars, swimlane } from "./overview-chart.js";
-import { failureCauses, hourTicks, lanes, markSpan, MOST_PAGES, PAGE_SIZE, spendBy, spendTotal, tally } from "./overview-model.js";
+import {
+  failureCauses,
+  hourTicks,
+  lanes,
+  markSpan,
+  MOST_PAGES,
+  PAGE_SIZE,
+  spendBy,
+  spendTotal,
+  tally,
+} from "./overview-model.js";
 
 // A failure cause links this many of its runs; the Runs page has the rest.
 const RUN_LINKS = 5;
@@ -35,7 +45,12 @@ function tiles({ total, counts }, spend, causes) {
       tile({ kind: "worked", label: "Did work", value: String(counts.worked), note: `of ${total} runs` }),
       tile({ kind: "idle", label: "Nothing to do", value: String(counts.idle), note: "checked and found no work" }),
       tile({ kind: "failed", label: "Failed", value: String(counts.failed), note: failedNote }),
-      tile({ kind: "spend", label: "Spent", value: spend.priced ? formatCost(spend.cost) : "not recorded", note: pricedText(spend) }),
+      tile({
+        kind: "spend",
+        label: "Spent",
+        value: spend.priced ? formatCost(spend.cost) : "not recorded",
+        note: pricedText(spend),
+      }),
     ),
     others ? el("p", { class: "muted small tiles-rest" }, others) : null,
   ];
@@ -57,11 +72,19 @@ function daySection(entries, nowMs, { trackPx, complete, tableOpen, onTableToggl
     el(
       "p",
       { class: "muted small" },
-      "Each block is a run, placed at the time it started; point at one to see how long it ran, or open it to see what it did.",
+      "Each block is a run, placed at the time it started; " +
+        "point at one to see how long it ran, or open it to see what it did.",
       " The ticks along each lane's floor are checks that found nothing to do.",
     ),
-    entries.length ? [legend(counts), swimlane(drawn, hourTicks(nowMs), chartTip()), table] : notice("No run started in the last 24 hours."),
-    complete ? null : notice(`More than ${MOST_PAGES * PAGE_SIZE} runs started in the last 24 hours, so the oldest are left out.`, "warn"),
+    entries.length
+      ? [legend(counts), swimlane(drawn, hourTicks(nowMs), chartTip()), table]
+      : notice("No run started in the last 24 hours."),
+    complete
+      ? null
+      : notice(
+          `More than ${MOST_PAGES * PAGE_SIZE} runs started in the last 24 hours, so the oldest are left out.`,
+          "warn",
+        ),
     el("p", { class: "muted small" }, "Every run is listed on the ", link("/runs", "Runs page"), "."),
   );
 }

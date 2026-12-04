@@ -60,7 +60,14 @@ function indexEvents(events) {
     const data = event.data;
     if (!data?.node || !String(event.event_type).startsWith("node_")) continue;
     const key = `${pathKey(data.invocation?.loopPath)}|${text(data.node.id) ?? localId(event.step_name)}`;
-    const seen = index.get(key) ?? { order: event.event_order, node: data.node, starts: 0, started: null, end: null, skip: null };
+    const seen = index.get(key) ?? {
+      order: event.event_order,
+      node: data.node,
+      starts: 0,
+      started: null,
+      end: null,
+      skip: null,
+    };
     if (event.event_type === "node_started") {
       seen.starts += 1;
       seen.started ??= data;
@@ -84,7 +91,8 @@ function flatten(nodes, into = new Map()) {
 // its events, any other step belongs to the run's own workflow.
 function identity(seen, workflow, id) {
   const composed = seen?.node?.composed;
-  if (text(composed?.nodeId)) return { workflow: composed.workflow, scope: list(composed.includes).join("/"), nodeId: composed.nodeId };
+  if (text(composed?.nodeId))
+    return { workflow: composed.workflow, scope: list(composed.includes).join("/"), nodeId: composed.nodeId };
   return { workflow, scope: "", nodeId: id };
 }
 
@@ -115,7 +123,8 @@ function card(row, path, rank, ctx) {
   };
 }
 
-const roundState = (flow) => ["failed", "running", "stopped"].find((s) => flow.cards.some((c) => c.state === s)) ?? "completed";
+const roundState = (flow) =>
+  ["failed", "running", "stopped"].find((s) => flow.cards.some((c) => c.state === s)) ?? "completed";
 // A loop's card already carries what its own rounds cost, so the round adds
 // up only its own cards.
 const roundCost = (flow) => flow.cards.reduce((sum, c) => (c.cost === null ? sum : (sum ?? 0) + c.cost), null);
@@ -123,7 +132,12 @@ const roundCost = (flow) => flow.cards.reduce((sum, c) => (c.cost === null ? sum
 function rounds(path, groupId, ctx) {
   const prefix = pathKey(path);
   return ctx.rounds
-    .filter((r) => r.path.length === path.length + 1 && r.path.at(-1)?.groupId === groupId && pathKey(r.path.slice(0, -1)) === prefix)
+    .filter(
+      (r) =>
+        r.path.length === path.length + 1 &&
+        r.path.at(-1)?.groupId === groupId &&
+        pathKey(r.path.slice(0, -1)) === prefix,
+    )
     .sort((a, b) => a.path.at(-1).iteration - b.path.at(-1).iteration)
     .map((r) => {
       const flow = scope(r.path, r.nodes, ctx);
@@ -149,22 +163,39 @@ function scope(path, members, ctx) {
     return {
       id: row.id,
       name: row.who.nodeId,
-      deps: row.def ? list(row.def.depends_on).map((dep) => sibling.get(`${row.who.workflow}|${row.who.scope}|${dep}`)).filter(Boolean) : null,
+      deps: row.def
+        ? list(row.def.depends_on)
+            .map((dep) => sibling.get(`${row.who.workflow}|${row.who.scope}|${dep}`))
+            .filter(Boolean)
+        : null,
       drawn: row.member.state !== "skipped",
       order,
-      branch: own ? readableCondition(row.def?.when ?? skip?.expr ?? row.member.cause?.expr) || "its condition did not hold" : null,
+      branch: own
+        ? readableCondition(row.def?.when ?? skip?.expr ?? row.member.cause?.expr) || "its condition did not hold"
+        : null,
     };
   });
   const layout = layoutFlow(items);
-  const cards = rows.filter((row) => row.member.state !== "skipped").map((row) => card(row, path, layout.rank.get(row.id), ctx));
-  return { key, cards: cards.sort((a, b) => a.rank - b.rank), edges: layout.edges, stubs: layout.stubs, hidden: layout.hidden };
+  const cards = rows
+    .filter((row) => row.member.state !== "skipped")
+    .map((row) => card(row, path, layout.rank.get(row.id), ctx));
+  return {
+    key,
+    cards: cards.sort((a, b) => a.rank - b.rank),
+    edges: layout.edges,
+    stubs: layout.stubs,
+    hidden: layout.hidden,
+  };
 }
 
 // The round a loop opens on: the one running, else the last that failed,
 // else the last that paid for a model, since a queue's last round is often
 // the one that found nothing left to do.
 export const openingRound = (rounds) =>
-  rounds.findLast((r) => r.state === "running") ?? rounds.findLast((r) => r.state === "failed") ?? rounds.findLast((r) => r.cost) ?? rounds.at(-1);
+  rounds.findLast((r) => r.state === "running") ??
+  rounds.findLast((r) => r.state === "failed") ??
+  rounds.findLast((r) => r.cost) ??
+  rounds.at(-1);
 
 // definitions maps a workflow name to its definition, or to null when it
 // could not be read; a step with no definition follows the step before it.

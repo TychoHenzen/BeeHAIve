@@ -19,7 +19,11 @@ import {
 const SPEC_APPROVAL = {
   kind: "attention",
   ref: "cdb75d76-e8a7-43e6-91d8-7d4725ebcd76:e91483ba-456d-4743-b3f8-93a606968591",
-  project: { key: "TychoHenzen/write-off", codebaseId: "5df3d0c1cff3bab969088ce5267b45b7", name: "TychoHenzen/write-off" },
+  project: {
+    key: "TychoHenzen/write-off",
+    codebaseId: "5df3d0c1cff3bab969088ce5267b45b7",
+    name: "TychoHenzen/write-off",
+  },
   revision: 1,
   labels: { stage: "pbi", kind: "approval" },
   pausedAt: "2026-12-03T01:30:07.489Z",
@@ -36,7 +40,11 @@ const SPEC_APPROVAL = {
   form: "multi_select",
   options: [
     { id: "approve", label: "Approve", does: "Record the approval and move the issue to Todo for the build queue" },
-    { id: "revise", label: "Revise", does: "Send the examples back to refinement with what you write in the box, and see them again" },
+    {
+      id: "revise",
+      label: "Revise",
+      does: "Send the examples back to refinement with what you write in the box, and see them again",
+    },
   ],
 };
 
@@ -45,8 +53,14 @@ test("an item's run and workflow come from wherever its kind puts them", () => {
   assert.equal(itemWorkflow(SPEC_APPROVAL), "pbi-ask");
   const leftBy = { kind: "attention", ref: "a1", askedIn: { runId: "r2", workflow: "pbi-refine" } };
   assert.deepEqual(itemRun(leftBy), { id: "r2", workflow: "pbi-refine" });
-  assert.deepEqual(itemRun({ kind: "overdue_wait", waitingIn: { runId: "r3", workflow: "w" } }), { id: "r3", workflow: "w" });
-  assert.deepEqual(itemRun({ kind: "stopped", stoppedIn: { runId: "r4", workflow: "w", outcome: null } }), { id: "r4", workflow: "w" });
+  assert.deepEqual(
+    itemRun({ kind: "overdue_wait", waitingIn: { runId: "r3", workflow: "w" } }),
+    { id: "r3", workflow: "w" },
+  );
+  assert.deepEqual(
+    itemRun({ kind: "stopped", stoppedIn: { runId: "r4", workflow: "w", outcome: null } }),
+    { id: "r4", workflow: "w" },
+  );
   const refused = { kind: "refused_start", start: { workflow: "pbi-build", itemKey: "#7" } };
   assert.equal(itemRun(refused), null);
   assert.equal(itemWorkflow(refused), "pbi-build");
@@ -84,10 +98,22 @@ test("every kind of item has a sentence", () => {
   assert.match(itemText({ kind: "usage_limit", resetAt: "2026-12-03T15:00:00Z" }), /reset at 2026-12-03T15:00:00Z/);
   assert.match(itemText({ kind: "unreadable", reason: "bad_json" }), /bad_json/);
   assert.match(itemText({ kind: "owner_lost", observedStatus: "running" }), /last saw it running/);
-  assert.match(itemText({ kind: "overdue_wait", deadline: "noon", waits: [{ event: "e", about: "CI on #4" }] }), /past noon for CI on #4/);
-  assert.equal(itemText({ kind: "stopped", stoppedIn: { outcome: "parked" }, summary: "Tests failed." }), "Stopped (parked): Tests failed.");
-  assert.match(itemText({ kind: "refused_start", start: { workflow: "pbi-build", itemKey: "#7", reason: "full" } }), /pbi-build for #7: full/);
-  assert.doesNotMatch(itemText({ kind: "refused_start", start: { workflow: "pbi-build", itemKey: null } }), /undefined/);
+  assert.match(
+    itemText({ kind: "overdue_wait", deadline: "noon", waits: [{ event: "e", about: "CI on #4" }] }),
+    /past noon for CI on #4/,
+  );
+  assert.equal(
+    itemText({ kind: "stopped", stoppedIn: { outcome: "parked" }, summary: "Tests failed." }),
+    "Stopped (parked): Tests failed.",
+  );
+  assert.match(
+    itemText({ kind: "refused_start", start: { workflow: "pbi-build", itemKey: "#7", reason: "full" } }),
+    /pbi-build for #7: full/,
+  );
+  assert.doesNotMatch(
+    itemText({ kind: "refused_start", start: { workflow: "pbi-build", itemKey: null } }),
+    /undefined/,
+  );
   assert.doesNotMatch(itemText({ kind: "overdue_wait" }), /undefined/);
   assert.match(itemText({ kind: "preparation_lost", start: { workflow: null, itemKey: null } }), /a run for an item/);
   assert.match(itemText({ kind: "unreadable_start", start: { resource: "r", behind: 1 } }), /1 request behind/);
