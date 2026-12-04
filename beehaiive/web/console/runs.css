@@ -1,6 +1,7 @@
 /* The runs list and one run's page. Loaded after console.css. */
 
-/* A round status icon. Its glyph is a mask in the status color. */
+/* A round status icon. Its glyph is a mask in the status color, set by the
+   tone classes in console.css; a tone without one shows a dot. */
 .run-icon {
   --size: 2.1rem;
   width: var(--size);
@@ -11,22 +12,15 @@
   border-radius: 50%;
   color: var(--tone, var(--idle));
   background: color-mix(in srgb, var(--tone, var(--idle)) 14%, transparent);
-  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E");
 }
 .run-icon::before {
   content: "";
   width: 52%;
   height: 52%;
   background: currentColor;
-  -webkit-mask: var(--glyph) center / contain no-repeat;
-  mask: var(--glyph) center / contain no-repeat;
+  -webkit-mask: var(--glyph, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E")) center / contain no-repeat;
+  mask: var(--glyph, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E")) center / contain no-repeat;
 }
-.run-icon.tone-worked, .run-icon.tone-completed, .run-icon.tone-succeeded { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-.run-icon.tone-failed { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E"); }
-.run-icon.tone-idle { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"); }
-.run-icon.tone-paused, .run-icon.tone-held { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M9 6.5v11M15 6.5v11'/%3E%3C/svg%3E"); }
-.run-icon.tone-cancelled, .run-icon.tone-abandoned { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Crect x='6.5' y='6.5' width='11' height='11' rx='2'/%3E%3C/svg%3E"); }
-.run-icon.tone-running, .run-icon.tone-pending { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 4a8 8 0 1 1-8 8'/%3E%3C/svg%3E"); }
 
 /* The runs list */
 .run-list { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -99,7 +93,6 @@
 .run-head-meta > span + span::before { content: "\00B7"; margin: 0 0.5rem; color: var(--faint); }
 .run-actions { display: flex; gap: 0.5rem; }
 .run-request { margin: 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
-details.run-request > summary { color: var(--muted); }
 
 .outcome-headline { font-size: 1.05rem; font-weight: 550; margin: 0 0 0.6rem; overflow-wrap: anywhere; color: var(--text); }
 .outcome-headline.tone-failed, .outcome-headline.tone-transient { color: var(--tone); }
@@ -133,7 +126,7 @@ details.run-request > summary { color: var(--muted); }
 .step-body { min-width: 0; flex: 1; }
 .step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; min-height: 1.6rem; }
 .step-summary { margin: 0.3rem 0 0.2rem; color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; }
-.step-summary.clamped, .step-blocked.clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.run-request.clamped, .step-summary.clamped, .step-blocked.clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .step-blocked { margin: 0.3rem 0 0.2rem; color: var(--paused); overflow-wrap: anywhere; white-space: pre-wrap; }
 .collapsible { margin-top: 0.5rem; }
 .collapsible > summary { color: var(--muted); font-size: 0.9rem; }

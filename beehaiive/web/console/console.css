@@ -58,7 +58,7 @@ input, select, textarea {
   padding: 0.38rem 0.6rem;
   max-width: 100%;
 }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--tint); outline-offset: 0; border-color: var(--accent); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 textarea { width: 100%; resize: vertical; }
 .field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.8rem; }
@@ -70,7 +70,7 @@ textarea { width: 100%; resize: vertical; }
 fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.9rem; margin: 0 0 0.8rem; }
 details > summary { cursor: pointer; }
 
-/* A status word: a tinted pill with a dot in the status color. */
+/* A status word: a tinted pill with the status glyph in the status color. */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -84,7 +84,15 @@ details > summary { cursor: pointer; }
   background: color-mix(in srgb, var(--tone, var(--muted)) 13%, transparent);
   white-space: nowrap;
 }
-.pill::before { content: ""; width: 0.42rem; height: 0.42rem; flex: none; border-radius: 50%; background: currentColor; }
+.pill::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--glyph, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5'/%3E%3C/svg%3E")) center / contain no-repeat;
+  mask: var(--glyph, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5'/%3E%3C/svg%3E")) center / contain no-repeat;
+}
 .tone-running, .tone-pending, .tone-working { --tone: var(--running); color: var(--tone); }
 .tone-worked, .tone-succeeded { --tone: var(--ok); color: var(--tone); }
 .tone-paused, .tone-asking, .tone-held, .tone-transient { --tone: var(--paused); color: var(--tone); }
@@ -92,6 +100,16 @@ details > summary { cursor: pointer; }
 .tone-completed { --tone: var(--done); color: var(--tone); }
 .tone-idle, .tone-cancelled, .tone-abandoned { --tone: var(--idle); color: var(--tone); }
 .tone-recommended, .tone-queued { --tone: var(--info); color: var(--tone); }
+/* Each status also has a glyph, so a reader who cannot tell green, orange and
+   red apart still can: a check for done, a cross for failed, bars or "!" for
+   a pause, an arc for running. Pills and run icons draw it as a mask. */
+.tone-worked, .tone-succeeded, .tone-completed { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.tone-failed, .tone-stuck, .tone-stalled, .tone-blocked, .tone-silent, .tone-missing { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E"); }
+.tone-paused, .tone-held { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M9 6.5v11M15 6.5v11'/%3E%3C/svg%3E"); }
+.tone-asking, .tone-transient { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v8.5M12 18.5v0.01'/%3E%3C/svg%3E"); }
+.tone-running, .tone-pending, .tone-working { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M12 4a8 8 0 1 1-8 8'/%3E%3C/svg%3E"); }
+.tone-idle { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"); }
+.tone-cancelled, .tone-abandoned { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Crect x='6.5' y='6.5' width='11' height='11' rx='2'/%3E%3C/svg%3E"); }
 
 /* Filter chips read as one segmented control. */
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }

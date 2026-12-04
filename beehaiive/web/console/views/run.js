@@ -7,6 +7,7 @@ import { attentionPanel } from "../attention-panel.js";
 import { flowPanel } from "../flow-panel.js";
 import { actionButton, ago, el, notice, replace, runDuration, section } from "../dom.js";
 import { answerBody, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
+import { outcomeOf } from "../run-outcomes.js";
 import { collapsible, outcomePanel, runHead } from "../run-summary.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
@@ -99,7 +100,7 @@ export default {
     replace(root, head, body);
     // Which folded sections the reader opened, kept across refreshes.
     const open = new Set();
-    let outcome = null;
+    const outcomes = {};
     let files = [];
     let filesFinal = false;
     let projectNames = null;
@@ -122,10 +123,14 @@ export default {
             filesFinal = !isLive(run);
           }
         }
-        // An ended run's outcome never changes, so it is read once.
+        // An ended run's outcome is read once and kept while the run keeps the
+        // status it was read under. Archon can still change a failed run:
+        // resuming it runs it again, and abandoning it cancels it.
+        let outcome = outcomeOf(run, outcomes);
         if (!isLive(run) && !outcome) {
           const reply = await ctx.api.outcomes([id]).catch(() => null);
-          outcome = reply?.outcomes?.[id] ?? null;
+          Object.assign(outcomes, reply?.outcomes ?? {});
+          outcome = outcomeOf(run, outcomes);
         }
         // The run detail names its project only by id.
         if (projectNames === null) {

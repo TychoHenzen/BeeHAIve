@@ -7,11 +7,6 @@ import { ago, el, linkedText, runDuration } from "./dom.js";
 import { isLive } from "./model.js";
 import { extraIssue, outcomeBadge, outcomeLine, repositoryUrl } from "./run-outcomes.js";
 
-// A request longer than this folds away behind its first words.
-const REQUEST_SHOWN = 240;
-// A step summary longer than this starts folded to three lines.
-const STEP_SHOWN = 280;
-
 export function runIcon(tone) {
   return el("span", { class: `run-icon tone-${tone}`, "aria-hidden": "true" });
 }
@@ -37,11 +32,32 @@ function headMeta(run, projectName) {
     .map((part) => el("span", {}, part));
 }
 
+// A long text shows three lines until the reader asks for all of it. Whether
+// the three lines hide anything depends on the window's width, so the toggle
+// is checked again whenever the text changes size, and shows only while the
+// clamp cuts something off.
+function folded(node, open, key) {
+  const toggle = el("button", { type: "button", class: "linklike small", hidden: true });
+  const sync = () => {
+    const shown = open.has(key);
+    node.classList.toggle("clamped", !shown);
+    toggle.textContent = shown ? "Show less" : "Show all";
+    toggle.hidden = !shown && node.scrollHeight <= node.clientHeight;
+  };
+  toggle.addEventListener("click", () => {
+    if (open.has(key)) open.delete(key);
+    else open.add(key);
+    sync();
+  });
+  sync();
+  // A refresh replaces the text, so the watcher stops once the text is gone.
+  const watcher = new ResizeObserver(() => (node.isConnected ? sync() : watcher.disconnect()));
+  watcher.observe(node);
+  return [node, toggle];
+}
+
 function request(text, open) {
-  if (!text) return null;
-  if (text.length <= REQUEST_SHOWN) return el("p", { class: "run-request" }, text);
-  const first = `${text.slice(0, REQUEST_SHOWN).trimEnd()}...`;
-  return collapsible(open, "request", first, el("p", { class: "run-request" }, text), "run-request");
+  return text ? folded(el("p", { class: "run-request" }, text), open, "request") : null;
 }
 
 export function runHead(run, outcome, { projectName, actions, open }) {
@@ -64,22 +80,9 @@ export function runHead(run, outcome, { projectName, actions, open }) {
   ];
 }
 
-// A step's summary or block reason is often a long report, so a long one
-// shows three lines until the reader asks for all of it.
+// A step's summary or block reason is often a long report.
 function foldedText(text, className, repo, open, key) {
-  if (!text) return null;
-  const summary = el("p", { class: className }, linkedText(text, repo));
-  if (text.length <= STEP_SHOWN) return summary;
-  const label = () => (open.has(key) ? "Show less" : "Show all");
-  summary.classList.toggle("clamped", !open.has(key));
-  const toggle = el("button", { type: "button", class: "linklike small" }, label());
-  toggle.addEventListener("click", () => {
-    if (open.has(key)) open.delete(key);
-    else open.add(key);
-    summary.classList.toggle("clamped", !open.has(key));
-    toggle.textContent = label();
-  });
-  return [summary, toggle];
+  return text ? folded(el("p", { class: className }, linkedText(text, repo)), open, key) : null;
 }
 
 function stepCard(step, repo, open, index) {
