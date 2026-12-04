@@ -53,12 +53,27 @@ class Cause:
     transient: bool
 
 
+# ASSUMPTION: gh, like any Go program, writes a request to GitHub's API that
+# never got an answer as Get "https://api.github.com/...": <error>, on one
+# line. Only the network errors below count: the connection dropped (EOF),
+# timed out, was reset or refused, or the name did not resolve. An HTTP error
+# status is written differently and stays a real failure.
+_GITHUB_NETWORK = (
+    r'"https://api\.github\.com[^"]*":[^\n]*?'
+    r"(?:\bEOF\b|time(?:d )?out|deadline exceeded|connection reset|"
+    r"connection refused|no such host)"
+)
+
 # Checked in order against the failed node's error. The first match names the
 # cause.
 _KNOWN: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"rate limit", re.I), "GitHub's API rate limit ran out"),
     (
-        re.compile(r"error connecting to api\.github\.com|githubstatus\.com", re.I),
+        re.compile(
+            r"error connecting to api\.github\.com|githubstatus\.com|"
+            + _GITHUB_NETWORK,
+            re.I,
+        ),
         "GitHub could not be reached",
     ),
     (

@@ -138,6 +138,44 @@ def test_the_network_and_github_read_as_a_known_transient_cause() -> None:
     assert cause_of(failed(1, "pick", limit)).text == "GitHub's API rate limit ran out"
 
 
+SNAPSHOT = (
+    "Bash node 'pick' failed [exit 2]: closure snapshot failed: closure "
+    "snapshot read failed: repos/o/r/issues/549/comments?per_page=100: Get "
+    '"https://api.github.com/repos/o/r/issues/549/comments?per_page=100": {}\n'
+    "pbi.mjs: Command failed: node closure.mjs snapshot --repository=o/r"
+)
+
+
+def test_a_request_to_github_that_got_no_answer_is_transient() -> None:
+    for error in (
+        "unexpected EOF",
+        "EOF",
+        "net/http: TLS handshake timeout",
+        "dial tcp 140.82.121.6:443: i/o timeout",
+        "context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+        "read tcp 10.0.0.2:51234->140.82.121.6:443: wsarecv: An existing "
+        "connection was forcibly closed by the remote host. connection reset",
+        "dial tcp: lookup api.github.com: no such host",
+        "dial tcp 140.82.121.6:443: connect: connection refused",
+    ):
+        cause = cause_of(failed(1, "pick", SNAPSHOT.format(error)))
+        assert cause == Cause("GitHub could not be reached", "pick", True), error
+
+
+def test_an_answer_github_gave_stays_a_real_failure() -> None:
+    not_found = (
+        "Bash node 'pick' failed [exit 1]: gh: Not Found (HTTP 404)\n"
+        "GET https://api.github.com/repos/o/r/issues/9: 404 Not Found"
+    )
+    certificate = SNAPSHOT.format("tls: failed to verify certificate: x509")
+    assert cause_of(failed(1, "pick", not_found)) == Cause(
+        "gh: Not Found (HTTP 404)", "pick", False
+    )
+    assert not cause_of(failed(1, "pick", certificate)).transient
+    limit = SNAPSHOT.format("API rate limit exceeded for user ID 1, timeout later")
+    assert cause_of(failed(1, "pick", limit)).text == "GitHub's API rate limit ran out"
+
+
 def test_a_transient_failure_kind_marks_an_unknown_message_transient() -> None:
     by_kind = failed(1, "a", "Node 'a' failed: busy", failure_kind="transient")
     assert cause_of(by_kind) == Cause("busy", "a", True)

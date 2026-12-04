@@ -11,6 +11,7 @@ import { el, link, replace } from "./dom.js";
 import attention from "./views/attention.js";
 import config from "./views/config.js";
 import launch from "./views/launch.js";
+import overview from "./views/overview.js";
 import pipeline from "./views/pipeline.js";
 import projects from "./views/projects.js";
 import run from "./views/run.js";
@@ -18,10 +19,12 @@ import runs from "./views/runs.js";
 import session from "./views/session.js";
 import triggers from "./views/triggers.js";
 
-const VIEWS = [runs, attention, pipeline, launch, projects, triggers, config, run, session];
+const VIEWS = [overview, runs, attention, pipeline, launch, projects, triggers, config, run, session];
 // Pages with no side bar link of their own light up the one they belong to.
 const NAV_PARENT = { run: "runs", session: "runs" };
-const HOME = "/runs";
+// ASSUMPTION: the Overview answers "what happened today" for every project at
+// once, so it is the page BeeHAIve opens on; the Runs page is one click away.
+const HOME = "/overview";
 
 const root = document.getElementById("view");
 const nav = document.getElementById("nav");
