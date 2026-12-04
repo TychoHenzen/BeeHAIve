@@ -11,16 +11,23 @@ const LINES_SHOWN = 2;
 const EDGES = new WeakMap();
 let markers = 0;
 
+const elapsed = (started) => `${formatDuration(Math.max(0, Date.now() - started) / 1000)} so far`;
+
+// A running step's time counts up between redraws: tickElapsed rewrites it.
 function timing(card) {
   if (card.durationMs != null) return card.durationMs < 1000 ? "<1s" : formatDuration(card.durationMs / 1000);
   const started = Date.parse(card.startedAt ?? "");
-  return card.state === "running" && !Number.isNaN(started) ? `${formatDuration((Date.now() - started) / 1000)} so far` : "";
+  return card.state === "running" && !Number.isNaN(started) ? el("span", { "data-since": String(started) }, elapsed(started)) : "";
+}
+
+export function tickElapsed(root) {
+  for (const span of root.querySelectorAll("[data-since]")) span.textContent = elapsed(Number(span.dataset.since));
 }
 
 function facts(card) {
   const parts = [timing(card), card.turns == null ? "" : plural(card.turns, "turn"), formatCost(card.cost)];
   if (card.attempts > 1) parts.push(`${card.attempts} attempts`);
-  return parts.filter(Boolean).join(", ");
+  return parts.filter(Boolean).flatMap((part, i) => (i ? [", ", part] : [part]));
 }
 
 // A short list that folds what is past its first few items.
@@ -42,7 +49,7 @@ function stepCard(card, group) {
     "div",
     { class: `flow-card state-${card.state} kind-${card.kind}`, "data-node": card.id },
     el("div", { class: "flow-card-head" }, el("span", { class: "dot", title: card.state }), el("strong", {}, card.name), KINDS[card.kind] ? el("span", { class: "flow-kind" }, KINDS[card.kind]) : null),
-    meta ? el("div", { class: "flow-meta" }, meta) : null,
+    meta.length ? el("div", { class: "flow-meta" }, meta) : null,
     // A line is text, or {text, sessionId, agentId} for a subagent to open.
     clipped((card.lines ?? []).map((line) => el("li", {}, typeof line === "string" ? line : el("a", { href: sessionHref(line.sessionId, line.agentId) }, line.text)))),
     card.error ? el("p", { class: "flow-error" }, card.error) : null,

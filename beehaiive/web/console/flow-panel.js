@@ -3,9 +3,12 @@
 // round they picked. flowHost and roundPicker also serve the session page.
 import { formatCost, plural } from "../format.js";
 import { el, replace, section } from "./dom.js";
-import { drawEdges, flowChart } from "./flowchart.js";
+import { drawEdges, flowChart, tickElapsed } from "./flowchart.js";
 import { isLive } from "./model.js";
-import { openingRound, runFlow, workflowsNeeded } from "./run-graph.js";
+import { openingRound, readDefinitions, runFlow } from "./run-graph.js";
+
+// How often a running step's "so far" time counts up.
+const TICK_MS = 1000;
 
 // Where the reader is in each chart, by the chart's key: how far it is
 // scrolled sideways, and which cards' "N more" lists are open.
@@ -45,6 +48,7 @@ export function flowHost() {
   const redraw = () => body.querySelectorAll(".flow-canvas").forEach(drawEdges);
   const observer = new ResizeObserver(redraw);
   observer.observe(body);
+  const ticker = setInterval(() => tickElapsed(body), TICK_MS);
   return {
     body,
     show(...children) {
@@ -60,7 +64,10 @@ export function flowHost() {
       if (body.isConnected) settle();
       else requestAnimationFrame(settle);
     },
-    stop: () => observer.disconnect(),
+    stop: () => {
+      observer.disconnect();
+      clearInterval(ticker);
+    },
   };
 }
 
@@ -116,39 +123,29 @@ function chart(part, prefix, view) {
   return [drawn, hidden, below];
 }
 
-// ASSUMPTION: the project's definition today still matches the one this run
-// used. Archon keeps each run's own copy but its API does not serve it; a
-// step a newer definition dropped just follows the step before it.
-async function readDefinitions(ctx, definitions, run, events) {
-  const cwd = run.metadata?.workflow_source?.origin ?? run.working_path;
-  const missing = workflowsNeeded(run, events).filter((name) => !definitions.has(name));
-  await Promise.all(
-    missing.map(async (name) => {
-      const reply = await ctx.api.workflow(name, cwd).catch(() => null);
-      definitions.set(name, reply?.workflow ?? null);
-    }),
-  );
-}
-
+// The panel stays on the page from the first refresh to the last, so the
+// reader's scroll survives; it hides while the run has no steps to draw.
+// The run page calls update once at a time (views/run.js).
 export function flowPanel(ctx) {
   const definitions = new Map();
   const host = flowHost();
   const view = { closed: new Set(), picked: new Map(), render: () => host.show(chart(flow, "", view)) };
+  const node = section("Flow", host.body);
+  node.hidden = true;
   let flow = null;
   let signature = "";
   return {
-    node: section("Flow", host.body),
-    get empty() {
-      return !flow?.cards.length;
-    },
+    node,
     // cause is the outcome's failure cause, {node, text}, shown on that step.
     async update(run, events, cause) {
-      await readDefinitions(ctx, definitions, run, events);
+      await readDefinitions(ctx.api, definitions, run, events);
       const next = runFlow(run, events, definitions, { live: isLive(run), cause });
       const text = JSON.stringify(next);
       if (text === signature) return;
       signature = text;
       flow = next;
+      // Shown before it draws, so the chart opens with a layout to scroll.
+      node.hidden = !flow.cards.length;
       view.render();
     },
     stop: host.stop,

@@ -9,9 +9,12 @@ import { openingRound } from "../run-graph.js";
 import { sessionFlow } from "../session-flow.js";
 
 // The sessions page reads its list every few seconds; this page does the
-// same while the agent works.
+// same while the agent works. A main session that waits on its user goes on
+// once they answer, so it is read again too, only less often. A finished or
+// failed subagent does not change again, so its page stops reading.
 const REFRESH_MS = 5000;
-const LIVE = new Set(["working", "stalled"]);
+const IDLE_MS = 30000;
+const WAIT = { working: REFRESH_MS, stalled: REFRESH_MS, idle: IDLE_MS };
 const MISSING = "BeeHAIve found no transcript for this session or agent in Claude Code's projects folder on this machine.";
 
 const enc = encodeURIComponent;
@@ -64,6 +67,7 @@ export default {
     let timer = null;
     let stopped = false;
     let drawn = "";
+    let last = null;
 
     // The head shows the time so far, so it is drawn on every refresh; the
     // chart only when what it shows changed, so a reader's focus survives.
@@ -86,12 +90,17 @@ export default {
       try {
         const detail = await ctx.api.sessionAgent(where.session, where.agent ?? where.session);
         if (stopped) return;
+        last = detail;
         render(detail);
-        if (LIVE.has(detail.status)) timer = setTimeout(load, REFRESH_MS);
+        if (WAIT[detail.status]) timer = setTimeout(load, WAIT[detail.status]);
       } catch (error) {
         if (stopped) return;
-        replace(head, backLink(where), el("h1", {}, "Session"), notice(error.status === 404 ? MISSING : error.message, "error"));
-        host.show();
+        // A failed read keeps the chart already drawn and says what went
+        // wrong above it; the page reads again, and a good read clears it.
+        // A transcript not found yet may still appear while a run starts.
+        const missing = error.status === 404;
+        replace(head, last ? pageHead(last, where) : [backLink(where), el("h1", {}, "Session")], notice(missing ? MISSING : error.message, "error"));
+        timer = setTimeout(load, missing ? IDLE_MS : REFRESH_MS);
       }
     }
 

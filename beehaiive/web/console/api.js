@@ -32,8 +32,11 @@ async function request(url, { method = "GET", body } = {}) {
     data = null;
   }
   if (!response.ok) {
-    const message = data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`);
-    throw new ApiError(response.status, String(message), typeof data?.detail === "string" ? data.detail : "", data);
+    const message = String(data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`));
+    // BeeHAIve's own routes put their whole error in detail, so detail is
+    // added below the message only when it says something more.
+    const detail = typeof data?.detail === "string" && data.detail !== message ? data.detail : "";
+    throw new ApiError(response.status, message, detail, data);
   }
   return data;
 }

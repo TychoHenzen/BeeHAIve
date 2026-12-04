@@ -119,6 +119,27 @@ def test_a_transcript_deleted_while_the_folder_is_listed_is_skipped(
     assert [s["id"] for s in items(index.list_sessions()["sessions"])] == [SESSION]
 
 
+def test_agent_detail_counts_the_prompts_cut_off_before_its_steps(
+    tmp_path: Path,
+) -> None:
+    tree = Tree(tmp_path)
+    records: list[Record] = [human("first", 0), human("second", 0.01)]
+    for n in range(STEP_LIMIT):
+        records.append(tool_use(f"t{n}", "Bash", {"command": str(n)}, 1 + n / 100))
+        records.append(tool_result(f"t{n}", 1 + n / 100))
+    records.append(human("third", 6))
+    tree.write_main(records, mtime=10)
+    index = make_index(tmp_path, Clock(20))
+    index.refresh()
+
+    detail = index.agent_detail(SESSION, SESSION)
+    assert detail is not None
+    assert detail["step_count"] == STEP_LIMIT + 3
+    # The two oldest prompts and the oldest command fell out of the window.
+    assert detail["prompts_before"] == 2
+    assert [obj(s)["kind"] for s in items(detail["steps"])][-1] == "prompt"
+
+
 def test_unreadable_records_and_step_limit(tmp_path: Path) -> None:
     tree = Tree(tmp_path)
     records: list[Record] = []
@@ -135,6 +156,7 @@ def test_unreadable_records_and_step_limit(tmp_path: Path) -> None:
     assert detail is not None
     assert detail["step_count"] == STEP_LIMIT + 5
     assert len(items(detail["steps"])) == STEP_LIMIT
+    assert detail["prompts_before"] == 0
     session = index.session_detail(SESSION)
     assert session is not None
     assert obj(session["background"])["unreadable_records"] == 1

@@ -169,11 +169,20 @@ function turnFlow(steps, ctx, reply) {
 }
 
 // Each prompt starts a turn; steps cut off before their prompt form one too.
-function byTurn(steps) {
+// A turn's number counts the prompts before it in the whole session, so it
+// stays the same while the oldest steps fall out of the shown window:
+// promptsBefore is how many prompts already fell out.
+function byTurn(steps, promptsBefore) {
   const groups = [];
+  let number = promptsBefore;
   for (const step of steps) {
-    if (step.kind === "prompt" || !groups.length) groups.push([]);
-    groups.at(-1).push(step);
+    if (step.kind === "prompt" || !groups.length) {
+      // Steps whose prompt fell out belong to that prompt's turn; with no
+      // prompt before them at all, they are the first turn.
+      number = step.kind === "prompt" ? number + 1 : Math.max(number, 1);
+      groups.push({ number, steps: [] });
+    }
+    groups.at(-1).steps.push(step);
   }
   return groups;
 }
@@ -186,11 +195,12 @@ export function sessionFlow(detail, sessionId) {
   const ctx = { sessionId, children };
   // A reply while the agent still works is only what it said last, so it waits.
   const reply = data.status === "working" ? "" : text(data.result);
-  const groups = byTurn(steps);
+  const promptsBefore = Number.isInteger(data.prompts_before) && data.prompts_before > 0 ? data.prompts_before : 0;
+  const groups = byTurn(steps, promptsBefore);
   const turns = groups.map((group, index) => {
-    const flow = turnFlow(group, ctx, index === groups.length - 1 ? reply : "");
+    const flow = turnFlow(group.steps, ctx, index === groups.length - 1 ? reply : "");
     const state = flow.cards.some((c) => c.state === "running") ? "running" : "completed";
-    return { iteration: index + 1, state, cost: null, flow };
+    return { iteration: group.number, state, cost: null, flow };
   });
   return { turns, shown: steps.length, total: typeof data.step_count === "number" ? data.step_count : steps.length };
 }

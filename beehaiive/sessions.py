@@ -18,7 +18,7 @@ from pathlib import Path
 
 from .repos import RepoResolver
 from .session_tracker import SessionTracker
-from .view import GOAL_SDLC, SessionView
+from .view import GOAL_SDLC, Json, SessionView
 
 Clock = Callable[[], datetime]
 
@@ -142,11 +142,17 @@ class SessionIndex:
         tracker = self._sessions.get(session_id)
         return self._make_view(tracker, self.clock()) if tracker else None
 
-    def _archived_view(self, session_id: str) -> SessionView | None:
-        """A session outside the lookback, read from disk when someone opens it.
+    def _read_archived(
+        self, session_id: str, read: Callable[[SessionView], Json | None]
+    ) -> Json | None:
+        """Read a session outside the lookback from disk when someone opens it.
 
         An Archon run's agent step names its session, and the run may be older
         than the lookback. The list of sessions still shows only recent ones.
+        `read` runs under the archive lock, because a second request refreshes
+        the same tracker and would change it while the first one reads it.
+        The index lock is never taken here, so a slow read does not hold up
+        the index.
         """
         if not _SESSION_ID.fullmatch(session_id):
             return None
@@ -160,23 +166,19 @@ class SessionIndex:
             self._archived[session_id] = tracker
             while len(self._archived) > ARCHIVE_KEEP:
                 self._archived.popitem(last=False)
-            # The archive lock already keeps readers out; the index lock is
-            # never taken here, so a slow read does not hold up the index.
             tracker.refresh(threading.Lock())
-            return self._make_view(tracker, self.clock())
+            return read(self._make_view(tracker, self.clock()))
 
-    def session_detail(self, session_id: str) -> dict[str, object] | None:
+    def session_detail(self, session_id: str) -> Json | None:
         with self._lock:
             view = self._view(session_id)
             if view is not None:
                 return view.detail()
-        view = self._archived_view(session_id)
-        return view.detail() if view else None
+        return self._read_archived(session_id, lambda view: view.detail())
 
-    def agent_detail(self, session_id: str, agent_id: str) -> dict[str, object] | None:
+    def agent_detail(self, session_id: str, agent_id: str) -> Json | None:
         with self._lock:
             view = self._view(session_id)
             if view is not None:
                 return view.agent_detail(agent_id)
-        view = self._archived_view(session_id)
-        return view.agent_detail(agent_id) if view else None
+        return self._read_archived(session_id, lambda view: view.agent_detail(agent_id))
