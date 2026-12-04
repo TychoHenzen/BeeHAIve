@@ -1,6 +1,6 @@
 // Small DOM helpers shared by every console page.
 import { formatAgo, formatDuration, splitIssueRefs } from "../format.js";
-import { runTone, secondsBetween, toIso } from "./model.js";
+import { secondsBetween, toIso } from "./model.js";
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -26,11 +26,6 @@ export function append(node, children) {
 export function replace(node, ...children) {
   node.replaceChildren();
   return append(node, children);
-}
-
-export function badge(run) {
-  const tone = runTone(run);
-  return el("span", { class: `pill tone-${tone}` }, tone);
 }
 
 export function ago(iso) {

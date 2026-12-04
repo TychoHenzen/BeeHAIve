@@ -1,8 +1,10 @@
 // Every run across every project, filtered by status, project and text. Each
 // finished run says what it did, and runs of idle checks fold into one row.
+import { formatCost } from "../../format.js";
 import { ago, el, linkedText, notice, replace, runDuration, short } from "../dom.js";
-import { attentionText, needsPerson, STATUS_FILTERS } from "../model.js";
+import { attentionText, needsPerson, questionParts, STATUS_FILTERS } from "../model.js";
 import { batches, extraIssue, foldIdle, idleSummary, outcomeBadge, outcomeLine, outcomeOf, outcomesToRead, repositoryUrl } from "../run-outcomes.js";
+import { runIcon } from "../run-summary.js";
 
 const PAGE = 100;
 const POLL_MS = 15000;
@@ -93,21 +95,29 @@ export default {
     }
 
     function row(run, outcome) {
-      const attention = needsPerson(run.attention) ? el("div", { class: "run-attention" }, attentionText(run.attention)) : null;
+      // The list shows the question's first sentence; the run page shows all of it.
+      const attention = needsPerson(run.attention) ? el("div", { class: "run-attention" }, questionParts(attentionText(run.attention)).headline) : null;
       const { tone, label } = outcomeBadge(run, outcome);
+      const spent = [runDuration(run), formatCost(run.metadata?.total_cost_usd)].filter(Boolean).join(", ");
       return el(
         "a",
         { class: `run-row kind-${outcome?.kind ?? "unread"}`, href: `#/runs/${run.id}` },
-        el("span", { class: `pill tone-${tone}` }, label),
+        runIcon(tone),
         el(
           "div",
           { class: "run-main" },
-          el("div", { class: "run-title" }, el("strong", {}, run.workflow_name), el("span", { class: "muted" }, run.codebase_name ?? "")),
-          run.user_message ? el("div", { class: "run-message muted" }, run.user_message) : null,
+          el(
+            "div",
+            { class: "run-title" },
+            el("strong", {}, run.workflow_name),
+            el("span", { class: `pill tone-${tone}` }, label),
+            el("span", { class: "run-project" }, run.codebase_name ?? ""),
+          ),
           outcomeText(run, outcome),
           attention,
+          run.user_message ? el("div", { class: "run-message" }, run.user_message) : null,
         ),
-        el("div", { class: "run-meta muted small" }, ago(run.started_at), el("div", {}, runDuration(run)), el("code", {}, short(run.id))),
+        el("div", { class: "run-meta" }, ago(run.started_at), spent ? el("span", {}, spent) : null, el("code", {}, short(run.id))),
       );
     }
 

@@ -15,6 +15,14 @@ pages:
 - **Claude Code sessions** (`/sessions`) is a read-only view of the Claude
   Code sessions you run from the desktop app or the CLI.
 
+Both pages share one side bar that lists every page, and it folds into a top
+bar on a narrow screen. Colors keep the same meaning everywhere: blue is
+running, green did work, gray found nothing to do, orange waits on you or hit
+a network error that the next run tries again, and red failed or is stuck.
+A status always shows its word too, and the console's status pills add a
+symbol of their own, so a reader who cannot tell the colors apart still can.
+The pages follow the system's light or dark theme.
+
 ## The Archon console
 
 It covers what Archon's own console does for runs, plus what Archon offers only
@@ -34,10 +42,15 @@ on the command line:
   answer says "did work, held". BeeHAIve folds consecutive idle checks into one
   line, which you can open to see them. It reads all of this from each run's
   terminal record and failure events, and keeps it once a run has ended, so it
-  reads each run only once.
-- **Run detail**: nodes, events, cost, artifacts, the run's result, and Cancel,
-  Abandon or Resume. A paused run shows its question with the answer form or
-  the gate's decisions.
+  reads each run only once. Each row also shows how long the run took and what
+  it cost.
+- **Run detail**: the page opens with what the run did: the same outcome the
+  runs list shows, and the steps a pbi queue reported as a numbered list, with
+  long reports folded to three lines until you open them. Below that come the
+  nodes, the activity, artifacts, events and the run's details, and Cancel,
+  Abandon or Resume. The raw result and Archon's full error stay on the page,
+  folded away. A paused run shows its question with the answer form or the
+  gate's decisions.
 - **Attention**: every run paused on a person, the same queue as
   `archon workflow attention --all`, answerable in place.
 - **Pipeline**: for each repository a pbi queue binding serves, where every
@@ -92,7 +105,7 @@ on the command line:
   [The Config page](#the-config-page).
 
 Chat, the workflow builder, settings, metrics and adding projects are still in
-Archon's own console. The top bar links to it.
+Archon's own console. The side bar links to it.
 
 How it talks to Archon:
 
@@ -116,7 +129,10 @@ A page is a module in `beehaiive/web/console/views/` listed in
 `console/main.js`. It exports `{ id, title, nav, match, mount }`; `mount` gets
 the API client and the live feed, and returns a cleanup function. Rules that
 need no DOM go in `console/model.js`, or in a module beside it such as
-`console/binding-groups.js`, and `node --test` covers them.
+`console/binding-groups.js`, and `node --test` covers them. A page in the side
+bar needs an icon under its id in `web/theme.css`, and a link in
+`web/sessions.html`, whose side bar is static HTML. `web/theme.css` holds the
+colors, type and side bar that both pages share.
 
 ## The Config page
 
