@@ -353,3 +353,16 @@ pre.error { color: var(--failed); }
   .run-row { grid-template-columns: 1fr; }
   .run-meta { text-align: left; flex-direction: row; gap: 0.6rem; }
 }
+
+/* What a run did */
+.tone-worked { color: var(--running); }
+.tone-held, .tone-transient { color: var(--paused); }
+.run-outcome { margin-top: 0.2rem; overflow-wrap: anywhere; }
+.run-outcome.tone-worked { color: var(--text); }
+.run-outcome.tone-idle, .run-outcome.tone-completed { color: var(--muted); }
+.run-outcome .pill { margin-left: 0.4rem; }
+.run-row.kind-idle { opacity: 0.8; }
+.idle-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.idle-fold { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; text-align: left; border-style: dashed; background: transparent; }
+.idle-span { margin-left: auto; }
+.toggle { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
