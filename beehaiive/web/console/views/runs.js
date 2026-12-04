@@ -13,7 +13,7 @@ export default {
   id: "runs",
   title: "Runs",
   nav: true,
-  match: (path) => (path === "/" || path === "/runs" ? {} : null),
+  match: (path) => (path === "/runs" ? {} : null),
   mount(root, _params, ctx) {
     const state = { status: "all", search: "", project: "", limit: PAGE, projects: [], runs: [], fold: true, open: new Set() };
     const outcomes = {};

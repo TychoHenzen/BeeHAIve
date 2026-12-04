@@ -25,6 +25,23 @@ red failed. The pages follow the system's light or dark theme.
 It covers what Archon's own console does for runs, plus what Archon offers only
 on the command line:
 
+- **Overview**: the page the console opens on, which shows the last 24 hours
+  of runs across every project. Four tiles count the runs that did work, found
+  nothing to do or failed, and add up what they cost. Archon records a cost
+  for only some runs, so the spend says how many runs it covers, and a run
+  with no cost recorded never counts as $0. A swimlane gives each project a
+  lane with a mark at the time each run started. A run that did work is a
+  solid block, a failed run a diamond, and a run that is still going, paused
+  or was cancelled is a hollow block. Checks that found nothing to do are
+  faint ticks along the lane's floor. Pointing at a mark says what the run did
+  and how long it ran, and clicking it opens the run. The marks do not stretch
+  over a run's duration, because an ask can wait hours for its answer and a
+  busy project can have more than a dozen runs open at once. Spend is ranked
+  by project and by workflow. The failure causes are split into those a retry
+  would likely fix, such as GitHub or the model API being unreachable or a
+  rate limit, and those that need a look. A cancelled run is counted but
+  names no cause there. The page reads the day again at least once a minute,
+  and while Archon reports activity at most every 30 seconds.
 - **Runs**: every run across every project, filtered by status, project and
   text, updated live from Archon's event stream. Archon marks a queue check
   that found nothing as "completed", just as it does a run that moved an

@@ -1,6 +1,7 @@
 /* The Archon console's controls and pages. The palette, type and side bar
-   are in web/theme.css; the runs pages are in runs.css, the Config page in
-   config.css and the Triggers page in triggers.css. */
+   are in web/theme.css; the runs pages are in runs.css, the Overview in
+   overview.css, the Config page in config.css and the Triggers page in
+   triggers.css. */
 h1 { font-size: 1.6rem; font-weight: 650; margin: 0; }
 h2 { font-size: 1rem; font-weight: 650; margin: 0 0 0.75rem; }
 h3 { font-size: 0.95rem; font-weight: 650; margin: 0.9rem 0 0.4rem; }

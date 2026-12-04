@@ -1,0 +1,148 @@
+/* The Overview page: the headline tiles, the day's swimlane, the spend bars
+   and the failure causes. A run's color comes from the status colors in
+   web/theme.css, so green means "did work" here as it does on every page. */
+
+:is(.mark, .swatch).kind-worked { --kind: var(--ok); }
+:is(.mark, .swatch).kind-failed { --kind: var(--failed); }
+:is(.mark, .swatch).kind-running { --kind: var(--running); }
+:is(.mark, .swatch).kind-paused { --kind: var(--paused); }
+:is(.mark, .swatch).kind-idle, :is(.mark, .swatch).kind-cancelled { --kind: var(--idle); }
+:is(.mark, .swatch).kind-unclear { --kind: var(--done); }
+:is(.mark, .swatch).kind-unread { --kind: var(--line-strong); }
+.swatch.kind-spend { --kind: var(--accent); }
+.swatch { width: 0.7rem; height: 0.7rem; flex: none; border-radius: 3px; background: var(--kind, var(--muted)); }
+/* Shape says what color alone cannot: the dark theme's green and red look
+   alike to a red-green color-blind reader, and paused orange sits close to
+   failed red for everyone. A run that did work is a solid block, a failed
+   run a diamond, and a run with no clear result yet a hollow block. The
+   legend and the tiles draw each kind the way its mark is drawn. */
+.swatch.kind-failed, .mark.kind-failed::before { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+:is(.mark, .swatch):is(.kind-running, .kind-paused, .kind-cancelled, .kind-unclear, .kind-unread) {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--kind);
+}
+.swatch.kind-idle { width: 3px; margin: 0 0.2rem; border-radius: 1px; opacity: 0.6; }
+
+/* The headline tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+.tile-label { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.tile-value { font-size: 1.9rem; font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.tiles-rest { margin: -0.4rem 0 1rem; }
+
+/* The swimlane. Time runs left to right; each lane is one project. A mark,
+   gridline or label is centered on its moment --x, which runs from 0 at the
+   window's start to 1 at now. The ends sit half a block in from the edges,
+   so a block started just now stays inside its lane. A block is 8px wide,
+   which overview-chart.js's MARK_PX assumes. */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0 0.9rem; padding: 0; list-style: none; color: var(--muted); font-size: 0.85rem; }
+.chart-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.lanes { --block: 8px; position: relative; display: flex; flex-direction: column; gap: 0.9rem; }
+.mark, .lane-grid, .lane-axis span {
+  position: absolute;
+  left: calc(var(--x) * (100% - var(--block)) + var(--block) / 2);
+  transform: translateX(-50%);
+}
+.lane-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.75rem; margin-bottom: 0.3rem; }
+.lane-head strong { font-weight: 600; overflow-wrap: anywhere; }
+.lane-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 4px 4px 0 0;
+  background: var(--sunken);
+}
+.lane-grid { top: 0; bottom: 0; width: 1px; background: var(--line); }
+.lane-row { position: relative; height: 14px; }
+.lane-floor { position: relative; height: 7px; }
+.mark { top: 0; bottom: 0; width: var(--block); border-radius: 3px; background: var(--kind); }
+/* A diamond's sides are cut away, so it is drawn wider to weigh the same. It
+   is cut from a layer inside the link, so the link keeps its whole hover
+   area and its focus outline. */
+.mark.kind-failed { width: calc(var(--block) + 4px); background: transparent; }
+.mark.kind-failed::before { content: ""; position: absolute; inset: 0; background: var(--kind); }
+.lane-floor .mark { width: 2px; border-radius: 1px; opacity: 0.6; }
+/* The pointer only has to come near a mark. */
+.mark::after { content: ""; position: absolute; inset: -3px -3px; }
+.mark:hover, .mark:focus-visible { z-index: 1; filter: brightness(1.18); opacity: 1; }
+.lane-axis { position: relative; height: 1.1rem; margin-top: -0.6rem; color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.lane-axis span { top: 0; white-space: nowrap; }
+.lane-axis .lane-now { left: auto; right: 0; transform: none; }
+
+/* One tooltip per chart; the value leads and the run's details follow. */
+.chart-tip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: min(20rem, 100%);
+  padding: 0.5rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.chart-tip strong { font-weight: 650; }
+
+.table-view { margin-top: 0.9rem; font-size: 0.85rem; }
+.table-view > summary { color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+.lane-table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lane-table th, .lane-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.lane-table thead th:first-child, .lane-table th[scope="row"] { text-align: left; font-weight: 600; }
+
+/* Spend: ranked bars in one color, each with its dollars at the tip. */
+.overview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0 1rem; }
+.spend-bars { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.spend-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; font-size: 0.88rem; }
+.spend-name > span:first-child { font-weight: 550; overflow-wrap: anywhere; }
+.spend-line { display: flex; align-items: center; gap: 0.5rem; min-height: 1.2rem; margin-top: 0.15rem; }
+.spend-bar { flex: none; width: calc((100% - 6rem) * var(--share)); min-width: 2px; height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.spend-value { font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Failure causes: what a retry would likely fix, beside what needs a look. */
+.causes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+.cause-group h3 { margin-top: 0; }
+.cause-group > p { margin: 0 0 0.7rem; }
+.cause-list { display: flex; flex-direction: column; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.cause-list li { display: flex; align-items: flex-start; gap: 0.7rem; }
+.cause-count {
+  flex: none;
+  min-width: 2rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.cause-body { min-width: 0; }
+.cause-text { overflow-wrap: anywhere; }
+.cause-runs { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; margin-top: 0.15rem; }
+
+@media (max-width: 720px) {
+  .overview-pair, .causes { grid-template-columns: minmax(0, 1fr); }
+  .tile-value { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lane-row .mark.kind-running { animation: pulse 1.6s ease-in-out infinite; }
+}
