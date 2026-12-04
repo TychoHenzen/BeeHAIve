@@ -110,7 +110,11 @@ export function tally(entries) {
 // What the runs cost, and how many of them recorded a cost at all.
 export function spendTotal(entries) {
   const priced = (entries ?? []).filter((entry) => entry.cost !== null);
-  return { cost: priced.reduce((sum, entry) => sum + entry.cost, 0), priced: priced.length, runs: entries?.length ?? 0 };
+  return {
+    cost: priced.reduce((sum, entry) => sum + entry.cost, 0),
+    priced: priced.length,
+    runs: entries?.length ?? 0,
+  };
 }
 
 // Spend grouped by project or workflow, most first.

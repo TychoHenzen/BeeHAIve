@@ -4,7 +4,8 @@
 import { el, notice, replace } from "./dom.js";
 import { bindingInputOptions, bindingInputs, inputRows, SELF_BINDING } from "./binding-model.js";
 
-const options = (choices, selected) => choices.map(({ value, label: text }) => el("option", { value, selected: value === selected }, text));
+const options = (choices, selected) =>
+  choices.map(({ value, label: text }) => el("option", { value, selected: value === selected }, text));
 
 // self is the binding's name (null while it has none), selfPath() its file
 // ("" while it has no name).
@@ -21,13 +22,20 @@ export function inputsFieldset(bindings, { self, selfPath }) {
       shown.declared === null && shown.workflow && shown.listed
         ? notice("This workflow's inputs are not known here, so the file's inputs show as they are.")
         : null,
-      shown.rows.length ? null : notice(shown.workflow ? "This workflow takes no inputs." : "Pick a workflow to see its inputs."),
+      shown.rows.length
+        ? null
+        : notice(shown.workflow ? "This workflow takes no inputs." : "Pick a workflow to see its inputs."),
       shown.rows.map(inputRow),
     );
   }
 
   function inputRow(row) {
-    const name = el("span", {}, el("code", {}, row.name), row.required ? el("span", { class: "required" }, " required") : null);
+    const name = el(
+      "span",
+      {},
+      el("code", {}, row.name),
+      row.required ? el("span", { class: "required" }, " required") : null,
+    );
     let control;
     if (row.kind === "binding") {
       const file = selfPath().split(/[\\/]/).pop();
@@ -36,14 +44,38 @@ export function inputsFieldset(bindings, { self, selfPath }) {
       );
       control = el("select", { onchange: (event) => (row.value = event.target.value) }, options(choices, row.value));
     } else {
-      const placeholder = row.default !== null && row.default !== undefined ? `default: ${row.default || "(empty)"}` : row.required ? "required" : "";
-      control = el("input", { type: "text", value: row.value, placeholder, oninput: (event) => (row.value = event.target.value) });
+      const placeholder =
+        row.default !== null && row.default !== undefined
+          ? `default: ${row.default || "(empty)"}`
+          : row.required
+            ? "required"
+            : "";
+      control = el(
+        "input",
+        { type: "text", value: row.value, placeholder, oninput: (event) => (row.value = event.target.value) },
+      );
     }
     const remove = row.extra
-      ? el("button", { type: "button", class: "linklike", onclick: () => ((shown.rows = shown.rows.filter((r) => r !== row)), render()) }, "Remove")
+      ? el(
+          "button",
+          {
+            type: "button",
+            class: "linklike",
+            onclick: () => ((shown.rows = shown.rows.filter((r) => r !== row)), render()),
+          },
+          "Remove",
+        )
       : null;
-    const hint = row.extra ? `Not an input of ${shown.workflow}. Kept as the file has it.` : row.description || (row.kind === "binding" ? "Another binding's file." : "");
-    return el("label", { class: "field" }, name, control, el("span", { class: "muted small" }, hint, remove ? " " : null, remove));
+    const hint = row.extra
+      ? `Not an input of ${shown.workflow}. Kept as the file has it.`
+      : row.description || (row.kind === "binding" ? "Another binding's file." : "");
+    return el(
+      "label",
+      { class: "field" },
+      name,
+      control,
+      el("span", { class: "muted small" }, hint, remove ? " " : null, remove),
+    );
   }
 
   return {

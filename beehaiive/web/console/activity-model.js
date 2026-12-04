@@ -23,7 +23,9 @@ export function agentNodes(events, runLive) {
       nodes.get(step).state = event.event_type === "node_completed" ? "completed" : "failed";
     }
   }
-  return [...nodes.values()].reverse().map((node) => (node.state === "running" && !runLive ? { ...node, state: "stopped" } : node));
+  return [...nodes.values()]
+    .reverse()
+    .map((node) => (node.state === "running" && !runLive ? { ...node, state: "stopped" } : node));
 }
 
 const recordKey = (record) =>
@@ -72,7 +74,15 @@ export function toolDetail(input) {
   if (!input || typeof input !== "object") return "";
   const where = typeof input.path === "string" && input.pattern ? ` in ${input.path}` : "";
   const command = typeof input.command === "string" ? input.command.trim().replace(LEADING_CD, "") : undefined;
-  const main = input.file_path ?? input.notebook_path ?? command ?? input.pattern ?? input.url ?? input.skill ?? input.description ?? input.query;
+  const main =
+    input.file_path ??
+    input.notebook_path ??
+    command ??
+    input.pattern ??
+    input.url ??
+    input.skill ??
+    input.description ??
+    input.query;
   return oneLine(typeof main === "string" ? `${main}${where}` : JSON.stringify(input), 200);
 }
 
@@ -124,7 +134,15 @@ export function activityEntries(records) {
       if (last?.kind === CHUNKS[type]) last.text += event.text ?? "";
       else entries.push({ key: `m:${attemptId}:${seq}`, kind: CHUNKS[type], text: event.text ?? "" });
     } else if (type === "tool_call") {
-      const tool = { key: `t:${event.toolCallId}`, kind: "tool", name: event.name ?? "tool", detail: toolDetail(event.rawInput), status: "running", output: "", subtasks: [] };
+      const tool = {
+        key: `t:${event.toolCallId}`,
+        kind: "tool",
+        name: event.name ?? "tool",
+        detail: toolDetail(event.rawInput),
+        status: "running",
+        output: "",
+        subtasks: [],
+      };
       tools.set(event.toolCallId, tool);
       entries.push(tool);
     } else if (type === "tool_call_update" && tools.has(event.toolCallId)) {

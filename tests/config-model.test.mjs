@@ -24,7 +24,14 @@ const groups = [
   {
     title: "Plugin tool",
     detail: null,
-    entries: [{ title: "tool", description: null, path: "p.json", children: [{ title: "skills/lint/SKILL.md", path: "s.md" }] }],
+    entries: [
+      {
+        title: "tool",
+        description: null,
+        path: "p.json",
+        children: [{ title: "skills/lint/SKILL.md", path: "s.md" }],
+      },
+    ],
   },
 ];
 

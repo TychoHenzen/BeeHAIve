@@ -29,7 +29,14 @@ function signature({ entries, nowMs, trackPx, complete }) {
     Math.floor(nowMs / SLIDE_MS),
     Math.round(trackPx / 20),
     complete,
-    entries.map((e) => [e.run.id, e.kind, e.cost, e.run.completed_at ?? null, e.outcome?.headline ?? null, e.outcome?.transient ?? null]),
+    entries.map((e) => [
+      e.run.id,
+      e.kind,
+      e.cost,
+      e.run.completed_at ?? null,
+      e.outcome?.headline ?? null,
+      e.outcome?.transient ?? null,
+    ]),
   ]);
 }
 
@@ -55,7 +62,13 @@ function overviewPage() {
   const day = { runs: [], outcomes: {}, complete: true };
   const stamp = el("p", { class: "muted small", role: "status" }, "Reading the last 24 hours of runs...");
   const body = el("div", { class: "overview" });
-  const head = el("div", { class: "page-head" }, el("h1", {}, "Overview"), el("p", { class: "muted" }, "What every project's runs did in the last 24 hours."), stamp);
+  const head = el(
+    "div",
+    { class: "page-head" },
+    el("h1", {}, "Overview"),
+    el("p", { class: "muted" }, "What every project's runs did in the last 24 hours."),
+    stamp,
+  );
   let drawn = "";
   let tableOpen = false;
   const page = {

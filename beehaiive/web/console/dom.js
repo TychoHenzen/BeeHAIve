@@ -30,7 +30,9 @@ export function replace(node, ...children) {
 
 export function ago(iso) {
   const normal = toIso(iso);
-  return normal ? el("time", { datetime: normal, title: new Date(normal).toLocaleString() }, formatAgo(normal, Date.now())) : "";
+  return normal
+    ? el("time", { datetime: normal, title: new Date(normal).toLocaleString() }, formatAgo(normal, Date.now()))
+    : "";
 }
 
 export function runDuration(run) {
@@ -75,6 +77,12 @@ export function short(id) {
 // Text whose "#123" references link to the repository's issues, when known.
 export function linkedText(text, repoUrl) {
   return splitIssueRefs(text, repoUrl).map((piece) =>
-    piece.href ? el("a", { href: piece.href, target: "_blank", rel: "noreferrer", onclick: (e) => e.stopPropagation() }, piece.text) : piece.text,
+    piece.href
+      ? el(
+          "a",
+          { href: piece.href, target: "_blank", rel: "noreferrer", onclick: (e) => e.stopPropagation() },
+          piece.text,
+        )
+      : piece.text,
   );
 }

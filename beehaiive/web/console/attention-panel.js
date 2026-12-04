@@ -11,7 +11,12 @@ function messageView(parts) {
   return [
     el("p", { class: "attention-headline" }, parts.headline || "Waiting for an answer."),
     parts.more
-      ? el("details", { class: "attention-more" }, el("summary", {}, "Details"), el("div", { class: "attention-message" }, parts.more))
+      ? el(
+          "details",
+          { class: "attention-more" },
+          el("summary", {}, "Details"),
+          el("div", { class: "attention-message" }, parts.more),
+        )
       : null,
   ];
 }
@@ -34,7 +39,10 @@ export function choiceButtons(parts, text, send, label = (choice) => `(${choice.
 // A message-form question: its choices as buttons, and a box for any other
 // answer.
 function messageAnswer(attention, parts, answer, onDone) {
-  const text = el("textarea", { rows: "2", placeholder: parts.choices.length ? "Or write your own answer" : "Your answer" });
+  const text = el(
+    "textarea",
+    { rows: "2", placeholder: parts.choices.length ? "Or write your own answer" : "Your answer" },
+  );
   const send = async (words) => {
     await answer([], words);
     onDone();
@@ -50,7 +58,9 @@ function messageAnswer(attention, parts, answer, onDone) {
   return el(
     "div",
     { class: "answer" },
-    parts.choices.length ? el("div", { class: "choices" }, choiceButtons(parts, text, (choice) => send(choice.line))) : null,
+    parts.choices.length
+      ? el("div", { class: "choices" }, choiceButtons(parts, text, (choice) => send(choice.line)))
+      : null,
     parts.why ? el("p", { class: "muted small" }, parts.why) : null,
     text,
     el("div", { class: "row" }, submit),
@@ -75,7 +85,11 @@ function pickAnswer(attention, answer, onDone) {
     return button;
   });
   const why = attention.recommendation?.why
-    ? el("p", { class: "muted small" }, `Recommendation (${attention.recommendation.confidence ?? "no"} confidence): ${attention.recommendation.why}`)
+    ? el(
+        "p",
+        { class: "muted small" },
+        `Recommendation (${attention.recommendation.confidence ?? "no"} confidence): ${attention.recommendation.why}`,
+      )
     : null;
   return el("div", { class: "answer" }, el("div", { class: "choices" }, buttons), why, text);
 }
@@ -99,7 +113,12 @@ function multiAnswer(attention, answer, onDone) {
       "label",
       { class: `option${recommended ? " recommended" : ""}` },
       input,
-      el("span", {}, el("strong", {}, option.label ?? option.id), option.does ? el("span", { class: "muted" }, ` - ${option.does}`) : null),
+      el(
+        "span",
+        {},
+        el("strong", {}, option.label ?? option.id),
+        option.does ? el("span", { class: "muted" }, ` - ${option.does}`) : null,
+      ),
       recommended ? el("span", { class: "pill tone-recommended" }, "recommended") : null,
     );
   });
@@ -113,7 +132,13 @@ function multiAnswer(attention, answer, onDone) {
     },
     { tone: "primary" },
   );
-  return el("div", { class: "answer" }, el("div", { class: "options" }, options), text, el("div", { class: "row" }, submit));
+  return el(
+    "div",
+    { class: "answer" },
+    el("div", { class: "options" }, options),
+    text,
+    el("div", { class: "row" }, submit),
+  );
 }
 
 function gateAnswer(runId, approval, ctx, onDone) {
@@ -140,17 +165,31 @@ function gateAnswer(runId, approval, ctx, onDone) {
 // text)` what answers an "attention" pause, `runId` the run a gate is resolved
 // on, `approval` the run's metadata.approval when the caller has it, and
 // `refusal` Archon's reason for refusing an answer from here, if it gave one.
-export function attentionPanel({ attention, text = attentionText(attention), send, runId, approval = null, refusal = null }, ctx, onDone) {
+export function attentionPanel(
+  { attention, text = attentionText(attention), send, runId, approval = null, refusal = null },
+  ctx,
+  onDone,
+) {
   const asks = attention.kind === "attention" || attention.kind === "awaiting_response";
   const parts = asks ? questionParts(text, { lettered: attention.form === "message" }) : null;
-  const box = el("div", { class: "attention-box" }, parts ? messageView(parts) : el("p", { class: "attention-message" }, text));
+  const box = el(
+    "div",
+    { class: "attention-box" },
+    parts ? messageView(parts) : el("p", { class: "attention-message" }, text),
+  );
   if (refusal) {
     box.append(notice(`Archon will not take an answer to this from here: ${refusal}`, "error"));
   } else if (attention.kind === "attention") {
     if (attention.form === "message") box.append(messageAnswer(attention, parts, send, onDone));
     else if (attention.form === "multi_select") box.append(multiAnswer(attention, send, onDone));
     else if (attention.options?.length) box.append(pickAnswer(attention, send, onDone));
-    else box.append(notice(`This ${attention.form ?? "question"} declares no options to pick from; answer it with archon workflow answer.`));
+    else
+      box.append(
+        notice(
+          `This ${attention.form ?? "question"} declares no options to pick from; ` +
+            `answer it with archon workflow answer.`,
+        ),
+      );
   } else if (attention.kind === "awaiting_response") {
     if (approval) box.append(gateAnswer(runId, approval, ctx, onDone));
     else {
@@ -166,7 +205,9 @@ export function attentionPanel({ attention, text = attentionText(attention), sen
       el(
         "ul",
         { class: "small" },
-        (attention.calls ?? []).map((call) => el("li", {}, `${call.name} in ${call.nodeId}, quiet for ${Math.round((call.stalledForMs ?? 0) / 1000)}s`)),
+        (attention.calls ?? []).map((call) =>
+          el("li", {}, `${call.name} in ${call.nodeId}, quiet for ${Math.round((call.stalledForMs ?? 0) / 1000)}s`),
+        ),
       ),
     );
   }

@@ -69,28 +69,44 @@ test("steps of one sort in a row become one card, and plan keeping is left out",
   const [prompt, read, run, , , edit, mcp, skill] = first.flow.cards;
   assert.deepEqual(prompt.lines, ["# Start a ticket Read the plan first."]);
   assert.deepEqual([read.lines, read.durationMs], [["plan.md", "TODO", "a.py"], 4000]);
-  assert.deepEqual([run.lines, run.state, run.error], [["Run the tests", "Run the tests again"], "completed", "1 of 2 failed: exit 1"]);
+  assert.deepEqual(
+    [run.lines, run.state, run.error],
+    [["Run the tests", "Run the tests again"], "completed", "1 of 2 failed: exit 1"],
+  );
   assert.deepEqual([edit.kind, edit.lines], ["edit", ["a.py", "b.py"]]);
   assert.deepEqual([mcp.kind, mcp.lines, skill.lines], ["tool", ["get_issue: Issue 4"], ["commit"]]);
 });
 
 test("subagents launched together sit side by side and open their own flow", () => {
   const [, , , one, two] = first.flow.cards;
-  assert.deepEqual([one.kind, one.sessionId, one.agentId, one.state, one.durationMs, one.lines], ["agent", "sess", "a1", "completed", 60000, ["I found no blocking defects."]]);
+  assert.deepEqual(
+    [one.kind, one.sessionId, one.agentId, one.state, one.durationMs, one.lines],
+    ["agent", "sess", "a1", "completed", 60000, ["I found no blocking defects."]],
+  );
   assert.deepEqual([two.agentId, two.state, two.lines], ["a2", "failed", []]);
   assert.deepEqual(arrows(first), ["s0>s1", "s1>s2", "s2>s3-0", "s2>s3-1", "s3-0>s4", "s3-1>s4", "s4>s5", "s5>s6"]);
 });
 
 test("more than three subagents at once fold into one card that links each of them", () => {
-  const many = [0, 1, 2, 3].map((i) => agent(`chunk ${i}`, i, { child_agent_id: `c${i}`, duration_s: 10, status: i === 2 ? "failed" : "done" }));
+  const many = [0, 1, 2, 3].map((i) =>
+    agent(`chunk ${i}`, i, { child_agent_id: `c${i}`, duration_s: 10, status: i === 2 ? "failed" : "done" }),
+  );
   const [folded] = sessionFlow({ steps: many }, "s").turns[0].flow.cards;
-  assert.deepEqual([folded.name, folded.state, folded.error, folded.durationMs], ["Ran 4 subagents side by side", "completed", "1 of 4 failed", 13000]);
+  assert.deepEqual(
+    [folded.name, folded.state, folded.error, folded.durationMs],
+    ["Ran 4 subagents side by side", "completed", "1 of 4 failed", 13000],
+  );
   assert.deepEqual(folded.lines[0], { text: "chunk 0", sessionId: "s", agentId: "c0" });
   assert.equal(first.flow.cards[0].durationMs, null);
 });
 
 test("a subagent started after the last one ended follows it, however soon", () => {
-  const steps = [agent("one", 0, { duration_s: 2 }), agent("two", 3), agent("three", 30, { duration_s: 60 }), agent("four", 70)];
+  const steps = [
+    agent("one", 0, { duration_s: 2 }),
+    agent("two", 3),
+    agent("three", 30, { duration_s: 60 }),
+    agent("four", 70),
+  ];
   assert.deepEqual(named(sessionFlow({ steps }, "s").turns[0]), [["one", 0], ["two", 1], ["three", 2], ["four", 2]]);
 });
 

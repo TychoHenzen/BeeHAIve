@@ -17,7 +17,8 @@ function placeOf(body) {
   const open = new Set();
   for (const box of body.querySelectorAll(".flow-scroll")) {
     scroll.set(box.dataset.key, box.scrollLeft);
-    for (const more of box.querySelectorAll("details.flow-more[open]")) open.add(`${box.dataset.key} ${more.closest("[data-node]").dataset.node}`);
+    for (const more of box.querySelectorAll("details.flow-more[open]"))
+      open.add(`${box.dataset.key} ${more.closest("[data-node]").dataset.node}`);
   }
   return { scroll, open };
 }
@@ -80,7 +81,14 @@ export function roundPicker(label, rounds, chosen, choose, word = "Round") {
       const text = [`${word} ${r.iteration}`, r.state, formatCost(r.cost)].filter(Boolean).join(", ");
       return el(
         "button",
-        { type: "button", class: `flow-round state-${r.state}`, title: text, "aria-label": text, "aria-pressed": String(r === chosen), onclick: () => choose(r) },
+        {
+          type: "button",
+          class: `flow-round state-${r.state}`,
+          title: text,
+          "aria-label": text,
+          "aria-pressed": String(r === chosen),
+          onclick: () => choose(r),
+        },
         el("span", { class: "dot" }),
         String(r.iteration),
       );
@@ -99,7 +107,12 @@ function rounds(card, key, view) {
   return el(
     "div",
     { class: "flow-rounds" },
-    el("div", { class: "flow-rounds-head" }, el("h3", {}, card.name), roundPicker(`${card.name} rounds`, card.rounds, round, choose)),
+    el(
+      "div",
+      { class: "flow-rounds-head" },
+      el("h3", {}, card.name),
+      roundPicker(`${card.name} rounds`, card.rounds, round, choose),
+    ),
     chart(round.flow, `${key}/${round.iteration}`, view),
   );
 }
@@ -119,7 +132,14 @@ function chart(part, prefix, view) {
     return { open, toggle };
   };
   const drawn = flowChart(part, groups, prefix || "run");
-  const hidden = part.hidden ? el("p", { class: "muted small" }, `${plural(part.hidden, "more step")} skipped because a step before ${part.hidden === 1 ? "it" : "them"} did not run or failed.`) : null;
+  const hidden = part.hidden
+    ? el(
+        "p",
+        { class: "muted small" },
+        `${plural(part.hidden, "more step")} skipped because a step before ` +
+          `${part.hidden === 1 ? "it" : "them"} did not run or failed.`,
+      )
+    : null;
   return [drawn, hidden, below];
 }
 

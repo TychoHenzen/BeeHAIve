@@ -71,7 +71,12 @@ export function runHead(run, outcome, { projectName, actions, open }) {
       el(
         "div",
         { class: "run-head-main" },
-        el("div", { class: "run-head-title" }, el("h1", {}, run.workflow_name), el("span", { class: `pill tone-${tone}` }, label)),
+        el(
+          "div",
+          { class: "run-head-title" },
+          el("h1", {}, run.workflow_name),
+          el("span", { class: `pill tone-${tone}` }, label),
+        ),
         el("p", { class: "run-head-meta muted" }, headMeta(run, projectName)),
         request(run.user_message, open),
       ),
@@ -128,10 +133,18 @@ export function outcomePanel(run, outcome, open) {
           line.tone === "transient" ? el("span", { class: "pill tone-transient" }, "network") : null,
         )
       : null,
-    !line && record?.first_failed_node ? el("p", {}, "First failed node: ", el("code", {}, record.first_failed_node)) : null,
-    steps.length ? el("ol", { class: "step-cards" }, steps.map((step, index) => stepCard(step, repo, open, index))) : null,
+    !line && record?.first_failed_node
+      ? el("p", {}, "First failed node: ", el("code", {}, record.first_failed_node))
+      : null,
+    steps.length
+      ? el("ol", { class: "step-cards" }, steps.map((step, index) => stepCard(step, repo, open, index)))
+      : null,
     record?.error && !line ? el("pre", { class: "json error" }, record.error) : null,
-    record?.error && line ? collapsible(open, "error", "Full error", el("pre", { class: "json error" }, record.error)) : null,
-    value !== undefined ? collapsible(open, "raw", "Raw result", el("pre", { class: "json" }, JSON.stringify(value, null, 2))) : null,
+    record?.error && line
+      ? collapsible(open, "error", "Full error", el("pre", { class: "json error" }, record.error))
+      : null,
+    value !== undefined
+      ? collapsible(open, "raw", "Raw result", el("pre", { class: "json" }, JSON.stringify(value, null, 2)))
+      : null,
   );
 }

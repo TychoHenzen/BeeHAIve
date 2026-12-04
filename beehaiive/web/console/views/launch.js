@@ -16,12 +16,19 @@ export default {
     replace(
       root,
       el("div", { class: "page-head" }, el("h1", {}, "Launch a run")),
-      el("div", { class: "launch" }, el("div", { class: "launch-pick" }, el("label", {}, "Project ", projectSelect), filter, workflowList), form),
+      el(
+        "div",
+        { class: "launch" },
+        el("div", { class: "launch-pick" }, el("label", {}, "Project ", projectSelect), filter, workflowList),
+        form,
+      ),
     );
 
     function renderWorkflows() {
       const text = filter.value.trim().toLowerCase();
-      const shown = state.workflows.filter((w) => !text || w.name.toLowerCase().includes(text) || (w.description ?? "").toLowerCase().includes(text));
+      const shown = state.workflows.filter(
+        (w) => !text || w.name.toLowerCase().includes(text) || (w.description ?? "").toLowerCase().includes(text),
+      );
       replace(
         workflowList,
         shown.length ? null : notice("No workflow matches."),
@@ -55,11 +62,16 @@ export default {
         return;
       }
       const declared = workflowInputs(w);
-      const message = el("textarea", { rows: "4", placeholder: "What should this run do? (an issue, a request, a branch...)" });
+      const message = el(
+        "textarea",
+        { rows: "4", placeholder: "What should this run do? (an issue, a request, a branch...)" },
+      );
       const fields = declared.map((input) => {
         const field = el("input", {
           type: "text",
-          placeholder: input.default !== null ? `default: ${input.default || "(empty)"}` : input.required ? "required" : "",
+          placeholder: input.default !== null
+            ? `default: ${input.default || "(empty)"}`
+            : input.required ? "required" : "",
           oninput: () => {
             state.values[input.name] = field.value;
           },
@@ -67,7 +79,12 @@ export default {
         return el(
           "label",
           { class: "field" },
-          el("span", {}, el("code", {}, input.name), input.required ? el("span", { class: "required" }, " required") : null),
+          el(
+            "span",
+            {},
+            el("code", {}, input.name),
+            input.required ? el("span", { class: "required" }, " required") : null,
+          ),
           field,
           input.description ? el("span", { class: "muted small" }, input.description) : null,
         );
@@ -84,7 +101,11 @@ export default {
             message: message.value,
             inputs: collectSuppliedInputs(declared, state.values),
           });
-          replace(result, notice("Started. It appears under Runs in a few seconds.", "ok"), el("a", { href: "#/runs" }, "Go to Runs"));
+          replace(
+            result,
+            notice("Started. It appears under Runs in a few seconds.", "ok"),
+            el("a", { href: "#/runs" }, "Go to Runs"),
+          );
         },
         { tone: "primary" },
       );
@@ -113,7 +134,9 @@ export default {
         const listing = await ctx.api.workflows(project.default_cwd);
         // The person may have picked another project while this was loading.
         if (state.project !== project) return;
-        state.workflows = (listing.workflows ?? []).map((entry) => entry.workflow).sort((a, b) => a.name.localeCompare(b.name));
+        state.workflows = (listing.workflows ?? [])
+          .map((entry) => entry.workflow)
+          .sort((a, b) => a.name.localeCompare(b.name));
         if (params.workflow) state.workflow = state.workflows.find((w) => w.name === params.workflow) ?? null;
         renderWorkflows();
         renderForm();
@@ -129,7 +152,10 @@ export default {
       .then((projects) => {
         state.projects = Array.isArray(projects) ? projects : [];
         const first = params.project ?? state.projects[0]?.id;
-        replace(projectSelect, state.projects.map((p) => el("option", { value: p.id, selected: p.id === first }, p.name)));
+        replace(
+          projectSelect,
+          state.projects.map((p) => el("option", { value: p.id, selected: p.id === first }, p.name)),
+        );
         pickProject(first);
       })
       .catch((error) => replace(workflowList, notice(error.message, "error")));

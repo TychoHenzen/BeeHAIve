@@ -31,7 +31,12 @@ test("a step that waits on many earlier steps shows only the last one", () => {
 });
 
 test("steps that start together share a row", () => {
-  const layout = layoutFlow([ran("preflight", [], 0), ran("pick", ["preflight"], 1), ran("reask", ["preflight"], 2), ran("close", ["pick", "reask"], 3)]);
+  const layout = layoutFlow([
+    ran("preflight", [], 0),
+    ran("pick", ["preflight"], 1),
+    ran("reask", ["preflight"], 2),
+    ran("close", ["pick", "reask"], 3),
+  ]);
   assert.deepEqual(arrows(layout), ["preflight>pick", "preflight>reask", "pick>close", "reask>close"]);
   assert.equal(layout.rank.get("pick"), layout.rank.get("reask"));
   assert.equal(layout.rank.get("close"), 2);

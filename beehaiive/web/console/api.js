@@ -32,7 +32,9 @@ async function request(url, { method = "GET", body } = {}) {
     data = null;
   }
   if (!response.ok) {
-    const message = String(data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`));
+    const message = String(
+      data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`),
+    );
     // BeeHAIve's own routes put their whole error in detail, so detail is
     // added below the message only when it says something more.
     const detail = typeof data?.detail === "string" && data.detail !== message ? data.detail : "";
@@ -61,7 +63,12 @@ export const api = {
   artifactUrl: (id, path) => archon(`/artifacts/${enc(id)}/${path.split("/").map(enc).join("/")}`),
   // One node's model session, all of it or what follows `after` ({ attemptId, seq }).
   providerEvents: (id, step, after = null) =>
-    request(archon(`/workflows/runs/${enc(id)}/provider-events${query({ step, attemptId: after?.attemptId, afterSeq: after?.seq })}`)),
+    request(
+      archon(
+        `/workflows/runs/${enc(id)}/provider-events` +
+          `${query({ step, attemptId: after?.attemptId, afterSeq: after?.seq })}`,
+      ),
+    ),
   attention: () => request(archon("/runs/attention?all=true")),
   projects: () => request(archon("/codebases")),
   workflows: (cwd) => request(archon(`/workflows${query({ cwd })}`)),
@@ -91,7 +98,8 @@ export const api = {
   bindings: () => request("/api/archon/triggers/bindings"),
   createBinding: (form) => request("/api/archon/triggers/bindings", { method: "POST", body: form }),
   // Everything but the name and run-as user, which an edit keeps.
-  updateBinding: (name, changes) => request(`/api/archon/triggers/bindings/${enc(name)}`, { method: "PUT", body: changes }),
+  updateBinding: (name, changes) =>
+    request(`/api/archon/triggers/bindings/${enc(name)}`, { method: "PUT", body: changes }),
   deleteBinding: (name) => request(`/api/archon/triggers/bindings/${enc(name)}`, { method: "DELETE" }),
   fire: (name) => request(`/api/archon/triggers/bindings/${enc(name)}/fire`, { method: "POST" }),
   // How each binding's newest fire went, read from its receipt: the listing
@@ -127,8 +135,10 @@ export const api = {
   configFile: (source, path) => request(`/api/config/file${query({ source, path })}`),
   saveConfigFile: ({ source, path, content, baseHash }) =>
     request("/api/config/file", { method: "PUT", body: { source, path, content, baseHash } }),
-  deleteConfigFile: (source, path, hash) => request(`/api/config/file${query({ source, path, hash })}`, { method: "DELETE" }),
-  switchPlugin: (plugin, enabled) => request(`/api/config/plugins/${enc(plugin)}`, { method: "PUT", body: { enabled } }),
+  deleteConfigFile: (source, path, hash) =>
+    request(`/api/config/file${query({ source, path, hash })}`, { method: "DELETE" }),
+  switchPlugin: (plugin, enabled) =>
+    request(`/api/config/plugins/${enc(plugin)}`, { method: "PUT", body: { enabled } }),
 };
 
 // One shared EventSource on Archon's dashboard stream. Its frames only say that a

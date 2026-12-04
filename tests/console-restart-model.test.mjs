@@ -44,7 +44,10 @@ test("a run whose archon process is alive is running, and one whose process is g
 
 test("a pending run nobody claimed is starting at first and interrupted after ten minutes", () => {
   const entries = restartRuns(
-    [liveRun("young", "pending", null, "2026-11-25T12:55:00Z"), liveRun("stale", "pending", null, "2026-11-24 06:58:37")],
+    [
+      liveRun("young", "pending", null, "2026-11-25T12:55:00Z"),
+      liveRun("stale", "pending", null, "2026-11-24 06:58:37"),
+    ],
     HOST,
     NOW,
   );
@@ -75,7 +78,11 @@ test("an unclaimed run turns interrupted only once it is over ten minutes old", 
 test("a paused run waits, and a process this console cannot check counts as running", () => {
   const owner = { host: "OtherPc", pid: 1 };
   const states = restartRuns(
-    [liveRun("asking", "paused", owner), liveRun("remote", "running", owner), liveRun("unlisted", "running", { host: "BW_Laptop", pid: 1 })],
+    [
+      liveRun("asking", "paused", owner),
+      liveRun("remote", "running", owner),
+      liveRun("unlisted", "running", { host: "BW_Laptop", pid: 1 }),
+    ],
     { ...HOST, supported: false },
     NOW,
   ).map((entry) => entry.state);
@@ -85,7 +92,10 @@ test("a paused run waits, and a process this console cannot check counts as runn
 test("a restart is safe only when nothing runs and no task can start a run", () => {
   const quiet = { paused: true, firing: 0 };
   assert.deepEqual(restartVerdict(quiet, [{ state: "running" }, { state: "waiting" }]), { verdict: "busy", busy: 1 });
-  assert.deepEqual(restartVerdict({ paused: false, firing: 2 }, [{ state: "interrupted" }]), { verdict: "unpaused", busy: 0 });
+  assert.deepEqual(
+    restartVerdict({ paused: false, firing: 2 }, [{ state: "interrupted" }]),
+    { verdict: "unpaused", busy: 0 },
+  );
   // A task the pause could not turn off can still start a run.
   assert.deepEqual(restartVerdict({ paused: true, firing: 1 }, []), { verdict: "unpaused", busy: 0 });
   assert.deepEqual(restartVerdict(quiet, [{ state: "waiting" }]), { verdict: "safe", busy: 0 });

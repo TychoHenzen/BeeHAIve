@@ -46,11 +46,19 @@ const live = liveFeed((state) => {
 const navLinks = new Map();
 const attentionCount = el("span", { class: "count", hidden: true });
 for (const view of VIEWS.filter((v) => v.nav)) {
-  const link = el("a", { href: `#/${view.id}`, "data-icon": view.id }, view.title, view.id === "attention" ? attentionCount : null);
+  const link = el(
+    "a",
+    { href: `#/${view.id}`, "data-icon": view.id },
+    view.title,
+    view.id === "attention" ? attentionCount : null,
+  );
   navLinks.set(view.id, link);
   nav.append(link);
 }
-nav.append(el("span", { class: "nav-divider", role: "presentation" }), el("a", { href: "/sessions", "data-icon": "sessions" }, "Sessions"));
+nav.append(
+  el("span", { class: "nav-divider", role: "presentation" }),
+  el("a", { href: "/sessions", "data-icon": "sessions" }, "Sessions"),
+);
 
 async function refreshAttention() {
   try {

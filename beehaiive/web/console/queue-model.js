@@ -52,15 +52,20 @@ export function itemText(item) {
     case "owner_lost":
       return `The process that owned this run is gone; Archon last saw it ${item.observedStatus}.`;
     case "overdue_wait":
-      return `Still waiting past ${item.deadline ?? "its deadline"} for ${(item.waits ?? []).map((wait) => wait.about).join("; ") || "an event"}.`;
+      return `Still waiting past ${item.deadline ?? "its deadline"} for ` +
+        `${(item.waits ?? []).map((wait) => wait.about).join("; ") || "an event"}.`;
     case "stopped":
-      return `Stopped${item.stoppedIn?.outcome ? ` (${item.stoppedIn.outcome})` : ""}: ${item.summary ?? item.failed?.error ?? "no summary"}`;
+      return `Stopped${item.stoppedIn?.outcome ? ` (${item.stoppedIn.outcome})` : ""}: ` +
+        `${item.summary ?? item.failed?.error ?? "no summary"}`;
     case "refused_start":
-      return `Archon refused to start ${item.start?.workflow ?? "a run"} for ${item.start?.itemKey ?? "an item"}: ${item.start?.reason ?? "no reason given"}`;
+      return `Archon refused to start ${item.start?.workflow ?? "a run"} for ` +
+        `${item.start?.itemKey ?? "an item"}: ${item.start?.reason ?? "no reason given"}`;
     case "preparation_lost":
-      return `A start of ${item.start?.workflow ?? "a run"} for ${item.start?.itemKey ?? "an item"} was lost while it was being prepared.`;
+      return `A start of ${item.start?.workflow ?? "a run"} for ${item.start?.itemKey ?? "an item"} ` +
+        `was lost while it was being prepared.`;
     case "unreadable_start":
-      return `Archon could not read a start request for ${item.start?.resource} (${plural(item.start?.behind ?? 0, "request")} behind it).`;
+      return `Archon could not read a start request for ${item.start?.resource} ` +
+        `(${plural(item.start?.behind ?? 0, "request")} behind it).`;
     default:
       return "";
   }

@@ -50,7 +50,14 @@ const DESCRIBE = {
     const count = (names) => steps.filter((s) => names.has(s.name)).length;
     const [read, found, web] = [count(READ), count(SEARCH), count(WEB)];
     const lines = steps.map((s) => (READ.has(s.name) ? fileName(s.detail) : clip(s.detail))).filter(Boolean);
-    return { name: sentence([read && `read ${plural(read, "file")}`, found && searches(found), web && plural(web, "web lookup")]), lines };
+    return {
+      name: sentence([
+        read && `read ${plural(read, "file")}`,
+        found && searches(found),
+        web && plural(web, "web lookup"),
+      ]),
+      lines,
+    };
   },
   edit(steps) {
     const files = [...new Set(steps.map((s) => fileName(s.detail)).filter(Boolean))];
@@ -59,11 +66,20 @@ const DESCRIBE = {
   run: (steps) => ({ name: `Ran ${plural(steps.length, "command")}`, lines: details(steps) }),
   mcp: (steps, server) => ({
     name: `${server}, ${plural(steps.length, "call")}`,
-    lines: steps.map((s) => [text(s.name).split("__").at(-1), s.detail === s.name ? "" : clip(s.detail)].filter(Boolean).join(": ")),
+    lines: steps.map((s) =>
+      [text(s.name).split("__").at(-1), s.detail === s.name ? "" : clip(s.detail)].filter(Boolean).join(": "),
+    ),
   }),
   tool(steps, name) {
-    if (name === "Skill") return { name: steps.length === 1 ? "Used a skill" : `Used ${plural(steps.length, "skill")}`, lines: details(steps) };
-    return { name: steps.length === 1 ? name : `${name}, ${plural(steps.length, "call")}`, lines: details(steps).filter((d) => d !== name) };
+    if (name === "Skill")
+      return {
+        name: steps.length === 1 ? "Used a skill" : `Used ${plural(steps.length, "skill")}`,
+        lines: details(steps),
+      };
+    return {
+      name: steps.length === 1 ? name : `${name}, ${plural(steps.length, "call")}`,
+      lines: details(steps).filter((d) => d !== name),
+    };
   },
 };
 
@@ -72,7 +88,8 @@ function describe(sort, steps) {
   return colon === -1 ? DESCRIBE[sort](steps) : DESCRIBE[sort.slice(0, colon)](steps, sort.slice(colon + 1));
 }
 
-const endOf = (step) => Date.parse(step.started_at ?? "") + (typeof step.duration_s === "number" ? step.duration_s * 1000 : 0);
+const endOf = (step) =>
+  Date.parse(step.started_at ?? "") + (typeof step.duration_s === "number" ? step.duration_s * 1000 : 0);
 
 function wallMs(steps) {
   const start = Date.parse(steps[0].started_at ?? "");
@@ -90,7 +107,22 @@ function failures(steps) {
 }
 
 function card(id, rank, fields) {
-  return { id, rank, kind: "tool", state: "completed", startedAt: null, durationMs: null, turns: null, cost: null, attempts: 0, sessionId: null, agentId: null, error: "", lines: [], ...fields };
+  return {
+    id,
+    rank,
+    kind: "tool",
+    state: "completed",
+    startedAt: null,
+    durationMs: null,
+    turns: null,
+    cost: null,
+    attempts: 0,
+    sessionId: null,
+    agentId: null,
+    error: "",
+    lines: [],
+    ...fields,
+  };
 }
 
 function phaseCard(slot, id, rank) {
@@ -99,12 +131,25 @@ function phaseCard(slot, id, rank) {
   const kind = slot.sort.includes(":") ? "tool" : slot.sort;
   // A prompt arrives at once, so only the work after it has a duration.
   const durationMs = slot.sort === "prompt" ? null : wallMs(slot.steps);
-  return card(id, rank, { name, kind, lines, state: running ? "running" : "completed", startedAt: slot.steps[0].started_at ?? null, durationMs, error: failures(slot.steps) });
+  return card(id, rank, {
+    name,
+    kind,
+    lines,
+    state: running ? "running" : "completed",
+    startedAt: slot.steps[0].started_at ?? null,
+    durationMs,
+    error: failures(slot.steps),
+  });
 }
 
 // A group counts as failed only when every subagent in it failed; its card
 // still says how many did.
-const agentState = (steps) => (steps.some((s) => s.status === "running") ? "running" : steps.every((s) => s.status === "failed") ? "failed" : "completed");
+const agentState = (steps) =>
+  (steps.some((s) => s.status === "running")
+    ? "running"
+    : steps.every((s) => s.status === "failed")
+      ? "failed"
+      : "completed");
 const agentName = (step, ctx) => clip(step.detail) || clip(ctx.children.get(step.child_agent_id)?.title) || "Subagent";
 
 function agentCard(step, id, rank, ctx) {
@@ -123,7 +168,11 @@ function agentCard(step, id, rank, ctx) {
 
 // Many subagents at once: one card, a line per subagent linking its flow.
 function agentsCard(steps, id, rank, ctx) {
-  const lines = steps.map((s) => (s.child_agent_id ? { text: agentName(s, ctx), sessionId: ctx.sessionId, agentId: s.child_agent_id } : agentName(s, ctx)));
+  const lines = steps.map((s) =>
+    (s.child_agent_id
+      ? { text: agentName(s, ctx), sessionId: ctx.sessionId, agentId: s.child_agent_id }
+      : agentName(s, ctx)),
+  );
   const failed = steps.filter((s) => s.status === "failed").length;
   return card(id, rank, {
     name: `Ran ${plural(steps.length, "subagent")} side by side`,
@@ -163,8 +212,11 @@ function slots(steps) {
 
 function turnFlow(steps, ctx, reply) {
   const ranks = slots(steps).map((slot, rank) => slotCards(slot, rank, ctx));
-  if (reply) ranks.push([card("reply", ranks.length, { name: "Last reply", kind: "reply", lines: [clip(reply, 400)] })]);
-  const edges = ranks.slice(1).flatMap((row, i) => ranks[i].flatMap((a) => row.map((b) => ({ from: a.id, to: b.id }))));
+  if (reply)
+    ranks.push([card("reply", ranks.length, { name: "Last reply", kind: "reply", lines: [clip(reply, 400)] })]);
+  const edges = ranks
+    .slice(1)
+    .flatMap((row, i) => ranks[i].flatMap((a) => row.map((b) => ({ from: a.id, to: b.id }))));
   return { cards: ranks.flat(), edges, stubs: [], hidden: 0 };
 }
 

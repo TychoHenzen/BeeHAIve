@@ -15,13 +15,16 @@ import { sessionFlow } from "../session-flow.js";
 const REFRESH_MS = 5000;
 const IDLE_MS = 30000;
 const WAIT = { working: REFRESH_MS, stalled: REFRESH_MS, idle: IDLE_MS };
-const MISSING = "BeeHAIve found no transcript for this session or agent in Claude Code's projects folder on this machine.";
+const MISSING =
+  "BeeHAIve found no transcript for this session or agent in Claude Code's projects folder on this machine.";
 
 const enc = encodeURIComponent;
 
 // A subagent's page leads back to its session; a session's to the runs.
 function backLink({ session, agent }) {
-  return agent ? el("a", { class: "back", href: `#/session/${enc(session)}` }, "The whole session") : el("a", { class: "back", href: "#/runs" }, "All runs");
+  return agent
+    ? el("a", { class: "back", href: `#/session/${enc(session)}` }, "The whole session")
+    : el("a", { class: "back", href: "#/runs" }, "All runs");
 }
 
 // The meta line puts a dot between its spans, as the run page's does.
@@ -35,19 +38,40 @@ function headMeta(detail, { session, agent }) {
     tokens.input || tokens.output ? `${formatTokens(tokens.input)} in, ${formatTokens(tokens.output)} out` : "",
     detail.started_at ? `started ${formatAgo(detail.started_at, Date.now())}` : "",
   ];
-  const sessions = el("a", { href: `/sessions#session=${enc(session)}${agent ? `&agent=${enc(agent)}` : ""}` }, "Open on the Sessions page");
+  const sessions = el(
+    "a",
+    { href: `/sessions#session=${enc(session)}${agent ? `&agent=${enc(agent)}` : ""}` },
+    "Open on the Sessions page",
+  );
   return [...parts.filter(Boolean), sessions].map((part) => el("span", {}, part));
 }
 
 function pageHead(detail, where) {
   const title = detail.title || (where.agent ? "Subagent" : "Session");
-  return [backLink(where), el("div", { class: "run-head-title" }, el("h1", {}, title)), el("p", { class: "run-head-meta muted" }, headMeta(detail, where))];
+  return [
+    backLink(where),
+    el("div", { class: "run-head-title" }, el("h1", {}, title)),
+    el("p", { class: "run-head-meta muted" }, headMeta(detail, where)),
+  ];
 }
 
 // The picked turn's chart, with the turn picker above it when there are more.
 function turnView(flow, turn, choose) {
-  const picker = flow.turns.length > 1 ? el("div", { class: "flow-rounds-head" }, el("h3", {}, plural(flow.turns.length, "turn")), roundPicker("Turns", flow.turns, turn, choose, "Turn")) : null;
-  const cut = flow.total > flow.shown ? el("p", { class: "muted small flow-note" }, `Showing the last ${flow.shown} of ${flow.total} steps, so earlier turns are left out.`) : null;
+  const picker = flow.turns.length > 1
+    ? el(
+        "div",
+        { class: "flow-rounds-head" },
+        el("h3", {}, plural(flow.turns.length, "turn")),
+        roundPicker("Turns", flow.turns, turn, choose, "Turn"),
+      )
+    : null;
+  const cut = flow.total > flow.shown
+    ? el(
+        "p",
+        { class: "muted small flow-note" },
+        `Showing the last ${flow.shown} of ${flow.total} steps, so earlier turns are left out.`,
+      )
+    : null;
   return [picker, flowChart(turn.flow, () => null, `turn ${turn.iteration}`), cut];
 }
 
@@ -99,7 +123,11 @@ export default {
         // wrong above it; the page reads again, and a good read clears it.
         // A transcript not found yet may still appear while a run starts.
         const missing = error.status === 404;
-        replace(head, last ? pageHead(last, where) : [backLink(where), el("h1", {}, "Session")], notice(missing ? MISSING : error.message, "error"));
+        replace(
+          head,
+          last ? pageHead(last, where) : [backLink(where), el("h1", {}, "Session")],
+          notice(missing ? MISSING : error.message, "error"),
+        );
         timer = setTimeout(load, missing ? IDLE_MS : REFRESH_MS);
       }
     }

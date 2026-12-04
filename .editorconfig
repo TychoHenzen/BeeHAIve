@@ -4,3 +4,10 @@ root = true
 
 [*.py]
 max_line_length = 88
+
+# The browser console and its node tests have no formatter, so this width is
+# kept by hand. It is wider than Python's because the DOM builder nests
+# el(tag, attrs, ...children) calls, and 120 is the line the scanner reports
+# as high for any width up to 120.
+[*.{js,mjs}]
+max_line_length = 120

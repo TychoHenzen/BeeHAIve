@@ -21,7 +21,9 @@ function clock(ms) {
 
 // "3 did work, 40 nothing to do, 1 failed": the kinds a lane holds, in page order.
 export function countsText(counts) {
-  const parts = KINDS.filter(({ kind }) => counts[kind]).map(({ kind, label }) => `${counts[kind]} ${label.toLowerCase()}`);
+  const parts = KINDS.filter(({ kind }) => counts[kind]).map(
+    ({ kind, label }) => `${counts[kind]} ${label.toLowerCase()}`,
+  );
   return parts.join(", ") || "no runs";
 }
 
@@ -33,7 +35,10 @@ function headline(entry) {
 function details(entry) {
   const ran = entry.end > entry.start ? `, ran ${formatDuration((entry.end - entry.start) / 1000)}` : "";
   const cost = entry.cost === null ? "no cost recorded" : formatCost(entry.cost);
-  return { what: `${entry.workflow}, ${LABEL[entry.kind].toLowerCase()}`, when: `Started ${clock(entry.start)}${ran}, ${cost}` };
+  return {
+    what: `${entry.workflow}, ${LABEL[entry.kind].toLowerCase()}`,
+    when: `Started ${clock(entry.start)}${ran}, ${cost}`,
+  };
 }
 
 // Puts the tooltip `node` just above `mark`, centered on it but kept inside
@@ -125,7 +130,9 @@ export function swimlane(drawn, ticks, tip) {
       { class: "lane-axis", "aria-hidden": "true" },
       // A label too close to an edge would hang off it or run into "now", so
       // that gridline goes unlabelled.
-      ticks.filter((tick) => tick.x > 0.06 && tick.x < 0.86).map((tick) => el("span", { style: at(tick.x) }, tick.label)),
+      ticks
+        .filter((tick) => tick.x > 0.06 && tick.x < 0.86)
+        .map((tick) => el("span", { style: at(tick.x) }, tick.label)),
       el("span", { class: "lane-now" }, "now"),
     ),
     tip.node,
@@ -139,7 +146,9 @@ export function legend(counts) {
   return el(
     "ul",
     { class: "chart-legend" },
-    KINDS.filter(({ kind }) => counts[kind]).map(({ kind, label }) => el("li", {}, el("span", { class: `swatch kind-${kind}`, "aria-hidden": "true" }), label)),
+    KINDS.filter(({ kind }) => counts[kind]).map(({ kind, label }) =>
+      el("li", {}, el("span", { class: `swatch kind-${kind}`, "aria-hidden": "true" }), label),
+    ),
   );
 }
 
@@ -152,11 +161,27 @@ export function laneTable(drawn) {
     el(
       "table",
       { class: "lane-table" },
-      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Project"), shown.map(({ label }) => el("th", { scope: "col" }, label)))),
+      el(
+        "thead",
+        {},
+        el(
+          "tr",
+          {},
+          el("th", { scope: "col" }, "Project"),
+          shown.map(({ label }) => el("th", { scope: "col" }, label)),
+        ),
+      ),
       el(
         "tbody",
         {},
-        drawn.map((lane) => el("tr", {}, el("th", { scope: "row" }, lane.name), shown.map(({ kind }) => el("td", {}, String(lane.counts[kind]))))),
+        drawn.map((lane) =>
+          el(
+            "tr",
+            {},
+            el("th", { scope: "row" }, lane.name),
+            shown.map(({ kind }) => el("td", {}, String(lane.counts[kind]))),
+          ),
+        ),
       ),
     ),
   );
@@ -174,7 +199,12 @@ export function spendBars(groups) {
       el(
         "li",
         {},
-        el("div", { class: "spend-name" }, el("span", {}, group.name), el("span", { class: "muted small" }, pricedText(group))),
+        el(
+          "div",
+          { class: "spend-name" },
+          el("span", {}, group.name),
+          el("span", { class: "muted small" }, pricedText(group)),
+        ),
         el(
           "div",
           { class: "spend-line" },
