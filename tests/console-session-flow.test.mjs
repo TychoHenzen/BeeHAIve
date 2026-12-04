@@ -110,3 +110,13 @@ test("steps cut off before their prompt still form a turn, and odd shapes draw n
   const plain = sessionFlow({ steps: [tool("Frobnicate", "Frobnicate", 0), tool("Frobnicate", "x", 1)] }, "s");
   assert.deepEqual(plain.turns[0].flow.cards.map((c) => [c.name, c.lines]), [["Frobnicate, 2 calls", ["x"]]]);
 });
+
+test("a turn keeps its number while the oldest steps fall out of the window", () => {
+  const steps = [tool("Read", "a.md", 0), step("prompt", "Prompt", "next", 5), tool("Bash", "ls", 6)];
+  const numbers = (detail) => sessionFlow(detail, "s").turns.map((t) => t.iteration);
+  // Three prompts fell out: the leading steps finish the third turn.
+  assert.deepEqual(numbers({ steps, prompts_before: 3 }), [3, 4]);
+  assert.deepEqual(numbers({ steps, prompts_before: 0 }), [1, 2]);
+  assert.deepEqual(numbers({ steps: steps.slice(1), prompts_before: 3 }), [4]);
+  assert.deepEqual(numbers({ steps, prompts_before: "3" }), [1, 2]);
+});

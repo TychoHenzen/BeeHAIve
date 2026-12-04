@@ -17,8 +17,11 @@ pages:
 
 Both pages share one side bar that lists every page, and it folds into a top
 bar on a narrow screen. Colors keep the same meaning everywhere: blue is
-running, green did work, gray found nothing to do, orange waits on you, and
-red failed. The pages follow the system's light or dark theme.
+running, green did work, gray found nothing to do, orange waits on you or hit
+a network error that the next run tries again, and red failed or is stuck.
+A status always shows its word too, and the console's status pills add a
+symbol of their own, so a reader who cannot tell the colors apart still can.
+The pages follow the system's light or dark theme.
 
 ## The Archon console
 

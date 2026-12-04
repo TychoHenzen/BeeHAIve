@@ -33,13 +33,22 @@ export function outcomeLine(outcome) {
   return { tone: outcome.kind, text: outcome.headline };
 }
 
+// The outcome BeeHAIve read for a run, while it still describes the run. An
+// outcome holds the status the run had when it was read, and Archon can
+// change a failed run later: abandoning it cancels it, and resuming it runs
+// it again. An outcome read under another status is stale, so it is null.
+export function outcomeOf(run, outcomes) {
+  const outcome = outcomes?.[run?.id];
+  return outcome && outcome.status === run.status ? outcome : null;
+}
+
 // Consecutive idle checks fold into one entry, so the runs that did something
 // stand out. Folding never reorders: the list stays newest first.
 export function foldIdle(runs, outcomes, fold = true) {
   const entries = [];
   let group = null;
   for (const run of runs ?? []) {
-    const outcome = outcomes?.[run.id] ?? null;
+    const outcome = outcomeOf(run, outcomes);
     if (fold && outcome?.kind === "idle") {
       if (!group) {
         group = { type: "idle", runs: [] };
@@ -66,12 +75,24 @@ export function idleSummary(runs) {
   return { title: `${total} idle check${total === 1 ? "" : "s"}`, detail: parts.join(", ") };
 }
 
-// The runs whose outcome is worth asking for: not read yet, or still going.
+// The runs whose outcome is worth asking for: not read yet, read under a
+// status the run no longer has, or still going.
 export function outcomesToRead(runs, known) {
   return (runs ?? []).filter((run) => {
-    const outcome = known?.[run.id];
+    const outcome = outcomeOf(run, known);
     return !outcome || outcome.kind === "active";
   }).map((run) => run.id);
+}
+
+// The outcomes endpoint takes at most this many ids per request
+// (beehaiive/routes/archon_tools/outcomes.py).
+export const OUTCOME_BATCH = 200;
+
+// A list cut into batches of at most `size`.
+export function batches(list, size = OUTCOME_BATCH) {
+  const out = [];
+  for (let at = 0; at < list.length; at += size) out.push(list.slice(at, at + size));
+  return out;
 }
 
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;

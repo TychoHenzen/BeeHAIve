@@ -17,11 +17,17 @@
   --link: #8d5a12;
   --tint: rgba(183, 121, 31, 0.11);
   /* Status colors. Running means a run is live now; ok means it finished
-     and did something; done is a plain finish nobody could read. */
+     and did something; done is a plain finish nobody could read. Each one
+     reads at 4.5:1 or better as pill text on its own tint, and ok, paused
+     and failed stay apart for full color vision (dataviz validate_palette.js,
+     OKLab delta E 15 or more). In this light mode no readable orange stays
+     apart from red for color-blind readers, so every status pill also
+     carries its own glyph (console.css). */
   --running: #1f63c4;
-  --ok: #2b7a4b;
-  --paused: #c0560f;
-  --failed: #c4302f;
+  --ok: #0b7643;
+  --paused: #8d5d1c;
+  --failed: #c92035;
+  --failed-text: #ffffff;
   --done: #566070;
   --idle: #7b7f87;
   --info: #5a52c4;
@@ -49,10 +55,13 @@
     --accent-text: #1c1a15;
     --link: #e3b35c;
     --tint: rgba(214, 158, 46, 0.14);
+    /* Dark mode has the room to separate ok, paused and failed by lightness,
+       so these three also pass the color-blind check (delta E 8 or more). */
     --running: #5c9df0;
-    --ok: #4cb879;
-    --paused: #ec8a3c;
-    --failed: #f07373;
+    --ok: #7bc495;
+    --paused: #ee921a;
+    --failed: #fb5663;
+    --failed-text: #1c1a15;
     --done: #9aa3b2;
     --idle: #8f8c85;
     --info: #9d97f0;
@@ -199,7 +208,9 @@ time, .count { font-variant-numeric: tabular-nums; }
     overflow: visible;
   }
   .brand { padding: 0; }
-  .nav { order: 3; width: 100%; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  /* The row scrolls, which clips anything outside it, so the padding leaves
+     room for the focus outline. A thin scrollbar shows that it scrolls. */
+  .nav { order: 3; width: 100%; flex-direction: row; overflow-x: auto; padding: 4px; scrollbar-width: thin; }
   .nav-divider { width: 1px; height: auto; margin: 0.3rem 0.2rem; }
   .shell-foot { margin: 0 0 0 auto; flex-direction: row; gap: 0.9rem; padding: 0; border-top: 0; }
 }

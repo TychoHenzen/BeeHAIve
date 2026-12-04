@@ -1,9 +1,10 @@
-"""Read what each Archon run did, and keep the answer for runs that have ended.
+"""Read what each Archon run did, and keep the answer for runs that are done.
 
 The runs list Archon serves does not carry a run's terminal record, so each
-outcome costs one run-detail request. A run that has ended never changes, so
-its outcome is kept and the next page that lists it costs nothing. A run that
-is still going is read again every time.
+outcome costs one run-detail request. A completed or cancelled run never
+changes, so its outcome is kept and the next page that lists it costs nothing.
+A run that is still going is read again every time, and so is a failed one,
+because abandoning it cancels it and resuming it runs it again.
 """
 
 from __future__ import annotations
@@ -17,8 +18,8 @@ from urllib.parse import quote
 
 import httpx2
 
-from ..records import Record, as_dict, as_list
-from .run_outcome import TERMINAL, run_outcome
+from ..records import Record, as_dict, as_list, get_str
+from .run_outcome import FINAL, run_outcome
 
 logger = logging.getLogger(__name__)
 _TIMEOUT = httpx2.Timeout(10.0, read=30.0)
@@ -52,7 +53,7 @@ class OutcomeReader:
             if outcome is None:
                 continue
             found[run_id] = outcome
-            if outcome.get("status") in TERMINAL:
+            if get_str(outcome, "status") in FINAL:
                 self._keep_one(run_id, outcome)
         return found
 
@@ -80,5 +81,7 @@ class OutcomeReader:
         if body is None or detail is None:
             return None
         outcome = run_outcome(detail, as_list(body.get("events"))).to_json()
-        outcome["status"] = detail.get("status")
+        # The page compares this with the status its list shows, and asks
+        # again when the two differ.
+        outcome["status"] = get_str(detail, "status")
         return outcome

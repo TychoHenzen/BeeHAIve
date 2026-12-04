@@ -30,6 +30,29 @@ export function workflowsNeeded(run, events) {
   return [...names];
 }
 
+// Reads the definitions this run needs into `definitions` (name to
+// definition), through api.workflow, which answers Archon's
+// GET /workflows/<name> as {workflow, ...}. A workflow Archon does not have
+// (404) is kept as null, so it is not asked for again. Any other failure
+// leaves the name out, so the next refresh tries it again.
+// ASSUMPTION: the project's definition today still matches the one this run
+// used. Archon keeps each run's own copy but its API does not serve it; a
+// step a newer definition dropped just follows the step before it.
+export async function readDefinitions(api, definitions, run, events) {
+  const cwd = run?.metadata?.workflow_source?.origin ?? run?.working_path;
+  const missing = workflowsNeeded(run, events).filter((name) => !definitions.has(name));
+  await Promise.all(
+    missing.map(async (name) => {
+      try {
+        const reply = await api.workflow(name, cwd);
+        definitions.set(name, reply?.workflow ?? null);
+      } catch (error) {
+        if (error?.status === 404) definitions.set(name, null);
+      }
+    }),
+  );
+}
+
 // Each step's events in each scope, keyed "<loop path>|<step id>".
 function indexEvents(events) {
   const index = new Map();

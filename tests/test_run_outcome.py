@@ -146,6 +146,29 @@ def test_a_cancelled_run_keeps_the_failure_that_came_before() -> None:
     assert outcome.cause_node == "preflight"
 
 
+def test_a_completed_run_whose_outcome_is_failed_failed() -> None:
+    broke = node_failed("pick", "Bash node 'pick' failed [exit 2]: no Status")
+    run = finished({"reason": "moved #12"}, cost=1.5)
+    run["outcome"] = "failed"
+    outcome = run_outcome(run, [broke])
+    assert (outcome.kind, outcome.headline, outcome.cost) == (
+        "failed",
+        "no Status",
+        1.5,
+    )
+    run["outcome"] = "succeeded"
+    assert run_outcome(run, [broke]).kind == "worked"
+
+
+def test_only_a_reason_that_starts_with_idle_and_a_colon_is_idle() -> None:
+    restarted = run_outcome(finished({"reason": "Idle runner restarted, #12 rebuilt"}))
+    assert (restarted.kind, restarted.headline) == (
+        "worked",
+        "Idle runner restarted, #12 rebuilt",
+    )
+    assert run_outcome(finished({"reason": " IDLE : nothing"})).kind == "idle"
+
+
 def test_a_failure_with_no_error_text_has_no_headline() -> None:
     outcome = run_outcome(finished(None, status="failed"))
     assert (outcome.kind, outcome.headline, outcome.cause_node) == ("failed", "", None)

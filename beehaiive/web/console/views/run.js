@@ -7,6 +7,7 @@ import { attentionPanel } from "../attention-panel.js";
 import { flowPanel } from "../flow-panel.js";
 import { actionButton, ago, el, notice, replace, runDuration, section } from "../dom.js";
 import { answerBody, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
+import { outcomeOf } from "../run-outcomes.js";
 import { collapsible, outcomePanel, runHead } from "../run-summary.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
@@ -95,20 +96,45 @@ export default {
   },
   mount(root, { id }, ctx) {
     const head = el("div", { class: "page-head" });
-    const body = el("div", { class: "run-body" });
-    replace(root, head, body);
+    // The panels that keep the reader's place (a half-typed answer, the
+    // chart's scroll, the picked agent) stay on the page between refreshes,
+    // because taking a node off the page drops its focus and its scroll. The
+    // slots around them are drawn again on every refresh.
+    const activity = activityPanel(id, ctx);
+    const flow = flowPanel(ctx);
+    const attentionSlot = el("div");
+    const outcomeSlot = el("div");
+    const restSlot = el("div");
+    activity.node.hidden = true;
+    replace(root, head, el("div", { class: "run-body" }, attentionSlot, outcomeSlot, flow.node, activity.node, restSlot));
     // Which folded sections the reader opened, kept across refreshes.
     const open = new Set();
-    let outcome = null;
+    const outcomes = {};
     let files = [];
     let filesFinal = false;
     let projectNames = null;
     let attentionKey = null;
-    let attentionNode = null;
-    const activity = activityPanel(id, ctx);
-    const flow = flowPanel(ctx);
 
-    async function load() {
+    // One refresh at a time: a slow one that ended last would draw an older
+    // run. A refresh asked for meanwhile runs once the current one ends.
+    let loading = null;
+    let again = false;
+    function load() {
+      if (loading) {
+        again = true;
+        return loading;
+      }
+      loading = (async () => {
+        do {
+          again = false;
+          await refresh();
+        } while (again);
+        loading = null;
+      })();
+      return loading;
+    }
+
+    async function refresh() {
       try {
         const detail = await ctx.api.run(id);
         const run = detail.run;
@@ -122,10 +148,14 @@ export default {
             filesFinal = !isLive(run);
           }
         }
-        // An ended run's outcome never changes, so it is read once.
+        // An ended run's outcome is read once and kept while the run keeps the
+        // status it was read under. Archon can still change a failed run:
+        // resuming it runs it again, and abandoning it cancels it.
+        let outcome = outcomeOf(run, outcomes);
         if (!isLive(run) && !outcome) {
           const reply = await ctx.api.outcomes([id]).catch(() => null);
-          outcome = reply?.outcomes?.[id] ?? null;
+          Object.assign(outcomes, reply?.outcomes ?? {});
+          outcome = outcomeOf(run, outcomes);
         }
         // The run detail names its project only by id.
         if (projectNames === null) {
@@ -149,35 +179,31 @@ export default {
         const key = pauseKey(run.attention, run.metadata?.approval);
         if (key !== attentionKey) {
           attentionKey = key;
-          attentionNode = key
-            ? section(
-                "Needs you",
-                attentionPanel(
-                  {
-                    attention: run.attention,
-                    send: (picked, text) => ctx.api.answer(id, answerBody(run.attention, picked, text)),
-                    runId: id,
-                    approval: run.metadata?.approval,
-                  },
-                  ctx,
-                  () => (load(), ctx.refreshAttention()),
-                ),
-              )
-            : null;
+          replace(
+            attentionSlot,
+            key
+              ? section(
+                  "Needs you",
+                  attentionPanel(
+                    {
+                      attention: run.attention,
+                      send: (picked, text) => ctx.api.answer(id, answerBody(run.attention, picked, text)),
+                      runId: id,
+                      approval: run.metadata?.approval,
+                    },
+                    ctx,
+                    () => (load(), ctx.refreshAttention()),
+                  ),
+                )
+              : null,
+          );
         }
+        replace(outcomeSlot, outcomePanel(run, outcome, open));
+        await flow.update(run, detail.events, { node: outcome?.causeNode, text: outcome?.headline });
         const agents = agentNodes(detail.events, isLive(run));
         activity.update(agents);
-        await flow.update(run, detail.events, { node: outcome?.causeNode, text: outcome?.headline });
-        replace(
-          body,
-          attentionNode,
-          outcomePanel(run, outcome, open),
-          flow.empty ? null : flow.node,
-          agents.length ? activity.node : null,
-          artifacts(id, files, ctx),
-          events(detail.events, open),
-          section("Details", facts(run, projectName)),
-        );
+        activity.node.hidden = !agents.length;
+        replace(restSlot, artifacts(id, files, ctx), events(detail.events, open), section("Details", facts(run, projectName)));
       } catch (error) {
         replace(head, el("a", { class: "back", href: "#/runs" }, "All runs"), el("h1", {}, "Run"), notice(error.message, "error"));
       }

@@ -51,7 +51,7 @@
   background: var(--tint);
   white-space: nowrap;
 }
-.badge.attention { background: var(--failed); color: #fff; }
+.badge.attention { background: var(--failed); color: var(--failed-text); }
 
 .dot {
   display: inline-block;

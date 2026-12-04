@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { openingRound, readableCondition, runFlow, workflowsNeeded } from "../beehaiive/web/console/run-graph.js";
+import { openingRound, readableCondition, readDefinitions, runFlow, workflowsNeeded } from "../beehaiive/web/console/run-graph.js";
 
 // Trimmed from a real pbi-build-queue run: a top level with a loop "steps"
 // whose rounds run the included workflow pbi-step, and a nested loop
@@ -138,6 +138,31 @@ test("without events or definitions the steps follow each other in run order", (
 test("the workflows to read are the run's own and every included one", () => {
   assert.deepEqual(workflowsNeeded(RUN, EVENTS), ["pbi-build-queue", "pbi-step", "pbi-tdd-example"]);
   assert.deepEqual(workflowsNeeded({}, null), []);
+});
+
+test("each definition is read once, a missing one stays missing, and a failed read is tried again", async () => {
+  const run = { workflow_name: "top", working_path: "C:/repo", metadata: { workflow_source: { origin: "C:/home" } } };
+  const events = ["gone", "flaky"].map((workflow) => ({ data: { node: { composed: { workflow } } } }));
+  const asked = [];
+  let down = true;
+  const api = {
+    async workflow(name, cwd) {
+      asked.push(`${name} ${cwd}`);
+      if (name === "gone") throw Object.assign(new Error("Workflow not found"), { status: 404 });
+      if (name === "flaky" && down) throw Object.assign(new Error("Bad gateway"), { status: 502 });
+      return { workflow: { name }, source: "project" };
+    },
+  };
+  const definitions = new Map();
+  await readDefinitions(api, definitions, run, events);
+  assert.deepEqual(Object.fromEntries(definitions), { top: { name: "top" }, gone: null });
+  down = false;
+  await readDefinitions(api, definitions, run, events);
+  assert.deepEqual(definitions.get("flaky"), { name: "flaky" });
+  assert.deepEqual(asked, ["top C:/home", "gone C:/home", "flaky C:/home", "flaky C:/home"]);
+  // A run with no workflow source reads from its own working folder.
+  await readDefinitions(api, new Map(), { workflow_name: "top", working_path: "C:/repo" }, []);
+  assert.equal(asked.at(-1), "top C:/repo");
 });
 
 test("a round adds up what its own steps cost, a loop's card counting once", () => {
