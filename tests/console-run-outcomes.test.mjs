@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  batches,
   extraIssue,
   foldIdle,
   idleSummary,
+  OUTCOME_BATCH,
   outcomeBadge,
   outcomeLine,
+  outcomeOf,
   outcomesToRead,
   repositoryUrl,
 } from "../beehaiive/web/console/run-outcomes.js";
@@ -33,9 +36,12 @@ test("a failure line names its node and says when the network was to blame", () 
   assert.equal(outcomeLine(null), null);
 });
 
+// An outcome as the server sends it, read while the run was `status`.
+const read = (kind, status = "completed") => ({ kind, status });
+
 test("consecutive idle checks fold into one entry and order is kept", () => {
   const runs = [run("1"), run("2"), run("3", "pbi-build-queue"), run("4"), run("5")];
-  const outcomes = { 1: { kind: "idle" }, 2: { kind: "idle" }, 3: { kind: "worked" }, 4: { kind: "idle" } };
+  const outcomes = { 1: read("idle"), 2: read("idle"), 3: read("worked"), 4: read("idle") };
   const entries = foldIdle(runs, outcomes);
   assert.deepEqual(
     entries.map((e) => (e.type === "idle" ? e.runs.map((r) => r.id) : e.run.id)),
@@ -53,10 +59,34 @@ test("an idle group says how many checks and of which workflows", () => {
   assert.deepEqual(idleSummary(null), { title: "0 idle checks", detail: "" });
 });
 
-test("only runs not read yet or still going are asked about again", () => {
-  const runs = [run("1"), run("2"), run("3")];
-  assert.deepEqual(outcomesToRead(runs, { 1: { kind: "idle" }, 2: { kind: "active" } }), ["2", "3"]);
+test("only runs not read yet, still going, or changed since are asked about again", () => {
+  const runs = [run("1"), run("2", "q", "running"), run("3"), run("4", "q", "cancelled")];
+  const known = { 1: read("idle"), 2: read("active", "running"), 4: read("failed", "failed") };
+  assert.deepEqual(outcomesToRead(runs, known), ["2", "3", "4"]);
   assert.deepEqual(outcomesToRead(null, null), []);
+});
+
+test("an outcome read under another status no longer describes the run", () => {
+  const failed = read("failed", "failed");
+  // Abandoned after it failed: Archon now lists the run as cancelled.
+  assert.equal(outcomeOf(run("a", "q", "cancelled"), { a: failed }), null);
+  // Resumed after it failed: the run is running again under the same id.
+  assert.equal(outcomeOf(run("a", "q", "running"), { a: failed }), null);
+  assert.equal(outcomeOf(run("a", "q", "failed"), { a: failed }), failed);
+  assert.equal(outcomeOf(run("a"), {}), null);
+  assert.equal(outcomeOf(run("a"), null), null);
+  // A stale outcome never folds a run into an idle group.
+  const [entry] = foldIdle([run("a", "q", "running")], { a: read("idle") });
+  assert.deepEqual([entry.type, entry.outcome], ["run", null]);
+});
+
+test("ids go to the outcomes endpoint in batches it accepts", () => {
+  const ids = Array.from({ length: 450 }, (_, i) => `id${i}`);
+  assert.deepEqual(
+    batches(ids).map((batch) => batch.length),
+    [OUTCOME_BATCH, OUTCOME_BATCH, 50],
+  );
+  assert.deepEqual(batches([]), []);
 });
 
 test("issue links need an owner/name project and skip an issue the headline names", () => {
