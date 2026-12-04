@@ -58,7 +58,7 @@ test("outcomes are read in batches the endpoint accepts, and drawn after each", 
   const outcomes = { earlier: { kind: "worked" } };
   let draws = 0;
   const wanted = Array.from({ length: 450 }, (_, i) => `id${i}`);
-  await readOutcomes(api, wanted, outcomes, () => (draws += 1));
+  await readOutcomes(api, wanted, outcomes, { onBatch: () => (draws += 1) });
   assert.deepEqual(sizes, [200, 200, 50]);
   assert.equal(draws, 3);
   assert.equal(Object.keys(outcomes).length, 451);
@@ -67,6 +67,36 @@ test("outcomes are read in batches the endpoint accepts, and drawn after each", 
   await readOutcomes({ outcomes: async () => null }, ["x"], outcomes);
   assert.equal(outcomes.x, undefined);
   await readOutcomes({ outcomes: () => assert.fail("nothing to read") }, [], outcomes);
+});
+
+test("a reader that left the page asks for no further page or batch", async () => {
+  let left = false;
+  const stopped = () => left;
+  const api = dashboard([[started("a", 1)], [started("b", 2)], [started("c", 30)]]);
+  const runs = api.runs;
+  api.runs = async (query) => {
+    const reply = await runs(query);
+    left = true;
+    return reply;
+  };
+  const day = await readDay(api, NOW, { stopped });
+  assert.deepEqual(ids(day.runs), ["a"]);
+  assert.equal(day.complete, false);
+  assert.equal(api.asked.length, 1);
+
+  left = false;
+  const sizes = [];
+  const outcomes = {};
+  const reader = {
+    async outcomes(batch) {
+      sizes.push(batch.length);
+      left = true;
+      return { outcomes: Object.fromEntries(batch.map((id) => [id, { kind: "idle" }])) };
+    },
+  };
+  await readOutcomes(reader, Array.from({ length: 450 }, (_, i) => `id${i}`), outcomes, { stopped });
+  assert.deepEqual(sizes, [200]);
+  assert.equal(Object.keys(outcomes).length, 200);
 });
 
 test("a refresh runs at once, then at most once per wait, and never after stop", async (t) => {

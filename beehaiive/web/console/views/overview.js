@@ -33,6 +33,22 @@ function signature({ entries, nowMs, trackPx, complete }) {
   ]);
 }
 
+// How to find what the keyboard is on inside body again after a redraw
+// replaces it: a run's mark by its link (the nth one, as the table view may
+// link the same run), or the table's toggle.
+function focusFinder(body) {
+  const active = document.activeElement;
+  if (!active || active === body || !body.contains(active)) return () => null;
+  const href = active.getAttribute("href");
+  if (href !== null) {
+    const same = () => [...body.querySelectorAll("a[href]")].filter((a) => a.getAttribute("href") === href);
+    const nth = same().indexOf(active);
+    return () => same()[nth] ?? null;
+  }
+  if (active.matches("details.table-view > summary")) return () => body.querySelector("details.table-view > summary");
+  return () => null;
+}
+
 // The page: its heading with a status line, and a body that draws the day's
 // runs, skipping a draw that would change nothing.
 function overviewPage() {
@@ -62,7 +78,11 @@ function overviewPage() {
       if (next === drawn) return;
       drawn = next;
       const onTableToggle = (open) => (tableOpen = open);
+      // The window slides every minute, so a keyboard reader on a mark
+      // would otherwise lose their place once a minute.
+      const focused = focusFinder(body);
       replace(body, overviewSections(entries, nowMs, { trackPx, complete: day.complete, tableOpen, onTableToggle }));
+      focused()?.focus({ preventScroll: true });
     },
   };
   return page;
@@ -70,16 +90,21 @@ function overviewPage() {
 
 // Reads the day's runs and draws them, then reads what the finished ones did
 // and draws again after each batch. A failed read keeps what is drawn and
-// says so in the status line.
+// says so in the status line. Once the reader leaves the page, the reads
+// stop asking Archon for more.
 async function refresh(api, page) {
+  const stopped = () => page.stopped;
   try {
-    Object.assign(page.day, await readDay(api, Date.now()));
+    const day = await readDay(api, Date.now(), { stopped });
+    if (stopped()) return;
+    Object.assign(page.day, day);
     page.draw();
     const ids = outcomesToRead(windowRuns(page.day.runs, Date.now()), page.day.outcomes);
     if (ids.length > SLOW_READ) page.say(`Reading what ${ids.length} runs did...`);
-    await readOutcomes(api, ids, page.day.outcomes, page.draw);
+    await readOutcomes(api, ids, page.day.outcomes, { onBatch: page.draw, stopped });
     page.say(`Updated at ${clock(Date.now())}.`);
   } catch (error) {
+    if (stopped()) return;
     if (!page.drawn()) replace(page.body, notice(`Archon did not answer: ${error.message}`, "error"));
     page.say(`Could not refresh at ${clock(Date.now())}: ${error.message}`);
   }

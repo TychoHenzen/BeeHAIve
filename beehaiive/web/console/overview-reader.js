@@ -2,14 +2,19 @@
 // lists runs newest first, a page at a time, and the outcomes endpoint says
 // what each finished run did. The api comes in as an argument, so node --test
 // drives every rule here with a fake (tests/console-overview-reader.test.mjs).
-import { batches, DAY_MS, MOST_PAGES, PAGE_SIZE, reachedStart } from "./overview-model.js";
+import { DAY_MS, MOST_PAGES, PAGE_SIZE, reachedStart } from "./overview-model.js";
+import { batches } from "./run-outcomes.js";
+
+const never = () => false;
 
 // Every run on the pages that reach back to the day before nowMs, and whether
 // they reached that far. Paging stops at the first page that reaches back
 // past the window, or after MOST_PAGES pages, when `complete` is false.
-export async function readDay(api, nowMs) {
+// `stopped` says the reader left the page, so no further page is asked for.
+export async function readDay(api, nowMs, { stopped = never } = {}) {
   const runs = [];
   for (let page = 0; page < MOST_PAGES; page += 1) {
+    if (stopped()) return { runs, complete: false };
     const reply = await api.runs({ limit: PAGE_SIZE, offset: runs.length });
     const rows = reply?.runs ?? [];
     runs.push(...rows);
@@ -20,9 +25,11 @@ export async function readDay(api, nowMs) {
 
 // Reads what the runs `ids` names did into `outcomes`, a batch the endpoint
 // accepts at a time. onBatch runs after each batch, so the page can draw what
-// it has while the rest are read.
-export async function readOutcomes(api, ids, outcomes, onBatch = () => {}) {
+// it has while the rest are read. Once `stopped` says the reader left the
+// page, no further batch is asked for.
+export async function readOutcomes(api, ids, outcomes, { onBatch = () => {}, stopped = never } = {}) {
   for (const batch of batches(ids)) {
+    if (stopped()) return;
     const reply = await api.outcomes(batch);
     Object.assign(outcomes, reply?.outcomes ?? {});
     onBatch();

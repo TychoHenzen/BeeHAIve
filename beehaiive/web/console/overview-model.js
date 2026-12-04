@@ -3,15 +3,13 @@
 // and why the failed ones failed. No DOM here, so node --test covers every
 // rule (tests/console-overview-model.test.mjs).
 import { isLive, toIso } from "./model.js";
+import { outcomeOf } from "./run-outcomes.js";
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 // ASSUMPTION: about 300 runs start on a busy day here, so ten pages of 200
 // cover the day several times over. A day with more says it left some out.
 export const PAGE_SIZE = 200;
 export const MOST_PAGES = 10;
-// The outcomes endpoint takes at most this many ids per request
-// (beehaiive/routes/archon_tools/outcomes.py).
-export const OUTCOME_BATCH = 200;
 // A lane stacks runs whose marks would touch into at most this many rows, and
 // past that a mark shares the row that frees first. A burst of asks on a
 // phone-wide lane needed 8 rows on a busy day here.
@@ -81,10 +79,12 @@ export function costOf(run) {
 }
 
 // One entry per run, with what it counts as and when it ran. A live run runs
-// until now; a finished run with no end time is drawn as an instant.
+// until now; a finished run with no end time is drawn as an instant. An
+// outcome read while the run had another status no longer describes it, so
+// the run counts as not read yet until the page reads it again.
 export function overviewEntries(runs, outcomes, nowMs) {
   return (runs ?? []).map((run) => {
-    const outcome = outcomes?.[run.id] ?? null;
+    const outcome = outcomeOf(run, outcomes);
     const start = timeOf(run.started_at) ?? nowMs;
     const end = isLive(run) ? nowMs : (timeOf(run.completed_at) ?? start);
     return {
@@ -234,11 +234,4 @@ export function hourTicks(nowMs, { spanMs = DAY_MS, everyHours = 6 } = {}) {
     ticks.push({ x: (ms - from) / spanMs, label: `${String(at.getHours()).padStart(2, "0")}:00` });
   }
   return ticks;
-}
-
-// A list cut into batches of at most `size`.
-export function batches(list, size = OUTCOME_BATCH) {
-  const out = [];
-  for (let at = 0; at < list.length; at += size) out.push(list.slice(at, at + size));
-  return out;
 }

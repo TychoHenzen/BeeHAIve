@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  batches,
   costOf,
   DAY_MS,
   failureCauses,
@@ -33,7 +32,13 @@ const run = (id, { hoursAgo = 1, ranMinutes = 5, status = "completed", project =
   metadata: cost === undefined ? {} : { total_cost_usd: cost },
 });
 
-const entriesOf = (runs, outcomes = {}) => overviewEntries(runs, outcomes, NOW);
+// Each outcome as BeeHAIve reads it: under the status its run has now, unless
+// a test names another.
+const entriesOf = (runs, outcomes = {}) => {
+  const status = (id) => runs.find((r) => r.id === id)?.status;
+  const read = Object.fromEntries(Object.entries(outcomes).map(([id, outcome]) => [id, { status: status(id), ...outcome }]));
+  return overviewEntries(runs, read, NOW);
+};
 
 test("paging stops at the first page that reaches back past the window", () => {
   const from = NOW - DAY_MS;
@@ -108,6 +113,14 @@ test("the tally counts every kind and the total", () => {
   assert.equal(counts.unread, 1);
   assert.equal(counts.running, 1);
   assert.equal(counts.failed, 0);
+});
+
+test("an outcome read while the run had another status counts as not read yet", () => {
+  // The run failed, then the owner abandoned it, which cancelled it.
+  const [abandoned] = entriesOf([run("a", { status: "cancelled" })], { a: { kind: "failed", status: "failed", headline: "Timed out" } });
+  assert.equal(abandoned.kind, "unread");
+  assert.equal(abandoned.outcome, null);
+  assert.deepEqual(failureCauses([abandoned]), { transient: [], real: [] });
 });
 
 test("spend groups by project or workflow, most first", () => {
@@ -255,13 +268,4 @@ test("hour ticks fall on local hours that divide by six, inside the window", () 
     [...ticks.map((tick) => tick.x)].sort((p, q) => p - q),
   );
   assert.equal(hourTicks(NOW, { everyHours: 1 }).length, 24);
-});
-
-test("ids go to the outcomes endpoint in batches it accepts", () => {
-  const ids = Array.from({ length: 450 }, (_, i) => `id${i}`);
-  assert.deepEqual(
-    batches(ids).map((batch) => batch.length),
-    [200, 200, 50],
-  );
-  assert.deepEqual(batches([]), []);
 });
