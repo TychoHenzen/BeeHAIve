@@ -80,6 +80,31 @@ def test_a_failed_run_says_why_from_the_node_that_failed(tmp_path: Path) -> None
     assert outcome["headline"] == "pbi.mjs: no Status field"
 
 
+def test_a_failed_run_is_read_again_because_archon_can_still_change_it(
+    tmp_path: Path,
+) -> None:
+    runs: dict[str, dict[str, object]] = {"r3": FAILED}
+    h = archon_harness(tmp_path, archon(runs))
+    assert h.client.get("/api/archon/runs/outcomes?ids=r3").json()["outcomes"]["r3"][
+        "status"
+    ] == ("failed")
+    # Abandoning the failed run cancels it under the same id.
+    runs["r3"] = {"status": "cancelled", "terminal_record": {}}
+    again = h.client.get("/api/archon/runs/outcomes?ids=r3").json()["outcomes"]["r3"]
+    assert (again["kind"], again["status"]) == ("cancelled", "cancelled")
+    assert [r.url.path for r in h.seen] == ["/api/workflows/runs/r3"] * 2
+
+
+def test_a_status_that_is_not_text_reads_as_unknown_not_an_error(
+    tmp_path: Path,
+) -> None:
+    h = archon_harness(tmp_path, archon({"r4": {"status": ["completed"]}}))
+    reply = h.client.get("/api/archon/runs/outcomes?ids=r4")
+    assert reply.status_code == 200
+    outcome = reply.json()["outcomes"]["r4"]
+    assert (outcome["kind"], outcome["status"]) == ("active", None)
+
+
 def test_a_run_archon_cannot_describe_is_left_out(tmp_path: Path) -> None:
     h = archon_harness(tmp_path, archon({"r1": IDLE}))
     reply = h.client.get("/api/archon/runs/outcomes?ids=gone,broken,odd,down,r1")

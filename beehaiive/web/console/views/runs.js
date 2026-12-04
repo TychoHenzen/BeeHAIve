@@ -3,7 +3,7 @@
 import { formatCost } from "../../format.js";
 import { ago, el, linkedText, notice, replace, runDuration, short } from "../dom.js";
 import { attentionText, needsPerson, questionParts, STATUS_FILTERS } from "../model.js";
-import { extraIssue, foldIdle, idleSummary, outcomeBadge, outcomeLine, outcomesToRead, repositoryUrl } from "../run-outcomes.js";
+import { batches, extraIssue, foldIdle, idleSummary, outcomeBadge, outcomeLine, outcomeOf, outcomesToRead, repositoryUrl } from "../run-outcomes.js";
 import { runIcon } from "../run-summary.js";
 
 const PAGE = 100;
@@ -129,7 +129,9 @@ export default {
     }
 
     function idleRow(group) {
-      const key = group.runs[0].id;
+      // A new idle check joins a group at the top, so the group is known by
+      // its oldest run, and an open group stays open as it grows.
+      const key = group.runs.at(-1).id;
       const open = state.open.has(key);
       const { title, detail } = idleSummary(group.runs);
       const toggle = el(
@@ -148,7 +150,7 @@ export default {
         el("span", { class: "muted small" }, detail),
         el("span", { class: "muted small idle-span" }, span(group.runs.at(-1).started_at, group.runs[0].started_at)),
       );
-      return el("div", { class: "idle-group" }, toggle, open ? group.runs.map((run) => row(run, outcomes[run.id])) : null);
+      return el("div", { class: "idle-group" }, toggle, open ? group.runs.map((run) => row(run, outcomeOf(run, outcomes))) : null);
     }
 
     function render() {
@@ -156,15 +158,22 @@ export default {
       replace(list, entries.length ? entries.map((entry) => (entry.type === "idle" ? idleRow(entry) : row(entry.run, entry.outcome))) : notice("No runs match."));
     }
 
+    // One read at a time: a run read twice at once costs Archon twice, and a
+    // late reply could set a finished run back to active.
+    let reading = false;
     async function readOutcomes() {
-      const ids = outcomesToRead(state.runs, outcomes);
-      if (!ids.length) return;
+      if (reading) return;
+      reading = true;
       try {
-        const reply = await ctx.api.outcomes(ids);
-        Object.assign(outcomes, reply.outcomes ?? {});
-        render();
+        for (const batch of batches(outcomesToRead(state.runs, outcomes))) {
+          const reply = await ctx.api.outcomes(batch);
+          Object.assign(outcomes, reply?.outcomes ?? {});
+          render();
+        }
       } catch {
         // Without outcomes the list still shows every run with its status.
+      } finally {
+        reading = false;
       }
     }
 
@@ -172,6 +181,7 @@ export default {
     async function load() {
       if (loading) return;
       loading = true;
+      let listed = false;
       try {
         const page = await ctx.api.runs({
           status: state.status === "all" ? "" : state.status,
@@ -189,12 +199,14 @@ export default {
             ? el("button", { type: "button", onclick: () => ((state.limit += PAGE), load()) }, "Show more")
             : null,
         );
+        listed = true;
       } catch (error) {
         replace(list, notice(`Archon did not answer: ${error.message}`, "error"));
       } finally {
         loading = false;
       }
-      await readOutcomes();
+      // Reading outcomes draws the list again, which would hide the notice.
+      if (listed) await readOutcomes();
     }
 
     ctx.api

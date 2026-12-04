@@ -23,10 +23,13 @@ from .failure import failure_cause
 
 Kind = Literal["worked", "idle", "failed", "cancelled", "active", "unclear"]
 TERMINAL = frozenset({"completed", "failed", "cancelled"})
+# Archon can still change a failed run: abandoning it cancels it, and resuming
+# it runs it again under the same id. A completed or cancelled run stays so.
+FINAL = frozenset({"completed", "cancelled"})
 # ASSUMPTION: the pbi queues return state "idle" when they found nothing, and
 # the build and merge queues, which return no state, start their reason with
 # "idle:". Both come from archon-home's workflows, not from Archon itself.
-_IDLE_PREFIX = re.compile(r"^\s*idle\b\s*:?\s*", re.I)
+_IDLE_PREFIX = re.compile(r"^\s*idle\s*:\s*", re.I)
 # ASSUMPTION: a pbi queue that worked on an issue and then had to stop says
 # "#N is held: <why>", or returns parked true. It did work, and now waits.
 _HELD = re.compile(r"#\d+ is held\b", re.I)
@@ -86,9 +89,11 @@ def run_outcome(run: Record, events: Iterable[object] = ()) -> RunOutcome:
     cost = _cost(run)
     if status not in TERMINAL:
         return RunOutcome("active", "", cost=cost)
-    if status in ("failed", "cancelled"):
+    # Archon marks some runs "completed" with an outcome of "failed"; those
+    # failed, whatever their last node returned.
+    if status != "completed" or get_str(run, "outcome") == "failed":
         cause = failure_cause(run, events)
-        kind: Kind = "failed" if status == "failed" else "cancelled"
+        kind: Kind = "cancelled" if status == "cancelled" else "failed"
         if cause is None:
             return RunOutcome(kind, "", cost=cost)
         return RunOutcome(
