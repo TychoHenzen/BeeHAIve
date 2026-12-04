@@ -1,6 +1,7 @@
 // How the console talks to its server. /archon/api/* is Archon's own API passed
 // through BeeHAIve; /api/archon/* is what BeeHAIve adds through the Archon CLI;
-// /api/sessions/* is BeeHAIve's reading of Claude Code's transcripts.
+// /api/sessions/* is BeeHAIve's reading of Claude Code's transcripts; /api/pace
+// is how the weekly pace gate hook holds Claude Code now.
 // Every request that changes something carries X-BeeHAIve, which the server
 // requires so another site cannot make the browser act here.
 
@@ -139,6 +140,10 @@ export const api = {
     request(`/api/config/file${query({ source, path, hash })}`, { method: "DELETE" }),
   switchPlugin: (plugin, enabled) =>
     request(`/api/config/plugins/${enc(plugin)}`, { method: "PUT", body: { enabled } }),
+
+  // { gate, recent }: what pace_gate.py --status --json says now, and how much
+  // its holds of the last half hour slowed the work between them.
+  pace: () => request("/api/pace"),
 };
 
 // One shared EventSource on Archon's dashboard stream. Its frames only say that a

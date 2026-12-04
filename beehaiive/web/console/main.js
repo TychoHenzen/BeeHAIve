@@ -8,6 +8,7 @@
 // (timers, live listeners).
 import { api, liveFeed } from "./api.js";
 import { el, link, replace } from "./dom.js";
+import { startPaceMonitor } from "./pace-panel.js";
 import attention from "./views/attention.js";
 import config from "./views/config.js";
 import launch from "./views/launch.js";
@@ -145,4 +146,5 @@ api
 setInterval(refreshTriggers, TRIGGER_POLL_MS);
 refreshAttention();
 refreshTriggers();
+startPaceMonitor(document.getElementById("pace"), api);
 route();

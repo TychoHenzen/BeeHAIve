@@ -23,6 +23,7 @@ from beehaiive.archon.scheduler import Scheduler
 from beehaiive.archon.settings import ArchonSettings
 from beehaiive.config import CoreConfig
 from beehaiive.configfiles.claude_settings import ClaudeSettings
+from beehaiive.pace import PaceMonitor
 from beehaiive.repos import RepoResolver
 from beehaiive.sessions import SessionIndex
 
@@ -143,6 +144,9 @@ class ArchonHarness:
     home: Path
     seen: list[httpx2.Request]
     pause: PauseRecord
+    # Answers the pace monitor's run of pace_gate.py in the Claude folder.
+    pace_runner: FakeRunner
+    claude_home: Path
 
 
 def archon_harness(
@@ -170,6 +174,7 @@ def archon_harness(
     runner = FakeRunner()
     scheduler_runner = FakeRunner()
     pipeline_runner = FakeRunner()
+    pace_runner = FakeRunner()
     # Never the real %LOCALAPPDATA%: another checkout's pause would leak in.
     pause = PauseRecord(tmp_path / "state" / "trigger-pause.json")
     pipeline = PipelineReader(
@@ -192,11 +197,20 @@ def archon_harness(
         ),
         pipeline=pipeline,
         pause_record=pause,
+        pace=PaceMonitor(claude.home, runner=pace_runner, python="python"),
     )
     # No context manager: the lifespan would start the session index thread.
     client = TestClient(app, base_url=LOCAL)
     return ArchonHarness(
-        client, runner, scheduler_runner, pipeline_runner, home, seen, pause
+        client,
+        runner,
+        scheduler_runner,
+        pipeline_runner,
+        home,
+        seen,
+        pause,
+        pace_runner,
+        claude.home,
     )
 
 
