@@ -45,11 +45,15 @@ class Recent:
     """The holds and the work between them in the window that ends now."""
 
     window: timedelta
+    # Every stream's holds.
     held: timedelta
+    # The holds of the streams whose work was measured, which is the part of
+    # `held` that the slowdown compares with `worked`.
+    measured_held: timedelta
     worked: timedelta
     # Of the time the streams with measured work spent, the share they spent
-    # holding: held / (held + worked). Zero when nothing held, None when
-    # something held but no stream showed the work between two holds yet.
+    # holding: measured_held / (measured_held + worked). Zero when nothing
+    # held, None when something held but no stream showed any work yet.
     slowdown: float | None
     streams: int
     holding: int
@@ -58,6 +62,7 @@ class Recent:
         return {
             "windowSeconds": self.window.total_seconds(),
             "heldSeconds": round(self.held.total_seconds()),
+            "measuredHeldSeconds": round(self.measured_held.total_seconds()),
             "workedSeconds": round(self.worked.total_seconds()),
             "slowdown": None if self.slowdown is None else round(self.slowdown, 3),
             "streams": self.streams,
@@ -106,17 +111,25 @@ def _streams(
     return streams, holding
 
 
-def _work(stream: _Stream, helpers: list[Span]) -> list[Span]:
-    """The gaps between a stream's holds that it spent working.
+def _work(stream: _Stream, helpers: list[Span], now: datetime) -> list[Span]:
+    """The gaps a stream spent working: between two of its holds, and from
+    its last hold to now.
 
+    The gap since the last hold counts by the same IDLE_GAP rule as the
+    others, because a hold in progress counts up to now as well, and leaving
+    out the work in progress would make the slowdown read high.
     A main thread that launched helper agents waits for them, so a gap in
     which one of its helpers held is the helpers' time, which their own
     streams count."""
+    if not stream.holds:
+        return []
+    ends = [end for _, end in stream.holds]
+    starts = [start for start, _ in stream.holds[1:]] + [now]
     return [
-        (before[1], after[0])
-        for before, after in zip(stream.holds, stream.holds[1:], strict=False)
-        if timedelta(0) < after[0] - before[1] <= IDLE_GAP
-        and not any(_overlap(h, (before[1], after[0])) for h in helpers)
+        (end, start)
+        for end, start in zip(ends, starts, strict=True)
+        if timedelta(0) < start - end <= IDLE_GAP
+        and not any(_overlap(h, (end, start)) for h in helpers)
     ]
 
 
@@ -132,7 +145,7 @@ def recent_holds(lines: Iterable[str], now: datetime) -> Recent:
     active = 0
     for (session, agent), stream in streams.items():
         stream_held = sum((_overlap(h, window) for h in stream.holds), timedelta(0))
-        gaps = _work(stream, [] if agent else helpers.get(session, []))
+        gaps = _work(stream, [] if agent else helpers.get(session, []), now)
         stream_worked = sum((_overlap(g, window) for g in gaps), timedelta(0))
         if stream_held:
             active += 1
@@ -146,7 +159,7 @@ def recent_holds(lines: Iterable[str], now: datetime) -> Recent:
         slowdown = None
     else:
         slowdown = measured_held / (measured_held + worked)
-    return Recent(WINDOW, held, worked, slowdown, active, holding)
+    return Recent(WINDOW, held, measured_held, worked, slowdown, active, holding)
 
 
 def log_lines(path: Path) -> list[str]:

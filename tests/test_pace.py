@@ -64,9 +64,9 @@ def test_slowdown_is_the_share_of_working_time_spent_holding() -> None:
     recent = recent_holds(cycles(10, held=48, worked=12), NOW)
 
     assert recent.held == timedelta(seconds=480)
-    # Nine gaps between ten holds; the work after the last one is not known yet.
-    assert recent.worked == timedelta(seconds=108)
-    assert recent.slowdown == pytest.approx(480 / 588)
+    # Nine gaps between ten holds, and the work since the last one.
+    assert recent.worked == timedelta(seconds=120)
+    assert recent.slowdown == pytest.approx(480 / 600)
     assert (recent.streams, recent.holding) == (1, 0)
 
 
@@ -78,7 +78,7 @@ def test_each_session_and_helper_is_its_own_stream() -> None:
 
     assert recent.streams == 2
     assert recent.held == timedelta(seconds=5 * 40 + 5 * 20)
-    assert recent.worked == timedelta(seconds=4 * 10 + 4 * 20)
+    assert recent.worked == timedelta(seconds=5 * 10 + 5 * 20)
 
 
 def test_a_long_gap_between_holds_is_idle_not_work() -> None:
@@ -100,9 +100,10 @@ def test_a_main_thread_waiting_on_its_helpers_is_not_working() -> None:
 
     recent = recent_holds(lines, NOW)
 
-    # The main thread's eight-minute gap holds the helper's holds, so only the
-    # helper's own two gaps count as work.
-    assert recent.worked == timedelta(seconds=60)
+    # The main thread's eight-minute gap holds the helper's holds, so it does
+    # not count. Its 30s since its last hold, when no helper held, does, as do
+    # the helper's own three gaps.
+    assert recent.worked == timedelta(seconds=30 + 3 * 30)
 
 
 def test_a_hold_without_its_start_line_still_counts() -> None:
@@ -112,7 +113,7 @@ def test_a_hold_without_its_start_line_still_counts() -> None:
     recent = recent_holds(lines, NOW)
 
     assert recent.held == timedelta(seconds=100)
-    assert recent.worked == timedelta(seconds=10)
+    assert recent.worked == timedelta(seconds=10 + 10)
 
 
 def test_a_hold_in_progress_counts_up_to_now() -> None:
@@ -141,7 +142,20 @@ def test_only_the_window_counts() -> None:
     recent = recent_holds(lines, NOW)
 
     assert recent.held == timedelta(seconds=60)
-    assert recent.worked == timedelta(seconds=30)
+    assert recent.worked == timedelta(seconds=30 + 30)
+
+
+def test_only_streams_with_measured_work_count_toward_the_slowdown() -> None:
+    # Session b held once and then sat idle past IDLE_GAP, so none of its work
+    # was seen, and its hold would only inflate the share.
+    lines = cycles(3, 40, 20) + hold(IDLE_GAP + minutes(2), 60, session="pace-b")
+
+    recent = recent_holds(lines, NOW)
+
+    assert recent.held == timedelta(seconds=3 * 40 + 60)
+    assert recent.measured_held == timedelta(seconds=3 * 40)
+    assert recent.worked == timedelta(seconds=3 * 20)
+    assert recent.slowdown == pytest.approx(120 / 180)
 
 
 def test_no_holds_is_no_slowdown() -> None:
@@ -249,10 +263,12 @@ def test_pace_route_reports_the_gate_and_recent_holds(tmp_path: Path) -> None:
     lines = [
         f"{(now - timedelta(seconds=s)).strftime('%Y-%m-%dT%H:%M:%SZ')} {event}"
         for s, event in (
-            (130, "hold-start session=pace-a delay=60s"),
-            (70, "hold-end session=pace-a held=60s"),
-            (50, "hold-start session=pace-a delay=40s"),
-            (10, "hold-end session=pace-a held=40s"),
+            # The last hold ended over IDLE_GAP ago, so the route's real clock
+            # adds no work after it.
+            (790, "hold-start session=pace-a delay=60s"),
+            (730, "hold-end session=pace-a held=60s"),
+            (710, "hold-start session=pace-a delay=40s"),
+            (670, "hold-end session=pace-a held=40s"),
         )
     ]
     log.write_text("\n".join(lines) + "\n", "utf-8")
@@ -265,6 +281,7 @@ def test_pace_route_reports_the_gate_and_recent_holds(tmp_path: Path) -> None:
     assert body["recent"] == {
         "windowSeconds": WINDOW.total_seconds(),
         "heldSeconds": 100,
+        "measuredHeldSeconds": 100,
         "workedSeconds": 20,
         "slowdown": round(100 / 120, 3),
         "streams": 1,
@@ -280,6 +297,7 @@ def test_pace_monitor_reads_its_paths_from_the_claude_folder(tmp_path: Path) -> 
         "recent": {
             "windowSeconds": WINDOW.total_seconds(),
             "heldSeconds": 0,
+            "measuredHeldSeconds": 0,
             "workedSeconds": 0,
             "slowdown": 0.0,
             "streams": 0,

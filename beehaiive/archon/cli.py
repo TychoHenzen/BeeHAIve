@@ -73,6 +73,11 @@ def run_process(args: Sequence[str], cwd: Path | None, timeout: float) -> CliRes
         raise ArchonCliError(
             f"{Path(args[0]).name} did not finish in {timeout:.0f}s."
         ) from error
+    except OSError as error:
+        # For example a program the user may not run, or a folder.
+        raise ArchonCliError(
+            f"{args[0]} could not start: {error.strerror or error}."
+        ) from error
     return CliResult(done.returncode, done.stdout or "", done.stderr or "")
 
 

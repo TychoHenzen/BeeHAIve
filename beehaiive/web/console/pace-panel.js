@@ -50,14 +50,19 @@ function card(view) {
 // the console. A failed read or a missing gate hides the card.
 export function startPaceMonitor(slot, api) {
   let open = false;
+  // The interval and a tab coming back can both start a read, and the older
+  // one may answer last, so only the latest read draws the card.
+  let latest = 0;
   async function refresh() {
     if (document.hidden) return;
+    const read = ++latest;
     let view = null;
     try {
       view = paceView(await api.pace(), Date.now());
     } catch {
       view = null;
     }
+    if (read !== latest) return;
     slot.hidden = view === null;
     if (view === null) return replace(slot);
     open = slot.querySelector("details.pace-more")?.open ?? open;

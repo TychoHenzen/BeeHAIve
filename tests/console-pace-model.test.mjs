@@ -14,8 +14,24 @@ const RAMPING = {
   holdMaxSeconds: 150,
   holdSeconds: { opus: 47.1, fable: 47.1, sonnet: 23.5, haiku: 9.4 },
 };
-const RECENT = { windowSeconds: 1800, heldSeconds: 4531, workedSeconds: 2208, slowdown: 0.672, streams: 4, holding: 2 };
-const QUIET = { windowSeconds: 1800, heldSeconds: 0, workedSeconds: 0, slowdown: 0, streams: 0, holding: 0 };
+const RECENT = {
+  windowSeconds: 1800,
+  heldSeconds: 4831,
+  measuredHeldSeconds: 4531,
+  workedSeconds: 2208,
+  slowdown: 0.672,
+  streams: 4,
+  holding: 2,
+};
+const QUIET = {
+  windowSeconds: 1800,
+  heldSeconds: 0,
+  measuredHeldSeconds: 0,
+  workedSeconds: 0,
+  slowdown: 0,
+  streams: 0,
+  holding: 0,
+};
 
 test("percent keeps one decimal only when it has one", () => {
   assert.equal(percent(37), "37%");
@@ -33,8 +49,8 @@ test("slowdownView gives the share of time held and how much longer work took", 
   assert.equal(view.text, "Slows work 67%");
   assert.equal(
     view.note,
-    "Last 30 min: 4 sessions and helpers held 1h 15m and worked 36m 48s, 2 holding now. " +
-      "67% of their time went to holds, so work took 3.0x as long.",
+    "Last 30 min: 4 sessions and helpers held 1h 20m, 2 holding now. Between holds they worked 36m 48s " +
+      "against 1h 15m held, so 67% of their time went to holds and work took 3.0x as long.",
   );
 });
 
@@ -44,7 +60,7 @@ test("slowdownView without holds, or without measured work", () => {
   const unmeasured = slowdownView({ ...QUIET, heldSeconds: 60, slowdown: null, streams: 1 });
   assert.equal(unmeasured.text, "Slowdown not measured yet");
   const one = slowdownView({ ...RECENT, streams: 1, holding: 0, slowdown: 0.995 });
-  assert.match(one.note, /^Last 30 min: 1 session or helper held .*100% of their time went to holds\.$/);
+  assert.match(one.note, /^Last 30 min: 1 session or helper held .*, so 100% of their time went to holds\.$/);
 });
 
 test("paceView of a ramping gate shows limits, the hold and the slowdown", () => {

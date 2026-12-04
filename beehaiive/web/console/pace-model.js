@@ -50,22 +50,29 @@ function longestHold(holdSeconds) {
 }
 
 // How much the last half hour's holds slowed the work between them. slowdown
-// is held / (held + worked), so work took 1 / (1 - slowdown) times as long.
+// is measuredHeld / (measuredHeld + worked), counting only the holds of
+// sessions whose work was seen, so work took 1 / (1 - slowdown) times as long.
 export function slowdownView(recent) {
   const window = formatDuration(recent?.windowSeconds ?? 0).replace(/m 00s$/, " min");
-  if (!recent || recent.heldSeconds === 0) return { text: "No slowdown", note: `No session held in the last ${window}.` };
+  if (!recent || recent.heldSeconds === 0) {
+    return { text: "No slowdown", note: `No session held in the last ${window}.` };
+  }
   if (typeof recent.slowdown !== "number") {
-    return { text: "Slowdown not measured yet", note: `Sessions held, but no work between two holds in the last ${window}.` };
+    return {
+      text: "Slowdown not measured yet",
+      note: `Sessions held, but none of their work was seen in the last ${window}.`,
+    };
   }
   const share = Math.round(recent.slowdown * 100);
-  const factor = recent.slowdown < 0.99 ? `, so work took ${(1 / (1 - recent.slowdown)).toFixed(1)}x as long` : "";
+  const factor = recent.slowdown < 0.99 ? ` and work took ${(1 / (1 - recent.slowdown)).toFixed(1)}x as long` : "";
   const streams = recent.streams === 1 ? "1 session or helper" : `${recent.streams} sessions and helpers`;
   const holding = recent.holding ? `, ${recent.holding} holding now` : "";
   return {
     text: `Slows work ${share}%`,
     note:
-      `Last ${window}: ${streams} held ${formatDuration(recent.heldSeconds)} and worked ` +
-      `${formatDuration(recent.workedSeconds)}${holding}. ${share}% of their time went to holds${factor}.`,
+      `Last ${window}: ${streams} held ${formatDuration(recent.heldSeconds)}${holding}. ` +
+      `Between holds they worked ${formatDuration(recent.workedSeconds)} against ` +
+      `${formatDuration(recent.measuredHeldSeconds)} held, so ${share}% of their time went to holds${factor}.`,
   };
 }
 
