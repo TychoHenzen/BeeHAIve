@@ -13,10 +13,12 @@ started it, so the page asks for its state until it ends.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import shutil
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -90,7 +92,7 @@ class _Process:
         try:
             out, err = self._process.communicate(self._stdin, timeout=timeout)
         except subprocess.TimeoutExpired as error:
-            self._process.kill()
+            self.kill()
             self._process.communicate()
             raise ArchonCliError(
                 f"Claude did not finish in {timeout / 60:.0f} minutes."
@@ -98,6 +100,20 @@ class _Process:
         return CliResult(self._process.returncode, out or "", err or "")
 
     def kill(self) -> None:
+        if self._process.poll() is not None:
+            return
+        if sys.platform == "win32":
+            # Popen.kill ends claude.exe alone, and the hooks it started, such
+            # as a pace gate hold, would run on; /T ends them too. When taskkill
+            # cannot run, Popen.kill below still ends Claude itself.
+            with contextlib.suppress(OSError, subprocess.SubprocessError):
+                subprocess.run(
+                    ["taskkill", "/T", "/F", "/PID", str(self._process.pid)],
+                    capture_output=True,
+                    timeout=30,
+                    check=False,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
         self._process.kill()
 
 
@@ -214,6 +230,9 @@ class Proposer:
         self._spawn = spawn or _in_thread
         self._lock = threading.Lock()
         self._latest: Proposal | None = None
+        # True from a start until its work has left the shared folder, which
+        # outlasts a cancel: the cancelled work still removes its copy.
+        self._working = False
 
     def now(self) -> float:
         return self._clock()
@@ -224,10 +243,12 @@ class Proposer:
         return found if found is not None and found.workflow == workflow else None
 
     def start(self, job: Job) -> Proposal | None:
-        """The new proposal, or None while another one is still running."""
+        """The new proposal, or None while another one is still running or
+        still stopping."""
         with self._lock:
-            if self._latest is not None and self._latest.state == "running":
+            if self._working:
                 return None
+            self._working = True
             proposal = Proposal(
                 id=uuid.uuid4().hex,
                 workflow=job.workflow,
@@ -256,7 +277,11 @@ class Proposer:
 
     def _run(self, proposal: Proposal, job: Job) -> None:
         try:
-            with draft_copy(job.path, job.pack, job.content, self.folder) as copy:
+            # Claude's copy leaves the pack's links out, because Claude may
+            # write and a link would lead its edit out of the copy.
+            with draft_copy(
+                job.path, job.pack, job.content, self.folder, links=False
+            ) as copy:
                 self._propose(proposal, job, copy)
         except ArchonCliError as error:
             self._end(proposal, error=error.message)
@@ -267,6 +292,9 @@ class Proposer:
             # other failure ends it too, with BeeHAIve's own words.
             self._end(proposal, error="BeeHAIve failed while Claude worked.")
             raise
+        finally:
+            with self._lock:
+                self._working = False
 
     def _propose(self, proposal: Proposal, job: Job, copy: Path) -> None:
         binary = shutil.which(self._binary) or self._binary
@@ -288,17 +316,14 @@ class Proposer:
             self._end(proposal, error=said)
             return
         target = copy / file
-        raw = target.read_bytes() if target.is_file() else b""
+        if not target.is_file():
+            self._end(proposal, error="Claude removed the workflow file.")
+            return
+        raw = target.read_bytes()
         # The editor holds text with LF line endings, so the proposal does too.
         proposed = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
         others = changed_besides(copy, job.pack, target)
-        check: Record | None = None
-        if proposed != job.content:
-            try:
-                check = job.check(job.known_as, ["--workflow-source", str(copy)])
-            except ArchonCliError as error:
-                # The proposal is still worth reading without Archon's verdict.
-                check = {"valid": None, "issues": [], "error": error.message}
+        check = _checked(job, proposed) if proposed != job.content else None
         self._end(
             proposal,
             proposed=proposed,
@@ -334,6 +359,20 @@ class Proposer:
             proposal.check = check
             proposal.ended = self._clock()
             proposal.running = None
+
+
+def _checked(job: Job, proposed: str) -> Record:
+    """Archon's check of the proposal in a fresh copy of the pack, because only
+    the workflow file is kept and Claude's other edits must not count."""
+    try:
+        with draft_copy(job.path, job.pack, proposed) as fresh:
+            return job.check(job.known_as, ["--workflow-source", str(fresh)])
+    except ArchonCliError as error:
+        # The proposal is still worth reading without Archon's verdict.
+        return {"valid": None, "issues": [], "error": error.message}
+    except OSError:
+        error = "BeeHAIve could not copy the pack for Archon's check."
+        return {"valid": None, "issues": [], "error": error}
 
 
 def _said(result: CliResult) -> Record | str:

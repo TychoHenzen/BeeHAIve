@@ -1,12 +1,17 @@
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
+import time
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
-from beehaiive.archon.cli import CliResult
+from beehaiive.archon.cli import ArchonCliError, CliResult
 from beehaiive.records import Record
+from beehaiive.workflows.proposer import start_process
 from tests.archon_fakes import ACTION, ArchonHarness, archon_harness, printed
 from tests.test_archon_workflows import BUILD, sample_pack
 
@@ -52,7 +57,74 @@ def test_claude_edits_a_copy_and_archon_checks_it(tmp_path: Path) -> None:
     assert not (tmp_path / "proposal").exists()
     validate = harness.runner.calls[-1]
     assert validate[1:4] == ["validate", "workflows", "build"]
-    assert validate[-2:] == ["--workflow-source", str(harness.claude.cwds[0])]
+    assert validate[-2] == "--workflow-source"
+
+
+def test_archon_checks_the_proposal_without_claudes_other_edits(
+    tmp_path: Path,
+) -> None:
+    harness, _ = harness_with_pack(tmp_path)
+    del harness.runner.answers["validate"]
+    seen: list[tuple[str, bool]] = []
+
+    def validate(command: list[str]) -> CliResult:
+        source = Path(command[-1])
+        workflow = (source / "build" / "build.yaml").read_text("utf-8")
+        seen.append((workflow, (source / "notes.md").exists()))
+        return CLEAN
+
+    harness.runner.handler = validate
+    harness.claude.edit = claude_writes(CHANGED, "notes.md")
+
+    body = harness.client.post(ROUTE, json=ASK, headers=ACTION).json()
+
+    # Only the workflow file is kept, so Archon sees a fresh copy of the pack
+    # with the proposal in it and without the file Claude also wrote.
+    assert seen == [(CHANGED, False)]
+    assert body["check"]["valid"] is True
+
+
+def test_a_removed_workflow_file_is_no_proposal(tmp_path: Path) -> None:
+    harness, _ = harness_with_pack(tmp_path)
+    harness.claude.edit = lambda cwd: (cwd / "build" / "build.yaml").unlink()
+
+    body = harness.client.post(ROUTE, json=ASK, headers=ACTION).json()
+
+    assert (body["state"], body["proposed"]) == ("failed", None)
+    assert body["error"] == "Claude removed the workflow file."
+
+
+def link_to(link: Path, folder: Path) -> None:
+    """A link to `folder`: a symlink where allowed, else a Windows junction,
+    which needs no privilege."""
+    try:
+        link.symlink_to(folder, target_is_directory=True)
+        return
+    except OSError:
+        if sys.platform != "win32":
+            raise
+    made = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(link), str(folder)],
+        capture_output=True,
+        check=False,
+    )
+    if made.returncode != 0:
+        pytest.skip("this machine does not let the test make a link")
+
+
+def test_claudes_copy_leaves_the_packs_links_out(tmp_path: Path) -> None:
+    harness, build = harness_with_pack(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "live.md").write_text("live", "utf-8")
+    link_to(build.parent / "shared", outside)
+    seen: list[bool] = []
+    harness.claude.edit = lambda cwd: seen.append((cwd / "build" / "shared").exists())
+
+    harness.client.post(ROUTE, json=ASK, headers=ACTION)
+
+    # A link would let Claude's edit reach the file outside the copy.
+    assert seen == [False]
 
 
 def test_claude_starts_from_your_draft_with_the_instruction_on_stdin(
@@ -159,6 +231,9 @@ def test_cancelling_a_running_proposal_kills_claude(tmp_path: Path) -> None:
     harness.client.post(ROUTE, json=ASK, headers=ACTION)
 
     cancelled = harness.client.delete(ROUTE, headers=ACTION)
+    # The cancelled work has not yet left the shared folder, so a new
+    # proposal waits for it.
+    assert harness.client.post(ROUTE, json=ASK, headers=ACTION).status_code == 409
     harness.claude.pending.pop()()
 
     assert cancelled.json()["state"] == "cancelled"
@@ -166,6 +241,27 @@ def test_cancelling_a_running_proposal_kills_claude(tmp_path: Path) -> None:
     assert harness.claude.killed == 1
     assert harness.client.get(ROUTE).json()["state"] == "cancelled"
     assert harness.client.post(ROUTE, json=ASK, headers=ACTION).status_code == 200
+
+
+SLEEPER = [sys.executable, "-c", "import time; time.sleep(60)"]
+
+
+def test_a_stopped_process_ends_at_once(tmp_path: Path) -> None:
+    running = start_process(SLEEPER, tmp_path, "", dict(os.environ))
+    started = time.monotonic()
+
+    running.kill()
+    result = running.wait(30)
+
+    assert result.code != 0
+    assert time.monotonic() - started < 20
+
+
+def test_a_process_that_runs_too_long_is_ended(tmp_path: Path) -> None:
+    running = start_process(SLEEPER, tmp_path, "", dict(os.environ))
+
+    with pytest.raises(ArchonCliError, match="Claude did not finish"):
+        running.wait(0.5)
 
 
 def test_a_finished_proposal_can_be_forgotten(tmp_path: Path) -> None:

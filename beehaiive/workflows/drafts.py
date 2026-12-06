@@ -22,34 +22,50 @@ _LEFT_OUT = shutil.ignore_patterns(".git", "node_modules")
 
 @contextmanager
 def draft_copy(
-    path: Path, pack: Path, text: str, under: Path | None = None
+    path: Path,
+    pack: Path,
+    text: str,
+    under: Path | None = None,
+    *,
+    links: bool = True,
 ) -> Generator[Path]:
     """The folder of a copy of `pack` whose file at `path` holds `text`.
 
     The copy goes in a new temporary folder, or in `under` when it is given,
     which is emptied first. Either way it is removed when the block ends.
     Links are copied as links, so a link in the pack never pulls another
-    folder's files into the copy.
+    folder's files into the copy; with `links` false they are left out, for a
+    copy that something may write through.
     """
     if under is None:
         with tempfile.TemporaryDirectory(
             prefix="beehaiive-draft-", ignore_cleanup_errors=True
         ) as folder:
-            yield _lay_out(path, pack, text, Path(folder))
+            yield _lay_out(path, pack, text, Path(folder), links)
         return
     shutil.rmtree(under, ignore_errors=True)
     try:
-        yield _lay_out(path, pack, text, under)
+        yield _lay_out(path, pack, text, under, links)
     finally:
         shutil.rmtree(under, ignore_errors=True)
 
 
-def _lay_out(path: Path, pack: Path, text: str, folder: Path) -> Path:
+def _without_links(directory: str, names: list[str]) -> set[str]:
+    left = set(_LEFT_OUT(directory, names))
+    for name in names:
+        found = Path(directory) / name
+        if found.is_symlink() or found.is_junction():
+            left.add(name)
+    return left
+
+
+def _lay_out(path: Path, pack: Path, text: str, folder: Path, links: bool) -> Path:
     copy = folder / "pack"
     # ASSUMPTION: a workflow includes only workflows in its own pack, as
     # every workflow in Archon's home does today; an include from another
     # pack would be missing from the copy and fail the check.
-    shutil.copytree(pack, copy, symlinks=True, ignore=_LEFT_OUT)
+    ignore = _LEFT_OUT if links else _without_links
+    shutil.copytree(pack, copy, symlinks=True, ignore=ignore)
     target = copy / path.relative_to(pack)
     target.parent.mkdir(parents=True, exist_ok=True)
     # The text is written exactly as the editor holds it, with no line ending

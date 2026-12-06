@@ -133,11 +133,18 @@ export function proposalPanel({ api, name, current, use }) {
     replace(body, notice(`BeeHAIve could not reach Claude's proposal: ${error.message}`, "error"));
   }
 
+  // Asks again while Claude works. One failed answer does not end the
+  // watch, because Claude carries on in the server either way.
   function refresh() {
     api
       .workflowProposal(name)
       .then((proposal) => alive && show(proposal))
-      .catch((error) => (error.status === 404 ? alive && clear() : failed(error)));
+      .catch((error) => {
+        if (!alive) return;
+        if (error.status === 404) return clear();
+        replace(body, notice(`BeeHAIve lost track of Claude for a moment, so it asks again: ${error.message}`, "warn"));
+        timer = setTimeout(refresh, POLL * 3);
+      });
   }
 
   ask.addEventListener("click", () => {

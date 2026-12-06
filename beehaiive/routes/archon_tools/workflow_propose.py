@@ -70,7 +70,7 @@ def ask_claude(request: Request, name: str, ask: Ask) -> Record | JSONResponse:
     started = proposer.start(job)
     if started is None:
         return JSONResponse(
-            {"error": "Claude is already working on a proposal. Wait for it to end."},
+            {"error": "Claude is still working on a proposal, or stopping one."},
             status_code=409,
         )
     return started.record(proposer.now())
