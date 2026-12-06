@@ -51,6 +51,9 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
   let timer = 0;
   let asked = 0;
   let alive = true;
+  // The text the map was last drawn from, so node line numbers can be trusted
+  // only while the text still matches it.
+  let drawn = null;
   const status = el("p", { class: "muted", "aria-live": "polite" });
   const text = el("textarea", {
     class: "wf-source",
@@ -83,14 +86,16 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
 
   async function preview() {
     const mine = ++asked;
+    const sent = text.value;
     try {
-      const mapped = await api.workflowPreview(map.name, text.value);
+      const mapped = await api.workflowPreview(map.name, sent);
       if (!alive || mine !== asked) return;
       if (mapped.error) {
         status.textContent = `The map shows the last draft that read cleanly. ${mapped.error}`;
         return;
       }
       status.textContent = "";
+      drawn = sent;
       onDraft(mapped);
     } catch (error) {
       if (alive && mine === asked) status.textContent = `BeeHAIve could not map the draft: ${error.message}`;
@@ -107,6 +112,9 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
 
   save.addEventListener("click", async () => {
     save.disabled = true;
+    // What you type while Archon checks would not be in the save, and the
+    // page reloads from disk after it, so the text holds still until then.
+    text.readOnly = true;
     status.textContent = "Archon is checking the draft before it is saved. This takes a few seconds.";
     try {
       const result = await api.saveWorkflow(map.name, text.value, base.hash);
@@ -114,6 +122,7 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
       if (alive) onSaved(result.name);
     } catch (error) {
       if (!alive) return;
+      text.readOnly = false;
       save.disabled = false;
       if (error.status === 422 && error.data?.issues) {
         onIssues(error.data);
@@ -155,6 +164,8 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
       // made since is refused instead of overwritten.
       base = { content: unix(view.content), hash: kept ? kept.baseHash : view.hash };
       text.value = kept ? kept.content : base.content;
+      // The page drew the saved file's map; a kept draft is drawn below.
+      drawn = base.content;
       replace(
         body,
         view.warning ? notice(view.warning, "warn") : null,
@@ -176,6 +187,12 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
     reveal(node) {
       const [first, , last] = node.lines ?? [];
       if (!first || base === null) return;
+      if (text.value !== drawn) {
+        status.textContent =
+          "The map is behind the text, so its line numbers are out of date. " +
+          "Pick the node again once the map has caught up.";
+        return;
+      }
       const [from, to] = span(text.value, first, last);
       text.focus();
       text.setSelectionRange(from, to);

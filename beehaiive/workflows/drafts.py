@@ -30,6 +30,9 @@ def draft_copy(path: Path, pack: Path, text: str) -> Generator[Path]:
         prefix="beehaiive-draft-", ignore_cleanup_errors=True
     ) as folder:
         copy = Path(folder) / "pack"
+        # ASSUMPTION: a workflow includes only workflows in its own pack, as
+        # every workflow in Archon's home does today; an include from another
+        # pack would be missing from the copy and fail the check.
         shutil.copytree(pack, copy, symlinks=True, ignore=_LEFT_OUT)
         target = copy / path.relative_to(pack)
         target.parent.mkdir(parents=True, exist_ok=True)

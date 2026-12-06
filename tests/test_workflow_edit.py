@@ -10,7 +10,13 @@ from beehaiive.records import as_dict, as_list
 from beehaiive.routes.archon_tools.workflows import _CHECKING
 from beehaiive.workflows import drafts
 from beehaiive.workflows.library import MAX_BYTES
-from tests.archon_fakes import ACTION, ArchonHarness, archon_harness, printed
+from tests.archon_fakes import (
+    ACTION,
+    ArchonHarness,
+    archon_harness,
+    printed,
+    with_binding,
+)
 from tests.test_archon_workflows import BUILD, sample_pack
 
 ROUTE = "/api/archon/workflows/build"
@@ -261,14 +267,56 @@ def test_a_rename_onto_another_workflow_is_refused(tmp_path: Path) -> None:
     assert harness.runner.calls == []
 
 
+def test_a_rename_of_an_included_workflow_is_refused(tmp_path: Path) -> None:
+    harness = archon_harness(tmp_path)
+    helper = sample_pack(harness.home)["helper"]
+    original = helper.read_text("utf-8")
+
+    renamed = original.replace("name: helper", "name: helped")
+    answer = harness.client.put(
+        "/api/archon/workflows/helper",
+        json={"content": renamed, "baseHash": sha(helper)},
+        headers=ACTION,
+    )
+
+    assert answer.status_code == 409
+    assert answer.json() == {
+        "error": "helper cannot be renamed, because these start it by that "
+        "name: workflow build. Change them first."
+    }
+    assert helper.read_text("utf-8") == original
+    assert harness.runner.calls == []
+
+
+def test_a_rename_of_a_bound_workflow_is_refused(tmp_path: Path) -> None:
+    harness = with_binding(tmp_path)
+    bound = harness.home / "workflows" / "archon-build-queue.yaml"
+    bound.parent.mkdir(parents=True, exist_ok=True)
+    bound.write_text(BUILD.replace("name: build", "name: archon-build-queue"), "utf-8")
+
+    answer = harness.client.put(
+        "/api/archon/workflows/archon-build-queue",
+        json={
+            "content": BUILD.replace("name: build", "name: q"),
+            "baseHash": sha(bound),
+        },
+        headers=ACTION,
+    )
+
+    assert answer.status_code == 409
+    assert "trigger binding repo-build-queue" in answer.json()["error"]
+
+
 @pytest.mark.parametrize(
     "body",
     [
         {"content": EDITED, "baseHash": "not-a-hash"},
         {"content": EDITED},
         {"content": "x" * (MAX_BYTES + 1), "baseHash": "0" * 64},
+        # Under the cap in characters, over it in UTF-8 bytes.
+        {"content": chr(0xE9) * (MAX_BYTES // 2 + 1), "baseHash": "0" * 64},
     ],
-    ids=["bad-hash", "no-hash", "too-long"],
+    ids=["bad-hash", "no-hash", "too-long", "too-many-bytes"],
 )
 def test_a_malformed_save_is_refused(tmp_path: Path, body: dict[str, object]) -> None:
     harness, build = harness_with_pack(tmp_path)

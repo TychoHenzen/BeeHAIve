@@ -204,26 +204,33 @@ class WorkflowLibrary:
         return path.relative_to(self.root).as_posix()
 
     def find(self, name: str) -> Entry | None:
-        return next((e for e in self.entries() if e.name == name), None)
+        return _named(self.entries(), name)
+
+    def included_by(self, name: str) -> list[str]:
+        """The workflows whose nodes include the workflow named `name`."""
+        return _included_by(self.entries(), name)
 
     def map(self, name: str) -> Record | None:
-        entry = self.find(name)
-        return None if entry is None else self._mapped(entry, entry.text, entry.parsed)
+        entries = self.entries()
+        entry = _named(entries, name)
+        if entry is None:
+            return None
+        return self._mapped(entry, entry.text, entry.parsed, entries)
 
     def draft_map(self, name: str, text: str) -> Record | None:
         """The map a draft of a workflow's file would have, for the editor's
         live preview. Its hash stays the file's own, the one a save starts from.
         """
-        entry = self.find(name)
-        return None if entry is None else self._mapped(entry, text, parse(text))
+        entries = self.entries()
+        entry = _named(entries, name)
+        if entry is None:
+            return None
+        return self._mapped(entry, text, parse(text), entries)
 
-    def _mapped(self, entry: Entry, text: str, parsed: Parsed) -> Record:
+    def _mapped(
+        self, entry: Entry, text: str, parsed: Parsed, entries: list[Entry]
+    ) -> Record:
         place = Place(entry.path, entry.pack, self.root, tuple(text.splitlines()))
-        included_by = sorted(
-            e.name
-            for e in self.entries()
-            if entry.name in _includes((e.parsed.data or {}).get("nodes"))
-        )
         mapped = workflow_map(parsed.data or {}, parsed.spans, place, self._scripts)
         return mapped | {
             "name": _name(parsed, entry.path),
@@ -231,10 +238,20 @@ class WorkflowLibrary:
             "file": self.rel(entry.path),
             "pack": entry.pack_name,
             "entrypoint": entry.entrypoint,
-            "includedBy": included_by,
+            "includedBy": _included_by(entries, entry.name),
             "hash": entry.digest,
             "error": parsed.error,
         }
+
+
+def _named(entries: list[Entry], name: str) -> Entry | None:
+    return next((e for e in entries if e.name == name), None)
+
+
+def _included_by(entries: list[Entry], name: str) -> list[str]:
+    return sorted(
+        e.name for e in entries if name in _includes((e.parsed.data or {}).get("nodes"))
+    )
 
 
 def _name(parsed: Parsed, path: Path) -> str:

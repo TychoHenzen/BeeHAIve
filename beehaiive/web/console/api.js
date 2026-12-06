@@ -33,8 +33,10 @@ async function request(url, { method = "GET", body } = {}) {
     data = null;
   }
   if (!response.ok) {
+    // FastAPI refuses a malformed body with detail as a list of {loc, msg}.
+    const refused = Array.isArray(data?.detail) ? data.detail.map((d) => d?.msg).filter(Boolean)[0] : undefined;
     const message = String(
-      data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`),
+      data?.error ?? refused ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`),
     );
     // BeeHAIve's own routes put their whole error in detail, so detail is
     // added below the message only when it says something more.

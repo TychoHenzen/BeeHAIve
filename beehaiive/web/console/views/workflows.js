@@ -82,6 +82,10 @@ function mountMap(root, name, params, ctx) {
   const bar = el("div", { class: "wf-bar" });
   const sizeLabel = el("span", { class: "wf-size" }, "100%");
   const editing = el("div", { class: "wf-editing" });
+  // Made once, so a redraw of the bar while Archon checks keeps the running
+  // check's button and the note its result goes to.
+  const checkNote = el("span", { class: "muted", "aria-live": "polite" });
+  const check = el("button", { type: "button", onclick: () => runCheck() }, "Check with Archon");
   draggable(stage);
 
   function applyScale() {
@@ -166,8 +170,6 @@ function mountMap(root, name, params, ctx) {
     const rest = decisions.filter((d) => !lanes.has(d.key));
     const step = (by) => el("button", { type: "button", onclick: () => setScale(scale + by) }, by > 0 ? "+" : "-");
     const fit = () => setScale(Math.min(1, (stage.clientWidth - 16) / Math.max(1, zoom.offsetWidth)));
-    const checkNote = el("span", { class: "muted", "aria-live": "polite" });
-    const check = el("button", { type: "button", onclick: () => runCheck(check, checkNote) }, "Check with Archon");
     replace(
       bar,
       decisions.length
@@ -195,34 +197,39 @@ function mountMap(root, name, params, ctx) {
     );
   }
 
-  async function runCheck(button, note) {
-    button.disabled = true;
-    note.textContent = "Archon is checking it. This takes a few seconds.";
+  async function runCheck() {
+    check.disabled = true;
+    checkNote.textContent = "Archon is checking it. This takes a few seconds.";
     try {
-      const result = editor?.dirty()
-        ? await ctx.api.workflowCheckDraft(name, editor.text())
-        : await ctx.api.workflowCheck(name);
+      const draft = editor?.dirty() ? editor.text() : null;
+      const result =
+        draft === null ? await ctx.api.workflowCheck(name) : await ctx.api.workflowCheckDraft(name, draft);
       if (!alive) return;
+      // Issues about text you have since changed would land on the wrong cards.
+      if ((editor?.dirty() ? editor.text() : null) !== draft) {
+        checkNote.textContent = "The draft changed while Archon checked it, so check it again.";
+        return;
+      }
       archon = issuesByNode(map.nodes, result.issues);
       const errors = result.issues.filter((i) => i.level === "error").length;
       const warnings = result.issues.length - errors;
       if (!result.valid) {
         // Archon decides validity itself, so an invalid workflow can have no
         // issue marked as an error.
-        note.textContent = errors
+        checkNote.textContent = errors
           ? `Archon would not load it: ${plural(errors, "error")}.`
           : "Archon would not load it. Its issues are on the cards and above the map.";
       } else {
-        note.textContent = warnings
+        checkNote.textContent = warnings
           ? `Archon loads it, with ${plural(warnings, "warning")} on the cards.`
           : "Archon loads it with no issues.";
       }
       showProblems();
       draw();
     } catch (error) {
-      if (alive) note.textContent = `Archon could not check it: ${error.message}`;
+      if (alive) checkNote.textContent = `Archon could not check it: ${error.message}`;
     } finally {
-      button.disabled = false;
+      check.disabled = false;
     }
   }
 
@@ -232,8 +239,9 @@ function mountMap(root, name, params, ctx) {
       map,
       onDraft: (drafted) => {
         map = drafted;
-        // Archon's issues were about the text before this draft.
+        // Archon's issues and verdict were about the text before this draft.
         archon = NO_ISSUES();
+        if (!check.disabled) checkNote.textContent = "";
         showProblems();
         showBar();
         draw();
@@ -286,6 +294,7 @@ function mountMap(root, name, params, ctx) {
   function load(at = params.node) {
     replace(root, notice(`Reading ${name}...`));
     archon = NO_ISSUES();
+    checkNote.textContent = "";
     loadMap(name)
       .then((found) => {
         if (!alive) return;

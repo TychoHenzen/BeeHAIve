@@ -116,7 +116,9 @@ on the command line:
   and choosing Select its lines in the editor jumps to that node's lines.
   While a draft is open, Check with Archon checks the draft in a throwaway
   copy of its pack. Save writes the draft over the file only when Archon
-  loads it with no error and nobody changed the file since you opened it.
+  loads it with no error and nobody changed the file since you opened it. A
+  draft that renames the workflow is refused while another workflow includes
+  it or a trigger binding starts it by its old name.
   The save goes straight into Archon's live home, so it takes effect on the
   next run and is not committed.
 - **Launch**: you pick a project and a workflow, fill in the workflow's

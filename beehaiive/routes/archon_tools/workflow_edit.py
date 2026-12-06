@@ -14,7 +14,7 @@ from typing import cast
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from ...configfiles import store
 from ...configfiles.sources import ConfigFileError
@@ -25,13 +25,26 @@ from ...workflows.library import MAX_BYTES as MAX_DRAFT
 from ...workflows.library import Entry
 from ...workflows.spans import parse
 from ..configfiles import HASH, refusal
+from .common import store_of
 from .workflows import WORKFLOW_NAME, library_of, no_such, run_check
 
 router = APIRouter()
 
 
 class Draft(BaseModel):
-    content: str = Field(max_length=MAX_DRAFT)
+    content: str
+
+    @field_validator("content")
+    @classmethod
+    def _fits(cls, content: str) -> str:
+        # The library reads no file over MAX_DRAFT bytes, so a larger save
+        # would take the workflow off the page. Bytes, not characters, count.
+        if len(content.encode("utf-8")) > MAX_DRAFT:
+            raise ValueError(
+                f"The draft is over {MAX_DRAFT // 1024} KiB, "
+                "the most BeeHAIve reads from a workflow file."
+            )
+        return content
 
 
 class DraftSave(Draft):
@@ -84,6 +97,37 @@ def check_draft(request: Request, name: str, draft: Draft) -> Record | JSONRespo
     return _check_draft(request, entry, draft.content)
 
 
+def _rename_refused(request: Request, old: str, new: str) -> JSONResponse | None:
+    """Why a save may not rename workflow `old` to `new`, if it may not.
+
+    Archon finds an included workflow and a binding's workflow by name, so a
+    rename would break each of them on its next run while the renamed file
+    itself still checks clean."""
+    library = library_of(request)
+    if library.find(new) is not None:
+        return JSONResponse(
+            {"error": f"Another workflow is already named {new}."}, status_code=409
+        )
+    includers = library.included_by(old)
+    bindings = sorted(
+        str(summary["name"])
+        for summary in store_of(request).summaries()
+        if summary.get("workflow") == old
+    )
+    if not includers and not bindings:
+        return None
+    users = [f"workflow {n}" for n in includers] + [
+        f"trigger binding {n}" for n in bindings
+    ]
+    return JSONResponse(
+        {
+            "error": f"{old} cannot be renamed, because these start it by that "
+            f"name: {', '.join(users)}. Change them first."
+        },
+        status_code=409,
+    )
+
+
 @router.put("/workflows/{name}", response_model=None)
 def save_workflow(
     request: Request, name: str, draft: DraftSave
@@ -95,11 +139,10 @@ def save_workflow(
     parsed = parse(draft.content)
     given = parsed.data.get("name") if parsed.data else None
     renamed = given if isinstance(given, str) and given else entry.name
-    if renamed != entry.name and library_of(request).find(renamed) is not None:
-        return JSONResponse(
-            {"error": f"Another workflow is already named {renamed}."},
-            status_code=409,
-        )
+    if renamed != entry.name:
+        refused = _rename_refused(request, entry.name, renamed)
+        if refused is not None:
+            return refused
     checked = _check_draft(request, entry, draft.content)
     if isinstance(checked, JSONResponse):
         return checked
