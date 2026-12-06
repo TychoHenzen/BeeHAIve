@@ -5,7 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import timedelta
 from pathlib import Path
@@ -26,6 +26,7 @@ from beehaiive.configfiles.claude_settings import ClaudeSettings
 from beehaiive.pace import PaceMonitor
 from beehaiive.repos import RepoResolver
 from beehaiive.sessions import SessionIndex
+from beehaiive.workflows.proposer import Proposer
 
 LOCAL = "http://127.0.0.1"
 ACTION = {"X-BeeHAIve": "1"}
@@ -68,6 +69,54 @@ class FakeRunner:
 
 def printed(value: object) -> CliResult:
     return CliResult(0, json.dumps(value), "")
+
+
+@dataclass
+class FakeClaude:
+    """Stands in for Claude Code in a workflow proposal, so no test runs it.
+
+    It keeps what each start was given, lets `edit` change the folder it was
+    started in as Claude would, and answers with `result`. With `deferred`,
+    a proposal's work waits in `pending` until a test runs it, so the test
+    can see a proposal while it is still running.
+    """
+
+    result: CliResult = field(
+        default_factory=lambda: printed(
+            {"result": "Done.", "total_cost_usd": 0.5, "session_id": "s-1"}
+        )
+    )
+    edit: Callable[[Path], None] | None = None
+    deferred: bool = False
+    pending: list[Callable[[], None]] = field(default_factory=list[Callable[[], None]])
+    args: list[list[str]] = field(default_factory=list[list[str]])
+    cwds: list[Path] = field(default_factory=list[Path])
+    stdins: list[str] = field(default_factory=list[str])
+    envs: list[dict[str, str]] = field(default_factory=list[dict[str, str]])
+    killed: int = 0
+
+    def launch(
+        self, args: Sequence[str], cwd: Path, stdin: str, env: Mapping[str, str]
+    ) -> FakeClaude:
+        self.args.append(list(args))
+        self.cwds.append(cwd)
+        self.stdins.append(stdin)
+        self.envs.append(dict(env))
+        if self.edit is not None:
+            self.edit(cwd)
+        return self
+
+    def wait(self, timeout: float) -> CliResult:
+        return self.result
+
+    def kill(self) -> None:
+        self.killed += 1
+
+    def spawn(self, work: Callable[[], None]) -> None:
+        if self.deferred:
+            self.pending.append(work)
+        else:
+            work()
 
 
 @dataclass
@@ -147,6 +196,7 @@ class ArchonHarness:
     # Answers the pace monitor's run of pace_gate.py in the Claude folder.
     pace_runner: FakeRunner
     claude_home: Path
+    claude: FakeClaude
 
 
 def archon_harness(
@@ -175,6 +225,7 @@ def archon_harness(
     scheduler_runner = FakeRunner()
     pipeline_runner = FakeRunner()
     pace_runner = FakeRunner()
+    fake_claude = FakeClaude()
     # Never the real %LOCALAPPDATA%: another checkout's pause would leak in.
     pause = PauseRecord(tmp_path / "state" / "trigger-pause.json")
     pipeline = PipelineReader(
@@ -198,6 +249,13 @@ def archon_harness(
         pipeline=pipeline,
         pause_record=pause,
         pace=PaceMonitor(claude.home, runner=pace_runner, python="python"),
+        proposer=Proposer(
+            tmp_path / "proposal",
+            claude.home / "settings.json",
+            launch=fake_claude.launch,
+            environ={"PATH": "x", "CLAUDECODE": "1", "CLAUDE_CONFIG_DIR": "c"},
+            spawn=fake_claude.spawn,
+        ),
     )
     # No context manager: the lifespan would start the session index thread.
     client = TestClient(app, base_url=LOCAL)
@@ -211,6 +269,7 @@ def archon_harness(
         pause,
         pace_runner,
         claude.home,
+        fake_claude,
     )
 
 

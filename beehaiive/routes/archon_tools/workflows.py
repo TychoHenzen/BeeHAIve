@@ -12,6 +12,7 @@ import asyncio
 import json
 import re
 import threading
+from collections.abc import Callable
 from typing import cast
 from urllib.parse import quote
 
@@ -147,7 +148,9 @@ def run_check(request: Request, name: str, more: list[str]) -> Record | JSONResp
     """Archon's verdict on the workflow it knows as `name`, from
     `archon validate workflows <name> --json` plus `more`, one check at a time.
     """
-    if not _CHECKING.acquire(blocking=False):
+    try:
+        return checker(request)(name, more)
+    except CheckBusy:
         return JSONResponse(
             {
                 "error": "Archon is already checking a workflow. "
@@ -156,18 +159,43 @@ def run_check(request: Request, name: str, more: list[str]) -> Record | JSONResp
             },
             status_code=409,
         )
-    args = ["validate", "workflows", name, "--json", *more]
-    home = settings_of(request).home
-    try:
-        result = cli_of(request).run(args, cwd=home, timeout=_CHECK_TIMEOUT)
     except ArchonCliError as error:
         return failed(error)
-    finally:
-        _CHECKING.release()
-    checked = read_check(result.stdout, name)
-    if isinstance(checked, str):
-        return failed(ArchonCliError(checked, result.output))
-    return checked
+
+
+class CheckBusy(Exception):
+    """Another check holds Archon's validator."""
+
+
+Check = Callable[[str, list[str]], Record]
+
+
+def checker(request: Request, wait: float = 0.0) -> Check:
+    """A check that runs without the request, for work that outlives it. It
+    waits up to `wait` seconds for another check to end, then raises
+    CheckBusy, and raises ArchonCliError when Archon fails."""
+    cli = cli_of(request)
+    home = settings_of(request).home
+
+    def check(name: str, more: list[str]) -> Record:
+        taken = (
+            _CHECKING.acquire(timeout=wait)
+            if wait > 0
+            else _CHECKING.acquire(blocking=False)
+        )
+        if not taken:
+            raise CheckBusy
+        args = ["validate", "workflows", name, "--json", *more]
+        try:
+            result = cli.run(args, cwd=home, timeout=_CHECK_TIMEOUT)
+        finally:
+            _CHECKING.release()
+        checked = read_check(result.stdout, name)
+        if isinstance(checked, str):
+            raise ArchonCliError(checked, result.output)
+        return checked
+
+    return check
 
 
 def read_check(stdout: str, name: str) -> Record | str:

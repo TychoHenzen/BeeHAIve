@@ -143,6 +143,13 @@ export const api = {
   // not, 409 with the file's hash when the file changed since baseHash.
   saveWorkflow: (name, content, baseHash) =>
     request(`/api/archon/workflows/${enc(name)}`, { method: "PUT", body: { content, baseHash } }),
+  // Starts Claude on a change to the workflow from `content`; it runs on after
+  // the request, so workflowProposal reports how it stands.
+  proposeWorkflow: (name, instruction, content) =>
+    request(`/api/archon/workflows/${enc(name)}/proposal`, { method: "POST", body: { instruction, content } }),
+  workflowProposal: (name) => request(`/api/archon/workflows/${enc(name)}/proposal`),
+  // Stops Claude if it is still working, or forgets its finished proposal.
+  dropProposal: (name) => request(`/api/archon/workflows/${enc(name)}/proposal`, { method: "DELETE" }),
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),
   readPipeline: (repository) => request("/api/archon/pipeline", { method: "POST", body: { repository } }),
 

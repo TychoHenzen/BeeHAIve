@@ -120,7 +120,13 @@ on the command line:
   draft that renames the workflow is refused while another workflow includes
   it or a trigger binding starts it by its old name.
   The save goes straight into Archon's live home, so it takes effect on the
-  next run and is not committed.
+  next run and is not committed. Under the text, Ask Claude takes a plain
+  request such as "add a node that posts a summary comment". Claude Code edits
+  a copy of your text in a throwaway copy of the pack, with only file tools
+  and your own hooks, and Archon checks the result. You then read Claude's
+  explanation, Archon's verdict and the lines Claude changed, and you either
+  use the proposal as your draft or throw it away. Nothing is saved until you
+  save the draft yourself.
 - **Launch**: you pick a project and a workflow, fill in the workflow's
   declared inputs, and start it.
 - **Projects**: the projects Archon knows, with links to launch or schedule.

@@ -155,3 +155,9 @@ h2 .wf-kind { margin-left: 0.4rem; vertical-align: middle; }
 .wf-diff-at { color: var(--muted); font-style: italic; }
 .wf-diff-gone { color: var(--failed); background: color-mix(in srgb, var(--failed) 8%, transparent); }
 .wf-diff-added { color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+
+.wf-proposal { margin-top: 0.5rem; }
+.wf-ask { width: 100%; box-sizing: border-box; font: inherit; }
+.wf-proposal-body:not(:empty) { margin-top: 0.6rem; }
+.wf-proposal-body h3 { margin: 0.4rem 0; font-size: 0.95rem; }
+.wf-explanation { white-space: pre-line; margin: 0.5rem 0; }

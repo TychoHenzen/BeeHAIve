@@ -4,11 +4,11 @@
 // when Archon accepts the draft and nobody changed the file since it was opened.
 import { plural } from "../format.js";
 import { el, notice, replace } from "./dom.js";
-import { changeCount, hunks, lineDiff } from "./workflow-diff.js";
+import { changesOf } from "./workflow-changes.js";
+import { proposalPanel } from "./workflow-proposal.js";
 
 // How long typing must pause before the map is drawn from the draft.
 const PAUSE = 400;
-const MARKS = { same: " ", gone: "-", added: "+" };
 const STALE =
   "The file changed on disk after this draft was made, so a save will be refused. " +
   "Copy the draft out, then discard it to start from the new file.";
@@ -20,18 +20,6 @@ const unix = (text) => text.replace(/\r\n/g, "\n");
 
 // Whether an unsaved draft of this file is waiting.
 export const hasDraft = (file) => drafts.has(file);
-
-function changesOf(before, after) {
-  const diff = lineDiff(before, after);
-  const count = changeCount(diff);
-  if (!count.added && !count.gone) return { count, view: el("p", { class: "muted" }, "The draft matches the file.") };
-  const line = (l) => el("span", { class: `wf-diff-${l.kind}` }, `${MARKS[l.kind]} ${l.text}\n`);
-  const hunk = (h) => [
-    el("span", { class: "wf-diff-at" }, `Line ${h.old} of the file, line ${h.new} of the draft\n`),
-    h.lines.map(line),
-  ];
-  return { count, view: el("pre", { class: "wf-diff" }, hunks(diff).map(hunk)) };
-}
 
 // The character offsets of lines first to last (1-based) in text.
 function span(text, first, last) {
@@ -54,6 +42,7 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
   // The text the map was last drawn from, so node line numbers can be trusted
   // only while the text still matches it.
   let drawn = null;
+  let panel = null;
   const status = el("p", { class: "muted", "aria-live": "polite" });
   const text = el("textarea", {
     class: "wf-source",
@@ -75,7 +64,7 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
   const dirty = () => base !== null && text.value !== base.content;
 
   function refresh() {
-    const { count, view } = changesOf(base.content, text.value);
+    const { count, view } = changesOf(base.content, text.value, "The draft matches the file.");
     summary.textContent =
       count.added || count.gone
         ? `What changed: ${plural(count.added, "line")} added, ${count.gone} removed`
@@ -166,6 +155,16 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
       text.value = kept ? kept.content : base.content;
       // The page drew the saved file's map; a kept draft is drawn below.
       drawn = base.content;
+      panel = proposalPanel({
+        api,
+        name: map.name,
+        current: () => text.value,
+        // Claude's proposal becomes your draft, as if you had typed it.
+        use: (proposed) => {
+          text.value = proposed;
+          text.dispatchEvent(new Event("input"));
+        },
+      });
       replace(
         body,
         view.warning ? notice(view.warning, "warn") : null,
@@ -173,6 +172,7 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
         status,
         text,
         el("details", { class: "wf-changes" }, summary, changes),
+        panel.element,
       );
       refresh();
       if (kept) preview();
@@ -202,6 +202,7 @@ export function workflowEditor({ api, map, onDraft, onIssues, onSaved, onClose }
     dispose() {
       alive = false;
       clearTimeout(timer);
+      panel?.dispose();
       window.removeEventListener("beforeunload", warn);
     },
   };

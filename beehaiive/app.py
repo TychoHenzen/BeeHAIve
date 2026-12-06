@@ -25,6 +25,7 @@ from .routes import ROUTERS
 from .routes.system import WEB_DIR
 from .sessions import SessionIndex
 from .workflows import WorkflowLibrary
+from .workflows.proposer import Proposer, default_folder
 
 
 class _RevalidatedFiles(StaticFiles):
@@ -46,6 +47,7 @@ def create_app(
     pipeline: PipelineReader | None = None,
     pause_record: PauseRecord | None = None,
     pace: PaceMonitor | None = None,
+    proposer: Proposer | None = None,
 ) -> FastAPI:
     config = config or CoreConfig.from_environment()
     session_index = index or SessionIndex(
@@ -77,6 +79,9 @@ def create_app(
     app.state.config_files = ConfigFiles(config.claude, archon.home)
     app.state.pace = pace or PaceMonitor(config.claude.home)
     app.state.workflows = WorkflowLibrary(archon.home)
+    app.state.proposer = proposer or Proposer(
+        default_folder(), config.claude.home / "settings.json"
+    )
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:
         app.include_router(router)

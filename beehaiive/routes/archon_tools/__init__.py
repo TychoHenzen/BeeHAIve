@@ -5,7 +5,8 @@ reads and writes binding files and runs fixed `archon trigger` commands here.
 The Pipeline page reads archon-home's ledger of where each open issue stands.
 The runs list asks what each run did, read from the run's terminal record.
 The Workflows page maps the workflow files in Archon's home and has Archon
-validate one, and lets you edit one with Archon checking each draft.
+validate one, and lets you edit one with Archon checking each draft, or ask
+Claude to propose a change that you review.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from . import (
     restart,
     schedules,
     workflow_edit,
+    workflow_propose,
     workflows,
 )
 
@@ -32,3 +34,4 @@ router.include_router(pipeline.router)
 router.include_router(outcomes.router)
 router.include_router(workflows.router)
 router.include_router(workflow_edit.router)
+router.include_router(workflow_propose.router)
