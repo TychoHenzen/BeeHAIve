@@ -24,7 +24,7 @@ _SKIPPED = frozenset(
     {"fixtures", ".shared", "node_modules", ".git", "scripts", "commands"}
 )
 _MANIFEST = "archon-plugin.json"
-_MAX_BYTES = 1024 * 1024
+MAX_BYTES = 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -129,7 +129,7 @@ class WorkflowLibrary:
         if kept is not None and kept[0] == key:
             return kept[1]
         read = None
-        if stat.st_size <= _MAX_BYTES:
+        if stat.st_size <= MAX_BYTES:
             try:
                 raw = path.read_bytes()
                 text = raw.decode("utf-8-sig")
@@ -137,9 +137,8 @@ class WorkflowLibrary:
                 raw, text = b"", None
             if text is not None:
                 parsed = parse(text)
-                name = parsed.data.get("name") if parsed.data else None
                 read = _Read(
-                    name=name if isinstance(name, str) and name else path.stem,
+                    name=_name(parsed, path),
                     text=text,
                     digest=hashlib.sha256(raw).hexdigest(),
                     parsed=parsed,
@@ -188,7 +187,7 @@ class WorkflowLibrary:
                     "name": entry.name,
                     "description": first_paragraph(data.get("description")),
                     "source": "global",
-                    "file": self._rel(entry.path),
+                    "file": self.rel(entry.path),
                     "pack": entry.pack_name,
                     "entrypoint": entry.entrypoint,
                     "includes": sorted(set(includes[entry.name])),
@@ -200,33 +199,66 @@ class WorkflowLibrary:
             )
         return rows
 
-    def _rel(self, path: Path) -> str:
+    def rel(self, path: Path) -> str:
+        """A path as the page shows it: relative to the workflows folder."""
         return path.relative_to(self.root).as_posix()
+
+    def find(self, name: str) -> Entry | None:
+        return _named(self.entries(), name)
+
+    def included_by(self, name: str) -> list[str]:
+        """The workflows whose nodes include the workflow named `name`."""
+        return _included_by(self.entries(), name)
 
     def map(self, name: str) -> Record | None:
         entries = self.entries()
-        entry = next((e for e in entries if e.name == name), None)
+        entry = _named(entries, name)
         if entry is None:
             return None
-        place = Place(entry.path, entry.pack, self.root, tuple(entry.text.splitlines()))
-        included_by = sorted(
-            e.name
-            for e in entries
-            if name in _includes((e.parsed.data or {}).get("nodes"))
-        )
-        mapped = workflow_map(
-            entry.parsed.data or {}, entry.parsed.spans, place, self._scripts
-        )
+        return self._mapped(entry, entry.text, entry.parsed, entries)
+
+    def draft_map(self, name: str, text: str) -> Record | None:
+        """The map a draft of a workflow's file would have, for the editor's
+        live preview. Its hash stays the file's own, the one a save starts from.
+        """
+        entries = self.entries()
+        entry = _named(entries, name)
+        if entry is None:
+            return None
+        return self._mapped(entry, text, parse(text), entries)
+
+    def _mapped(
+        self, entry: Entry, text: str, parsed: Parsed, entries: list[Entry]
+    ) -> Record:
+        place = Place(entry.path, entry.pack, self.root, tuple(text.splitlines()))
+        mapped = workflow_map(parsed.data or {}, parsed.spans, place, self._scripts)
         return mapped | {
-            "name": entry.name,
+            "name": _name(parsed, entry.path),
             "source": "global",
-            "file": self._rel(entry.path),
+            "file": self.rel(entry.path),
             "pack": entry.pack_name,
             "entrypoint": entry.entrypoint,
-            "includedBy": included_by,
+            "includedBy": _included_by(entries, entry.name),
             "hash": entry.digest,
-            "error": entry.parsed.error,
+            "error": parsed.error,
         }
+
+
+def _named(entries: list[Entry], name: str) -> Entry | None:
+    return next((e for e in entries if e.name == name), None)
+
+
+def _included_by(entries: list[Entry], name: str) -> list[str]:
+    return sorted(
+        e.name for e in entries if name in _includes((e.parsed.data or {}).get("nodes"))
+    )
+
+
+def _name(parsed: Parsed, path: Path) -> str:
+    """The name Archon's own loader gives a workflow: its `name`, else the
+    file's name without the extension."""
+    name = parsed.data.get("name") if parsed.data else None
+    return name if isinstance(name, str) and name else path.stem
 
 
 def workflow_map(

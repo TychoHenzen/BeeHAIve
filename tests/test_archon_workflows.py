@@ -424,11 +424,22 @@ def test_an_invalid_workflow_is_decided_by_the_document_not_the_exit_code(
         ),
         (printed({"ok": False}), "archon validate failed."),
         (
+            printed({"error": "Workflow 'build' not found", "available": ["x"]}),
+            "Workflow 'build' not found",
+        ),
+        (
             printed({"results": [{"workflowName": "helper", "valid": True}]}),
             "archon validate did not report on build.",
         ),
     ],
-    ids=["not-json", "not-an-object", "failed", "failed-silently", "not-reported"],
+    ids=[
+        "not-json",
+        "not-an-object",
+        "failed",
+        "failed-silently",
+        "unknown-name",
+        "not-reported",
+    ],
 )
 def test_output_that_answers_nothing_is_a_502_with_what_archon_printed(
     tmp_path: Path, result: CliResult, error: str

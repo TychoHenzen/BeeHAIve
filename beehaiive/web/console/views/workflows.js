@@ -1,9 +1,11 @@
 // The Workflows page. #/workflows lists every workflow; #/workflows/<name>
 // shows one as a map, where each card says what its node does and why, a
 // side panel says where the picked node's data comes from and goes, and a
-// scenario picker follows one path through the workflow's decisions.
+// scenario picker follows one path through the workflow's decisions. Its
+// editor (workflow-editor.js) redraws the map from a draft as you type.
 import { plural } from "../../format.js";
 import { el, notice, replace } from "../dom.js";
+import { hasDraft, workflowEditor } from "../workflow-editor.js";
 import { workflowGraph } from "../workflow-graph.js";
 import { workflowHeader } from "../workflow-head.js";
 import { inspector } from "../workflow-inspector.js";
@@ -14,6 +16,7 @@ import { workflowHref } from "../workflow-text.js";
 const PREFIX = "/workflows/";
 const SMALLEST = 0.3;
 const LARGEST = 1.5;
+const NO_ISSUES = () => ({ byNode: new Map(), general: [] });
 
 function mountList(root, ctx) {
   let alive = true;
@@ -54,7 +57,8 @@ function mountMap(root, name, params, ctx) {
   let graph = null;
   let picked = null;
   let scale = 1;
-  let archon = { byNode: new Map(), general: [] };
+  let archon = NO_ISSUES();
+  let editor = null;
   const chosen = {};
   const kept = new Map();
   // The includes the reader opened in place, which a redraw opens again.
@@ -77,6 +81,11 @@ function mountMap(root, name, params, ctx) {
   const problems = el("div", { class: "wf-problems", "aria-live": "polite" });
   const bar = el("div", { class: "wf-bar" });
   const sizeLabel = el("span", { class: "wf-size" }, "100%");
+  const editing = el("div", { class: "wf-editing" });
+  // Made once, so a redraw of the bar while Archon checks keeps the running
+  // check's button and the note its result goes to.
+  const checkNote = el("span", { class: "muted", "aria-live": "polite" });
+  const check = el("button", { type: "button", onclick: () => runCheck() }, "Check with Archon");
   draggable(stage);
 
   function applyScale() {
@@ -98,7 +107,8 @@ function mountMap(root, name, params, ctx) {
     scope.pick(node);
     const own = scope.map === map;
     const issues = own ? (archon.byNode.get(node.id) ?? []) : [];
-    replace(side, inspector(node, scope, issues, (id) => pickId(scope, id)));
+    const edit = editor && own ? () => editor.reveal(node) : null;
+    replace(side, inspector(node, scope, issues, (id) => pickId(scope, id), edit));
     if (own) history.replaceState(null, "", `${workflowHref(name)}?node=${encodeURIComponent(node.id)}`);
   }
 
@@ -160,8 +170,6 @@ function mountMap(root, name, params, ctx) {
     const rest = decisions.filter((d) => !lanes.has(d.key));
     const step = (by) => el("button", { type: "button", onclick: () => setScale(scale + by) }, by > 0 ? "+" : "-");
     const fit = () => setScale(Math.min(1, (stage.clientWidth - 16) / Math.max(1, zoom.offsetWidth)));
-    const checkNote = el("span", { class: "muted", "aria-live": "polite" });
-    const check = el("button", { type: "button", onclick: () => runCheck(check, checkNote) }, "Check with Archon");
     replace(
       bar,
       decisions.length
@@ -183,38 +191,87 @@ function mountMap(root, name, params, ctx) {
         step(0.15),
         el("button", { type: "button", onclick: fit }, "Fit"),
         check,
+        map.file && !editor ? el("button", { type: "button", onclick: startEditing }, "Edit") : null,
         checkNote,
       ),
     );
   }
 
-  async function runCheck(button, note) {
-    button.disabled = true;
-    note.textContent = "Archon is checking it. This takes a few seconds.";
+  async function runCheck() {
+    check.disabled = true;
+    checkNote.textContent = "Archon is checking it. This takes a few seconds.";
     try {
-      const result = await ctx.api.workflowCheck(name);
+      const draft = editor?.dirty() ? editor.text() : null;
+      const result =
+        draft === null ? await ctx.api.workflowCheck(name) : await ctx.api.workflowCheckDraft(name, draft);
       if (!alive) return;
+      // Issues about text you have since changed would land on the wrong cards.
+      if ((editor?.dirty() ? editor.text() : null) !== draft) {
+        checkNote.textContent = "The draft changed while Archon checked it, so check it again.";
+        return;
+      }
       archon = issuesByNode(map.nodes, result.issues);
       const errors = result.issues.filter((i) => i.level === "error").length;
       const warnings = result.issues.length - errors;
       if (!result.valid) {
         // Archon decides validity itself, so an invalid workflow can have no
         // issue marked as an error.
-        note.textContent = errors
+        checkNote.textContent = errors
           ? `Archon would not load it: ${plural(errors, "error")}.`
           : "Archon would not load it. Its issues are on the cards and above the map.";
       } else {
-        note.textContent = warnings
+        checkNote.textContent = warnings
           ? `Archon loads it, with ${plural(warnings, "warning")} on the cards.`
           : "Archon loads it with no issues.";
       }
       showProblems();
       draw();
     } catch (error) {
-      if (alive) note.textContent = `Archon could not check it: ${error.message}`;
+      if (alive) checkNote.textContent = `Archon could not check it: ${error.message}`;
     } finally {
-      button.disabled = false;
+      check.disabled = false;
     }
+  }
+
+  function startEditing() {
+    editor = workflowEditor({
+      api: ctx.api,
+      map,
+      onDraft: (drafted) => {
+        map = drafted;
+        // Archon's issues and verdict were about the text before this draft.
+        archon = NO_ISSUES();
+        if (!check.disabled) checkNote.textContent = "";
+        showProblems();
+        showBar();
+        draw();
+      },
+      onIssues: (result) => {
+        archon = issuesByNode(map.nodes, result.issues);
+        showProblems();
+        draw();
+      },
+      onSaved: (saved) => {
+        const at = picked?.node.id;
+        stopEditing();
+        kept.delete(name);
+        if (saved === name) load(at);
+        else location.hash = workflowHref(saved);
+      },
+      onClose: () => {
+        const at = picked?.node.id;
+        stopEditing();
+        load(at);
+      },
+    });
+    replace(editing, editor.element);
+    showBar();
+  }
+
+  function stopEditing() {
+    editor?.dispose();
+    editor = null;
+    replace(editing);
   }
 
   function showProblems() {
@@ -234,28 +291,38 @@ function mountMap(root, name, params, ctx) {
     );
   }
 
-  replace(root, notice(`Reading ${name}...`));
-  loadMap(name)
-    .then((found) => {
-      if (!alive) return;
-      map = found;
-      replace(root, workflowHeader(map), problems, bar, el("div", { class: "wf-layout" }, stage, side));
-      const hint = "Pick a node to see why it is there, what it does and where its data goes.";
-      replace(side, el("p", { class: "muted" }, hint));
-      showProblems();
-      showBar();
-      draw();
-      if (params.node) pickId(graph.scope, params.node);
-    })
-    .catch((error) => {
-      if (!alive) return;
-      const back = el("a", { href: "#/workflows" }, "All workflows");
-      replace(root, notice(`${name} could not be read: ${error.message}`, "error"), back);
-    });
+  function load(at = params.node) {
+    replace(root, notice(`Reading ${name}...`));
+    archon = NO_ISSUES();
+    checkNote.textContent = "";
+    loadMap(name)
+      .then((found) => {
+        if (!alive) return;
+        map = found;
+        const layout = el("div", { class: "wf-layout" }, stage, side);
+        replace(root, workflowHeader(map), problems, bar, layout, editing);
+        const hint = "Pick a node to see why it is there, what it does and where its data goes.";
+        replace(side, el("p", { class: "muted" }, hint));
+        showProblems();
+        showBar();
+        draw();
+        if (at) pickId(graph.scope, at);
+        // A draft you left unsaved opens again with the page.
+        if (map.file && hasDraft(map.file)) startEditing();
+      })
+      .catch((error) => {
+        if (!alive) return;
+        const back = el("a", { href: "#/workflows" }, "All workflows");
+        replace(root, notice(`${name} could not be read: ${error.message}`, "error"), back);
+      });
+  }
+
+  load();
   return () => {
     alive = false;
     sizer.disconnect();
     graph?.dispose();
+    editor?.dispose();
   };
 }
 

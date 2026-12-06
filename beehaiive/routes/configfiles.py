@@ -46,7 +46,9 @@ def _files(request: Request) -> ConfigFiles:
     return cast(ConfigFiles, request.app.state.config_files)
 
 
-def _refused(error: ConfigFileError) -> JSONResponse:
+def refusal(error: ConfigFileError) -> JSONResponse:
+    """The answer to a refused read, save or delete, with the current hash
+    when the file changed since the editor loaded it."""
     body: Record = {"error": error.message}
     if isinstance(error, ConflictError):
         body["hash"] = error.current
@@ -80,30 +82,30 @@ def read_file(source: str, path: str, request: Request) -> Record | JSONResponse
     try:
         return store.view(_files(request).target(source, path))
     except ConfigFileError as error:
-        return _refused(error)
+        return refusal(error)
 
 
 @router.put("/file", response_model=None)
 def save_file(form: FileSave, request: Request) -> Record | JSONResponse:
-    if (refusal := _bad_hash(form.base_hash)) is not None:
-        return refusal
+    if (bad := _bad_hash(form.base_hash)) is not None:
+        return bad
     try:
         target = _files(request).target(form.source, form.path)
         return {"hash": store.save(target, form.content, form.base_hash)}
     except ConfigFileError as error:
-        return _refused(error)
+        return refusal(error)
 
 
 @router.delete("/file", response_model=None)
 def delete_file(
     source: str, path: str, hash: str, request: Request
 ) -> Record | JSONResponse:
-    if (refusal := _bad_hash(hash)) is not None:
-        return refusal
+    if (bad := _bad_hash(hash)) is not None:
+        return bad
     try:
         store.delete(_files(request).target(source, path), hash)
     except ConfigFileError as error:
-        return _refused(error)
+        return refusal(error)
     return {"deleted": True}
 
 
@@ -114,5 +116,5 @@ def switch_plugin(
     try:
         _files(request).set_plugin_enabled(plugin, form.enabled)
     except ConfigFileError as error:
-        return _refused(error)
+        return refusal(error)
     return {"plugin": plugin, "enabled": form.enabled}

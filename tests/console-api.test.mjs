@@ -35,6 +35,13 @@ test("an error that says more in its detail shows both", async () => {
   assert.equal(error.detail, "Someone saved it after you opened it.");
 });
 
+test("a body FastAPI refuses reads as its first message, not as an object", async () => {
+  answer(422, { detail: [{ loc: ["body", "content"], msg: "Value error, The draft is too big." }] });
+  const error = await failure(() => api.saveWorkflow("build", "x", "0"));
+  assert.equal(error.message, "Value error, The draft is too big.");
+  assert.equal(error.detail, "");
+});
+
 test("an error body that is not JSON still names what failed", async () => {
   answer(502, "");
   assert.equal((await failure(() => api.sessionAgent("s", "a"))).message, "Request failed (502)");

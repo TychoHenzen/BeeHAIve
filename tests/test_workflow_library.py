@@ -6,7 +6,7 @@ from pathlib import Path
 
 from beehaiive.records import Record, as_dict, as_list, dig
 from beehaiive.workflows import WorkflowLibrary
-from beehaiive.workflows.library import _MAX_BYTES, first_paragraph, workflow_map
+from beehaiive.workflows.library import MAX_BYTES, first_paragraph, workflow_map
 from beehaiive.workflows.nodes import Place
 
 BUILD = """\
@@ -221,7 +221,7 @@ def test_a_missing_name_has_no_map(tmp_path: Path) -> None:
 
 def test_files_too_big_or_not_text_are_left_out(tmp_path: Path) -> None:
     flows = tmp_path / "workflows"
-    write(flows / "big.yaml", "name: big\n# " + "x" * _MAX_BYTES + "\n")
+    write(flows / "big.yaml", "name: big\n# " + "x" * MAX_BYTES + "\n")
     (flows / "bad.yaml").write_bytes(b"name: bad\n\xff\xfe\n")
     (flows / "bom.yaml").write_bytes(b"\xef\xbb\xbfname: with-bom\n")
 
