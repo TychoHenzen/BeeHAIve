@@ -194,6 +194,31 @@ def test_a_table_that_names_no_object_reads_as_empty() -> None:
     assert read_module(text).commands == {}
 
 
+def test_a_shorthand_table_reads_the_object_named_commands() -> None:
+    text = (
+        "const settings = { commands: { other } };\n"
+        "const commands = {\n"
+        "  verbatim: (args) => verbatim(args),\n"
+        "};\n"
+        "function verbatim(args) {\n"
+        "  return args;\n"
+        "}\n"
+        "runCli({ url: import.meta.url, commands });\n"
+    )
+
+    # The `commands:` key in settings is no table: only runCli's own is.
+    assert read_module(text).commands == {"verbatim": Handler("verbatim", "", "")}
+
+
+def test_a_table_outside_runcli_or_in_a_variable_is_not_read() -> None:
+    outside = "const t = {\n  commands: {\n    go,\n  },\n};\n"
+    held = "const options = { commands: { go } };\nrunCli(options);\n"
+    bare = "runCli({ url: import.meta.url });\n"
+
+    for text in (outside, held, bare):
+        assert read_module(text).commands == {}
+
+
 def test_a_header_sentence_can_say_what_a_command_does() -> None:
     header = (
         "// review's script nodes. collect reads the last day into digest.json.\n"

@@ -19,6 +19,8 @@ _NAME = re.compile(r"^[A-Za-z_$][\w$]*$")
 _WORDS = re.compile(r"[A-Za-z_$][\w$]*")
 _SHELL = re.compile(r"\brunCli\s*\(")
 _TABLE = re.compile(r"\bcommands\s*:\s*")
+# `runCli({ url, commands })`: the table is the object named `commands`.
+_SHORTHAND_TABLE = re.compile(r"(?<![\w$.])commands\s*(?:,|$)", re.M)
 # The first line of a table entry: `name,`, `name(args) {` or `name: value`.
 _SHORTHAND = re.compile(r"^\s*([A-Za-z_$][\w$]*)\s*,?\s*$")
 _METHOD = re.compile(r"^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(")
@@ -101,17 +103,31 @@ def _value(text: str, at: int) -> str:
 
 
 def _table(text: str) -> str | None:
-    """The inside of the command table: written out after `commands:`, or a
-    named object the value reads, as in
-    `commands: Object.fromEntries(Object.entries(COMMANDS).map(...))`."""
+    """The inside of the command table that runCli's own argument gives:
+    written out after `commands:`, a named object the value reads, as in
+    `commands: Object.fromEntries(Object.entries(COMMANDS).map(...))`, or the
+    object a shorthand `commands` property names. A `commands:` key anywhere
+    else in the script is no table."""
     shell = _SHELL.search(text)
-    opened = _TABLE.search(text, shell.end() if shell else 0) or _TABLE.search(text)
-    if opened is None:
+    if shell is None:
         return None
-    at = opened.end()
-    if text.startswith("{", at):
-        return _braced(text, at)
-    for name in _WORDS.findall(_value(text, at)):
+    opening = text.find("{", shell.end())
+    # runCli's argument is an object literal; one held in a variable is not
+    # read.
+    if opening == -1 or text[shell.end() : opening].strip():
+        return None
+    argument = _braced(text, opening)
+    opened = _TABLE.search(argument)
+    if opened is not None:
+        at = opened.end()
+        if argument.startswith("{", at):
+            return _braced(argument, at)
+        names = _WORDS.findall(_value(argument, at))
+    elif _SHORTHAND_TABLE.search(argument):
+        names = ["commands"]
+    else:
+        return None
+    for name in names:
         named = re.search(
             rf"^(?:export\s+)?(?:const|let|var)\s+{re.escape(name)}\s*=\s*\{{",
             text,

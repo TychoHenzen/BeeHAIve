@@ -98,6 +98,38 @@ def test_a_command_the_table_lacks_shows_only_the_script(tmp_path: Path) -> None
     assert bare is not None and bare.command is None
 
 
+def test_a_script_run_with_no_command_takes_none_from_the_next_line(
+    tmp_path: Path,
+) -> None:
+    write(pack_of(tmp_path) / "scripts" / "build.mjs", BUILD)
+
+    doc = reader(tmp_path).call(
+        'node "$PACK_DIR/scripts/build.mjs"\nstatus=$?\n', pack_of(tmp_path)
+    )
+
+    assert doc is not None
+    assert (doc.command, doc.function) == (None, None)
+
+
+def test_every_script_a_shell_runs_is_read_once(tmp_path: Path) -> None:
+    pack = pack_of(tmp_path)
+    write(pack / "scripts" / "build.mjs", BUILD)
+    shell = (
+        'node "$PACK_DIR/scripts/build.mjs" status\n'
+        'node "$PACK_DIR/scripts/missing.mjs" go\n'
+        'node "$PACK_DIR/scripts/build.mjs" run-all\n'
+        'node "$PACK_DIR/scripts/build.mjs" status --again\n'
+    )
+
+    docs = reader(tmp_path).calls(shell, pack)
+
+    # The missing script is left out, and status is read only once.
+    assert [(doc.command, doc.function) for doc in docs] == [
+        ("status", "status"),
+        ("run-all", "runAll"),
+    ]
+
+
 def test_text_that_calls_no_readable_script_gives_nothing(tmp_path: Path) -> None:
     pack = pack_of(tmp_path)
     write(pack / "scripts" / "huge.mjs", "//" + "x" * _MAX_BYTES)

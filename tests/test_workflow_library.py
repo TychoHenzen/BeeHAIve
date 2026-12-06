@@ -132,6 +132,22 @@ def test_the_catalog_marks_entry_points_and_includes(tmp_path: Path) -> None:
     assert rows["solo"]["description"] == ""
 
 
+def test_a_changed_manifest_is_read_again(tmp_path: Path) -> None:
+    home = sample_home(tmp_path)
+    library = WorkflowLibrary(home)
+    assert rows_of(library)["pbi-fix"]["entrypoint"] is False
+
+    dod = home / "workflows" / "dod"
+    manifest(dod, {"name": "dod-guard", "entrypoints": {"fix": "fix/fix.yaml"}})
+
+    # The workflow files did not change, yet the flags follow the manifest.
+    rows = rows_of(library)
+    assert (rows["pbi-fix"]["entrypoint"], rows["pbi-build"]["entrypoint"]) == (
+        True,
+        False,
+    )
+
+
 def test_a_file_that_fails_to_parse_is_reported(tmp_path: Path) -> None:
     library = WorkflowLibrary(sample_home(tmp_path))
 

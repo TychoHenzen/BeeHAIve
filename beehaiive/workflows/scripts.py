@@ -18,10 +18,12 @@ from pathlib import Path
 from .commandtable import Handler
 from .scriptmodule import Function, Module, read_module
 
-# The script a node runs and the command it names.
+# The script a node runs and the command it names. The command sits on the
+# script's own line, so a script run with no command never takes the first
+# word of the next line as one.
 _CALL = re.compile(
     r"""\b(?:node|bun|deno)\s+(?:run\s+)?["']?\$\{?PACK_DIR\}?/([^"'\s]+)["']?"""
-    r"""(?:\s+([A-Za-z][\w-]*))?"""
+    r"""(?:[ \t]+([A-Za-z][\w-]*))?"""
 )
 # Any name a function mentions, so a dependency handed over in an object
 # (`const DEPS = { launch }`, then `deps.launch()`) is still followed.
@@ -66,9 +68,25 @@ class ScriptReader:
     def call(self, text: str, pack: Path) -> ScriptDoc | None:
         """What the first script call in a node's shell text does, or None
         when the text calls no script this reader can find."""
-        found = _CALL.search(text)
-        if found is None:
-            return None
+        found = self.calls(text, pack)
+        return found[0] if found else None
+
+    def calls(self, text: str, pack: Path) -> list[ScriptDoc]:
+        """What each script call in a node's shell text does, in order, once
+        per script and command, leaving out the calls this reader cannot
+        find."""
+        docs: list[ScriptDoc] = []
+        seen: set[tuple[str, str | None]] = set()
+        for found in _CALL.finditer(text):
+            if (found.group(1), found.group(2)) in seen:
+                continue
+            seen.add((found.group(1), found.group(2)))
+            doc = self._read_call(found, pack)
+            if doc is not None:
+                docs.append(doc)
+        return docs
+
+    def _read_call(self, found: re.Match[str], pack: Path) -> ScriptDoc | None:
         path = self._inside(pack / found.group(1))
         module = self._module(path) if path is not None else None
         if path is None or module is None:

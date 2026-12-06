@@ -98,7 +98,12 @@ function card(node, scope, options) {
       tabindex: "0",
       role: "button",
       onclick: pick,
-      onkeydown: (event) => (event.key === "Enter" || event.key === " ") && event.target === box && pick(event),
+      onkeydown: (event) => {
+        if ((event.key !== "Enter" && event.key !== " ") || event.target !== box) return;
+        // Space would also scroll the page.
+        event.preventDefault();
+        pick(event);
+      },
     },
     el(
       "div",
@@ -141,12 +146,19 @@ function includeFrame(node, options) {
   const name = node.include.workflow;
   const given = Object.entries(node.include.with ?? {});
   const holder = el("div", { class: "wf-include-body" });
+  // Which includes are open is kept by the page, so a redraw reopens them.
+  const openKey = [...options.chain, node.id].join("/");
   let open = false;
   let dispose = () => {};
+  // Counts each show and the frame's end, so a read that finishes after the
+  // reader closed the include, or after a redraw, draws nothing.
+  let shown = 0;
   const toggle = el("button", { type: "button", class: "linklike" }, `Show ${name} here`);
-  toggle.addEventListener("click", async (event) => {
-    event.stopPropagation();
-    open = !open;
+  async function show(on) {
+    const mine = ++shown;
+    open = on;
+    if (on) options.opened?.add(openKey);
+    else options.opened?.delete(openKey);
     toggle.textContent = open ? `Hide ${name}` : `Show ${name} here`;
     dispose();
     dispose = () => {};
@@ -157,20 +169,26 @@ function includeFrame(node, options) {
     }
     replace(holder, el("p", { class: "notice muted" }, `Reading ${name}...`));
     try {
+      const loaded = await options.loadMap(name);
+      if (mine !== shown) return;
       // The scenario and Archon's issues belong to the outer workflow's ids.
-      const inner = workflowGraph(await options.loadMap(name), {
-        ...options,
-        chain: [...options.chain, name],
-        hidden: null,
-        issues: null,
-      });
+      const inner = workflowGraph(loaded, { ...options, chain: [...options.chain, name], hidden: null, issues: null });
       dispose = inner.dispose;
       replace(holder, inner.element);
     } catch (error) {
+      if (mine !== shown) return;
       replace(holder, el("p", { class: "notice error" }, `${name} could not be read: ${error.message}`));
     }
+  }
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    show(!open);
   });
-  options.disposers.push(() => dispose());
+  if (options.opened?.has(openKey)) show(true);
+  options.disposers.push(() => {
+    shown += 1;
+    dispose();
+  });
   return el(
     "div",
     { class: "wf-include", onclick: (event) => event.stopPropagation() },
@@ -227,8 +245,9 @@ function laneCondition(key) {
 }
 
 // options: onPick(node, scope) when a card is picked, loadMap(name) for an
-// include, hidden ids a scenario leaves out, issues by node id, and chain,
-// the workflows already open above this one.
+// include, hidden ids a scenario leaves out, issues by node id, opened (a Set
+// the page keeps of the includes open in place), and chain, the workflows
+// already open above this one.
 export function workflowGraph(map, options) {
   const disposers = [];
   const scope = newScope(map);

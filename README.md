@@ -37,8 +37,9 @@ on the command line:
   solid block, a failed run a diamond, and a run that is still going, paused
   or was cancelled is a hollow block. Checks that found nothing to do are
   faint ticks along the lane's floor. When you point at a mark, a tooltip says
-  what the run did and how long it ran, and clicking the mark opens the run. The marks do not stretch
-  over a run's duration, because an ask can wait hours for its answer and a
+  what the run did and how long it ran, and clicking the mark opens the run.
+  The marks do not stretch over a run's duration, because an ask can wait
+  hours for its answer and a
   busy project can have more than a dozen runs open at once. Spend is ranked
   by project and by workflow. The failure causes are split into those a retry
   would likely fix, such as GitHub or the model API being unreachable or a
@@ -79,8 +80,8 @@ on the command line:
   the answer form or the gate's decisions.
 - **Session flow**: one Claude Code session, or one subagent in it, drawn as a
   flowchart. Steps of one sort in a row share a card: the files the session
-  read, the files it changed, the commands it ran with what each was for, and its calls
-  to each MCP server. Each subagent gets a card that opens the subagent's own
+  read, the files it changed, the commands it ran with what each was for, and
+  its calls to each MCP server. Each subagent gets a card that opens the subagent's own
   flow. Subagents that ran at the same time sit side by side, and more than
   three of them share one card that links each. A session you prompted more
   than once shows one turn at a time. This page opens a session of any age by

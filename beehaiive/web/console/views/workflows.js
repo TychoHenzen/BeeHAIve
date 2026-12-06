@@ -57,6 +57,8 @@ function mountMap(root, name, params, ctx) {
   let archon = { byNode: new Map(), general: [] };
   const chosen = {};
   const kept = new Map();
+  // The includes the reader opened in place, which a redraw opens again.
+  const opened = new Set();
   // Each map is read once; a failed read is forgotten so it can be tried again.
   const loadMap = (other) => {
     if (!kept.has(other)) {
@@ -119,7 +121,8 @@ function mountMap(root, name, params, ctx) {
 
   function draw() {
     graph?.dispose();
-    graph = workflowGraph(map, { onPick: pick, loadMap, hidden: hiddenBy(map.nodes, chosen), issues: archon.byNode });
+    const hidden = hiddenBy(map.nodes, chosen);
+    graph = workflowGraph(map, { onPick: pick, loadMap, opened, hidden, issues: archon.byNode });
     replace(zoom, graph.element);
     // Sized now, not when the observer next runs, so a picked card can be
     // scrolled into view straight away.
@@ -194,11 +197,17 @@ function mountMap(root, name, params, ctx) {
       archon = issuesByNode(map.nodes, result.issues);
       const errors = result.issues.filter((i) => i.level === "error").length;
       const warnings = result.issues.length - errors;
-      note.textContent = !result.valid
-        ? `Archon would not load it: ${errors} error${errors === 1 ? "" : "s"}.`
-        : warnings
-          ? `Archon loads it, with ${warnings} warning${warnings === 1 ? "" : "s"} on the cards.`
+      if (!result.valid) {
+        // Archon decides validity itself, so an invalid workflow can have no
+        // issue marked as an error.
+        note.textContent = errors
+          ? `Archon would not load it: ${plural(errors, "error")}.`
+          : "Archon would not load it. Its issues are on the cards and above the map.";
+      } else {
+        note.textContent = warnings
+          ? `Archon loads it, with ${plural(warnings, "warning")} on the cards.`
           : "Archon loads it with no issues.";
+      }
       showProblems();
       draw();
     } catch (error) {

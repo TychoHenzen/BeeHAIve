@@ -4,7 +4,7 @@
 import { plural } from "../format.js";
 import { el } from "./dom.js";
 import { everyNode, filesOf, readableCondition } from "./workflow-model.js";
-import { joined, KIND_LABELS, paragraphs, workflowHref } from "./workflow-text.js";
+import { firstSentence, joined, KIND_LABELS, paragraphs, workflowHref } from "./workflow-text.js";
 
 const link = (name) => el("a", { href: workflowHref(name) }, name);
 const TONES = { error: "error", warning: "warn" };
@@ -29,9 +29,22 @@ function scriptPart(node, what) {
   const where = what.function
     ? [runner, " runs ", el("code", {}, what.function), ` in ${what.file}`]
     : [runner, ` in ${what.file}`];
+  const empty = what.code
+    ? "The function it runs has no comment above it, so its code is all there is."
+    : "BeeHAIve could not follow this call to a function in the script.";
+  const other = (call) =>
+    el(
+      "li",
+      {},
+      el("code", {}, [call.file, call.command].filter(Boolean).join(" ")),
+      call.function ? [", which runs ", el("code", {}, call.function)] : "",
+      call.doc ? el("div", { class: "muted" }, firstSentence(call.doc)) : null,
+    );
+  const others = what.others ?? [];
   return [
-    prose(what.doc, "The function it runs has no comment above it, so its code is all there is."),
+    prose(what.doc, empty),
     el("p", { class: "muted" }, where, what.line ? `, line ${what.line}` : ""),
+    others.length ? [el("p", {}, "The node also runs:"), el("ul", { class: "wf-refs" }, others.map(other))] : null,
     what.header ? more("About the whole script", what.header) : null,
     more("The command's own code in the script's table", what.handler),
     more(what.handler ? `The code of ${what.function}` : "Its code", what.code),

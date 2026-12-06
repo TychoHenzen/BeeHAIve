@@ -222,6 +222,29 @@ def test_a_loop_group_carries_its_gate_and_members(tmp_path: Path) -> None:
     assert dig(judge, "what", "missing") is False
 
 
+def test_a_node_that_runs_two_scripts_counts_both(tmp_path: Path) -> None:
+    place, scripts = pack_place(tmp_path)
+    shell = (
+        'node "$PACK_DIR/scripts/gate.mjs" done\n'
+        'node "$PACK_DIR/scripts/gate.mjs" launch\n'
+    )
+
+    built = build_node({"id": "two", "bash": shell}, None, place, scripts)
+
+    # The first script says what the node does; the second still starts child.
+    assert dig(built, "what", "function") == "done"
+    assert dig(built, "what", "starts") == ["child"]
+    assert built["starts"] == ["child"]
+    assert dig(built, "what", "others") == [
+        {
+            "file": "dod/scripts/gate.mjs",
+            "command": "launch",
+            "function": "launch",
+            "doc": "",
+        }
+    ]
+
+
 def test_a_command_with_no_prompt_file_is_missing(tmp_path: Path) -> None:
     place, scripts = pack_place(tmp_path)
 

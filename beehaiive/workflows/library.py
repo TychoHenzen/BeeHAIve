@@ -28,6 +28,16 @@ _MAX_BYTES = 1024 * 1024
 
 
 @dataclass(frozen=True)
+class _Read:
+    """A workflow file as read: kept until the file changes on disk."""
+
+    name: str
+    text: str
+    digest: str
+    parsed: Parsed
+
+
+@dataclass(frozen=True)
 class Entry:
     path: Path
     name: str
@@ -62,7 +72,8 @@ class WorkflowLibrary:
     def __init__(self, home: Path) -> None:
         self.root = home / "workflows"
         self._scripts = ScriptReader(self.root)
-        self._kept: dict[Path, tuple[tuple[int, int], Entry | None]] = {}
+        self._kept: dict[Path, tuple[tuple[int, int], _Read | None]] = {}
+        self._manifests: dict[Path, tuple[tuple[int, int], Record | None]] = {}
 
     def _files(self) -> list[Path]:
         found: list[Path] = []
@@ -81,7 +92,7 @@ class WorkflowLibrary:
         for folder in path.parents:
             if not folder.is_relative_to(self.root) or folder == self.root:
                 break
-            manifest = read_json_object(folder / _MANIFEST)
+            manifest = self._manifest(folder / _MANIFEST)
             if manifest is not None:
                 listed = as_dict(manifest.get("entrypoints")) or {}
                 rel = path.relative_to(folder).as_posix()
@@ -95,7 +106,20 @@ class WorkflowLibrary:
         # folder, which is where its scripts would sit.
         return path.parent, "", False
 
-    def _entry(self, path: Path) -> Entry | None:
+    def _manifest(self, path: Path) -> Record | None:
+        """A pack manifest, read again only when it changes on disk."""
+        try:
+            stat = path.stat()
+        except OSError:
+            return None
+        key = (stat.st_mtime_ns, stat.st_size)
+        kept = self._manifests.get(path)
+        if kept is None or kept[0] != key:
+            kept = (key, read_json_object(path))
+            self._manifests[path] = kept
+        return kept[1]
+
+    def _read(self, path: Path) -> _Read | None:
         try:
             stat = path.stat()
         except OSError:
@@ -104,7 +128,7 @@ class WorkflowLibrary:
         kept = self._kept.get(path)
         if kept is not None and kept[0] == key:
             return kept[1]
-        entry = None
+        read = None
         if stat.st_size <= _MAX_BYTES:
             try:
                 raw = path.read_bytes()
@@ -114,19 +138,32 @@ class WorkflowLibrary:
             if text is not None:
                 parsed = parse(text)
                 name = parsed.data.get("name") if parsed.data else None
-                pack, pack_name, entrypoint = self._pack(path)
-                entry = Entry(
-                    path=path,
+                read = _Read(
                     name=name if isinstance(name, str) and name else path.stem,
                     text=text,
                     digest=hashlib.sha256(raw).hexdigest(),
                     parsed=parsed,
-                    pack=pack,
-                    pack_name=pack_name,
-                    entrypoint=entrypoint,
                 )
-        self._kept[path] = (key, entry)
-        return entry
+        self._kept[path] = (key, read)
+        return read
+
+    def _entry(self, path: Path) -> Entry | None:
+        read = self._read(path)
+        if read is None:
+            return None
+        # The pack's manifest can change while the workflow file does not, so
+        # where the workflow sits in its pack is worked out on every read.
+        pack, pack_name, entrypoint = self._pack(path)
+        return Entry(
+            path=path,
+            name=read.name,
+            text=read.text,
+            digest=read.digest,
+            parsed=read.parsed,
+            pack=pack,
+            pack_name=pack_name,
+            entrypoint=entrypoint,
+        )
 
     def entries(self) -> list[Entry]:
         found: dict[str, Entry] = {}

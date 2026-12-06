@@ -135,9 +135,25 @@ def _what(
     node: Record, kind: str, body: str, place: Place, scripts: ScriptReader | None
 ) -> Record:
     if kind == "bash":
-        doc = scripts.call(body, place.pack) if scripts and place.pack else None
-        if doc is not None:
-            return {"kind": "script", **asdict(doc), "starts": list(doc.starts)}
+        docs = scripts.calls(body, place.pack) if scripts and place.pack else []
+        if docs:
+            # The first script says what the node does; every script it runs
+            # counts for the workflows it starts.
+            first, *others = docs
+            return {
+                "kind": "script",
+                **asdict(first),
+                "starts": sorted({name for doc in docs for name in doc.starts}),
+                "others": [
+                    {
+                        "file": doc.file,
+                        "command": doc.command,
+                        "function": doc.function,
+                        "doc": doc.doc,
+                    }
+                    for doc in others
+                ],
+            }
         return {"kind": "shell", "summary": _first_line(body)}
     if kind == "script":
         return {
