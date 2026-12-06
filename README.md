@@ -81,11 +81,11 @@ on the command line:
 - **Session flow**: one Claude Code session, or one subagent in it, drawn as a
   flowchart. Steps of one sort in a row share a card: the files the session
   read, the files it changed, the commands it ran with what each was for, and
-  its calls to each MCP server. Each subagent gets a card that opens the subagent's own
-  flow. Subagents that ran at the same time sit side by side, and more than
-  three of them share one card that links each. A session you prompted more
-  than once shows one turn at a time. This page opens a session of any age by
-  its id, while the Sessions page lists only recent ones.
+  its calls to each MCP server. Each subagent gets a card that opens the
+  subagent's own flow. Subagents that ran at the same time sit side by side,
+  and more than three of them share one card that links each. A session you
+  prompted more than once shows one turn at a time. This page opens a session
+  of any age by its id, while the Sessions page lists only recent ones.
 - **Attention**: every run paused on a person, the same queue as
   `archon workflow attention --all`, answerable in place.
 - **Pipeline**: for each repository a pbi queue binding serves, where every
