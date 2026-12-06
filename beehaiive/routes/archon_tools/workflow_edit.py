@@ -53,7 +53,7 @@ class DraftSave(Draft):
     base_hash: str = Field(alias="baseHash", pattern=HASH.pattern)
 
 
-def _entry(request: Request, name: str) -> Entry | None:
+def entry_of(request: Request, name: str) -> Entry | None:
     if not WORKFLOW_NAME.fullmatch(name):
         return None
     return library_of(request).find(name)
@@ -91,7 +91,7 @@ def _check_draft(request: Request, entry: Entry, content: str) -> Record | JSONR
 @router.post("/workflows/{name}/check-draft", response_model=None)
 def check_draft(request: Request, name: str, draft: Draft) -> Record | JSONResponse:
     """Archon's check of a draft, as if it were the workflow's file."""
-    entry = _entry(request, name)
+    entry = entry_of(request, name)
     if entry is None:
         return no_such()
     return _check_draft(request, entry, draft.content)
@@ -133,7 +133,7 @@ def save_workflow(
     request: Request, name: str, draft: DraftSave
 ) -> Record | JSONResponse:
     """Write a draft over the workflow's file once Archon accepts it."""
-    entry = _entry(request, name)
+    entry = entry_of(request, name)
     if entry is None:
         return no_such()
     parsed = parse(draft.content)
