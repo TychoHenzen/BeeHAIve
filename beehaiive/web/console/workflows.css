@@ -1,0 +1,139 @@
+/* The Workflows page (views/workflows.js): a list of every workflow, and one
+   workflow's map. The map is a grid with one row per rank and one column per
+   lane (workflow-graph.js), inside a stage that scrolls, pans and zooms, with
+   the picked node's panel beside it. */
+
+.wf-pack h2 { margin-bottom: 0.4rem; }
+.wf-rows { margin: 0; padding: 0; list-style: none; }
+.wf-row { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.wf-row:first-child { border-top: none; }
+.wf-row-head { display: flex; align-items: center; gap: 0.5rem; }
+.wf-row p { margin: 0.2rem 0 0; }
+.wf-row > p.muted { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.wf-row-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; font-size: 0.85rem; color: var(--muted); }
+.wf-badge {
+  padding: 0 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+  color: var(--link);
+  font-size: 0.72rem;
+}
+
+.wf-head { gap: 0.4rem; }
+.wf-head p, .wf-head h1 { margin: 0; }
+.wf-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; }
+.wf-scenario, .wf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.wf-scenario details { display: contents; }
+.wf-scenario details[open] > summary { flex-basis: 100%; }
+.wf-decision { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; }
+.wf-size { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.wf-problems:empty { display: none; }
+.wf-problems ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+
+.wf-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); gap: 1rem; margin-top: 0.8rem; }
+.wf-stage {
+  height: calc(100vh - 14rem);
+  min-height: 24rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  cursor: grab;
+}
+.wf-stage.is-panning { cursor: grabbing; user-select: none; }
+.wf-zoom-box { overflow: hidden; }
+.wf-zoom { width: max-content; transform-origin: 0 0; padding: 0.75rem; }
+.wf-inspector {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.wf-canvas { position: relative; display: grid; align-items: start; gap: 1.6rem 1.4rem; width: max-content; }
+.wf-cell { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.8rem; max-width: 40rem; }
+/* A lane's caption wraps to its cards' width rather than setting it. */
+.wf-lane {
+  flex-basis: 100%;
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border-left: 3px solid var(--accent);
+  color: var(--link);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.wf-card {
+  width: 17rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  text-align: left;
+}
+.wf-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wf-card.kind-loop_group, .wf-card.kind-include { width: auto; min-width: 17rem; }
+.wf-card-head { display: flex; align-items: center; gap: 0.45rem; }
+.wf-card-head strong { overflow-wrap: anywhere; }
+.wf-kind {
+  margin-left: auto;
+  padding: 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+h2 .wf-kind { margin-left: 0.4rem; vertical-align: middle; }
+.kind-command .wf-kind, .kind-prompt .wf-kind { color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); }
+.kind-loop_group .wf-kind, .kind-include .wf-kind { color: var(--link); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.wf-issues { padding: 0 0.4rem; border-radius: 999px; color: var(--failed-text); font-size: 0.72rem; font-weight: 700; }
+.wf-issues.tone-error { background: var(--failed); }
+.wf-issues.tone-warning { background: var(--paused); }
+.wf-card p { margin: 0.25rem 0 0; font-size: 0.82rem; overflow-wrap: anywhere; }
+.wf-what code { font-size: 0.76rem; }
+/* A card shows the start of each; the picked node's panel shows all of it. */
+.wf-what, .wf-why, .wf-when { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.wf-why { color: var(--muted); font-style: italic; }
+.wf-when { color: var(--paused); }
+.wf-starts { color: var(--info); }
+.wf-flow:empty { display: none; }
+.wf-flow { padding: 0.15rem 0.4rem; border-radius: var(--radius-sm); font-weight: 600; }
+
+.wf-card.is-picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.wf-card.feeds { border-color: var(--info); }
+.wf-card.feeds > .wf-flow { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
+.wf-card.fed { border-color: var(--ok); }
+.wf-card.fed > .wf-flow { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+
+.wf-loop, .wf-include { margin-top: 0.5rem; padding: 0.5rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); background: var(--sunken); cursor: default; }
+.wf-loop-head { color: var(--link); font-weight: 600; }
+.wf-include .row { margin-top: 0.2rem; font-size: 0.82rem; }
+.wf-with { margin: 0; padding-left: 1rem; font-size: 0.8rem; color: var(--muted); }
+.wf-include-body:not(:empty) { margin-top: 0.5rem; }
+
+.wf-inspector h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.wf-part { margin-top: 0.9rem; }
+.wf-part h3 { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.wf-part p { margin: 0.3rem 0; }
+.wf-note { padding-left: 0.6rem; border-left: 2px solid var(--line-strong); color: var(--muted); }
+.wf-refs { margin: 0; padding-left: 1.1rem; }
+.wf-field { margin: 0.35rem 0; }
+.wf-settings { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 0.8rem; margin: 0; }
+.wf-settings dd { margin: 0; overflow-wrap: anywhere; }
+.wf-more pre, .wf-code { max-height: 22rem; overflow: auto; font-size: 0.76rem; white-space: pre-wrap; }
+
+@media (max-width: 900px) {
+  .wf-layout { grid-template-columns: minmax(0, 1fr); }
+  .wf-inspector { position: static; max-height: none; }
+}

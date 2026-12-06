@@ -24,6 +24,7 @@ from .pace import PaceMonitor
 from .routes import ROUTERS
 from .routes.system import WEB_DIR
 from .sessions import SessionIndex
+from .workflows import WorkflowLibrary
 
 
 class _RevalidatedFiles(StaticFiles):
@@ -75,6 +76,7 @@ def create_app(
     app.state.outcomes = OutcomeReader(http)
     app.state.config_files = ConfigFiles(config.claude, archon.home)
     app.state.pace = pace or PaceMonitor(config.claude.home)
+    app.state.workflows = WorkflowLibrary(archon.home)
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:
         app.include_router(router)

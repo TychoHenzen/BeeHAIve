@@ -147,22 +147,15 @@ export function flowChart(flow, groups, key) {
   return el("div", { class: "flow-scroll", "data-key": key }, canvas);
 }
 
-function svgNode(tag, attrs) {
+export function svgNode(tag, attrs) {
   const node = document.createElementNS(SVG, tag);
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
   return node;
 }
 
-// The arrows are measured from the cards, so they are drawn after layout and
-// again whenever the chart changes size.
-export function drawEdges(canvas) {
-  const edges = EDGES.get(canvas);
-  const svg = canvas.firstElementChild;
-  const box = canvas.getBoundingClientRect();
-  if (!edges || !box.width) return;
-  const cards = new Map(
-    [...canvas.querySelectorAll(":scope > div > [data-node]")].map((n) => [n.dataset.node, n.getBoundingClientRect()]),
-  );
+// An arrowhead for one SVG layer: its <defs>, and the marker-end that uses it.
+// Each layer gets its own id, so a chart drawn twice never shares one.
+export function arrowDefs() {
   markers += 1;
   const marker = svgNode("marker", {
     id: `flow-arrow-${markers}`,
@@ -176,6 +169,31 @@ export function drawEdges(canvas) {
   marker.append(svgNode("path", { d: "M0,0 L8,4 L0,8 z" }));
   const defs = svgNode("defs", {});
   defs.append(marker);
+  return { defs, url: `url(#flow-arrow-${markers})` };
+}
+
+// A downward arrow from the bottom middle of one box to the top middle of
+// another, both {x, y, w, h} in the layer's own coordinates.
+export function downPath(a, b) {
+  const x1 = a.x + a.w / 2;
+  const y1 = a.y + a.h;
+  const x2 = b.x + b.w / 2;
+  const y2 = b.y - 2;
+  const bend = Math.max(12, (y2 - y1) / 2);
+  return `M${x1},${y1} C${x1},${y1 + bend} ${x2},${y2 - bend} ${x2},${y2}`;
+}
+
+// The arrows are measured from the cards, so they are drawn after layout and
+// again whenever the chart changes size.
+export function drawEdges(canvas) {
+  const edges = EDGES.get(canvas);
+  const svg = canvas.firstElementChild;
+  const box = canvas.getBoundingClientRect();
+  if (!edges || !box.width) return;
+  const cards = new Map(
+    [...canvas.querySelectorAll(":scope > div > [data-node]")].map((n) => [n.dataset.node, n.getBoundingClientRect()]),
+  );
+  const { defs, url } = arrowDefs();
   const paths = edges.flatMap(({ from, to, stub }) => {
     const a = cards.get(from);
     const b = cards.get(to);
@@ -190,18 +208,14 @@ export function drawEdges(canvas) {
       const bend = Math.max(12, (x2 - x1) / 2);
       d = `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`;
     } else {
-      const x1 = a.left + a.width / 2 - box.left;
-      const y1 = a.bottom - box.top;
-      const x2 = b.left + b.width / 2 - box.left;
-      const y2 = b.top - box.top - 2;
-      const bend = Math.max(12, (y2 - y1) / 2);
-      d = `M${x1},${y1} C${x1},${y1 + bend} ${x2},${y2 - bend} ${x2},${y2}`;
+      const own = (r) => ({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
+      d = downPath(own(a), own(b));
     }
     return [
       svgNode("path", {
         d,
         class: stub ? "flow-edge flow-edge-stub" : "flow-edge",
-        "marker-end": `url(#flow-arrow-${markers})`,
+        "marker-end": url,
       }),
     ];
   });

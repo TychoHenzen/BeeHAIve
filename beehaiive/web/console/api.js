@@ -127,6 +127,10 @@ export const api = {
   archonProcesses: () => request("/api/archon/triggers/processes"),
   // The repositories a pbi queue serves, with the last reading of `repository`
   // if one is under five minutes old. Only the POST reads again.
+  workflowLibrary: () => request("/api/archon/workflows"),
+  workflowMap: (name) => request(`/api/archon/workflows/${enc(name)}`),
+  // Starts `archon validate`, so it is a POST; a 409 means another check is still running.
+  workflowCheck: (name) => request(`/api/archon/workflows/${enc(name)}/check`, { method: "POST" }),
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),
   readPipeline: (repository) => request("/api/archon/pipeline", { method: "POST", body: { repository } }),
 
