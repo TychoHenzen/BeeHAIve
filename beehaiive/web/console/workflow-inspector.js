@@ -179,8 +179,9 @@ function settingsPart(node) {
 }
 
 // node: the picked node; scope: its map ({map, readers}); issues: Archon's
-// for this node; pickId(id) picks another node of the same map.
-export function inspector(node, scope, issues, pickId) {
+// for this node; pickId(id) picks another node of the same map; edit, while
+// the editor is open, selects the node's lines in it.
+export function inspector(node, scope, issues, pickId, edit = null) {
   const map = scope.map;
   const checks = (map.checks ?? []).filter((c) => c.node === node.id && c.level !== "info");
   const files = filesOf(map.nodes);
@@ -192,6 +193,7 @@ export function inspector(node, scope, issues, pickId) {
     { class: "wf-inspector-body" },
     el("h2", {}, node.id, " ", el("span", { class: "wf-kind" }, KIND_LABELS[node.kind] ?? node.kind)),
     map.file && node.lines ? el("p", { class: "muted" }, `${map.file}, line ${node.lines[1]}`) : null,
+    edit ? el("button", { type: "button", onclick: edit }, "Select its lines in the editor") : null,
     part("Why", whyPart(node)),
     part("What it does", whatPart(node)),
     part("When it runs", whenPart(node, pick)),

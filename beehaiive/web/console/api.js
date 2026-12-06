@@ -131,6 +131,16 @@ export const api = {
   workflowMap: (name) => request(`/api/archon/workflows/${enc(name)}`),
   // Starts `archon validate`, so it is a POST; a 409 means another check is still running.
   workflowCheck: (name) => request(`/api/archon/workflows/${enc(name)}/check`, { method: "POST" }),
+  // The map a draft of the workflow's file would have. It only reads; the draft is too long for a URL.
+  workflowPreview: (name, content) =>
+    request(`/api/archon/workflows/${enc(name)}/preview`, { method: "POST", body: { content } }),
+  // Archon's check of a draft, run in a copy of the workflow's pack.
+  workflowCheckDraft: (name, content) =>
+    request(`/api/archon/workflows/${enc(name)}/check-draft`, { method: "POST", body: { content } }),
+  // Saves a draft once Archon accepts it: 422 with Archon's issues when it does
+  // not, 409 with the file's hash when the file changed since baseHash.
+  saveWorkflow: (name, content, baseHash) =>
+    request(`/api/archon/workflows/${enc(name)}`, { method: "PUT", body: { content, baseHash } }),
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),
   readPipeline: (repository) => request("/api/archon/pipeline", { method: "POST", body: { repository } }),
 

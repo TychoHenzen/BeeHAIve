@@ -46,7 +46,7 @@ def library_of(request: Request) -> WorkflowLibrary:
     return cast(WorkflowLibrary, request.app.state.workflows)
 
 
-def _no_such() -> JSONResponse:
+def no_such() -> JSONResponse:
     return JSONResponse({"error": "No workflow has that name."}, status_code=404)
 
 
@@ -95,7 +95,7 @@ async def workflow(request: Request, name: str) -> Record | JSONResponse:
     """One workflow's map: its nodes, why each is there, what each does, and
     where each one's data comes from and goes."""
     if not WORKFLOW_NAME.fullmatch(name):
-        return _no_such()
+        return no_such()
     mapped = await asyncio.to_thread(library_of(request).map, name)
     if mapped is not None:
         return mapped
@@ -118,7 +118,7 @@ async def workflow(request: Request, name: str) -> Record | JSONResponse:
     # `workflow` has the includes already opened up and renamed.
     definition = as_dict(reply.get("authored")) or as_dict(reply.get("workflow"))
     if status != 200 or definition is None:
-        return _no_such()
+        return no_such()
     mapped = workflow_map(definition, (), Place(None, None, None, ()), None)
     no_includers: list[str] = []
     return mapped | {
@@ -139,7 +139,14 @@ def check_workflow(request: Request, name: str) -> Record | JSONResponse:
     the node it is about. It starts Archon's validator, which only reads, so
     it is a POST like every other route that starts a process."""
     if not WORKFLOW_NAME.fullmatch(name):
-        return _no_such()
+        return no_such()
+    return run_check(request, name, [])
+
+
+def run_check(request: Request, name: str, more: list[str]) -> Record | JSONResponse:
+    """Archon's verdict on the workflow it knows as `name`, from
+    `archon validate workflows <name> --json` plus `more`, one check at a time.
+    """
     if not _CHECKING.acquire(blocking=False):
         return JSONResponse(
             {
@@ -149,7 +156,7 @@ def check_workflow(request: Request, name: str) -> Record | JSONResponse:
             },
             status_code=409,
         )
-    args = ["validate", "workflows", name, "--json"]
+    args = ["validate", "workflows", name, "--json", *more]
     home = settings_of(request).home
     try:
         result = cli_of(request).run(args, cwd=home, timeout=_CHECK_TIMEOUT)
@@ -167,15 +174,17 @@ def read_check(stdout: str, name: str) -> Record | str:
     """The validator's verdict on one workflow, or what went wrong reading it.
 
     Archon exits 1 when a workflow is invalid, so the document decides, not
-    the exit code."""
+    the exit code. A name Archon does not know comes back as an `error` with
+    no `ok` field."""
     try:
         document = as_dict(json.loads(stdout))
     except ValueError:
         document = None
     if document is None:
         return "archon validate did not print JSON."
-    if document.get("ok") is False:
-        return get_str(document, "error") or "archon validate failed."
+    error = get_str(document, "error")
+    if error or document.get("ok") is False:
+        return error or "archon validate failed."
     for item in as_list(document.get("results")):
         result = as_dict(item) or {}
         if get_str(result, "workflowName") == name:

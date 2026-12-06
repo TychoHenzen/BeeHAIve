@@ -110,7 +110,15 @@ on the command line:
   issue on the node it is about. The page reads the YAML, command and script
   files as text and never runs a script. A workflow Archon bundles has no
   file in Archon's home, so its map comes from Archon's API and has no
-  comments.
+  comments. The Edit button opens the workflow's file as text below the map.
+  When you pause typing, the map is drawn again from your draft, and a list
+  under the text shows what changed against the file on disk. Picking a node
+  and choosing Select its lines in the editor jumps to that node's lines.
+  While a draft is open, Check with Archon checks the draft in a throwaway
+  copy of its pack. Save writes the draft over the file only when Archon
+  loads it with no error and nobody changed the file since you opened it.
+  The save goes straight into Archon's live home, so it takes effect on the
+  next run and is not committed.
 - **Launch**: you pick a project and a workflow, fill in the workflow's
   declared inputs, and start it.
 - **Projects**: the projects Archon knows, with links to launch or schedule.

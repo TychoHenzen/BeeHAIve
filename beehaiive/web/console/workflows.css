@@ -137,3 +137,21 @@ h2 .wf-kind { margin-left: 0.4rem; vertical-align: middle; }
   .wf-layout { grid-template-columns: minmax(0, 1fr); }
   .wf-inspector { position: static; max-height: none; }
 }
+
+.wf-editing:not(:empty) { margin-top: 1rem; }
+.wf-editor-head { align-items: center; gap: 0.5rem; }
+.wf-editor-head h2 { flex: 1; margin: 0; font-size: 1rem; }
+.wf-source {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  height: 28rem;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+.wf-changes { margin-top: 0.5rem; }
+.wf-diff { max-height: 22rem; overflow: auto; font-size: 0.76rem; }
+.wf-diff-at { color: var(--muted); font-style: italic; }
+.wf-diff-gone { color: var(--failed); background: color-mix(in srgb, var(--failed) 8%, transparent); }
+.wf-diff-added { color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
