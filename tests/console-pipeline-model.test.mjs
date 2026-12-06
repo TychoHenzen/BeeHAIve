@@ -10,13 +10,19 @@ import {
 } from "../beehaiive/web/console/pipeline-model.js";
 
 test("pipelineCounts names each nonzero state, stuck first", () => {
-  assert.equal(pipelineCounts({ stuck: 48, asking: 0, working: 1, queued: 1, done: 6 }), "48 stuck, 1 working, 1 queued, 6 done");
+  assert.equal(
+    pipelineCounts({ stuck: 48, asking: 0, working: 1, queued: 1, done: 6 }),
+    "48 stuck, 1 working, 1 queued, 6 done",
+  );
   assert.equal(pipelineCounts({ stuck: 0, asking: 0, working: 0, queued: 0, done: 0 }), "No open issues.");
   assert.equal(pipelineCounts(undefined), "No open issues.");
 });
 
 test("queueProblems keeps the queues that cannot run", () => {
-  const queues = ["working", "stalled", "idle", "blocked", "silent", "missing"].map((state) => ({ queue: state, state }));
+  const queues = ["working", "stalled", "idle", "blocked", "silent", "missing"].map((state) => ({
+    queue: state,
+    state,
+  }));
   assert.deepEqual(
     queueProblems(queues).map((queue) => queue.state),
     ["stalled", "blocked", "silent", "missing"],

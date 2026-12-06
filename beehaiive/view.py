@@ -490,6 +490,7 @@ class SessionView:
             problems[problem.kind] = problems.get(problem.kind, 0) + 1
         children = self.children.get(agent.id, [])
         issue = self._issue(agent)
+        cut = max(0, len(agent.steps) - STEP_LIMIT)
         return {
             "id": agent.id,
             "kind": agent.kind,
@@ -512,8 +513,13 @@ class SessionView:
             "children_total": len(children),
             "tool_summary": sorted(tools.items(), key=lambda item: -item[1]),
             "problem_counts": problems,
-            "steps": [_step_view(step, self.now) for step in agent.steps[-STEP_LIMIT:]],
+            "steps": [_step_view(step, self.now) for step in agent.steps[cut:]],
             "step_count": len(agent.steps),
+            # The prompts before the shown steps, so the console can number
+            # each turn by its place in the whole session.
+            "prompts_before": sum(
+                1 for step in agent.steps[:cut] if step.kind == "prompt"
+            ),
         }
 
 

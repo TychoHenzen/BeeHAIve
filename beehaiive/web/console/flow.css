@@ -1,0 +1,93 @@
+/* Flowcharts of a run or a session (flowchart.js): a row of step cards per
+   rank in the first column, the branches not taken beside them in the
+   second, arrows drawn in an SVG layer behind, and a loop's rounds below. */
+
+.flow-scroll { overflow-x: auto; margin: 0 -0.25rem; padding: 0.25rem; }
+.flow-canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content;
+  justify-content: center;
+  align-items: start;
+  gap: 1.7rem 2.5rem;
+  width: max-content;
+  min-width: 100%;
+  padding: 0.25rem 0.5rem 0.5rem;
+}
+.flow-canvas.has-side { grid-template-columns: max-content minmax(12rem, max-content); }
+.flow-side { position: relative; z-index: 1; grid-column: 2; display: flex; flex-direction: column; gap: 0.6rem; }
+.flow-edges { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.flow-edge { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.flow-edge-stub { stroke: var(--faint); stroke-dasharray: 4 4; }
+.flow-edges marker path { fill: var(--line-strong); }
+.flow-rank { position: relative; z-index: 1; grid-column: 1; display: flex; justify-content: center; align-items: flex-start; gap: 0.9rem; }
+
+.flow-card {
+  min-width: 9.5rem;
+  max-width: 18rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.flow-card-head { display: flex; align-items: center; gap: 0.45rem; }
+.flow-card-head strong { font-weight: 620; overflow-wrap: anywhere; }
+.flow-kind {
+  margin-left: auto;
+  padding: 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.kind-agent .flow-kind { color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); }
+.kind-loop_group .flow-kind { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.flow-meta { margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.flow-error { margin: 0.3rem 0 0; color: var(--failed); font-size: 0.82rem; overflow-wrap: anywhere; }
+.flow-link { display: inline-block; margin-top: 0.3rem; font-size: 0.82rem; }
+
+.flow-card.state-running { border-color: var(--running); }
+.flow-card.state-failed { border-color: var(--failed); background: color-mix(in srgb, var(--failed) 6%, var(--surface)); }
+.flow-card.state-waiting, .flow-card.state-paused { border-color: var(--paused); }
+.flow-card.state-stopped { border-style: dashed; }
+.flow-card.state-pending { border-style: dashed; background: transparent; color: var(--muted); box-shadow: none; }
+
+/* A session's flow (session-flow.js): its prompt and last reply frame the
+   work, so they read quieter than the steps between them. */
+.flow-card.kind-prompt, .flow-card.kind-reply { background: var(--sunken); box-shadow: none; }
+.flow-card.kind-reply { max-width: 28rem; }
+.kind-edit .flow-card-head strong { color: var(--accent); }
+.flow-note { margin: 0.6rem 0 0; }
+
+.flow-stub { max-width: 22rem; border-style: dashed; border-color: var(--line-strong); background: var(--sunken); box-shadow: none; }
+.flow-list { margin: 0.2rem 0 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--muted); }
+.flow-list li { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.flow-list code { font-size: 0.76rem; color: var(--text); }
+.flow-skip-names { color: var(--text); font-weight: 600; }
+.flow-more > summary { color: var(--muted); font-size: 0.8rem; }
+
+.flow-rounds { margin-top: 1rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunken); }
+.flow-rounds .flow-rounds { background: var(--surface); }
+.flow-rounds-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 0.6rem; }
+.flow-rounds-head h3 { margin: 0; font-size: 0.95rem; }
+.flow-round-picker { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.flow-round {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.flow-round[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); font-weight: 650; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-card.state-running .dot, .flow-round.state-running .dot { animation: pulse 1.6s ease-in-out infinite; }
+}

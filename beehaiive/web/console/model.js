@@ -54,17 +54,16 @@ export function needsPerson(attention) {
   return PERSON_KINDS.has(attention?.kind);
 }
 
-// Names one pause, so a refresh keeps a half-typed answer only while the run
-// still waits at that pause. An approval gate carries no occurrence, so two
-// gates in a row differ only by their node and pause. `approval` is the run's
-// metadata.approval when the caller has it.
+// Names one pause of a run, so a refresh keeps a half-typed answer only while
+// the run still waits at that pause. Two gates in a row differ by their node
+// and pause. `approval` is the run's metadata.approval when the caller has it.
 export function pauseKey(attention, approval = null) {
   if (!needsPerson(attention)) return null;
   return JSON.stringify([
     attention.kind,
     attention.occurrence ?? null,
-    attention.node ?? approval?.nodeId ?? null,
-    approval?.pauseId ?? attention.pausedAt ?? null,
+    attention.nodeId ?? approval?.nodeId ?? null,
+    approval?.pauseId ?? null,
     attention.calls?.length ?? null,
   ]);
 }
@@ -113,14 +112,19 @@ export function expectedGate(approval) {
   return approval.pauseId ? { nodeId: approval.nodeId, pauseId: approval.pauseId } : approval.nodeId;
 }
 
-// The body for POST .../answer from the person's picks in an attention form.
+// What an answer to a form says: the picks when the form takes picks, and the
+// text when there is any.
+export function answerFields(form, picked, text) {
+  const fields = {};
+  if (form === "select" || form === "multi_select" || form === "approval") fields.choose = picked;
+  if (text && text.trim()) fields.text = text;
+  return fields;
+}
+
+// The body for POST /workflows/runs/{id}/answer: a run's pause is answered by
+// the occurrence it reports, so Archon refuses an answer to a pause gone by.
 export function answerBody(attention, picked, text) {
-  const body = { occurrence: attention.occurrence };
-  if (attention.form === "select" || attention.form === "multi_select" || attention.form === "approval") {
-    body.choose = picked;
-  }
-  if (text && text.trim()) body.text = text;
-  return body;
+  return { occurrence: attention.occurrence, ...answerFields(attention.form, picked, text) };
 }
 
 export function answerReady(attention, picked, text) {
@@ -191,36 +195,6 @@ export function questionParts(message, { lettered = true } = {}) {
 const WRITES = /\b(?:reply|answer|say|tell|write|explain)\b[^."]*\b(?:how|what|which|why|with)\b/iu;
 export function writesAnswer(choice) {
   return WRITES.test(choice.says);
-}
-
-// Questions that offer the same choices, up to issue and other numbers, are
-// one question asked several times, and the page answers them together. A
-// question with no choices, or not in the message form, is never grouped.
-export function questionGroupKey(item) {
-  if (item?.kind !== "attention" || item.form !== "message") return null;
-  const { choices } = questionParts(item.message);
-  if (choices.length === 0) return null;
-  const said = choices.map((choice) => choice.line.toLowerCase().replace(/#?\d+/gu, "#").replace(/\s+/gu, " "));
-  return JSON.stringify([item.project?.key ?? "", item.workflow ?? "", said]);
-}
-
-// The queue as groups of items that ask the same question, biggest first;
-// items that share nothing stay one to a group, in queue order.
-export function questionGroups(items) {
-  const groups = [];
-  const byKey = new Map();
-  for (const item of items) {
-    const key = questionGroupKey(item);
-    const group = key === null ? undefined : byKey.get(key);
-    if (group) group.items.push(item);
-    else {
-      const fresh = { key, items: [item] };
-      groups.push(fresh);
-      if (key !== null) byKey.set(key, fresh);
-    }
-  }
-  // Array.prototype.sort is stable, so equal sizes keep queue order.
-  return groups.sort((a, b) => b.items.length - a.items.length);
 }
 
 // Declared workflow inputs as a list, in declaration order.

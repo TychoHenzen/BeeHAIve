@@ -40,7 +40,11 @@ export function resourceChoices(bindings, { self, suggested, current }) {
     if (!value || choices.some((choice) => choice.value === value)) return;
     const sharing = users.get(value) ?? [];
     const capacities = new Set(sharing.map((b) => b.capacity).filter(Number.isInteger));
-    choices.push({ value, sharedWith: sharing.map((b) => b.name), capacity: capacities.size === 1 ? [...capacities][0] : null });
+    choices.push({
+      value,
+      sharedWith: sharing.map((b) => b.name),
+      capacity: capacities.size === 1 ? [...capacities][0] : null,
+    });
   };
   add(suggested);
   add(current);
@@ -74,10 +78,23 @@ export function inputRows(declared, current, selfPath) {
     const value = String(rest[input.name] ?? "");
     delete rest[input.name];
     const names = input.name.endsWith("_binding");
-    return { ...input, kind: names ? "binding" : "text", extra: false, value: names && selfPath && value === selfPath ? SELF_BINDING : value };
+    return {
+      ...input,
+      kind: names ? "binding" : "text",
+      extra: false,
+      value: names && selfPath && value === selfPath ? SELF_BINDING : value,
+    };
   });
   for (const [name, value] of Object.entries(rest)) {
-    rows.push({ name, required: false, default: null, description: "", kind: "text", extra: declared !== null, value: String(value ?? "") });
+    rows.push({
+      name,
+      required: false,
+      default: null,
+      description: "",
+      kind: "text",
+      extra: declared !== null,
+      value: String(value ?? ""),
+    });
   }
   return rows;
 }
@@ -89,9 +106,13 @@ export function bindingInputOptions(bindings, { self, required, value }) {
   options.push({ value: SELF_BINDING, label: "This binding" });
   for (const binding of bindings ?? []) {
     if (binding?.name === self || !binding?.path) continue;
-    options.push({ value: binding.path, label: binding.workflow ? `${binding.name} (${binding.workflow})` : binding.name });
+    options.push({
+      value: binding.path,
+      label: binding.workflow ? `${binding.name} (${binding.workflow})` : binding.name,
+    });
   }
-  if (value && !options.some((option) => option.value === value)) options.push({ value, label: `${value} (no such binding)` });
+  if (value && !options.some((option) => option.value === value))
+    options.push({ value, label: `${value} (no such binding)` });
   return options;
 }
 

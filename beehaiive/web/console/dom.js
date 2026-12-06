@@ -1,6 +1,6 @@
 // Small DOM helpers shared by every console page.
-import { formatAgo, formatDuration } from "../format.js";
-import { runTone, secondsBetween, toIso } from "./model.js";
+import { formatAgo, formatDuration, splitIssueRefs } from "../format.js";
+import { secondsBetween, toIso } from "./model.js";
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -28,14 +28,11 @@ export function replace(node, ...children) {
   return append(node, children);
 }
 
-export function badge(run) {
-  const tone = runTone(run);
-  return el("span", { class: `pill tone-${tone}` }, tone);
-}
-
 export function ago(iso) {
   const normal = toIso(iso);
-  return normal ? el("time", { datetime: normal, title: new Date(normal).toLocaleString() }, formatAgo(normal, Date.now())) : "";
+  return normal
+    ? el("time", { datetime: normal, title: new Date(normal).toLocaleString() }, formatAgo(normal, Date.now()))
+    : "";
 }
 
 export function runDuration(run) {
@@ -75,4 +72,17 @@ export function actionButton(label, action, { tone = "", confirm: question = nul
 
 export function short(id) {
   return typeof id === "string" ? id.slice(0, 8) : "";
+}
+
+// Text whose "#123" references link to the repository's issues, when known.
+export function linkedText(text, repoUrl) {
+  return splitIssueRefs(text, repoUrl).map((piece) =>
+    piece.href
+      ? el(
+          "a",
+          { href: piece.href, target: "_blank", rel: "noreferrer", onclick: (e) => e.stopPropagation() },
+          piece.text,
+        )
+      : piece.text,
+  );
 }

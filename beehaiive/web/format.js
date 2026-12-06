@@ -34,6 +34,11 @@ export function formatTokens(count) {
   return `${(count / 1_000_000).toFixed(1)}M`;
 }
 
+// Dollars spent, such as "$0.83", or "" when nothing was recorded.
+export function formatCost(value) {
+  return typeof value === "number" && Number.isFinite(value) ? `$${value.toFixed(2)}` : "";
+}
+
 // goal-sdlc skill names, shortened so a row of stage chips stays readable.
 const SHORT_STAGES = [
   ["refine-backlog-item", "refine"],

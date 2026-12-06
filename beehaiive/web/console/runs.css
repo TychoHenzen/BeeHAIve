@@ -1,0 +1,161 @@
+/* The runs list and one run's page. Loaded after console.css. */
+
+/* A round status icon. Its glyph is a mask in the status color, set by the
+   tone classes in console.css; a tone without one shows a dot. */
+.run-icon {
+  --size: 2.1rem;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--tone, var(--idle));
+  background: color-mix(in srgb, var(--tone, var(--idle)) 14%, transparent);
+}
+.run-icon::before {
+  content: "";
+  width: 52%;
+  height: 52%;
+  background: currentColor;
+  -webkit-mask: var(--glyph, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E")) center / contain no-repeat;
+  mask: var(--glyph, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E")) center / contain no-repeat;
+}
+
+/* The runs list */
+.run-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.run-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  text-decoration: none;
+}
+.run-row:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); }
+.run-main { min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.run-title { display: flex; flex-wrap: wrap; gap: 0.3rem 0.55rem; align-items: center; }
+.run-title strong { font-weight: 650; }
+.run-project { color: var(--muted); font-size: 0.85rem; }
+.run-outcome, .run-attention {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.run-outcome { color: var(--text); }
+.run-outcome.tone-failed, .run-outcome.tone-transient { color: var(--tone); }
+.run-outcome.tone-idle, .run-outcome.tone-completed { color: var(--muted); }
+.run-outcome .pill { margin-left: 0.4rem; vertical-align: 1px; }
+.run-attention { color: var(--paused); }
+.run-message { color: var(--muted); font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.run-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.run-meta code { color: var(--faint); font-size: 0.78rem; }
+.run-row.kind-idle { box-shadow: none; background: var(--sunken); }
+.more { margin-top: 0.75rem; }
+
+/* Idle checks folded into one quiet line */
+.idle-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.idle-fold {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  padding: 0.5rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  text-align: left;
+}
+.idle-fold:hover { background: var(--sunken); }
+.idle-fold::before { content: "\25B8"; color: var(--faint); }
+.idle-fold[aria-expanded="true"]::before { content: "\25BE"; }
+.idle-span { margin-left: auto; }
+.idle-group > .run-row { margin-left: 1.25rem; }
+
+/* One run's page */
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.3rem; color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+.back::before { content: "\2039"; font-size: 1.2em; line-height: 1; }
+.back:hover { color: var(--text); }
+.run-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.9rem; }
+.run-head .run-icon { --size: 2.75rem; }
+.run-head-main { flex: 1; min-width: 14rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.run-head-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.run-head-meta { margin: 0; display: flex; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.run-head-meta > span + span::before { content: "\00B7"; margin: 0 0.5rem; color: var(--faint); }
+.run-actions { display: flex; gap: 0.5rem; }
+.run-request { margin: 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.outcome-headline { font-size: 1.05rem; font-weight: 550; margin: 0 0 0.6rem; overflow-wrap: anywhere; color: var(--text); }
+.outcome-headline.tone-failed, .outcome-headline.tone-transient { color: var(--tone); }
+.outcome-headline.tone-idle { color: var(--muted); }
+.outcome-headline .pill { margin-left: 0.4rem; vertical-align: 2px; }
+/* The steps a run reported, numbered in the order they ran. */
+.step-cards { list-style: none; margin: 0.5rem 0 0.75rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; counter-reset: step; }
+.step-card {
+  counter-increment: step;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+}
+.step-card::before {
+  content: counter(step);
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.step-body { min-width: 0; flex: 1; }
+.step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; min-height: 1.6rem; }
+.step-summary { margin: 0.3rem 0 0.2rem; color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; }
+.run-request.clamped, .step-summary.clamped, .step-blocked.clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.step-blocked { margin: 0.3rem 0 0.2rem; color: var(--paused); overflow-wrap: anywhere; white-space: pre-wrap; }
+.collapsible { margin-top: 0.5rem; }
+.collapsible > summary { color: var(--muted); font-size: 0.9rem; }
+.collapsible > summary:hover { color: var(--text); }
+details.panel > summary { display: flex; align-items: baseline; gap: 0.5rem; list-style: none; }
+details.panel > summary::-webkit-details-marker { display: none; }
+details.panel > summary::before { content: "\25B8"; color: var(--faint); }
+details.panel[open] > summary::before { content: "\25BE"; }
+details.panel > summary h2 { margin: 0; }
+details.panel[open] > summary { margin-bottom: 0.75rem; }
+
+/* Status dots for steps, rounds and agent tools. */
+.state-running .dot { background: var(--running); }
+.state-completed .dot { background: var(--ok); }
+.state-failed .dot { background: var(--failed); }
+.state-paused .dot, .state-waiting .dot { background: var(--paused); }
+.events, .artifacts { margin: 0; padding-left: 1.2rem; }
+.events li { margin: 0.15rem 0; }
+.events time { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px) {
+  .run-row { grid-template-columns: auto minmax(0, 1fr); }
+  .run-meta { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; }
+  .idle-span { margin-left: 0; }
+  .idle-group > .run-row { margin-left: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .run-row { transition: border-color 0.12s, box-shadow 0.12s; }
+  .run-icon.tone-running::before, .run-icon.tone-pending::before { animation: spin 1.2s linear infinite; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }

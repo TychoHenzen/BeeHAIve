@@ -32,7 +32,11 @@ const UNCLAIMED_AFTER_SECONDS = 600;
 export function restartRuns(runs, processes, nowMs) {
   return (runs ?? [])
     .filter((run) => isLive(run))
-    .map((run) => ({ run, binding: run.metadata?.resource_start?.bindingId ?? null, state: restartState(run, processes, nowMs) }));
+    .map((run) => ({
+      run,
+      binding: run.metadata?.resource_start?.bindingId ?? null,
+      state: restartState(run, processes, nowMs),
+    }));
 }
 
 function restartState(run, processes, nowMs) {

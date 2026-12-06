@@ -145,6 +145,13 @@ def test_run_process_reports_a_missing_program(tmp_path: Path) -> None:
         run_process([str(tmp_path / "nothing.exe")], None, 5.0)
 
 
+def test_run_process_reports_a_program_that_cannot_start(tmp_path: Path) -> None:
+    # A folder exists but is no program, so starting it fails with an OSError
+    # other than FileNotFoundError.
+    with pytest.raises(ArchonCliError, match="could not start"):
+        run_process([str(tmp_path)], None, 5.0)
+
+
 def test_run_process_stops_a_program_that_hangs() -> None:
     with pytest.raises(ArchonCliError, match="did not finish"):
         run_process([sys.executable, "-c", "import time; time.sleep(10)"], None, 0.5)

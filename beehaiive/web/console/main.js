@@ -2,22 +2,31 @@
 //
 // To add a page, write a module in views/ that exports
 //   { id, title, nav, match(path) -> params | null, mount(root, params, ctx) -> cleanup }
-// and list it in VIEWS. mount gets ctx = { api, live, navigate, refreshAttention,
+// and list it in VIEWS. A page with nav: true also needs an icon in
+// web/theme.css and a link in web/sessions.html. mount gets ctx = { api, live, navigate, refreshAttention,
 // refreshTriggers } and returns a function that undoes whatever it started
 // (timers, live listeners).
 import { api, liveFeed } from "./api.js";
 import { el, link, replace } from "./dom.js";
+import { startPaceMonitor } from "./pace-panel.js";
 import attention from "./views/attention.js";
 import config from "./views/config.js";
 import launch from "./views/launch.js";
+import overview from "./views/overview.js";
 import pipeline from "./views/pipeline.js";
 import projects from "./views/projects.js";
 import run from "./views/run.js";
 import runs from "./views/runs.js";
+import session from "./views/session.js";
 import triggers from "./views/triggers.js";
+import workflows from "./views/workflows.js";
 
-const VIEWS = [runs, attention, pipeline, launch, projects, triggers, config, run];
-const HOME = "/runs";
+const VIEWS = [overview, runs, attention, pipeline, workflows, launch, projects, triggers, config, run, session];
+// Pages with no side bar link of their own light up the one they belong to.
+const NAV_PARENT = { run: "runs", session: "runs" };
+// ASSUMPTION: the Overview answers "what happened today" for every project at
+// once, so it is the page BeeHAIve opens on; the Runs page is one click away.
+const HOME = "/overview";
 
 const root = document.getElementById("view");
 const nav = document.getElementById("nav");
@@ -34,13 +43,24 @@ const live = liveFeed((state) => {
   liveState.dataset.state = state;
 });
 
+// The side bar names each page by its view id, which also picks its icon in
+// web/theme.css. The sessions page writes the same links in its own markup.
 const navLinks = new Map();
 const attentionCount = el("span", { class: "count", hidden: true });
 for (const view of VIEWS.filter((v) => v.nav)) {
-  const link = el("a", { href: `#/${view.id}` }, view.title, view.id === "attention" ? attentionCount : null);
+  const link = el(
+    "a",
+    { href: `#/${view.id}`, "data-icon": view.id },
+    view.title,
+    view.id === "attention" ? attentionCount : null,
+  );
   navLinks.set(view.id, link);
   nav.append(link);
 }
+nav.append(
+  el("span", { class: "nav-divider", role: "presentation" }),
+  el("a", { href: "/sessions", "data-icon": "sessions" }, "Sessions"),
+);
 
 async function refreshAttention() {
   try {
@@ -106,7 +126,7 @@ function route() {
   }
   cleanup();
   for (const [id, link] of navLinks) {
-    if (id === view.id || (view.id === "run" && id === "runs")) link.setAttribute("aria-current", "page");
+    if (id === (NAV_PARENT[view.id] ?? view.id)) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   document.title = `${view.title} - BeeHAIve`;
@@ -127,4 +147,5 @@ api
 setInterval(refreshTriggers, TRIGGER_POLL_MS);
 refreshAttention();
 refreshTriggers();
+startPaceMonitor(document.getElementById("pace"), api);
 route();

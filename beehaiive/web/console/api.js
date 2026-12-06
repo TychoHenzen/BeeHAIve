@@ -1,5 +1,7 @@
 // How the console talks to its server. /archon/api/* is Archon's own API passed
-// through BeeHAIve; /api/archon/* is what BeeHAIve adds through the Archon CLI.
+// through BeeHAIve; /api/archon/* is what BeeHAIve adds through the Archon CLI;
+// /api/sessions/* is BeeHAIve's reading of Claude Code's transcripts; /api/pace
+// is how the weekly pace gate hook holds Claude Code now.
 // Every request that changes something carries X-BeeHAIve, which the server
 // requires so another site cannot make the browser act here.
 
@@ -31,8 +33,15 @@ async function request(url, { method = "GET", body } = {}) {
     data = null;
   }
   if (!response.ok) {
-    const message = data?.error ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`);
-    throw new ApiError(response.status, String(message), typeof data?.detail === "string" ? data.detail : "", data);
+    // FastAPI refuses a malformed body with detail as a list of {loc, msg}.
+    const refused = Array.isArray(data?.detail) ? data.detail.map((d) => d?.msg).filter(Boolean)[0] : undefined;
+    const message = String(
+      data?.error ?? refused ?? data?.detail ?? (text.slice(0, 200) || `Request failed (${response.status})`),
+    );
+    // BeeHAIve's own routes put their whole error in detail, so detail is
+    // added below the message only when it says something more.
+    const detail = typeof data?.detail === "string" && data.detail !== message ? data.detail : "";
+    throw new ApiError(response.status, message, detail, data);
   }
   return data;
 }
@@ -57,15 +66,27 @@ export const api = {
   artifactUrl: (id, path) => archon(`/artifacts/${enc(id)}/${path.split("/").map(enc).join("/")}`),
   // One node's model session, all of it or what follows `after` ({ attemptId, seq }).
   providerEvents: (id, step, after = null) =>
-    request(archon(`/workflows/runs/${enc(id)}/provider-events${query({ step, attemptId: after?.attemptId, afterSeq: after?.seq })}`)),
+    request(
+      archon(
+        `/workflows/runs/${enc(id)}/provider-events` +
+          `${query({ step, attemptId: after?.attemptId, afterSeq: after?.seq })}`,
+      ),
+    ),
   attention: () => request(archon("/runs/attention?all=true")),
   projects: () => request(archon("/codebases")),
   workflows: (cwd) => request(archon(`/workflows${query({ cwd })}`)),
+  // One workflow's definition, as the project at cwd has it.
+  workflow: (name, cwd) => request(archon(`/workflows/${enc(name)}${query({ cwd })}`)),
+  // One agent of a Claude Code session, with its steps; the session's own id
+  // names its main thread.
+  sessionAgent: (session, agent) => request(`/api/sessions/${enc(session)}/agents/${enc(agent)}`),
   cancel: (id) => request(archon(`/workflows/runs/${enc(id)}/cancel`), { method: "POST" }),
   resume: (id) => request(archon(`/workflows/runs/${enc(id)}/resume`), { method: "POST" }),
   abandon: (id) => request(archon(`/workflows/runs/${enc(id)}/abandon`), { method: "POST" }),
   respond: (id, body) => request(archon(`/workflows/runs/${enc(id)}/respond`), { method: "POST", body }),
   answer: (id, body) => request(archon(`/workflows/runs/${enc(id)}/answer`), { method: "POST", body }),
+  // An attention queue item, answered by its ref (body from itemAnswerBody).
+  answerItem: (body) => request(archon("/attention/answer"), { method: "POST", body }),
   async startRun({ projectId, workflow, message, inputs }) {
     const conversation = await request(archon("/conversations"), { method: "POST", body: { codebaseId: projectId } });
     const body = { conversationId: conversation.conversationId, message };
@@ -73,12 +94,15 @@ export const api = {
     return request(archon(`/workflows/${enc(workflow)}/run`), { method: "POST", body });
   },
 
+  // What each run did (idle check, work, failure), read from its terminal record.
+  outcomes: (ids) => request(`/api/archon/runs/outcomes${query({ ids: ids.join(",") })}`),
   settings: () => request("/api/archon/settings"),
   identity: () => request("/api/archon/identity"),
   bindings: () => request("/api/archon/triggers/bindings"),
   createBinding: (form) => request("/api/archon/triggers/bindings", { method: "POST", body: form }),
   // Everything but the name and run-as user, which an edit keeps.
-  updateBinding: (name, changes) => request(`/api/archon/triggers/bindings/${enc(name)}`, { method: "PUT", body: changes }),
+  updateBinding: (name, changes) =>
+    request(`/api/archon/triggers/bindings/${enc(name)}`, { method: "PUT", body: changes }),
   deleteBinding: (name) => request(`/api/archon/triggers/bindings/${enc(name)}`, { method: "DELETE" }),
   fire: (name) => request(`/api/archon/triggers/bindings/${enc(name)}/fire`, { method: "POST" }),
   // How each binding's newest fire went, read from its receipt: the listing
@@ -105,6 +129,27 @@ export const api = {
   archonProcesses: () => request("/api/archon/triggers/processes"),
   // The repositories a pbi queue serves, with the last reading of `repository`
   // if one is under five minutes old. Only the POST reads again.
+  workflowLibrary: () => request("/api/archon/workflows"),
+  workflowMap: (name) => request(`/api/archon/workflows/${enc(name)}`),
+  // Starts `archon validate`, so it is a POST; a 409 means another check is still running.
+  workflowCheck: (name) => request(`/api/archon/workflows/${enc(name)}/check`, { method: "POST" }),
+  // The map a draft of the workflow's file would have. It only reads; the draft is too long for a URL.
+  workflowPreview: (name, content) =>
+    request(`/api/archon/workflows/${enc(name)}/preview`, { method: "POST", body: { content } }),
+  // Archon's check of a draft, run in a copy of the workflow's pack.
+  workflowCheckDraft: (name, content) =>
+    request(`/api/archon/workflows/${enc(name)}/check-draft`, { method: "POST", body: { content } }),
+  // Saves a draft once Archon accepts it: 422 with Archon's issues when it does
+  // not, 409 with the file's hash when the file changed since baseHash.
+  saveWorkflow: (name, content, baseHash) =>
+    request(`/api/archon/workflows/${enc(name)}`, { method: "PUT", body: { content, baseHash } }),
+  // Starts Claude on a change to the workflow from `content`; it runs on after
+  // the request, so workflowProposal reports how it stands.
+  proposeWorkflow: (name, instruction, content) =>
+    request(`/api/archon/workflows/${enc(name)}/proposal`, { method: "POST", body: { instruction, content } }),
+  workflowProposal: (name) => request(`/api/archon/workflows/${enc(name)}/proposal`),
+  // Stops Claude if it is still working, or forgets its finished proposal.
+  dropProposal: (name) => request(`/api/archon/workflows/${enc(name)}/proposal`, { method: "DELETE" }),
   pipeline: (repository) => request(`/api/archon/pipeline${query({ repository })}`),
   readPipeline: (repository) => request("/api/archon/pipeline", { method: "POST", body: { repository } }),
 
@@ -114,8 +159,14 @@ export const api = {
   configFile: (source, path) => request(`/api/config/file${query({ source, path })}`),
   saveConfigFile: ({ source, path, content, baseHash }) =>
     request("/api/config/file", { method: "PUT", body: { source, path, content, baseHash } }),
-  deleteConfigFile: (source, path, hash) => request(`/api/config/file${query({ source, path, hash })}`, { method: "DELETE" }),
-  switchPlugin: (plugin, enabled) => request(`/api/config/plugins/${enc(plugin)}`, { method: "PUT", body: { enabled } }),
+  deleteConfigFile: (source, path, hash) =>
+    request(`/api/config/file${query({ source, path, hash })}`, { method: "DELETE" }),
+  switchPlugin: (plugin, enabled) =>
+    request(`/api/config/plugins/${enc(plugin)}`, { method: "PUT", body: { enabled } }),
+
+  // { gate, recent }: what pace_gate.py --status --json says now, and how much
+  // its holds of the last half hour slowed the work between them.
+  pace: () => request("/api/pace"),
 };
 
 // One shared EventSource on Archon's dashboard stream. Its frames only say that a

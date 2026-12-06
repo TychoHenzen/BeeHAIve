@@ -1,0 +1,79 @@
+/* The Config page: a list of files beside the editor. Loaded after
+   console.css, whose controls it uses. */
+.view:has(> .config) { max-width: 1500px; }
+.config-tabs { margin: 0 0 1rem; }
+.config-body { display: grid; grid-template-columns: minmax(18rem, 27rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.config-list {
+  position: sticky;
+  top: 1.25rem;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.25rem;
+}
+.config-list input[type="search"] { width: 100%; }
+.config-notes p { margin: 0; }
+.config-groups { display: flex; flex-direction: column; gap: 0.5rem; }
+.config-group { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-1); padding: 0.5rem 0.65rem; }
+.config-group > summary { display: flex; align-items: center; gap: 0.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.config-group > summary .count { font-weight: 400; flex: none; }
+.group-detail { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.config-entries { list-style: none; margin: 0.3rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.config-children { margin: 0 0 0.3rem 0.8rem; padding-left: 0.5rem; border-left: 1px solid var(--line-strong); }
+.entry-row { display: flex; align-items: flex-start; gap: 0.4rem; }
+.config-entry {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  padding: 0.3rem 0.45rem;
+}
+.config-entry.static { cursor: default; }
+.config-entry:hover { border-color: transparent; background: var(--sunken); }
+.config-entry[aria-current="true"] { border-color: transparent; background: var(--tint); }
+.entry-title { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; overflow-wrap: anywhere; }
+.entry-description {
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.switch { display: flex; align-items: center; gap: 0.25rem; font-size: 0.85rem; padding-top: 0.35rem; white-space: nowrap; cursor: pointer; }
+.config-editor { position: sticky; top: 1.25rem; min-width: 0; }
+.editor-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.editor-head h2 { margin: 0; overflow-wrap: anywhere; }
+.editor-path { margin: 0.2rem 0 0.5rem; overflow-wrap: anywhere; }
+.editor-actions { margin-bottom: 0.5rem; }
+.config-editor [role="status"]:empty { display: none; }
+.config-editor textarea {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  height: calc(100vh - 14rem);
+  min-height: 18rem;
+  tab-size: 4;
+}
+.config-editor textarea[readonly] { background: var(--sunken); }
+.config-conflict {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--failed) 35%, var(--line));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--failed) 6%, var(--surface));
+}
+
+@media (max-width: 900px) {
+  .config-body { grid-template-columns: 1fr; }
+  .config-list, .config-editor { position: static; max-height: none; }
+  .config-editor textarea { height: 60vh; }
+}

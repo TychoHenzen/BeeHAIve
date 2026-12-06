@@ -11,6 +11,7 @@ from starlette.responses import Response
 from starlette.types import Scope
 
 from .archon.cli import ArchonCli
+from .archon.outcome_reader import OutcomeReader
 from .archon.pause_record import PauseRecord, default_pause_path
 from .archon.pipeline import PipelineReader
 from .archon.receipts import ReceiptReader
@@ -19,9 +20,12 @@ from .archon.triggers import TriggerStore
 from .config import CoreConfig
 from .configfiles.workspace import ConfigFiles
 from .guard import LocalRequestGuard
+from .pace import PaceMonitor
 from .routes import ROUTERS
 from .routes.system import WEB_DIR
 from .sessions import SessionIndex
+from .workflows import WorkflowLibrary
+from .workflows.proposer import Proposer, default_folder
 
 
 class _RevalidatedFiles(StaticFiles):
@@ -42,6 +46,8 @@ def create_app(
     scheduler: Scheduler | None = None,
     pipeline: PipelineReader | None = None,
     pause_record: PauseRecord | None = None,
+    pace: PaceMonitor | None = None,
+    proposer: Proposer | None = None,
 ) -> FastAPI:
     config = config or CoreConfig.from_environment()
     session_index = index or SessionIndex(
@@ -69,7 +75,13 @@ def create_app(
     app.state.pipeline = pipeline or PipelineReader(archon.home)
     app.state.pause_record = pause_record or PauseRecord(default_pause_path())
     app.state.receipts = ReceiptReader(app.state.archon_cli)
+    app.state.outcomes = OutcomeReader(http)
     app.state.config_files = ConfigFiles(config.claude, archon.home)
+    app.state.pace = pace or PaceMonitor(config.claude.home)
+    app.state.workflows = WorkflowLibrary(archon.home)
+    app.state.proposer = proposer or Proposer(
+        default_folder(), config.claude.home / "settings.json"
+    )
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:
         app.include_router(router)

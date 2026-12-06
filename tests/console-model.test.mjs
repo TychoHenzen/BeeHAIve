@@ -14,8 +14,6 @@ import {
   missingRequiredInputs,
   needsPerson,
   pauseKey,
-  questionGroupKey,
-  questionGroups,
   questionParts,
   runActions,
   runTone,
@@ -68,10 +66,10 @@ test("a pause key changes from one approval gate to the next", () => {
   assert.equal(pauseKey({ ...gate }, { nodeId: "review", pauseId: "p1" }), first);
   assert.notEqual(pauseKey(gate, { nodeId: "approve", pauseId: "p2" }), first);
   assert.notEqual(pauseKey(gate, { nodeId: "review", pauseId: "p3" }), first);
-  // A queue item has no approval metadata, so its node and pause time tell gates apart.
-  const queued = (node, pausedAt) => pauseKey({ ...gate, node, pausedAt });
-  assert.equal(queued("review", "t1"), queued("review", "t1"));
-  assert.notEqual(queued("review", "t1"), queued("approve", "t2"));
+  // Without approval metadata, the node the run's record names tells gates apart.
+  const bare = (nodeId) => pauseKey({ ...gate, occurrence: "o1", nodeId });
+  assert.equal(bare("review"), bare("review"));
+  assert.notEqual(bare("review"), bare("approve"));
   assert.equal(pauseKey({ kind: "usage_limit" }), null);
 });
 
@@ -135,7 +133,8 @@ test("workflow inputs keep declaration order and leave untouched fields out", ()
 });
 
 test("a workflow's summary is the first sentence of its hard-wrapped description", () => {
-  const wrapped = "Refine one PBI, or mend a Todo PBI, on\nthe linked Project. The PBIs are\nthe issues.\n\npick takes a Todo root.";
+  const wrapped =
+    "Refine one PBI, or mend a Todo PBI, on\nthe linked Project. The PBIs are\nthe issues.\n\npick takes a Todo root.";
   assert.equal(workflowSummary(wrapped), "Refine one PBI, or mend a Todo PBI, on the linked Project.");
   assert.equal(workflowSummary("No full stop here"), "No full stop here");
   assert.equal(workflowSummary(null), "");
@@ -145,7 +144,10 @@ test("a workflow's summary is the first sentence of its hard-wrapped description
 });
 
 test("eventLine names the event, its step and the reason", () => {
-  assert.equal(eventLine({ event_type: "node_failed", step_name: "build", data: { error: "boom" } }), "node failed - build: boom");
+  assert.equal(
+    eventLine({ event_type: "node_failed", step_name: "build", data: { error: "boom" } }),
+    "node failed - build: boom",
+  );
   assert.equal(eventLine({ event_type: "workflow_started" }), "workflow started");
   assert.equal(eventLine({}), "event");
   assert.equal(eventLine({ event_type: "x", data: { message: "m".repeat(300) } }).length, "x: ".length + 200);
@@ -156,7 +158,9 @@ test("eventLine names the event, its step and the reason", () => {
 const RESOLVER_QUESTION = [
   "Issue #546 is stuck. It asks to fix the quality scanner, which lives in another repository.",
   "The workflow sent it back to refinement twice, and the stop came back each time.",
-  "(a) Reply \"keep\", and the workflow keeps the old API.\n(b) Reply \"drop\", and the workflow removes it.\n(c) Reply with how the workflow should go on instead.",
+  "(a) Reply \"keep\", and the workflow keeps the old API.\n" +
+    "(b) Reply \"drop\", and the workflow removes it.\n" +
+    "(c) Reply with how the workflow should go on instead.",
   "I recommend (b): nothing calls the old API any more.",
 ].join("\n\n");
 
@@ -164,12 +168,17 @@ const RESOLVER_QUESTION = [
 const STOP_NOTE = (issue) =>
   [
     `The refine queue's run ended after 0 steps on #${issue}.`,
-    "(a) Reply \"retry\", and the workflow tries the issue again.\n(b) Fix what stopped it, then reply \"done\".\n(c) Reply with how the workflow should go on instead.",
+    "(a) Reply \"retry\", and the workflow tries the issue again.\n" +
+      "(b) Fix what stopped it, then reply \"done\".\n" +
+      "(c) Reply with how the workflow should go on instead.",
   ].join("\n\n");
 
 test("questionParts splits a resolver question into headline, details, choices and recommendation", () => {
   const parts = questionParts(RESOLVER_QUESTION);
-  assert.equal(parts.headline, "Issue #546 is stuck. It asks to fix the quality scanner, which lives in another repository.");
+  assert.equal(
+    parts.headline,
+    "Issue #546 is stuck. It asks to fix the quality scanner, which lives in another repository.",
+  );
   assert.equal(parts.more, "The workflow sent it back to refinement twice, and the stop came back each time.");
   assert.deepEqual(
     parts.choices.map(({ key, says }) => [key, says]),
@@ -215,34 +224,4 @@ test("writesAnswer marks a choice that needs the owner's own words", () => {
   assert.equal(writesAnswer(done), false);
   assert.equal(writesAnswer(how), true);
   assert.equal(writesAnswer({ says: "Tell the workflow which test to keep." }), true);
-});
-
-const asked = (runId, message, extra = {}) => ({
-  runId,
-  kind: "attention",
-  form: "message",
-  workflow: "pbi-ask",
-  project: { key: "o/r" },
-  message,
-  ...extra,
-});
-
-test("questions with the same choices, up to their numbers, group together, biggest group first", () => {
-  const items = [
-    asked("r1", RESOLVER_QUESTION),
-    asked("r2", STOP_NOTE(483)),
-    asked("r3", "A question with no choices."),
-    asked("r4", STOP_NOTE(481)),
-    asked("r5", STOP_NOTE(12), { project: { key: "o/other" } }),
-  ];
-  assert.equal(questionGroupKey(items[1]), questionGroupKey(items[3]));
-  assert.notEqual(questionGroupKey(items[1]), questionGroupKey(items[4]));
-  assert.equal(questionGroupKey(items[2]), null);
-  assert.equal(questionGroupKey({ ...items[1], form: "select" }), null);
-  assert.equal(questionGroupKey({ ...items[1], kind: "awaiting_response" }), null);
-  assert.deepEqual(
-    questionGroups(items).map((group) => group.items.map((item) => item.runId)),
-    [["r2", "r4"], ["r1"], ["r3"], ["r5"]],
-  );
-  assert.deepEqual(questionGroups([items[2], { ...items[2], runId: "r6" }]).length, 2);
 });

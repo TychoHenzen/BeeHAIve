@@ -1,0 +1,76 @@
+/* The side bar's pace monitor (pace-panel.js). A tone picks the color of the
+   usage meter and of the dot beside the state word; the word says the same
+   thing, so the state never rests on color alone. */
+.pace {
+  margin: auto 0 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.pace[hidden] { display: none; }
+/* The card sits where the foot's own push to the bottom used to start. */
+.pace + .shell-foot { margin-top: 0; }
+.pace [data-tone] { --tone: var(--idle); }
+.pace [data-tone="clear"] { --tone: var(--ok); }
+.pace [data-tone="ramping"] { --tone: var(--paused); }
+.pace [data-tone="capped"] { --tone: var(--failed); }
+
+.pace-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.pace-title { color: var(--text); font-weight: 600; }
+.pace-state { display: inline-flex; align-items: center; gap: 0.35rem; }
+.pace-state::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--tone); }
+.pace-line { margin: 0; }
+.pace-hold { color: var(--text); }
+
+/* The track is a light step of the fill's own color. Even pace is the short
+   muted tick and the cap the tall dark one, each ringed in the card's color
+   where it crosses the fill. */
+.pace-meter {
+  position: relative;
+  height: 6px;
+  margin: 0.4rem 0 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 22%, var(--sunken));
+}
+.pace-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--tone); }
+.pace-tick {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--sunken);
+}
+.pace-tick.even { top: 0; bottom: 0; background: var(--muted); }
+
+.pace-more summary { width: fit-content; cursor: pointer; }
+.pace-more summary:hover { color: var(--text); }
+.pace-more dl { display: grid; gap: 0.35rem; margin: 0.4rem 0 0; }
+.pace-more dt { color: var(--text); font-weight: 600; }
+.pace-more dd { margin: 0; }
+
+/* On a narrow screen the side bar is a bar along the top, so the card becomes
+   a full-width row under the page links. */
+@media (max-width: 900px) {
+  .pace {
+    order: 4;
+    width: 100%;
+    margin: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.9rem;
+    padding: 0.45rem 0.65rem;
+  }
+  .pace-meter { width: 6rem; margin: 0; }
+  .pace-more[open] { flex-basis: 100%; }
+}

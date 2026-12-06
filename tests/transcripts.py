@@ -5,10 +5,23 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import cast
 
 from beehaiive.records import Record
 
 BASE = datetime(2026, 11, 5, 12, 0, tzinfo=UTC)
+
+
+def obj(value: object) -> Record:
+    """A JSON object the code under test returned, checked to be one."""
+    assert isinstance(value, dict)
+    return cast(Record, value)
+
+
+def items(value: object) -> list[Record]:
+    """A JSON list of objects the code under test returned, checked to be one."""
+    assert isinstance(value, list)
+    return [obj(item) for item in cast(list[object], value)]
 
 
 def at(seconds: float) -> datetime:

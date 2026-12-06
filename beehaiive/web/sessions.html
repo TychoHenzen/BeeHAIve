@@ -3,18 +3,35 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BeeHAIve</title>
+    <title>Sessions - BeeHAIve</title>
+    <link rel="stylesheet" href="/web/theme.css">
     <link rel="stylesheet" href="/web/styles.css">
   </head>
   <body>
-    <header class="topbar">
-      <h1>BeeHAIve</h1>
-      <span class="subtitle muted">Claude Code sessions on this machine</span>
-      <span id="refresh-state" class="muted" role="status"></span>
-      <a class="small" href="/">Archon console</a>
-    </header>
+    <!-- The same side bar the console builds in console/main.js. -->
+    <aside class="shell">
+      <a class="brand" href="/#/"><span class="brand-mark" aria-hidden="true"></span>BeeHAIve</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="/#/overview" data-icon="overview">Overview</a>
+        <a href="/#/runs" data-icon="runs">Runs</a>
+        <a href="/#/attention" data-icon="attention">Attention</a>
+        <a href="/#/pipeline" data-icon="pipeline">Pipeline</a>
+        <a href="/#/workflows" data-icon="workflows">Workflows</a>
+        <a href="/#/launch" data-icon="launch">Launch</a>
+        <a href="/#/projects" data-icon="projects">Projects</a>
+        <a href="/#/triggers" data-icon="triggers">Triggers</a>
+        <a href="/#/config" data-icon="config">Config</a>
+        <span class="nav-divider" role="presentation"></span>
+        <a href="/sessions" data-icon="sessions" aria-current="page">Sessions</a>
+      </nav>
+    </aside>
     <main class="layout">
       <nav class="sessions" aria-label="Sessions">
+        <div class="pane-head">
+          <h1>Sessions</h1>
+          <p class="muted small">Claude Code sessions on this machine</p>
+          <p id="refresh-state" class="muted small" role="status"></p>
+        </div>
         <h2>Running now</h2>
         <ul id="running-list" class="session-list"></ul>
         <p id="running-empty" class="muted small" hidden>No session is working right now.</p>
@@ -22,7 +39,7 @@
         <ul id="recent-list" class="recent-list"></ul>
       </nav>
       <section id="detail" class="detail" aria-label="Session detail">
-        <p class="muted">Pick a session on the left.</p>
+        <p class="muted empty-detail">Pick a session on the left.</p>
       </section>
     </main>
     <script type="module" src="/web/app.js"></script>

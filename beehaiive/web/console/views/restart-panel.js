@@ -11,7 +11,12 @@ import { pauseState, restartRuns, restartVerdict } from "../restart-model.js";
 // well as on the live feed, which only says when a run's status changes.
 const POLL_MS = 20000;
 const ORDER = ["running", "starting", "interrupted", "waiting"];
-const STATE_TEXT = { running: "running", starting: "starting", waiting: "waiting for an answer", interrupted: "interrupted" };
+const STATE_TEXT = {
+  running: "running",
+  starting: "starting",
+  waiting: "waiting for an answer",
+  interrupted: "interrupted",
+};
 const STATE_TONE = { running: "running", starting: "running", waiting: "paused", interrupted: "failed" };
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
@@ -19,7 +24,12 @@ const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 function throwFailures(result, what) {
   const failed = result?.failed ?? [];
   if (!failed.length) return;
-  throw new Error([`${plural(failed.length, "task", "tasks")} did not ${what}:`, ...failed.map((f) => `${f.name}: ${f.error}`)].join("\n"));
+  throw new Error(
+    [
+      `${plural(failed.length, "task", "tasks")} did not ${what}:`,
+      ...failed.map((f) => `${f.name}: ${f.error}`),
+    ].join("\n"),
+  );
 }
 
 // onChange runs after a pause or resume, so the page reloads its tasks and
@@ -57,7 +67,10 @@ export function restartPanel(ctx, { onChange }) {
         throwFailures(result, "pause");
       },
       {
-        confirm: `Disable the ${plural(firing, "Archon task that is on", "Archon tasks that are on")}? Runs already going keep going. Nothing new fires until you resume, also after a restart. Resume turns on only these: a binding that is off now stays off.`,
+        confirm:
+          `Disable the ${plural(firing, "Archon task that is on", "Archon tasks that are on")}? ` +
+          `Runs already going keep going. Nothing new fires until you resume, also after a restart. ` +
+          `Resume turns on only these: a binding that is off now stays off.`,
         tone: "primary",
       },
     );
@@ -72,7 +85,9 @@ export function restartPanel(ctx, { onChange }) {
       },
       {
         confirm: held
-          ? `Turn the ${plural(held, "paused Archon task", "paused Archon tasks")} back on? Each fires again on its own schedule, and one that missed its time while paused fires once soon. Bindings that were off before the pause stay off.`
+          ? `Turn the ${plural(held, "paused Archon task", "paused Archon tasks")} back on? ` +
+            `Each fires again on its own schedule, and one that missed its time while paused fires once soon. ` +
+            `Bindings that were off before the pause stay off.`
           : "End the pause? No task is waiting to be turned back on.",
       },
     );
@@ -84,16 +99,39 @@ export function restartPanel(ctx, { onChange }) {
         return [notice(`${none}, so nothing starts on its own.`)];
       }
       return [
-        el("p", {}, "Pause the triggers first. Runs already going keep going, nothing new starts, and this panel says when the last run is done."),
+        el(
+          "p",
+          {},
+          "Pause the triggers first. Runs already going keep going, nothing new starts, " +
+            "and this panel says when the last run is done.",
+        ),
         el("div", { class: "row" }, pauseButton("Pause triggers", pause.firing)),
       ];
     }
     const since = state.pause.since ? [" ", ago(state.pause.since)] : [];
-    const back = pause.held ? ` Resume turns ${plural(pause.held, "task", "tasks")} back on.` : " No task is waiting to be turned back on.";
-    const stillOn = pause.firing ? ` ${plural(pause.firing, "task is", "tasks are")} still on and can start a run.` : "";
+    const back = pause.held
+      ? ` Resume turns ${plural(pause.held, "task", "tasks")} back on.`
+      : " No task is waiting to be turned back on.";
+    const stillOn = pause.firing
+      ? ` ${plural(pause.firing, "task is", "tasks are")} still on and can start a run.`
+      : "";
     return [
-      el("p", { class: "paused-note" }, "Triggers were paused", since, ".", back, stillOn, " Enabling, scheduling and firing wait for Resume, also after a restart."),
-      el("div", { class: "row" }, pause.firing ? pauseButton("Pause the rest", pause.firing) : null, resumeButton(pause.held)),
+      el(
+        "p",
+        { class: "paused-note" },
+        "Triggers were paused",
+        since,
+        ".",
+        back,
+        stillOn,
+        " Enabling, scheduling and firing wait for Resume, also after a restart.",
+      ),
+      el(
+        "div",
+        { class: "row" },
+        pause.firing ? pauseButton("Pause the rest", pause.firing) : null,
+        resumeButton(pause.held),
+      ),
     ];
   }
 
@@ -102,9 +140,14 @@ export function restartPanel(ctx, { onChange }) {
       const after = pause.paused ? " Resume the triggers once it is back up." : "";
       return notice(`Nothing is running and nothing will start. It is safe to restart.${after}`, "ok");
     }
-    if (verdict === "unpaused") return notice("Nothing is running right now, but a task can start a run at any moment.");
-    const going = `${plural(busy, "run is", "runs are")} still going, and a restart now would cut ${busy === 1 ? "it" : "them"} off mid-step.`;
-    return notice(pause.firing === 0 ? `${going} This updates as they finish.` : `${going} Pause first so no new run starts.`);
+    if (verdict === "unpaused")
+      return notice("Nothing is running right now, but a task can start a run at any moment.");
+    const going =
+      `${plural(busy, "run is", "runs are")} still going, and a restart now would cut ` +
+      `${busy === 1 ? "it" : "them"} off mid-step.`;
+    return notice(
+      pause.firing === 0 ? `${going} This updates as they finish.` : `${going} Pause first so no new run starts.`,
+    );
   }
 
   function runRow({ run, binding, state: runState }) {
@@ -118,11 +161,15 @@ export function restartPanel(ctx, { onChange }) {
         el("span", { class: `pill tone-${STATE_TONE[runState]}` }, STATE_TEXT[runState]),
         link(`/runs/${run.id}`, el("code", {}, short(run.id))),
         el("strong", {}, run.workflow_name ?? "run"),
-        binding ? el("span", { class: "muted small" }, `from ${binding}`) : el("span", { class: "muted small" }, "started by hand"),
+        binding
+          ? el("span", { class: "muted small" }, `from ${binding}`)
+          : el("span", { class: "muted small" }, "started by hand"),
         started ? el("span", { class: "muted small" }, "started ", started) : null,
         runState === "interrupted"
           ? actionButton("Cancel run", async () => (await ctx.api.cancel(run.id), loadRuns()), {
-              confirm: `Cancel run ${short(run.id)}? Archon marks it cancelled${binding ? `, so the next fire of ${binding} can start` : ""}.`,
+              confirm:
+                `Cancel run ${short(run.id)}? Archon marks it cancelled` +
+                `${binding ? `, so the next fire of ${binding} can start` : ""}.`,
             })
           : null,
       ),
@@ -130,8 +177,12 @@ export function restartPanel(ctx, { onChange }) {
         ? el(
             "p",
             { class: "muted small" },
-            run.status === "pending" ? "No archon process ever picked it up. " : "The archon process that ran it is gone. ",
-            binding ? `It still holds the resource of ${binding}, so every fire of ${binding} is skipped until it ends.` : "",
+            run.status === "pending"
+              ? "No archon process ever picked it up. "
+              : "The archon process that ran it is gone. ",
+            binding
+              ? `It still holds the resource of ${binding}, so every fire of ${binding} is skipped until it ends.`
+              : "",
           )
         : null,
     );
@@ -139,16 +190,32 @@ export function restartPanel(ctx, { onChange }) {
 
   function render() {
     if (!state.shown) return replace(root, notice("Loading..."));
-    if (state.tasksError) return replace(root, notice(`Task Scheduler did not list the Archon tasks, so this cannot pause them or say which are on: ${state.tasksError}`, "error"));
-    if (!state.pause) return replace(root, notice("BeeHAIve could not read whether triggers are paused, so this cannot pause or resume them.", "error"));
+    if (state.tasksError)
+      return replace(
+        root,
+        notice(
+          `Task Scheduler did not list the Archon tasks, ` +
+            `so this cannot pause them or say which are on: ${state.tasksError}`,
+          "error",
+        ),
+      );
+    if (!state.pause)
+      return replace(
+        root,
+        notice("BeeHAIve could not read whether triggers are paused, so this cannot pause or resume them.", "error"),
+      );
     const pause = pauseState(state.pause, state.tasks);
-    const entries = restartRuns(state.runs, state.processes, Date.now()).sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
+    const entries = restartRuns(state.runs, state.processes, Date.now()).sort(
+      (a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state),
+    );
     const { verdict, busy } = restartVerdict(pause, entries);
     replace(
       root,
       controls(pause),
       state.error ? notice(`Archon did not list its runs: ${state.error}`, "error") : verdictLine(pause, verdict, busy),
-      state.processes ? null : notice("BeeHAIve could not list archon's processes, so a run whose process is gone still shows as running."),
+      state.processes
+        ? null
+        : notice("BeeHAIve could not list archon's processes, so a run whose process is gone still shows as running."),
       entries.length ? el("ul", { class: "restart-runs" }, entries.map(runRow)) : null,
     );
   }

@@ -4,21 +4,31 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BeeHAIve</title>
+    <link rel="stylesheet" href="/web/theme.css">
     <link rel="stylesheet" href="/web/console/console.css">
+    <link rel="stylesheet" href="/web/console/runs.css">
+    <link rel="stylesheet" href="/web/console/overview.css">
+    <link rel="stylesheet" href="/web/console/flow.css">
+    <link rel="stylesheet" href="/web/console/config.css">
     <link rel="stylesheet" href="/web/console/triggers.css">
+    <link rel="stylesheet" href="/web/console/pace.css">
+    <link rel="stylesheet" href="/web/console/workflows.css">
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#/runs">BeeHAIve</a>
+    <aside class="shell">
+      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span>BeeHAIve</a>
       <nav id="nav" class="nav" aria-label="Pages"></nav>
-      <span class="spacer"></span>
-      <span id="live-state" class="live-state muted small" role="status">Connecting...</span>
-      <a class="small" href="/sessions">Claude Code sessions</a>
-      <a id="archon-link" class="small" href="http://127.0.0.1:3090/console" target="_blank" rel="noreferrer"
-         title="Chat, the workflow builder, settings and metrics are still in Archon's own console">Archon console</a>
-    </header>
-    <div id="paused-banner" class="paused-banner" role="status" hidden></div>
-    <main id="view" class="view" tabindex="-1"></main>
+      <section id="pace" class="pace" aria-label="Pace gate" hidden></section>
+      <div class="shell-foot">
+        <span id="live-state" class="live-state" role="status">Connecting...</span>
+        <a id="archon-link" class="shell-link" data-icon="external" href="http://127.0.0.1:3090/console" target="_blank" rel="noreferrer"
+           title="Chat, the workflow builder, settings and metrics are still in Archon's own console">Archon console</a>
+      </div>
+    </aside>
+    <div class="app-main">
+      <div id="paused-banner" class="paused-banner" role="status" hidden></div>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
     <script type="module" src="/web/console/main.js"></script>
   </body>
 </html>

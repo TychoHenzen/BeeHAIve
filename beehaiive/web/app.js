@@ -42,6 +42,12 @@ function link(href, text) {
   return el("a", { href, target: "_blank", rel: "noreferrer", onclick: (e) => e.stopPropagation() }, text);
 }
 
+// The console draws a session, or one agent in it, as a flowchart.
+function flowLink(sessionId, agentId = null) {
+  const agent = agentId && agentId !== sessionId ? `/${encodeURIComponent(agentId)}` : "";
+  return el("a", { href: `/#/session/${encodeURIComponent(sessionId)}${agent}` }, "See it as a flow");
+}
+
 function issueLink(issue, url) {
   if (!issue) return null;
   return url ? link(url, `#${issue}`) : `#${issue}`;
@@ -275,6 +281,7 @@ function sessionHead(detail) {
       detail.branch ? el("span", { class: "muted" }, detail.branch) : null,
       ...detail.projects.map((project) => link(project.url, `Project: ${project.title}`)),
       ...detail.pull_requests.map((pr) => link(pr.url, `PR #${pr.number}`)),
+      flowLink(detail.id),
     ),
     el(
       "div",
@@ -294,7 +301,12 @@ function nowBlock(detail) {
     ...detail.live.map((agent) =>
       el(
         "button",
-        { type: "button", class: "live-line clickable", style: `padding-left: ${(agent.depth - 1) * 0.9 + 0.4}rem`, onclick: openAgent(agent.agent_id) },
+        {
+          type: "button",
+          class: "live-line clickable",
+          style: `padding-left: ${(agent.depth - 1) * 0.9 + 0.4}rem`,
+          onclick: openAgent(agent.agent_id),
+        },
         dot("working"),
         el("span", { class: "live-title" }, agent.title),
         el("span", { class: "muted" }, ` ${formatDuration(agent.running_s)}`),
@@ -393,7 +405,13 @@ function turnsBlock(turns, repoUrl) {
           "div",
           { class: "turn-head" },
           el("span", { class: "muted small" }, formatClock(turn.started_at)),
-          el("span", { class: "small" }, turn.running ? `working for ${formatDuration(turn.duration_s)}` : `worked ${formatDuration(turn.duration_s)}`),
+          el(
+            "span",
+            { class: "small" },
+            turn.running
+              ? `working for ${formatDuration(turn.duration_s)}`
+              : `worked ${formatDuration(turn.duration_s)}`,
+          ),
         ),
         el("div", { class: "request" }, ...linkedText(turn.request || "(work before the first request)", repoUrl)),
         turn.reply ? el("div", { class: "reply" }, ...linkedText(turn.reply, repoUrl)) : null,
@@ -410,7 +428,12 @@ function turnsBlock(turns, repoUrl) {
               ...turn.subagents.map((child) =>
                 el(
                   "button",
-                  { type: "button", class: `chip ${child.outcome}`, title: child.note || child.outcome, onclick: openAgent(child.agent_id) },
+                  {
+                    type: "button",
+                    class: `chip ${child.outcome}`,
+                    title: child.note || child.outcome,
+                    onclick: openAgent(child.agent_id),
+                  },
                   el("span", { class: "chip-name" }, child.title),
                   el("span", { class: "chip-time" }, formatDuration(child.duration_s)),
                 ),
@@ -440,7 +463,12 @@ function agentPanel(agent, repoUrl, now) {
   const details = el(
     "details",
     { class: "steps-box", open: state.stepsOpen },
-    el("summary", {}, `Every tool call (${agent.step_count}${agent.step_count > agent.steps.length ? `, newest ${agent.steps.length} shown` : ""})`),
+    el(
+      "summary",
+      {},
+      `Every tool call (${agent.step_count}` +
+        `${agent.step_count > agent.steps.length ? `, newest ${agent.steps.length} shown` : ""})`,
+    ),
     el(
       "table",
       { class: "steps" },
@@ -453,8 +481,19 @@ function agentPanel(agent, repoUrl, now) {
             { class: `step ${step.status} ${step.kind}` },
             el("td", { class: "muted" }, formatClock(step.started_at)),
             el("td", {}, step.kind === "prompt" ? "" : formatDuration(step.duration_s)),
-            el("td", {}, step.child_agent_id ? el("a", { href: "#", onclick: openAgent(step.child_agent_id) }, step.name) : step.name),
-            el("td", {}, ...linkedText(step.detail, repoUrl), step.error ? el("div", { class: "error" }, step.error) : null),
+            el(
+              "td",
+              {},
+              step.child_agent_id
+                ? el("a", { href: "#", onclick: openAgent(step.child_agent_id) }, step.name)
+                : step.name,
+            ),
+            el(
+              "td",
+              {},
+              ...linkedText(step.detail, repoUrl),
+              step.error ? el("div", { class: "error" }, step.error) : null,
+            ),
           ),
         ),
       ),
@@ -476,17 +515,33 @@ function agentPanel(agent, repoUrl, now) {
     el(
       "div",
       { class: "small" },
-      agent.outcome ? el("strong", { class: `outcome ${agent.outcome}` }, OUTCOME_TEXT[agent.outcome] ?? agent.outcome) : null,
+      agent.outcome
+        ? el("strong", { class: `outcome ${agent.outcome}` }, OUTCOME_TEXT[agent.outcome] ?? agent.outcome)
+        : null,
       agent.issue ? " - issue " : "",
       issueLink(agent.issue, agent.issue_url),
       ` - ${formatDuration(agent.duration_s)}`,
       ` - ${[agent.agent_type, agent.model].filter(Boolean).join(", ")}`,
       ` - ${formatTokens(agent.tokens.input)} in / ${formatTokens(agent.tokens.output)} out`,
+      " - ",
+      flowLink(state.sessionId, agent.id),
     ),
-    agent.doing ? el("div", { class: "now" }, el("strong", {}, agent.status === "working" ? "Doing now: " : "Never finished: "), ...linkedText(agent.doing, repoUrl)) : null,
+    agent.doing
+      ? el(
+          "div",
+          { class: "now" },
+          el("strong", {}, agent.status === "working" ? "Doing now: " : "Never finished: "),
+          ...linkedText(agent.doing, repoUrl),
+        )
+      : null,
     agent.stop_reason ? el("div", { class: "stop" }, el("strong", {}, "Stop reason: "), agent.stop_reason) : null,
     agent.result
-      ? el("div", { class: "result" }, el("h4", {}, agent.status === "working" ? "Last said" : "Result"), el("blockquote", {}, ...linkedText(agent.result, repoUrl)))
+      ? el(
+          "div",
+          { class: "result" },
+          el("h4", {}, agent.status === "working" ? "Last said" : "Result"),
+          el("blockquote", {}, ...linkedText(agent.result, repoUrl)),
+        )
       : null,
     agent.children.length
       ? el(
@@ -516,7 +571,9 @@ function agentPanel(agent, repoUrl, now) {
     el(
       "p",
       { class: "muted small" },
-      agent.tool_summary.length ? `Tools: ${agent.tool_summary.slice(0, 8).map(([name, count]) => `${name} ${count}`).join(", ")}.` : "No tool calls.",
+      agent.tool_summary.length
+        ? `Tools: ${agent.tool_summary.slice(0, 8).map(([name, count]) => `${name} ${count}`).join(", ")}.`
+        : "No tool calls.",
       problems ? ` Problems handled: ${problems}.` : "",
       agent.last_activity ? ` Last activity ${formatAgo(agent.last_activity, now)}.` : "",
     ),
