@@ -36,15 +36,16 @@ on the command line:
   lane with a mark at the time each run started. A run that did work is a
   solid block, a failed run a diamond, and a run that is still going, paused
   or was cancelled is a hollow block. Checks that found nothing to do are
-  faint ticks along the lane's floor. Pointing at a mark says what the run did
-  and how long it ran, and clicking it opens the run. The marks do not stretch
-  over a run's duration, because an ask can wait hours for its answer and a
+  faint ticks along the lane's floor. When you point at a mark, a tooltip says
+  what the run did and how long it ran, and clicking the mark opens the run.
+  The marks do not stretch over a run's duration, because an ask can wait
+  hours for its answer and a
   busy project can have more than a dozen runs open at once. Spend is ranked
   by project and by workflow. The failure causes are split into those a retry
   would likely fix, such as GitHub or the model API being unreachable or a
   rate limit, and those that need a look. A cancelled run is counted but
   names no cause there. The page reads the day again at least once a minute,
-  and while Archon reports activity at most every 30 seconds.
+  and as often as every 30 seconds while Archon reports activity.
 - **Runs**: every run across every project, filtered by status, project and
   text, updated live from Archon's event stream. Archon marks a queue check
   that found nothing as "completed", just as it does a run that moved an
@@ -78,9 +79,9 @@ on the command line:
   error stay on the page, folded away. A paused run shows its question with
   the answer form or the gate's decisions.
 - **Session flow**: one Claude Code session, or one subagent in it, drawn as a
-  flowchart. Steps of one sort in a row share a card: the files it read, the
-  files it changed, the commands it ran with what each was for, and its calls
-  to each MCP server. Each subagent gets a card that opens the subagent's own
+  flowchart. Steps of one sort in a row share a card: the files the session
+  read, the files it changed, the commands it ran with what each was for, and
+  its calls to each MCP server. Each subagent gets a card that opens the subagent's own
   flow. Subagents that ran at the same time sit side by side, and more than
   three of them share one card that links each. A session you prompted more
   than once shows one turn at a time. This page opens a session of any age by
@@ -96,6 +97,20 @@ on the command line:
   also lists pull requests that no issue owns. It runs `ledger.mjs` from
   archon-home's pbi workflows, which reads GitHub and takes about a minute, so
   the page keeps a reading for five minutes and reads again on Read again.
+- **Workflows**: every workflow in Archon's home, and every one Archon bundles,
+  drawn as a map of its nodes. Each node's card says what the node does: the
+  function a script node runs, with the comment above that function, the
+  command file an agent follows, or the workflow an include runs. When you
+  click a node, a side panel says why the node is there, taken from the
+  comment above it in the YAML, when it runs, which outputs, inputs and files
+  it reads, which nodes read what it gives, and which workflows it starts as
+  runs of their own. An include or a started workflow links to that
+  workflow's map, so you can follow one workflow into the next. The Check
+  with Archon button runs `archon validate workflows <name>` and marks each
+  issue on the node it is about. The page reads the YAML, command and script
+  files as text and never runs a script. A workflow Archon bundles has no
+  file in Archon's home, so its map comes from Archon's API and has no
+  comments.
 - **Launch**: you pick a project and a workflow, fill in the workflow's
   declared inputs, and start it.
 - **Projects**: the projects Archon knows, with links to launch or schedule.
@@ -118,8 +133,9 @@ on the command line:
   BeeHAIve refuses a save that declares a different capacity. A save that
   BeeHAIve cannot check against Archon goes ahead with a warning.
   Disable, Unschedule and Delete also withdraw any starts Archon still has
-  queued for the binding, so no later fire admits them. They also list the
-  runs Archon already started, each with a button to cancel it.
+  queued for the binding, so no later fire admits them. When you use any of
+  these, the binding card also lists the runs Archon already started, each
+  with a button to cancel it.
 - **Restart safely**, on the Triggers page: before you restart the machine,
   Archon or BeeHAIve, pause the triggers. That disables every `Archon-` task
   that is on, so nothing new starts, while runs already going keep going.
@@ -156,8 +172,9 @@ How it talks to Archon:
   streams included, so the page needs only one origin.
 - `/api/archon/*` is what BeeHAIve adds. Each route runs the Archon CLI,
   archon-home's `ledger.mjs`, Task Scheduler's PowerShell cmdlets or
-  `tasklist.exe` with a fixed argument list, or reads and writes binding files. A name from the browser is checked before it becomes a file
-  name or an argument.
+  `tasklist.exe` with a fixed argument list, reads and writes binding files,
+  or reads workflow files. A name from the browser is checked before it
+  becomes a file name or an argument.
 - `/api/config/*` lists, reads, saves and deletes configuration files for the
   Config page.
 - `/api/pace` runs `pace_gate.py --status --json` and reads the gate's log of

@@ -19,8 +19,9 @@ import run from "./views/run.js";
 import runs from "./views/runs.js";
 import session from "./views/session.js";
 import triggers from "./views/triggers.js";
+import workflows from "./views/workflows.js";
 
-const VIEWS = [overview, runs, attention, pipeline, launch, projects, triggers, config, run, session];
+const VIEWS = [overview, runs, attention, pipeline, workflows, launch, projects, triggers, config, run, session];
 // Pages with no side bar link of their own light up the one they belong to.
 const NAV_PARENT = { run: "runs", session: "runs" };
 // ASSUMPTION: the Overview answers "what happened today" for every project at
