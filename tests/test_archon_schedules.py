@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import cast
 
@@ -32,7 +33,7 @@ def test_schedules_list_install_and_remove(tmp_path: Path) -> None:
     assert listed == {"supported": True, "tasks": [{"name": "Archon-repo-build-queue"}]}
     assert installed == {"installed": True}
     assert removed == {"removed": True, "stop": QUIET}
-    install = scheduler.calls[1]
+    (install,) = [call for call in scheduler.calls if "Install" in call]
     assert install[install.index("-IntervalSeconds") + 1] == "1800"
     assert install[install.index("-WorkingDirectory") + 1] == str(tmp_path)
 
@@ -81,6 +82,7 @@ def test_enabling_switches_only_bindings_that_can_be_scheduled(tmp_path: Path) -
     harness = with_binding(tmp_path)
     (harness.home / "triggers" / "loose.json").write_text("{}", "utf-8")
     scheduler = harness.scheduler_runner
+    scheduler.answers["-Action List"] = printed([])
     scheduler.answers["-Action Apply"] = printed(
         [{"name": "Archon-repo-build-queue", "state": "Ready"}]
     )
@@ -100,16 +102,17 @@ def test_enabling_switches_only_bindings_that_can_be_scheduled(tmp_path: Path) -
             },
         ]
     }
-    (call,) = scheduler.calls
-    assert sent_specs(call) == [
-        {
-            "name": "Archon-repo-build-queue",
-            "enabled": True,
-            "config": str(harness.home / BINDING_FILE),
-            "workingDirectory": str(tmp_path),
-            "intervalSeconds": 1800,
-        }
-    ]
+    (call,) = [call for call in scheduler.calls if "Apply" in call]
+    (spec,) = sent_specs(call)
+    # The task is new, so it carries the first start BeeHAIve picked for it.
+    assert datetime.fromisoformat(str(spec.pop("startAt"))).tzinfo is not None
+    assert spec == {
+        "name": "Archon-repo-build-queue",
+        "enabled": True,
+        "config": str(harness.home / BINDING_FILE),
+        "workingDirectory": str(tmp_path),
+        "intervalSeconds": 1800,
+    }
 
 
 def test_disabling_reaches_any_binding_file_and_names_a_silent_one(

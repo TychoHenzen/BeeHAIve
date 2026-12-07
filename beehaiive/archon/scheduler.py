@@ -11,12 +11,14 @@ import base64
 import csv
 import json
 import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ..records import Record, as_dict, as_list, get_str
 from .cli import ArchonCliError, Runner, run_process
+from .stagger import first_start
 from .triggers import check_name
 
 TASK_PREFIX = "Archon-"
@@ -43,13 +45,16 @@ class TaskSwitch:
     cwd: str = ""
     interval_seconds: int = 0
 
-    def spec(self) -> Record:
+    def spec(self, start: datetime | None = None) -> Record:
+        """The script's entry for this switch. `start` is the first start of
+        a task the switch creates, and is left empty for any other switch."""
         return {
             "name": task_name(self.binding_name),
             "enabled": self.enabled,
             "config": str(self.config),
             "workingDirectory": self.cwd,
             "intervalSeconds": self.interval_seconds,
+            "startAt": "" if start is None else start.isoformat(),
         }
 
 
@@ -102,11 +107,13 @@ class Scheduler:
         runner: Runner = run_process,
         platform: str = sys.platform,
         shell: str = "powershell.exe",
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.binary = binary
         self._runner = runner
         self.supported = platform == "win32"
         self._shell = shell
+        self._clock = clock
 
     def _require_windows(self) -> None:
         if not self.supported:
@@ -141,11 +148,15 @@ class Scheduler:
         return self._rows("-Action", "List")
 
     def install(self, binding_name: str, config: Path, cwd: str, interval: int) -> None:
+        """Create or replace the binding's task. A replaced task on the same
+        interval keeps the times it fired at; see `stagger.first_start`."""
+        name = task_name(binding_name)
+        start = first_start(name, interval, self.list(), self._clock())
         self._script(
             "-Action",
             "Install",
             "-Name",
-            task_name(binding_name),
+            name,
             "-Exe",
             str(self.binary),
             "-Config",
@@ -154,6 +165,8 @@ class Scheduler:
             cwd,
             "-IntervalSeconds",
             str(interval),
+            "-StartAt",
+            start.isoformat(),
         )
 
     def remove(self, binding_name: str) -> None:
@@ -166,7 +179,7 @@ class Scheduler:
         error, and the batches already run keep their results."""
         self._require_windows()
         rows: list[Record] = []
-        for batch, spec in spec_batches([item.spec() for item in switches]):
+        for batch, spec in spec_batches(self._specs(switches)):
             try:
                 rows += self._rows(
                     "-Action", "Apply", "-Exe", str(self.binary), "-Spec", spec
@@ -174,6 +187,33 @@ class Scheduler:
             except ArchonCliError as error:
                 rows += _refused(batch, error)
         return [result for row in rows if (result := _switch_result(row)) is not None]
+
+    def _specs(self, switches: Sequence[TaskSwitch]) -> list[Record]:
+        """Each switch's spec, with a first start for each task it creates.
+        Only a switch on with an interval can create one, so Pause and Resume,
+        which pass no interval, never list the tasks here."""
+        if not any(item.enabled and item.interval_seconds for item in switches):
+            return [item.spec() for item in switches]
+        tasks = self.list()
+        now = self._clock()
+        specs: list[Record] = []
+        for item in switches:
+            name = task_name(item.binding_name)
+            present = any(get_str(task, "name") == name for task in tasks)
+            if not item.enabled or not item.interval_seconds or present:
+                specs.append(item.spec())
+                continue
+            start = first_start(name, item.interval_seconds, tasks, now)
+            # Counted as taken, so the next task created here starts elsewhere.
+            tasks.append(
+                {
+                    "name": name,
+                    "start": start.isoformat(),
+                    "intervalSeconds": item.interval_seconds,
+                }
+            )
+            specs.append(item.spec(start))
+        return specs
 
     def archon_processes(self) -> list[int]:
         """The process ids of every archon program alive on this machine."""
