@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from beehaiive.archon.stagger import Cadence, cadences, first_start, whole_minutes
 from beehaiive.records import Record
@@ -63,6 +63,56 @@ def test_of_equally_far_times_the_soonest_wins() -> None:
     # :07, :08, :22 and :23 are each seven minutes from a or b. At 10:09:30
     # the soonest of them still a minute off is 10:22.
     assert first_start("Archon-c", HALF_HOUR, rows, at(10, 9, 30)) == at(10, 22)
+
+
+DAY = 86_400
+# Nine half-hourly queues 3m20s apart, at :03:01, :06:21 and so on, which is
+# how the live queues fire. They leave no whole minute more than 99 seconds
+# from one of them.
+QUEUES = [
+    task(f"Archon-queue-{n}", (at(9, 3, 1) + timedelta(seconds=200 * n)).isoformat())
+    for n in range(9)
+]
+
+
+def place_dailies(queues: list[Record], count: int) -> list[datetime]:
+    """Create `count` daily tasks one after another among the queues, as
+    BeeHAIve does when several are switched on together."""
+    rows = list(queues)
+    starts: list[datetime] = []
+    for n in range(count):
+        start = first_start(f"Archon-daily-{n}", DAY, rows, NOW)
+        rows.append(task(f"Archon-daily-{n}", start.isoformat(), DAY))
+        starts.append(start)
+    return starts
+
+
+def hours_apart(first: datetime, second: datetime) -> float:
+    apart = abs((first - second).total_seconds()) % DAY
+    return min(apart, DAY - apart) / 3600
+
+
+def test_the_queues_sit_where_the_live_ones_fire() -> None:
+    offsets = sorted(c.offset % HALF_HOUR for c in cadences(QUEUES).values())
+
+    assert offsets == [181 + 200 * n for n in range(9)]
+
+
+def test_daily_tasks_among_the_queues_start_hours_apart() -> None:
+    starts = place_dailies(QUEUES, 4)
+
+    # Each takes a minute 99 seconds from the nearest queue, and the first is
+    # the soonest of those. The rest go as far from the daily tasks before
+    # them as they can: 12 hours, then 6 hours either side, soonest first.
+    assert starts == [at(10, 8), at(22, 8), at(16, 8), at(10, 8) + timedelta(hours=18)]
+
+
+def test_daily_tasks_start_hours_apart_however_the_queues_sit() -> None:
+    queues = [row for n, row in enumerate(QUEUES) if n != 4]
+    queues[0] = task("Archon-queue-0", "2026-12-01T09:02:47+00:00")
+    starts = place_dailies(queues, 4)
+
+    assert min(hours_apart(a, b) for a in starts for b in starts if a != b) >= 6
 
 
 def test_tasks_without_a_readable_cadence_are_left_out() -> None:

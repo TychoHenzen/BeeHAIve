@@ -140,10 +140,12 @@ on the command line:
   one go: disable keeps a task and its interval but stops it firing, and
   enable resumes it or creates a missing one. BeeHAIve starts a new task at
   the time furthest from every other `Archon-` task's start times, paused
-  ones included, so tasks scheduled together do not all fire at once. A task
-  that is reinstalled on the same interval keeps its start times, and so does
-  one that is enabled again, because Task Scheduler does not run the starts
-  it missed while the task was disabled. The form's fields are choices
+  ones included, so tasks scheduled together do not all fire at once. It also
+  starts daily and six-hourly tasks hours apart from each other, rather than
+  only keeping them clear of the half-hourly tasks. A task that
+  is reinstalled on the same interval keeps its start times. A task that is
+  enabled again keeps them too, because Task Scheduler skips the starts it
+  missed while the task was disabled and carries on at its old times. The form's fields are choices
   wherever Archon or the other bindings already know the answer: the project
   sets the folder, the folder lists its workflows, the workflow declares its
   inputs, and the resource is a new one or one another binding claims. Each
