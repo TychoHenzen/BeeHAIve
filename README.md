@@ -138,7 +138,12 @@ on the command line:
   only on macOS. Bindings are grouped by the project folder they run in.
   Enable all and Disable all switch a project's tasks, or every project's, in
   one go: disable keeps a task and its interval but stops it firing, and
-  enable resumes it or creates a missing one. The form's fields are choices
+  enable resumes it or creates a missing one. BeeHAIve starts a new task at
+  the time furthest from every other `Archon-` task's start times, paused
+  ones included, so tasks scheduled together do not all fire at once. A task
+  that is reinstalled on the same interval keeps its start times, and so does
+  one that is enabled again, because Task Scheduler does not run the starts
+  it missed while the task was disabled. The form's fields are choices
   wherever Archon or the other bindings already know the answer: the project
   sets the folder, the folder lists its workflows, the workflow declares its
   inputs, and the resource is a new one or one another binding claims. Each

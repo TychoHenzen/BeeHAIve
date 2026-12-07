@@ -3,12 +3,13 @@ from __future__ import annotations
 import base64
 import json
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import cast
 
 import pytest
 
-from beehaiive.archon.cli import ArchonCliError, CliResult
+from beehaiive.archon.cli import ArchonCliError, CliResult, Runner
 from beehaiive.archon.scheduler import (
     SCRIPT,
     SPEC_LIMIT,
@@ -41,19 +42,30 @@ def test_scheduler_lists_tasks_through_the_script() -> None:
     assert command[6] == str(SCRIPT)
 
 
+NOW = datetime(2026, 12, 7, 10, 0, 30, tzinfo=UTC)
+
+
+def scheduler_at_now(runner: Runner) -> Scheduler:
+    return Scheduler(
+        Path("archon.exe"), runner=runner, platform="win32", clock=lambda: NOW
+    )
+
+
 def test_scheduler_install_and_remove_pass_fixed_arguments(tmp_path: Path) -> None:
     runner = FakeRunner(
         {
+            "-Action List": printed([]),
             "-Action Install": CliResult(0, "installed", ""),
             "-Action Remove": CliResult(0, "removed", ""),
         }
     )
-    scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
+    scheduler = scheduler_at_now(runner)
 
     scheduler.install("a", tmp_path / "a.json", str(tmp_path), 1800)
     scheduler.remove("a")
 
-    install, remove = runner.calls
+    listing, install, remove = runner.calls
+    assert listing[7:] == ["-Action", "List"]
     assert install[7:] == [
         "-Action",
         "Install",
@@ -67,8 +79,29 @@ def test_scheduler_install_and_remove_pass_fixed_arguments(tmp_path: Path) -> No
         str(tmp_path),
         "-IntervalSeconds",
         "1800",
+        "-StartAt",
+        "2026-12-07T10:02:00+00:00",
     ]
     assert remove[7:] == ["-Action", "Remove", "-Name", "Archon-a"]
+
+
+def test_a_reinstall_keeps_the_task_s_times(tmp_path: Path) -> None:
+    listed = [
+        {
+            "name": "Archon-a",
+            "state": "Disabled",
+            "start": "2026-12-01T18:10:46+01:00",
+            "intervalSeconds": 1800,
+        }
+    ]
+    runner = FakeRunner(
+        {"-Action List": printed(listed), "-Action Install": CliResult(0, "", "")}
+    )
+
+    scheduler_at_now(runner).install("a", tmp_path / "a.json", str(tmp_path), 1800)
+
+    install = runner.calls[-1]
+    assert install[install.index("-StartAt") + 1] == "2026-12-07T10:10:46+00:00"
 
 
 def test_scheduler_reports_a_refusal_and_bad_output() -> None:
@@ -154,8 +187,8 @@ def test_scheduler_switches_tasks_in_one_apply_call(tmp_path: Path) -> None:
         {"name": "Other-d", "state": "Ready"},
         "junk",
     ]
-    runner = FakeRunner({"-Action Apply": printed(rows)})
-    scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
+    runner = FakeRunner({"-Action List": printed([]), "-Action Apply": printed(rows)})
+    scheduler = scheduler_at_now(runner)
 
     results = scheduler.switch(
         [
@@ -169,7 +202,7 @@ def test_scheduler_switches_tasks_in_one_apply_call(tmp_path: Path) -> None:
         {"name": "b", "error": "Access is denied."},
         {"name": "c", "state": "Unknown"},
     ]
-    (call,) = runner.calls
+    _listing, call = runner.calls
     assert call[7:11] == ["-Action", "Apply", "-Exe", "archon.exe"]
     assert sent_specs(call) == [
         {
@@ -178,6 +211,7 @@ def test_scheduler_switches_tasks_in_one_apply_call(tmp_path: Path) -> None:
             "config": str(tmp_path / "a.json"),
             "workingDirectory": "",
             "intervalSeconds": 0,
+            "startAt": "",
         },
         {
             "name": "Archon-b",
@@ -185,8 +219,45 @@ def test_scheduler_switches_tasks_in_one_apply_call(tmp_path: Path) -> None:
             "config": str(tmp_path / "b.json"),
             "workingDirectory": str(tmp_path),
             "intervalSeconds": 1800,
+            "startAt": "2026-12-07T10:02:00+00:00",
         },
     ]
+
+
+def test_tasks_created_together_start_apart(tmp_path: Path) -> None:
+    listed = [
+        {
+            "name": "Archon-old",
+            "state": "Ready",
+            "start": "2026-12-01T09:00:00+00:00",
+            "intervalSeconds": 1800,
+        }
+    ]
+    runner = FakeRunner({"-Action List": printed(listed), "-Action Apply": printed([])})
+
+    scheduler_at_now(runner).switch(
+        [
+            TaskSwitch(name, True, tmp_path / f"{name}.json", str(tmp_path), 1800)
+            for name in ("old", "new", "newer")
+        ]
+    )
+
+    specs = [cast(dict[str, object], spec) for spec in sent_specs(runner.calls[-1])]
+    # The task that exists keeps its times; the two new ones split the rest.
+    assert [spec["startAt"] for spec in specs] == [
+        "",
+        "2026-12-07T10:15:00+00:00",
+        "2026-12-07T10:07:00+00:00",
+    ]
+
+
+def test_switching_tasks_without_an_interval_lists_nothing(tmp_path: Path) -> None:
+    runner = FakeRunner({"-Action Apply": printed([])})
+
+    scheduler_at_now(runner).switch([TaskSwitch("a", True, tmp_path / "a.json")])
+
+    (call,) = runner.calls
+    assert call[7:9] == ["-Action", "Apply"]
 
 
 def deep_switches(count: int) -> list[TaskSwitch]:
@@ -202,24 +273,27 @@ def spec_names(call: list[str]) -> list[object]:
     return [cast(dict[str, object], spec)["name"] for spec in sent_specs(call)]
 
 
+def applies(calls: list[list[str]]) -> list[list[str]]:
+    return [call for call in calls if "Apply" in call]
+
+
 def test_scheduler_splits_a_list_too_long_for_one_command_line() -> None:
-    runner = FakeRunner({"-Action Apply": printed([])})
+    runner = FakeRunner({"-Action List": printed([]), "-Action Apply": printed([])})
     scheduler = Scheduler(Path("archon.exe"), runner=runner, platform="win32")
     switches = deep_switches(120)
 
     scheduler.switch(switches)
 
-    assert len(runner.calls) > 1
-    assert all(
-        len(call[call.index("-Spec") + 1]) <= SPEC_LIMIT for call in runner.calls
-    )
-    names = [name for call in runner.calls for name in spec_names(call)]
+    calls = applies(runner.calls)
+    assert len(calls) > 1
+    assert all(len(call[call.index("-Spec") + 1]) <= SPEC_LIMIT for call in calls)
+    names = [name for call in calls for name in spec_names(call)]
     assert names == [f"Archon-binding-{n}" for n in range(120)]
 
 
 class FirstBatchOnly:
-    """Runs the first Apply call, answering Ready for each task it carried,
-    and refuses every later one."""
+    """Lists no task, runs the first Apply call, answering Ready for each task
+    it carried, and refuses every later one."""
 
     def __init__(self) -> None:
         self.calls: list[list[str]] = []
@@ -228,10 +302,15 @@ class FirstBatchOnly:
         self, args: Sequence[str], _cwd: Path | None, _timeout: float
     ) -> CliResult:
         self.calls.append(list(args))
-        if len(self.calls) > 1:
+        if "List" in args:
+            return printed([])
+        if len(applies(self.calls)) > 1:
             return CliResult(1, "", "denied")
         return printed(
-            [{"name": name, "state": "Ready"} for name in spec_names(self.calls[0])]
+            [
+                {"name": name, "state": "Ready"}
+                for name in spec_names(applies(self.calls)[0])
+            ]
         )
 
 
@@ -242,8 +321,9 @@ def test_a_refused_batch_names_its_bindings_and_keeps_earlier_results() -> None:
     results = scheduler.switch(deep_switches(120))
 
     # The refusal did not stop the batches after it.
-    assert len(runner.calls) > 2
-    ran = [str(name).removeprefix("Archon-") for name in spec_names(runner.calls[0])]
+    assert len(applies(runner.calls)) > 2
+    first = applies(runner.calls)[0]
+    ran = [str(name).removeprefix("Archon-") for name in spec_names(first)]
     assert [r for r in results if "state" in r] == [
         {"name": name, "state": "Ready"} for name in ran
     ]
