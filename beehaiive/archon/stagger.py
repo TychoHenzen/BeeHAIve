@@ -76,12 +76,19 @@ def whole_minutes(seconds: int) -> int:
 
 def _furthest_offset(interval: int, taken: list[Cadence], earliest: int) -> int:
     """The whole-minute offset whose fires come furthest from every taken
-    cadence's, and of several equally far, the one that starts soonest."""
+    cadence's, and of several equally far, the one that starts soonest.
 
-    def rank(offset: int) -> tuple[int, int]:
+    Offsets are compared on how close their nearest taken cadence comes, then
+    on how close the second nearest comes, and so on. Comparing on the nearest
+    alone is not enough, because half-hourly tasks a few minutes apart leave
+    every minute of a daily task about as close to one of them. The daily
+    tasks would then all take the soonest of those minutes and start minutes
+    apart, where comparing further keeps them hours apart."""
+
+    def rank(offset: int) -> tuple[tuple[int, ...], int]:
         mine = Cadence(interval, offset)
-        nearest = min((mine.closest_approach(other) for other in taken), default=0)
-        return nearest, -((offset - earliest) % interval)
+        apart = tuple(sorted(mine.closest_approach(other) for other in taken))
+        return apart, -((offset - earliest) % interval)
 
     return max(range(0, interval, MINUTE), key=rank)
 
