@@ -1,0 +1,1972 @@
+[
+ {
+  "id": "q00~s1",
+  "qid": "q00",
+  "sample": 1,
+  "task_type": "physics",
+  "question": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Imagine two coins that have been specially prepared together and then separated, one carried to New York and the other to Tokyo. Neither coin has a definite face showing until someone looks. When you look at yours in New York, it comes up heads or tails completely at random. But if your coin shows heads, the one in Tokyo will always show tails when someone checks it, and vice versa. This is roughly what entangled particles do. It seems as if your act of looking forced the distant coin to settle on the opposite answer at that very instant, no matter how far away it was. Physicists have run careful experiments, and the effect is real. Ordinary hidden-instructions explanations, where the coins secretly agreed on their answers in advance, cannot account for the patterns observed.\n\nSo why can't you use this to send a message? The key is that you cannot choose what your measurement shows. When you look at your particle, nature hands you a random result. You cannot make it come up heads to signal \"yes\" or tails to signal \"no.\" Your partner in Tokyo also just sees a random result. If they look at their particle, they get heads half the time and tails half the time, exactly as they would if you had never touched yours, or if no entangled partner existed at all. Nothing about their particle, taken on its own, changes in any way they could detect. Whatever you do on your end, they see the same meaningless coin-flip pattern on theirs.\n\nThe connection between the two particles only shows up when you bring the two lists of results together and compare them. Then you notice that every time you got heads, they got tails. But comparing lists requires sending information the ordinary way, by phone, radio, or letter, and none of those can travel faster than light. Until that comparison happens, each person holds a string of random results that looks like noise. The correlation is real, but it is hidden inside the pairing of the two lists, not in either list alone.\n\nYou might wonder whether a cleverer trick could get around this. Perhaps you could choose how to measure your particle, measuring it one way to mean \"yes\" and another way to mean \"no.\" Physicists have looked at this question very carefully, and the answer is still no. A result called the no-communication theorem shows that whatever measurement you choose in New York, the statistics of what Tokyo sees stay exactly the same. Your choices affect how the two sets of results line up with each other, but they leave no fingerprint on the Tokyo results by themselves.\n\nA helpful way to think about it is that entanglement provides shared randomness, not a communication channel. It is like two people each opening a sealed envelope and finding matching random numbers inside. The match is striking, and in the quantum case it is stranger than any envelope trick could explain. But neither person can use their envelope to tell the other anything new. That is why entanglement, for all its weirdness, fits comfortably alongside Einstein's rule that no message can outrun light. It is also why entanglement is useful for things like secure cryptography, where shared randomness is exactly what you want, even though it will never give us an instant telephone to the stars.",
+  "source_words": 563,
+  "claims": [
+   {
+    "claim": "Entangled particles do not have a definite measurement outcome until they are measured.",
+    "strength": "always"
+   },
+   {
+    "claim": "Measuring one entangled particle gives a completely random result.",
+    "strength": "always"
+   },
+   {
+    "claim": "The results from two entangled particles are correlated, so that one result fixes what the other will show.",
+    "strength": "always"
+   },
+   {
+    "claim": "The correlation appears regardless of how far apart the particles are.",
+    "strength": "always"
+   },
+   {
+    "claim": "Careful experiments have confirmed that the entanglement effect is real.",
+    "strength": "always"
+   },
+   {
+    "claim": "Explanations where the particles secretly agreed on their answers in advance cannot account for the observed patterns.",
+    "strength": "never"
+   },
+   {
+    "claim": "You cannot choose what result your measurement gives.",
+    "strength": "never"
+   },
+   {
+    "claim": "The distant partner's results look the same as they would if you had never measured or if no entangled partner existed.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nothing you do to your particle changes the distant particle in any way its holder could detect on their own.",
+    "strength": "never"
+   },
+   {
+    "claim": "The correlation becomes visible only when the two sets of results are brought together and compared.",
+    "strength": "always"
+   },
+   {
+    "claim": "Comparing the results requires sending information by ordinary means.",
+    "strength": "always"
+   },
+   {
+    "claim": "Ordinary means of sending information cannot travel faster than light.",
+    "strength": "never"
+   },
+   {
+    "claim": "Before the comparison, each person's results look like random noise.",
+    "strength": "always"
+   },
+   {
+    "claim": "The correlation exists in the pairing of the two result lists, not in either list alone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Choosing how to measure your particle does not let you send a signal either.",
+    "strength": "never"
+   },
+   {
+    "claim": "The no-communication theorem shows that the distant side's result statistics stay the same whatever measurement you choose.",
+    "strength": "always"
+   },
+   {
+    "claim": "Your measurement choices affect how the two sets of results line up but leave no trace in the distant results alone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement provides shared randomness rather than a communication channel.",
+    "strength": "always"
+   },
+   {
+    "claim": "Quantum entanglement correlations are stranger than any classical pre-arranged scheme could explain.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement is consistent with the rule that no message can travel faster than light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement is useful for secure cryptography because shared randomness is what cryptography needs.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement will not allow instant communication over long distances.",
+    "strength": "never"
+   }
+  ]
+ },
+ {
+  "id": "q00~s2",
+  "qid": "q00",
+  "sample": 2,
+  "task_type": "physics",
+  "question": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Imagine two coins that have been specially prepared together and then separated, one carried to New York and the other to Tokyo. Neither coin has a definite face showing until someone looks. When you look at yours in New York, it comes up heads or tails completely at random. But if your coin shows heads, the one in Tokyo will always show tails when someone checks it, and vice versa. This is roughly what entangled particles do. It seems as if your act of looking forced the distant coin to settle on the opposite answer at that very instant, no matter how far away it was. Physicists have run careful experiments, and the effect is real. Ordinary hidden-instructions explanations, where the coins secretly agreed on their answers in advance, cannot account for the patterns observed.\n\nSo why can't you use this to send a message? The key is that you cannot choose what your measurement shows. When you look at your particle, nature hands you a random result. You cannot make it come up heads to signal \"yes\" or tails to signal \"no.\" Your partner in Tokyo also just sees a random result. If they look at their particle, they get heads half the time and tails half the time, exactly as they would if you had never touched yours, or if no entangled partner existed at all. Nothing about their particle, taken on its own, changes in any way they could detect. Whatever you do on your end, they see the same meaningless coin-flip pattern on theirs.\n\nThe connection between the two particles only shows up when you bring the two lists of results together and compare them. Then you notice that every time you got heads, they got tails. But comparing lists requires sending information the ordinary way, by phone, radio, or letter, and none of those can travel faster than light. Until that comparison happens, each person holds a string of random results that looks like noise. The correlation is real, but it is hidden inside the pairing of the two lists, not in either list alone.\n\nYou might wonder whether a cleverer trick could get around this. Perhaps you could choose how to measure your particle, measuring it one way to mean \"yes\" and another way to mean \"no.\" Physicists have looked at this question very carefully, and the answer is still no. A result called the no-communication theorem shows that whatever measurement you choose in New York, the statistics of what Tokyo sees stay exactly the same. Your choices affect how the two sets of results line up with each other, but they leave no fingerprint on the Tokyo results by themselves.\n\nA helpful way to think about it is that entanglement provides shared randomness, not a communication channel. It is like two people each opening a sealed envelope and finding matching random numbers inside. The match is striking, and in the quantum case it is stranger than any envelope trick could explain. But neither person can use their envelope to tell the other anything new. That is why entanglement, for all its weirdness, fits comfortably alongside Einstein's rule that no message can outrun light. It is also why entanglement is useful for things like secure cryptography, where shared randomness is exactly what you want, even though it will never give us an instant telephone to the stars.",
+  "source_words": 563,
+  "claims": [
+   {
+    "claim": "Entangled particles do not have a definite measurement outcome until they are measured.",
+    "strength": "always"
+   },
+   {
+    "claim": "Measuring one entangled particle gives a completely random result.",
+    "strength": "always"
+   },
+   {
+    "claim": "The results from two entangled particles are correlated, so that one result fixes what the other will show.",
+    "strength": "always"
+   },
+   {
+    "claim": "The correlation appears regardless of how far apart the particles are.",
+    "strength": "always"
+   },
+   {
+    "claim": "Careful experiments have confirmed that the entanglement effect is real.",
+    "strength": "always"
+   },
+   {
+    "claim": "Explanations where the particles secretly agreed on their answers in advance cannot account for the observed patterns.",
+    "strength": "never"
+   },
+   {
+    "claim": "You cannot choose what result your measurement gives.",
+    "strength": "never"
+   },
+   {
+    "claim": "The distant partner's results look the same as they would if you had never measured or if no entangled partner existed.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nothing you do to your particle changes the distant particle in any way its holder could detect on their own.",
+    "strength": "never"
+   },
+   {
+    "claim": "The correlation becomes visible only when the two sets of results are brought together and compared.",
+    "strength": "always"
+   },
+   {
+    "claim": "Comparing the results requires sending information by ordinary means.",
+    "strength": "always"
+   },
+   {
+    "claim": "Ordinary means of sending information cannot travel faster than light.",
+    "strength": "never"
+   },
+   {
+    "claim": "Before the comparison, each person's results look like random noise.",
+    "strength": "always"
+   },
+   {
+    "claim": "The correlation exists in the pairing of the two result lists, not in either list alone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Choosing how to measure your particle does not let you send a signal either.",
+    "strength": "never"
+   },
+   {
+    "claim": "The no-communication theorem shows that the distant side's result statistics stay the same whatever measurement you choose.",
+    "strength": "always"
+   },
+   {
+    "claim": "Your measurement choices affect how the two sets of results line up but leave no trace in the distant results alone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement provides shared randomness rather than a communication channel.",
+    "strength": "always"
+   },
+   {
+    "claim": "Quantum entanglement correlations are stranger than any classical pre-arranged scheme could explain.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement is consistent with the rule that no message can travel faster than light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement is useful for secure cryptography because shared randomness is what cryptography needs.",
+    "strength": "always"
+   },
+   {
+    "claim": "Entanglement will not allow instant communication over long distances.",
+    "strength": "never"
+   }
+  ]
+ },
+ {
+  "id": "q02~s1",
+  "qid": "q02",
+  "sample": 1,
+  "task_type": "biology",
+  "question": "Explain how bacteria become resistant to antibiotics, and why using antibiotics when they are not needed makes it worse. Write for a curious adult with no biology background. Answer in plain prose paragraphs.",
+  "source": "Bacteria are single-celled organisms that reproduce astonishingly fast. Under good conditions, some species can divide every twenty minutes or so, which means a single bacterium can become millions in less than a day. Each time a bacterium divides, it copies its genetic instructions, its DNA. The copying is very accurate but not perfect, so small errors, called mutations, slip in now and then. Most mutations do nothing or are harmful to the bacterium, but once in a while one happens to change the bacterium in a way that helps it survive a particular antibiotic. Because there are so many bacteria and they multiply so quickly, even very rare lucky mutations show up regularly in a large population.\n\nThese helpful changes can work in several ways. An antibiotic usually kills bacteria by attacking a specific part of the cell, much like a key fitting a lock. A mutation might change the shape of that lock so the key no longer fits. Other bacteria gain the ability to make chemicals that break the antibiotic apart before it can do damage. Some develop tiny pumps in their outer wall that push the drug back out as fast as it gets in. Others change their outer coating so the drug has trouble getting inside at all.\n\nBacteria also have a way of acquiring resistance that has no close parallel in humans: they can share genes with one another. Small loops of DNA can pass from one bacterium to a neighbor, sometimes even between entirely different species. If one bacterium carries a gene for resistance, it can hand that ability to others nearby. This is a big part of why resistance can spread so quickly, and why a harmless bacterium living in your gut can end up passing resistance to a dangerous one.\n\nThe key idea that ties all of this together is natural selection. When you take an antibiotic, it kills the bacteria that are vulnerable to it. If a few bacteria in the population happen to be resistant, they survive. With their competitors wiped out, they have plenty of space and food, so they multiply and soon make up most of the population. The antibiotic did not cause the resistance directly; it acted like a filter that removed everything except the resistant survivors. Each time this happens, the resistant bacteria become more common, both in your body and, as they spread between people, in the wider community.\n\nThis is why using antibiotics when they are not needed makes the problem worse. A common example is taking antibiotics for a cold or the flu. Those illnesses are caused by viruses, which are a completely different kind of germ, and antibiotics have no effect on them. But your body is always home to enormous numbers of harmless bacteria, on your skin, in your nose and throat, and especially in your gut. When you take an antibiotic, it acts on all of those bacteria too. So an unnecessary course of antibiotics gives you no benefit against the illness, yet it still runs that filtering process on the bacteria you carry, favoring the resistant ones. Those resistant bacteria can later cause an infection themselves or pass their resistance genes to more dangerous bacteria.\n\nThe same logic applies on a larger scale. Antibiotics are used heavily in farming, often to make animals grow faster or to prevent disease in crowded conditions rather than to treat sick animals. Each use is another round of selection, and resistant bacteria from farms can reach people through food, water, and soil. Across the whole world, every unnecessary dose adds a little more pressure in favor of resistant germs.\n\nThe consequence is that some infections that were once easy to cure are becoming hard or even impossible to treat. When the usual antibiotics fail, doctors must turn to drugs that may be more expensive, more toxic, or less effective, and in some cases there are no good options left. Because new antibiotics are slow and difficult to develop, the ones we have are a precious shared resource. Using them only when they are truly needed, and taking them as a doctor directs, helps keep them working for everyone.",
+  "source_words": 695,
+  "claims": [
+   {
+    "claim": "Bacteria are single-celled organisms.",
+    "strength": "always"
+   },
+   {
+    "claim": "Bacteria reproduce very fast.",
+    "strength": "always"
+   },
+   {
+    "claim": "Under good conditions, some bacterial species can divide about every twenty minutes.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A single bacterium can become millions in less than a day.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A bacterium copies its DNA each time it divides.",
+    "strength": "always"
+   },
+   {
+    "claim": "DNA copying is very accurate but not perfect.",
+    "strength": "always"
+   },
+   {
+    "claim": "Copying errors called mutations occasionally occur.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Most mutations do nothing or harm the bacterium.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A mutation occasionally helps a bacterium survive a particular antibiotic.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Because bacteria are so numerous and multiply so quickly, even very rare helpful mutations appear regularly in a large population.",
+    "strength": "usually"
+   },
+   {
+    "claim": "An antibiotic usually kills bacteria by attacking a specific part of the cell.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A mutation can change the antibiotic's target so the drug no longer works on it.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some bacteria make chemicals that break the antibiotic down before it does damage.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some bacteria develop pumps in their outer wall that push the drug out as fast as it enters.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some bacteria change their outer coating so the drug has trouble getting in.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Bacteria can share genes with one another.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Humans have no close equivalent of this gene sharing.",
+    "strength": "always"
+   },
+   {
+    "claim": "Small loops of DNA can pass from one bacterium to a neighbor.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Gene transfer can occur between entirely different bacterial species.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A bacterium with a resistance gene can pass that resistance to nearby bacteria.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Gene sharing is a major reason resistance spreads quickly.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A harmless gut bacterium can pass resistance to a dangerous one.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Natural selection is the central process behind antibiotic resistance.",
+    "strength": "always"
+   },
+   {
+    "claim": "An antibiotic kills the bacteria that are vulnerable to it.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resistant bacteria in a population survive antibiotic treatment.",
+    "strength": "usually"
+   },
+   {
+    "claim": "With competitors removed, surviving resistant bacteria multiply and come to dominate the population.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Antibiotics do not directly cause resistance but select for resistant bacteria.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each round of selection makes resistant bacteria more common in the body.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Resistant bacteria spread between people and become more common in the community.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Colds and flu are caused by viruses.",
+    "strength": "always"
+   },
+   {
+    "claim": "Viruses are a completely different kind of germ from bacteria.",
+    "strength": "always"
+   },
+   {
+    "claim": "Antibiotics have no effect on viruses.",
+    "strength": "always"
+   },
+   {
+    "claim": "The body always carries enormous numbers of harmless bacteria on the skin, in the nose and throat, and especially in the gut.",
+    "strength": "always"
+   },
+   {
+    "claim": "An antibiotic acts on the body's harmless bacteria as well as on the target infection.",
+    "strength": "always"
+   },
+   {
+    "claim": "An unnecessary course of antibiotics gives no benefit against the illness but still favors resistant bacteria.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resistant bacteria selected this way can later cause an infection themselves.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Resistant bacteria selected this way can pass resistance genes to more dangerous bacteria.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Antibiotics are used heavily in farming.",
+    "strength": "always"
+   },
+   {
+    "claim": "Farm antibiotics are often used to make animals grow faster or to prevent disease in crowded conditions, not to treat sick animals.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Each use of antibiotics in farming is another round of selection for resistance.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resistant bacteria from farms can reach people through food, water and soil.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Every unnecessary dose worldwide adds pressure favoring resistant germs.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some infections that were once easy to cure are becoming hard or impossible to treat.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "When the usual antibiotics fail, doctors must use drugs that may be more expensive, more toxic or less effective.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In some cases no good treatment options remain.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "New antibiotics are slow and difficult to develop.",
+    "strength": "always"
+   },
+   {
+    "claim": "Existing antibiotics are a precious shared resource.",
+    "strength": "always"
+   },
+   {
+    "claim": "Using antibiotics only when truly needed and as a doctor directs helps keep them effective for everyone.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q02~s2",
+  "qid": "q02",
+  "sample": 2,
+  "task_type": "biology",
+  "question": "Explain how bacteria become resistant to antibiotics, and why using antibiotics when they are not needed makes it worse. Write for a curious adult with no biology background. Answer in plain prose paragraphs.",
+  "source": "Bacteria are single-celled organisms that reproduce astonishingly fast. Under good conditions, some species can divide every twenty minutes or so, which means a single bacterium can become millions in less than a day. Each time a bacterium divides, it copies its genetic instructions, its DNA. The copying is very accurate but not perfect, so small errors, called mutations, slip in now and then. Most mutations do nothing or are harmful to the bacterium, but once in a while one happens to change the bacterium in a way that helps it survive a particular antibiotic. Because there are so many bacteria and they multiply so quickly, even very rare lucky mutations show up regularly in a large population.\n\nThese helpful changes can work in several ways. An antibiotic usually kills bacteria by attacking a specific part of the cell, much like a key fitting a lock. A mutation might change the shape of that lock so the key no longer fits. Other bacteria gain the ability to make chemicals that break the antibiotic apart before it can do damage. Some develop tiny pumps in their outer wall that push the drug back out as fast as it gets in. Others change their outer coating so the drug has trouble getting inside at all.\n\nBacteria also have a way of acquiring resistance that has no close parallel in humans: they can share genes with one another. Small loops of DNA can pass from one bacterium to a neighbor, sometimes even between entirely different species. If one bacterium carries a gene for resistance, it can hand that ability to others nearby. This is a big part of why resistance can spread so quickly, and why a harmless bacterium living in your gut can end up passing resistance to a dangerous one.\n\nThe key idea that ties all of this together is natural selection. When you take an antibiotic, it kills the bacteria that are vulnerable to it. If a few bacteria in the population happen to be resistant, they survive. With their competitors wiped out, they have plenty of space and food, so they multiply and soon make up most of the population. The antibiotic did not cause the resistance directly; it acted like a filter that removed everything except the resistant survivors. Each time this happens, the resistant bacteria become more common, both in your body and, as they spread between people, in the wider community.\n\nThis is why using antibiotics when they are not needed makes the problem worse. A common example is taking antibiotics for a cold or the flu. Those illnesses are caused by viruses, which are a completely different kind of germ, and antibiotics have no effect on them. But your body is always home to enormous numbers of harmless bacteria, on your skin, in your nose and throat, and especially in your gut. When you take an antibiotic, it acts on all of those bacteria too. So an unnecessary course of antibiotics gives you no benefit against the illness, yet it still runs that filtering process on the bacteria you carry, favoring the resistant ones. Those resistant bacteria can later cause an infection themselves or pass their resistance genes to more dangerous bacteria.\n\nThe same logic applies on a larger scale. Antibiotics are used heavily in farming, often to make animals grow faster or to prevent disease in crowded conditions rather than to treat sick animals. Each use is another round of selection, and resistant bacteria from farms can reach people through food, water, and soil. Across the whole world, every unnecessary dose adds a little more pressure in favor of resistant germs.\n\nThe consequence is that some infections that were once easy to cure are becoming hard or even impossible to treat. When the usual antibiotics fail, doctors must turn to drugs that may be more expensive, more toxic, or less effective, and in some cases there are no good options left. Because new antibiotics are slow and difficult to develop, the ones we have are a precious shared resource. Using them only when they are truly needed, and taking them as a doctor directs, helps keep them working for everyone.",
+  "source_words": 695,
+  "claims": [
+   {
+    "claim": "Bacteria are single-celled organisms.",
+    "strength": "always"
+   },
+   {
+    "claim": "Bacteria reproduce very fast.",
+    "strength": "always"
+   },
+   {
+    "claim": "Under good conditions, some bacterial species can divide about every twenty minutes.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A single bacterium can become millions in less than a day.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A bacterium copies its DNA each time it divides.",
+    "strength": "always"
+   },
+   {
+    "claim": "DNA copying is very accurate but not perfect.",
+    "strength": "always"
+   },
+   {
+    "claim": "Copying errors called mutations occasionally occur.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Most mutations do nothing or harm the bacterium.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A mutation occasionally helps a bacterium survive a particular antibiotic.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Because bacteria are so numerous and multiply so quickly, even very rare helpful mutations appear regularly in a large population.",
+    "strength": "usually"
+   },
+   {
+    "claim": "An antibiotic usually kills bacteria by attacking a specific part of the cell.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A mutation can change the antibiotic's target so the drug no longer works on it.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some bacteria make chemicals that break the antibiotic down before it does damage.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some bacteria develop pumps in their outer wall that push the drug out as fast as it enters.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some bacteria change their outer coating so the drug has trouble getting in.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Bacteria can share genes with one another.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Humans have no close equivalent of this gene sharing.",
+    "strength": "always"
+   },
+   {
+    "claim": "Small loops of DNA can pass from one bacterium to a neighbor.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Gene transfer can occur between entirely different bacterial species.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A bacterium with a resistance gene can pass that resistance to nearby bacteria.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Gene sharing is a major reason resistance spreads quickly.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A harmless gut bacterium can pass resistance to a dangerous one.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Natural selection is the central process behind antibiotic resistance.",
+    "strength": "always"
+   },
+   {
+    "claim": "An antibiotic kills the bacteria that are vulnerable to it.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resistant bacteria in a population survive antibiotic treatment.",
+    "strength": "usually"
+   },
+   {
+    "claim": "With competitors removed, surviving resistant bacteria multiply and come to dominate the population.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Antibiotics do not directly cause resistance but select for resistant bacteria.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each round of selection makes resistant bacteria more common in the body.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Resistant bacteria spread between people and become more common in the community.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Colds and flu are caused by viruses.",
+    "strength": "always"
+   },
+   {
+    "claim": "Viruses are a completely different kind of germ from bacteria.",
+    "strength": "always"
+   },
+   {
+    "claim": "Antibiotics have no effect on viruses.",
+    "strength": "always"
+   },
+   {
+    "claim": "The body always carries enormous numbers of harmless bacteria on the skin, in the nose and throat, and especially in the gut.",
+    "strength": "always"
+   },
+   {
+    "claim": "An antibiotic acts on the body's harmless bacteria as well as on the target infection.",
+    "strength": "always"
+   },
+   {
+    "claim": "An unnecessary course of antibiotics gives no benefit against the illness but still favors resistant bacteria.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resistant bacteria selected this way can later cause an infection themselves.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Resistant bacteria selected this way can pass resistance genes to more dangerous bacteria.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Antibiotics are used heavily in farming.",
+    "strength": "always"
+   },
+   {
+    "claim": "Farm antibiotics are often used to make animals grow faster or to prevent disease in crowded conditions, not to treat sick animals.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Each use of antibiotics in farming is another round of selection for resistance.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resistant bacteria from farms can reach people through food, water and soil.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Every unnecessary dose worldwide adds pressure favoring resistant germs.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some infections that were once easy to cure are becoming hard or impossible to treat.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "When the usual antibiotics fail, doctors must use drugs that may be more expensive, more toxic or less effective.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In some cases no good treatment options remain.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "New antibiotics are slow and difficult to develop.",
+    "strength": "always"
+   },
+   {
+    "claim": "Existing antibiotics are a precious shared resource.",
+    "strength": "always"
+   },
+   {
+    "claim": "Using antibiotics only when truly needed and as a doctor directs helps keep them effective for everyone.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q08~s1",
+  "qid": "q08",
+  "sample": 1,
+  "task_type": "climate science",
+  "question": "Explain how a gas that makes up a tiny fraction of the air, carbon dioxide, can warm the whole planet. Write for a curious adult with no climate science background. Answer in plain prose paragraphs.",
+  "source": "It seems almost impossible at first. Carbon dioxide makes up only about 0.04 percent of the air, roughly four molecules out of every ten thousand. How could something so scarce control the temperature of an entire planet? The answer is that *how much* of a gas there is matters far less than *what it does* to the energy passing through the air.\n\nStart with how Earth stays warm. Sunlight arrives mostly as visible light, which passes easily through the atmosphere and warms the ground and oceans. The warmed Earth sheds that energy by glowing, not in visible light, but in infrared, the invisible \"heat radiation\" you feel on your face near a hot stove. To keep a steady temperature, the planet must send out as much infrared energy to space as it absorbs from the Sun. Whatever slows that outflow of heat makes the planet warm up until the balance is restored.\n\nHere is the key point. Nitrogen and oxygen, which make up about 99 percent of the air, are nearly invisible to infrared. Their molecules have simple two-atom structures that don't interact much with heat radiation, so infrared passes straight through them. Carbon dioxide is different. Its three atoms can bend and stretch in ways that match the frequencies of infrared light, so it readily absorbs that energy and re-emits it in random directions, including back toward the ground. So the comparison is not between CO2 and the rest of the air. CO2 is among the few gases doing this job at all, along with water vapor, methane, and a handful of others. The other 99 percent is simply not in the game.\n\nSmall amounts of the right substance having large effects is common in everyday life. A few drops of ink can turn a glass of water dark. A dose of medicine weighing a fraction of a gram can change how your whole body works. A thin coat of paint makes a wall opaque. In the same way, even at a few hundred parts per million, there are so many CO2 molecules stacked up through the many kilometers of atmosphere that infrared light at CO2's favored wavelengths can travel only a short distance before being absorbed.\n\nYou might then wonder: if CO2 already blocks those wavelengths, why does adding more matter? The answer has to do with *where* heat escapes to space. Infrared energy gets absorbed and re-emitted again and again as it works its way upward, and it finally escapes from a height where the air above is thin enough to let it go. Adding CO2 pushes that escape level higher. Higher air is colder, and colder air radiates heat less effectively. So the planet temporarily sends less energy to space than it receives, and it warms until the escape level is hot enough to restore the balance. Adding CO2 also widens the range of wavelengths it affects at the edges of its absorption bands. This is why each additional increment of CO2 still causes warming, though with diminishing returns: each doubling of CO2 adds roughly the same amount of warming.\n\nThis natural greenhouse effect is not a bad thing in itself. Without it, Earth's average surface temperature would be around minus 18 \u00b0C instead of about plus 15 \u00b0C, and the planet would be largely frozen. The concern is that humans have changed the amount. Before the industrial era, CO2 sat at about 280 parts per million. Burning coal, oil, and gas has pushed it past 420 parts per million, an increase of about 50 percent, faster than anything seen in the geological record of recent ice ages.\n\nFinally, the warming from CO2 is amplified by the climate itself. Warmer air holds more water vapor, which is also a greenhouse gas, so a little warming from CO2 leads to more water vapor and more warming. Melting snow and ice expose darker land and ocean that absorb more sunlight. CO2 acts something like the hand on a thermostat dial: a modest turn, with the rest of the system responding in ways that magnify the effect. That is how four molecules in ten thousand can reshape the climate of a whole world.",
+  "source_words": 694,
+  "claims": [
+   {
+    "claim": "Carbon dioxide makes up about 0.04 percent of the air, roughly four molecules in every ten thousand.",
+    "strength": "always"
+   },
+   {
+    "claim": "A gas's effect on climate depends far more on what it does to energy passing through the air than on how much of it there is.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sunlight arrives mostly as visible light, which passes easily through the atmosphere and warms the ground and oceans.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The warmed Earth sheds energy by emitting invisible infrared radiation rather than visible light.",
+    "strength": "always"
+   },
+   {
+    "claim": "To hold a steady temperature, the planet must emit as much infrared energy to space as it absorbs from the Sun.",
+    "strength": "always"
+   },
+   {
+    "claim": "Anything that slows the outflow of heat makes the planet warm until the energy balance is restored.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nitrogen and oxygen make up about 99 percent of the air.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nitrogen and oxygen are nearly transparent to infrared because their simple two-atom molecules interact little with heat radiation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Carbon dioxide's three atoms can bend and stretch at frequencies that match infrared light, so it readily absorbs that energy.",
+    "strength": "always"
+   },
+   {
+    "claim": "Carbon dioxide re-emits absorbed infrared energy in random directions, including back toward the ground.",
+    "strength": "always"
+   },
+   {
+    "claim": "Carbon dioxide is one of only a few infrared-absorbing gases, along with water vapor, methane and a handful of others.",
+    "strength": "always"
+   },
+   {
+    "claim": "Small amounts of the right substance having large effects is common.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Even at a few hundred parts per million, there is so much carbon dioxide through the depth of the atmosphere that infrared at its favored wavelengths travels only a short distance before being absorbed.",
+    "strength": "always"
+   },
+   {
+    "claim": "Infrared energy is absorbed and re-emitted repeatedly as it moves upward, and finally escapes to space from a height where the air above is thin enough.",
+    "strength": "always"
+   },
+   {
+    "claim": "Adding carbon dioxide raises the height from which heat escapes to space.",
+    "strength": "always"
+   },
+   {
+    "claim": "Higher air is colder, and colder air radiates heat less effectively.",
+    "strength": "always"
+   },
+   {
+    "claim": "When the escape height rises, the planet temporarily sends less energy to space than it receives and warms until the escape level is warm enough to restore balance.",
+    "strength": "always"
+   },
+   {
+    "claim": "Adding carbon dioxide also widens the range of wavelengths it affects at the edges of its absorption bands.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each additional increment of carbon dioxide still causes warming, but with diminishing returns.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each doubling of carbon dioxide adds roughly the same amount of warming.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The natural greenhouse effect is not harmful in itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "Without the greenhouse effect, Earth's average surface temperature would be about minus 18 \u00b0C instead of about plus 15 \u00b0C.",
+    "strength": "always"
+   },
+   {
+    "claim": "Without the greenhouse effect, the planet would be largely frozen.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The concern is that humans have changed the amount of carbon dioxide in the air.",
+    "strength": "always"
+   },
+   {
+    "claim": "Before the industrial era, carbon dioxide was about 280 parts per million.",
+    "strength": "always"
+   },
+   {
+    "claim": "Burning coal, oil and gas has pushed carbon dioxide past 420 parts per million, an increase of about 50 percent.",
+    "strength": "always"
+   },
+   {
+    "claim": "This rise is faster than anything seen in the geological record of recent ice ages.",
+    "strength": "always"
+   },
+   {
+    "claim": "Warming from carbon dioxide is amplified by responses within the climate system.",
+    "strength": "always"
+   },
+   {
+    "claim": "Warmer air holds more water vapor, which is also a greenhouse gas, so warming from carbon dioxide leads to further warming.",
+    "strength": "always"
+   },
+   {
+    "claim": "Melting snow and ice expose darker land and ocean that absorb more sunlight.",
+    "strength": "always"
+   },
+   {
+    "claim": "A modest change in carbon dioxide can reshape the climate because the rest of the system magnifies the effect.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q08~s2",
+  "qid": "q08",
+  "sample": 2,
+  "task_type": "climate science",
+  "question": "Explain how a gas that makes up a tiny fraction of the air, carbon dioxide, can warm the whole planet. Write for a curious adult with no climate science background. Answer in plain prose paragraphs.",
+  "source": "It seems almost impossible at first. Carbon dioxide makes up only about 0.04 percent of the air, roughly four molecules out of every ten thousand. How could something so scarce control the temperature of an entire planet? The answer is that *how much* of a gas there is matters far less than *what it does* to the energy passing through the air.\n\nStart with how Earth stays warm. Sunlight arrives mostly as visible light, which passes easily through the atmosphere and warms the ground and oceans. The warmed Earth sheds that energy by glowing, not in visible light, but in infrared, the invisible \"heat radiation\" you feel on your face near a hot stove. To keep a steady temperature, the planet must send out as much infrared energy to space as it absorbs from the Sun. Whatever slows that outflow of heat makes the planet warm up until the balance is restored.\n\nHere is the key point. Nitrogen and oxygen, which make up about 99 percent of the air, are nearly invisible to infrared. Their molecules have simple two-atom structures that don't interact much with heat radiation, so infrared passes straight through them. Carbon dioxide is different. Its three atoms can bend and stretch in ways that match the frequencies of infrared light, so it readily absorbs that energy and re-emits it in random directions, including back toward the ground. So the comparison is not between CO2 and the rest of the air. CO2 is among the few gases doing this job at all, along with water vapor, methane, and a handful of others. The other 99 percent is simply not in the game.\n\nSmall amounts of the right substance having large effects is common in everyday life. A few drops of ink can turn a glass of water dark. A dose of medicine weighing a fraction of a gram can change how your whole body works. A thin coat of paint makes a wall opaque. In the same way, even at a few hundred parts per million, there are so many CO2 molecules stacked up through the many kilometers of atmosphere that infrared light at CO2's favored wavelengths can travel only a short distance before being absorbed.\n\nYou might then wonder: if CO2 already blocks those wavelengths, why does adding more matter? The answer has to do with *where* heat escapes to space. Infrared energy gets absorbed and re-emitted again and again as it works its way upward, and it finally escapes from a height where the air above is thin enough to let it go. Adding CO2 pushes that escape level higher. Higher air is colder, and colder air radiates heat less effectively. So the planet temporarily sends less energy to space than it receives, and it warms until the escape level is hot enough to restore the balance. Adding CO2 also widens the range of wavelengths it affects at the edges of its absorption bands. This is why each additional increment of CO2 still causes warming, though with diminishing returns: each doubling of CO2 adds roughly the same amount of warming.\n\nThis natural greenhouse effect is not a bad thing in itself. Without it, Earth's average surface temperature would be around minus 18 \u00b0C instead of about plus 15 \u00b0C, and the planet would be largely frozen. The concern is that humans have changed the amount. Before the industrial era, CO2 sat at about 280 parts per million. Burning coal, oil, and gas has pushed it past 420 parts per million, an increase of about 50 percent, faster than anything seen in the geological record of recent ice ages.\n\nFinally, the warming from CO2 is amplified by the climate itself. Warmer air holds more water vapor, which is also a greenhouse gas, so a little warming from CO2 leads to more water vapor and more warming. Melting snow and ice expose darker land and ocean that absorb more sunlight. CO2 acts something like the hand on a thermostat dial: a modest turn, with the rest of the system responding in ways that magnify the effect. That is how four molecules in ten thousand can reshape the climate of a whole world.",
+  "source_words": 694,
+  "claims": [
+   {
+    "claim": "Carbon dioxide makes up about 0.04 percent of the air, roughly four molecules in every ten thousand.",
+    "strength": "always"
+   },
+   {
+    "claim": "A gas's effect on climate depends far more on what it does to energy passing through the air than on how much of it there is.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sunlight arrives mostly as visible light, which passes easily through the atmosphere and warms the ground and oceans.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The warmed Earth sheds energy by emitting invisible infrared radiation rather than visible light.",
+    "strength": "always"
+   },
+   {
+    "claim": "To hold a steady temperature, the planet must emit as much infrared energy to space as it absorbs from the Sun.",
+    "strength": "always"
+   },
+   {
+    "claim": "Anything that slows the outflow of heat makes the planet warm until the energy balance is restored.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nitrogen and oxygen make up about 99 percent of the air.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nitrogen and oxygen are nearly transparent to infrared because their simple two-atom molecules interact little with heat radiation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Carbon dioxide's three atoms can bend and stretch at frequencies that match infrared light, so it readily absorbs that energy.",
+    "strength": "always"
+   },
+   {
+    "claim": "Carbon dioxide re-emits absorbed infrared energy in random directions, including back toward the ground.",
+    "strength": "always"
+   },
+   {
+    "claim": "Carbon dioxide is one of only a few infrared-absorbing gases, along with water vapor, methane and a handful of others.",
+    "strength": "always"
+   },
+   {
+    "claim": "Small amounts of the right substance having large effects is common.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Even at a few hundred parts per million, there is so much carbon dioxide through the depth of the atmosphere that infrared at its favored wavelengths travels only a short distance before being absorbed.",
+    "strength": "always"
+   },
+   {
+    "claim": "Infrared energy is absorbed and re-emitted repeatedly as it moves upward, and finally escapes to space from a height where the air above is thin enough.",
+    "strength": "always"
+   },
+   {
+    "claim": "Adding carbon dioxide raises the height from which heat escapes to space.",
+    "strength": "always"
+   },
+   {
+    "claim": "Higher air is colder, and colder air radiates heat less effectively.",
+    "strength": "always"
+   },
+   {
+    "claim": "When the escape height rises, the planet temporarily sends less energy to space than it receives and warms until the escape level is warm enough to restore balance.",
+    "strength": "always"
+   },
+   {
+    "claim": "Adding carbon dioxide also widens the range of wavelengths it affects at the edges of its absorption bands.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each additional increment of carbon dioxide still causes warming, but with diminishing returns.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each doubling of carbon dioxide adds roughly the same amount of warming.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The natural greenhouse effect is not harmful in itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "Without the greenhouse effect, Earth's average surface temperature would be about minus 18 \u00b0C instead of about plus 15 \u00b0C.",
+    "strength": "always"
+   },
+   {
+    "claim": "Without the greenhouse effect, the planet would be largely frozen.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The concern is that humans have changed the amount of carbon dioxide in the air.",
+    "strength": "always"
+   },
+   {
+    "claim": "Before the industrial era, carbon dioxide was about 280 parts per million.",
+    "strength": "always"
+   },
+   {
+    "claim": "Burning coal, oil and gas has pushed carbon dioxide past 420 parts per million, an increase of about 50 percent.",
+    "strength": "always"
+   },
+   {
+    "claim": "This rise is faster than anything seen in the geological record of recent ice ages.",
+    "strength": "always"
+   },
+   {
+    "claim": "Warming from carbon dioxide is amplified by responses within the climate system.",
+    "strength": "always"
+   },
+   {
+    "claim": "Warmer air holds more water vapor, which is also a greenhouse gas, so warming from carbon dioxide leads to further warming.",
+    "strength": "always"
+   },
+   {
+    "claim": "Melting snow and ice expose darker land and ocean that absorb more sunlight.",
+    "strength": "always"
+   },
+   {
+    "claim": "A modest change in carbon dioxide can reshape the climate because the rest of the system magnifies the effect.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q18~s1",
+  "qid": "q18",
+  "sample": 1,
+  "task_type": "statistics",
+  "question": "Explain regression to the mean: why the best performers in one year usually do worse the next year even when nothing about them has changed. Write for a curious adult with no statistics background. Answer in plain prose paragraphs.",
+  "source": "Imagine that any single performance, whether a baseball player's batting average, a salesperson's annual numbers, or a student's test score, is made of two ingredients mixed together. The first is genuine skill: talent, preparation, experience, the stuff that stays with a person from one year to the next. The second is luck: the countless small things outside anyone's control, like a few lucky bounces, an easy batch of clients, a test that happened to cover exactly what you studied, or simply feeling well on the right days. Skill is fairly stable over time. Luck is not; it gets reshuffled every year, like a fresh deal of cards.\n\nNow think about who ends up at the very top of any ranking. To post the best numbers in a large group, you usually need both ingredients working in your favor. You need to be genuinely good, but among a crowd of people who are also genuinely good, what pushes someone to the very top is often an unusually favorable dose of luck on top of that skill. So the group of top performers is filled disproportionately with people who were both skilled *and* fortunate that particular year. Their results overstate their true ability, not because they are frauds, but because the ranking itself selected for good luck.\n\nNext year, their skill comes along with them, but their luck does not. Luck gets dealt again, and for most of them it will be closer to ordinary. When the extra boost of good fortune goes away, their results drift back toward what their skill alone would produce. That's still above average, since they really are good, but it's noticeably below last year's peak. Nothing about the people changed. The decline is simply the disappearance of a temporary advantage that was never really part of them. The same logic runs in reverse at the bottom: the worst performers tend to be people who were somewhat unskilled *and* unlucky, so next year they usually improve even if they do nothing differently.\n\nThis is why the effect is so easy to misread. When a star has a weaker follow-up season, people reach for stories: the success went to their head, opponents figured them out, they got complacent. Sometimes those stories are true, but regression to the mean would produce the decline even if none of them were. A classic example comes from the psychologist Daniel Kahneman, who worked with flight instructors who believed that praising a great landing made pilots do worse next time, while yelling at a terrible landing made them improve. In fact, an exceptional landing was likely to be followed by a more ordinary one regardless of praise, and a disastrous one by a better one regardless of criticism. The instructors had mistaken the natural pull toward average for the effect of their own feedback.\n\nThe key insight is that the size of the effect depends on how much luck is involved. In activities dominated by skill, such as a chess grandmaster playing an amateur, the best stay the best and regression is mild. In activities with a lot of randomness, like short-term stock picking or a single season of a sport with few games, the top performers often fall back sharply because so much of their standout result was chance. So whenever you see someone at an extreme, whether wonderfully good or terribly bad, a sensible default is to expect their next result to be less extreme, and to be cautious about crediting or blaming any particular cause for that shift until you've accounted for the simple fact that luck doesn't repeat on command.",
+  "source_words": 601,
+  "claims": [
+   {
+    "claim": "Any single performance is a mix of genuine skill and luck.",
+    "strength": "always"
+   },
+   {
+    "claim": "Skill includes talent, preparation and experience that persist from year to year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Luck consists of many small factors outside anyone's control.",
+    "strength": "always"
+   },
+   {
+    "claim": "Skill is fairly stable over time.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Luck is not stable and is reshuffled each year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Reaching the very top of a large group requires both skill and favorable luck.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Among many skilled people, an unusually good dose of luck is what pushes someone to the very top.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Top performers are disproportionately people who were both skilled and lucky that year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Top performers' results overstate their true ability because the ranking selects for good luck.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Overstated top results do not mean the performers are frauds.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the following year, a top performer's skill carries over but their luck does not.",
+    "strength": "always"
+   },
+   {
+    "claim": "Next year's luck for most top performers will be closer to ordinary.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Without the extra luck, top performers' results drift back toward what their skill alone produces.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Top performers' next results usually remain above average because they really are skilled.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Top performers' next results are usually noticeably below their previous peak.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The decline can happen even though nothing about the people changed.",
+    "strength": "always"
+   },
+   {
+    "claim": "The decline is the loss of a temporary advantage that was never part of the person.",
+    "strength": "always"
+   },
+   {
+    "claim": "The worst performers tend to be both somewhat unskilled and unlucky.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The worst performers usually improve the next year even without changing anything.",
+    "strength": "usually"
+   },
+   {
+    "claim": "People often misread regression to the mean by inventing causal stories for a star's decline.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Explanations like complacency or opponents adapting are sometimes true.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Regression to the mean would produce the decline even if none of those explanations were true.",
+    "strength": "always"
+   },
+   {
+    "claim": "Daniel Kahneman worked with flight instructors who believed praise worsened pilots' landings and criticism improved them.",
+    "strength": "always"
+   },
+   {
+    "claim": "An exceptional landing was likely to be followed by a more ordinary one regardless of praise.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A disastrous landing was likely to be followed by a better one regardless of criticism.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The flight instructors mistook the natural pull toward average for the effect of their feedback.",
+    "strength": "always"
+   },
+   {
+    "claim": "The size of the regression effect depends on how much luck is involved in the activity.",
+    "strength": "always"
+   },
+   {
+    "claim": "In skill-dominated activities, the best stay the best and regression is mild.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In highly random activities, top performers often fall back sharply.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Short-term stock picking involves a lot of randomness.",
+    "strength": "always"
+   },
+   {
+    "claim": "A single season of a sport with few games involves a lot of randomness.",
+    "strength": "always"
+   },
+   {
+    "claim": "A sensible default is to expect someone's next result after an extreme to be less extreme.",
+    "strength": "always"
+   },
+   {
+    "claim": "One should be cautious about crediting or blaming any cause for a shift toward average until luck is accounted for.",
+    "strength": "always"
+   },
+   {
+    "claim": "Luck does not repeat on command.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q18~s2",
+  "qid": "q18",
+  "sample": 2,
+  "task_type": "statistics",
+  "question": "Explain regression to the mean: why the best performers in one year usually do worse the next year even when nothing about them has changed. Write for a curious adult with no statistics background. Answer in plain prose paragraphs.",
+  "source": "Imagine that any single performance, whether a baseball player's batting average, a salesperson's annual numbers, or a student's test score, is made of two ingredients mixed together. The first is genuine skill: talent, preparation, experience, the stuff that stays with a person from one year to the next. The second is luck: the countless small things outside anyone's control, like a few lucky bounces, an easy batch of clients, a test that happened to cover exactly what you studied, or simply feeling well on the right days. Skill is fairly stable over time. Luck is not; it gets reshuffled every year, like a fresh deal of cards.\n\nNow think about who ends up at the very top of any ranking. To post the best numbers in a large group, you usually need both ingredients working in your favor. You need to be genuinely good, but among a crowd of people who are also genuinely good, what pushes someone to the very top is often an unusually favorable dose of luck on top of that skill. So the group of top performers is filled disproportionately with people who were both skilled *and* fortunate that particular year. Their results overstate their true ability, not because they are frauds, but because the ranking itself selected for good luck.\n\nNext year, their skill comes along with them, but their luck does not. Luck gets dealt again, and for most of them it will be closer to ordinary. When the extra boost of good fortune goes away, their results drift back toward what their skill alone would produce. That's still above average, since they really are good, but it's noticeably below last year's peak. Nothing about the people changed. The decline is simply the disappearance of a temporary advantage that was never really part of them. The same logic runs in reverse at the bottom: the worst performers tend to be people who were somewhat unskilled *and* unlucky, so next year they usually improve even if they do nothing differently.\n\nThis is why the effect is so easy to misread. When a star has a weaker follow-up season, people reach for stories: the success went to their head, opponents figured them out, they got complacent. Sometimes those stories are true, but regression to the mean would produce the decline even if none of them were. A classic example comes from the psychologist Daniel Kahneman, who worked with flight instructors who believed that praising a great landing made pilots do worse next time, while yelling at a terrible landing made them improve. In fact, an exceptional landing was likely to be followed by a more ordinary one regardless of praise, and a disastrous one by a better one regardless of criticism. The instructors had mistaken the natural pull toward average for the effect of their own feedback.\n\nThe key insight is that the size of the effect depends on how much luck is involved. In activities dominated by skill, such as a chess grandmaster playing an amateur, the best stay the best and regression is mild. In activities with a lot of randomness, like short-term stock picking or a single season of a sport with few games, the top performers often fall back sharply because so much of their standout result was chance. So whenever you see someone at an extreme, whether wonderfully good or terribly bad, a sensible default is to expect their next result to be less extreme, and to be cautious about crediting or blaming any particular cause for that shift until you've accounted for the simple fact that luck doesn't repeat on command.",
+  "source_words": 601,
+  "claims": [
+   {
+    "claim": "Any single performance is a mix of genuine skill and luck.",
+    "strength": "always"
+   },
+   {
+    "claim": "Skill includes talent, preparation and experience that persist from year to year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Luck consists of many small factors outside anyone's control.",
+    "strength": "always"
+   },
+   {
+    "claim": "Skill is fairly stable over time.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Luck is not stable and is reshuffled each year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Reaching the very top of a large group requires both skill and favorable luck.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Among many skilled people, an unusually good dose of luck is what pushes someone to the very top.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Top performers are disproportionately people who were both skilled and lucky that year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Top performers' results overstate their true ability because the ranking selects for good luck.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Overstated top results do not mean the performers are frauds.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the following year, a top performer's skill carries over but their luck does not.",
+    "strength": "always"
+   },
+   {
+    "claim": "Next year's luck for most top performers will be closer to ordinary.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Without the extra luck, top performers' results drift back toward what their skill alone produces.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Top performers' next results usually remain above average because they really are skilled.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Top performers' next results are usually noticeably below their previous peak.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The decline can happen even though nothing about the people changed.",
+    "strength": "always"
+   },
+   {
+    "claim": "The decline is the loss of a temporary advantage that was never part of the person.",
+    "strength": "always"
+   },
+   {
+    "claim": "The worst performers tend to be both somewhat unskilled and unlucky.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The worst performers usually improve the next year even without changing anything.",
+    "strength": "usually"
+   },
+   {
+    "claim": "People often misread regression to the mean by inventing causal stories for a star's decline.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Explanations like complacency or opponents adapting are sometimes true.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Regression to the mean would produce the decline even if none of those explanations were true.",
+    "strength": "always"
+   },
+   {
+    "claim": "Daniel Kahneman worked with flight instructors who believed praise worsened pilots' landings and criticism improved them.",
+    "strength": "always"
+   },
+   {
+    "claim": "An exceptional landing was likely to be followed by a more ordinary one regardless of praise.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A disastrous landing was likely to be followed by a better one regardless of criticism.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The flight instructors mistook the natural pull toward average for the effect of their feedback.",
+    "strength": "always"
+   },
+   {
+    "claim": "The size of the regression effect depends on how much luck is involved in the activity.",
+    "strength": "always"
+   },
+   {
+    "claim": "In skill-dominated activities, the best stay the best and regression is mild.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In highly random activities, top performers often fall back sharply.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Short-term stock picking involves a lot of randomness.",
+    "strength": "always"
+   },
+   {
+    "claim": "A single season of a sport with few games involves a lot of randomness.",
+    "strength": "always"
+   },
+   {
+    "claim": "A sensible default is to expect someone's next result after an extreme to be less extreme.",
+    "strength": "always"
+   },
+   {
+    "claim": "One should be cautious about crediting or blaming any cause for a shift toward average until luck is accounted for.",
+    "strength": "always"
+   },
+   {
+    "claim": "Luck does not repeat on command.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q15~s1",
+  "qid": "q15",
+  "sample": 1,
+  "task_type": "geology",
+  "question": "Explain how the movement of tectonic plates causes earthquakes, and why earthquakes happen mostly along certain lines on the map. Write for a curious adult with no geology background. Answer in plain prose paragraphs.",
+  "source": "The Earth's outer shell is not one solid piece. It is broken into about a dozen large slabs, and many smaller ones, called tectonic plates. Each is roughly 100 kilometers thick and made of rigid rock. The plates rest on a deeper layer of rock that is extremely hot. Over long periods it behaves less like a solid and more like very thick putty, flowing slowly. Heat escaping from the planet's interior keeps this deeper layer churning, and the plates on top are carried along. They move at a few centimeters a year, about as fast as your fingernails grow. That sounds trivial, but over millions of years it is enough to open oceans and push up mountain ranges.\n\nEarthquakes happen because the plates don't slide past one another smoothly. Where two plates meet, their edges are rough and pressed together under enormous pressure, so friction locks them in place. The plates keep moving, though, so the rock near the boundary bends and stores up strain, the way a ruler bends when you push on its ends. This can go on for decades or centuries. Eventually the stress becomes greater than the friction holding the rocks together, and they suddenly slip, sometimes by several meters in a few seconds. The fracture along which they slip is called a fault. The stored energy is released as waves that travel through the ground, and that shaking is what we feel as an earthquake. Geologists call this process \"stick-slip.\" A familiar comparison is a heavy piece of furniture you push across a carpet. It resists, resists, then lurches forward all at once.\n\nThis also explains why earthquakes cluster along particular lines on a world map. The interior of a plate is a relatively solid, unbroken block, so it moves as a unit with little internal grinding. Nearly all the action happens at the edges, where one plate rubs against, dives beneath, or pulls away from another. If you plot earthquake locations on a map, they trace the outlines of the plates almost like a dot-to-dot drawing. The most famous example is the \"Ring of Fire\" around the Pacific Ocean. Running through Japan, Alaska, the west coast of the Americas, Indonesia, and New Zealand, it marks the edges of the Pacific plate and its neighbors, and most of the world's largest earthquakes occur there.\n\nThe type of boundary affects what kind of earthquakes occur. Where plates collide and one is forced beneath the other, a process called subduction, the locked zone can be enormous. The resulting earthquakes can be the most powerful on Earth, such as those in Chile in 1960, Sumatra in 2004, and Japan in 2011, and they often cause tsunamis because the seafloor suddenly lurches. Where plates slide sideways past each other, as along California's San Andreas Fault, earthquakes can be strong and damaging but are generally somewhat smaller. Where plates pull apart, as along the mid-ocean ridges that run down the middle of the Atlantic, the crust is thin and hot. Earthquakes there tend to be frequent but modest, and they mostly go unnoticed because they occur far out at sea.\n\nEarthquakes do occasionally strike far from plate boundaries, because the pressure from plate motion is transmitted into the interiors of plates and can reactivate ancient, weakened faults. The large earthquakes near New Madrid, Missouri, in 1811 and 1812 are a well-known example. Such events are much rarer. The overall pattern holds: earthquakes are the growing pains of a planet whose surface is in constant slow motion, and they are concentrated where the moving pieces meet.",
+  "source_words": 596,
+  "claims": [
+   {
+    "claim": "Earth's outer shell is broken into about a dozen large plates and many smaller ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Tectonic plates are roughly 100 kilometers thick and made of rigid rock.",
+    "strength": "always"
+   },
+   {
+    "claim": "The plates rest on a deeper layer of extremely hot rock.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over long periods the deeper hot layer flows slowly like very thick putty rather than acting as a solid.",
+    "strength": "always"
+   },
+   {
+    "claim": "Heat escaping from the interior keeps the deeper layer churning, which carries the plates along.",
+    "strength": "always"
+   },
+   {
+    "claim": "Plates move a few centimeters per year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over millions of years plate motion can open oceans and build mountain ranges.",
+    "strength": "always"
+   },
+   {
+    "claim": "Plates do not slide smoothly past each other at their boundaries.",
+    "strength": "always"
+   },
+   {
+    "claim": "Rough plate edges pressed together under great pressure are locked in place by friction.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because the plates keep moving while locked, rock near the boundary bends and stores strain.",
+    "strength": "always"
+   },
+   {
+    "claim": "Strain can build up for decades or centuries.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "When stress exceeds friction, the rocks suddenly slip.",
+    "strength": "always"
+   },
+   {
+    "claim": "A sudden slip can move rocks several meters in a few seconds.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The fracture along which rocks slip is called a fault.",
+    "strength": "always"
+   },
+   {
+    "claim": "The released stored energy travels through the ground as waves that we feel as an earthquake.",
+    "strength": "always"
+   },
+   {
+    "claim": "Geologists call this build-up and sudden release stick-slip.",
+    "strength": "always"
+   },
+   {
+    "claim": "Plate interiors move as unbroken units with little internal grinding.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Nearly all earthquake activity happens at plate edges where plates rub, dive beneath, or pull apart.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Mapped earthquake locations trace the outlines of the plates.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The Ring of Fire around the Pacific marks the edges of the Pacific plate and its neighbors.",
+    "strength": "always"
+   },
+   {
+    "claim": "The Ring of Fire runs through Japan, Alaska, the west coast of the Americas, Indonesia, and New Zealand.",
+    "strength": "always"
+   },
+   {
+    "claim": "Most of the world's largest earthquakes occur in the Ring of Fire.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The type of plate boundary affects the kind of earthquakes that occur.",
+    "strength": "always"
+   },
+   {
+    "claim": "Subduction is when colliding plates force one plate beneath the other.",
+    "strength": "always"
+   },
+   {
+    "claim": "At subduction zones the locked area can be enormous.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Subduction-zone earthquakes can be the most powerful on Earth.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Chile 1960, Sumatra 2004, and Japan 2011 were powerful subduction earthquakes.",
+    "strength": "always"
+   },
+   {
+    "claim": "Subduction earthquakes often cause tsunamis because the seafloor suddenly lurches.",
+    "strength": "usually"
+   },
+   {
+    "claim": "At boundaries where plates slide sideways, earthquakes can be strong and damaging.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Sideways-sliding boundary earthquakes are generally somewhat smaller than subduction earthquakes.",
+    "strength": "usually"
+   },
+   {
+    "claim": "California's San Andreas Fault is a boundary where plates slide sideways past each other.",
+    "strength": "always"
+   },
+   {
+    "claim": "Where plates pull apart, the crust is thin and hot.",
+    "strength": "always"
+   },
+   {
+    "claim": "Mid-ocean ridges, such as the one down the middle of the Atlantic, are where plates pull apart.",
+    "strength": "always"
+   },
+   {
+    "claim": "Earthquakes where plates pull apart tend to be frequent but modest.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Earthquakes at mid-ocean ridges mostly go unnoticed because they are far out at sea.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Earthquakes occasionally strike far from plate boundaries.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Pressure from plate motion is transmitted into plate interiors and can reactivate old, weakened faults.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Large earthquakes struck near New Madrid, Missouri, in 1811 and 1812, far from a plate boundary.",
+    "strength": "always"
+   },
+   {
+    "claim": "Earthquakes far from plate boundaries are much rarer than those at boundaries.",
+    "strength": "always"
+   },
+   {
+    "claim": "Earthquakes are concentrated where moving plates meet.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q15~s2",
+  "qid": "q15",
+  "sample": 2,
+  "task_type": "geology",
+  "question": "Explain how the movement of tectonic plates causes earthquakes, and why earthquakes happen mostly along certain lines on the map. Write for a curious adult with no geology background. Answer in plain prose paragraphs.",
+  "source": "The Earth's outer shell is not one solid piece. It is broken into about a dozen large slabs, and many smaller ones, called tectonic plates. Each is roughly 100 kilometers thick and made of rigid rock. The plates rest on a deeper layer of rock that is extremely hot. Over long periods it behaves less like a solid and more like very thick putty, flowing slowly. Heat escaping from the planet's interior keeps this deeper layer churning, and the plates on top are carried along. They move at a few centimeters a year, about as fast as your fingernails grow. That sounds trivial, but over millions of years it is enough to open oceans and push up mountain ranges.\n\nEarthquakes happen because the plates don't slide past one another smoothly. Where two plates meet, their edges are rough and pressed together under enormous pressure, so friction locks them in place. The plates keep moving, though, so the rock near the boundary bends and stores up strain, the way a ruler bends when you push on its ends. This can go on for decades or centuries. Eventually the stress becomes greater than the friction holding the rocks together, and they suddenly slip, sometimes by several meters in a few seconds. The fracture along which they slip is called a fault. The stored energy is released as waves that travel through the ground, and that shaking is what we feel as an earthquake. Geologists call this process \"stick-slip.\" A familiar comparison is a heavy piece of furniture you push across a carpet. It resists, resists, then lurches forward all at once.\n\nThis also explains why earthquakes cluster along particular lines on a world map. The interior of a plate is a relatively solid, unbroken block, so it moves as a unit with little internal grinding. Nearly all the action happens at the edges, where one plate rubs against, dives beneath, or pulls away from another. If you plot earthquake locations on a map, they trace the outlines of the plates almost like a dot-to-dot drawing. The most famous example is the \"Ring of Fire\" around the Pacific Ocean. Running through Japan, Alaska, the west coast of the Americas, Indonesia, and New Zealand, it marks the edges of the Pacific plate and its neighbors, and most of the world's largest earthquakes occur there.\n\nThe type of boundary affects what kind of earthquakes occur. Where plates collide and one is forced beneath the other, a process called subduction, the locked zone can be enormous. The resulting earthquakes can be the most powerful on Earth, such as those in Chile in 1960, Sumatra in 2004, and Japan in 2011, and they often cause tsunamis because the seafloor suddenly lurches. Where plates slide sideways past each other, as along California's San Andreas Fault, earthquakes can be strong and damaging but are generally somewhat smaller. Where plates pull apart, as along the mid-ocean ridges that run down the middle of the Atlantic, the crust is thin and hot. Earthquakes there tend to be frequent but modest, and they mostly go unnoticed because they occur far out at sea.\n\nEarthquakes do occasionally strike far from plate boundaries, because the pressure from plate motion is transmitted into the interiors of plates and can reactivate ancient, weakened faults. The large earthquakes near New Madrid, Missouri, in 1811 and 1812 are a well-known example. Such events are much rarer. The overall pattern holds: earthquakes are the growing pains of a planet whose surface is in constant slow motion, and they are concentrated where the moving pieces meet.",
+  "source_words": 596,
+  "claims": [
+   {
+    "claim": "Earth's outer shell is broken into about a dozen large plates and many smaller ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Tectonic plates are roughly 100 kilometers thick and made of rigid rock.",
+    "strength": "always"
+   },
+   {
+    "claim": "The plates rest on a deeper layer of extremely hot rock.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over long periods the deeper hot layer flows slowly like very thick putty rather than acting as a solid.",
+    "strength": "always"
+   },
+   {
+    "claim": "Heat escaping from the interior keeps the deeper layer churning, which carries the plates along.",
+    "strength": "always"
+   },
+   {
+    "claim": "Plates move a few centimeters per year.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over millions of years plate motion can open oceans and build mountain ranges.",
+    "strength": "always"
+   },
+   {
+    "claim": "Plates do not slide smoothly past each other at their boundaries.",
+    "strength": "always"
+   },
+   {
+    "claim": "Rough plate edges pressed together under great pressure are locked in place by friction.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because the plates keep moving while locked, rock near the boundary bends and stores strain.",
+    "strength": "always"
+   },
+   {
+    "claim": "Strain can build up for decades or centuries.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "When stress exceeds friction, the rocks suddenly slip.",
+    "strength": "always"
+   },
+   {
+    "claim": "A sudden slip can move rocks several meters in a few seconds.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The fracture along which rocks slip is called a fault.",
+    "strength": "always"
+   },
+   {
+    "claim": "The released stored energy travels through the ground as waves that we feel as an earthquake.",
+    "strength": "always"
+   },
+   {
+    "claim": "Geologists call this build-up and sudden release stick-slip.",
+    "strength": "always"
+   },
+   {
+    "claim": "Plate interiors move as unbroken units with little internal grinding.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Nearly all earthquake activity happens at plate edges where plates rub, dive beneath, or pull apart.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Mapped earthquake locations trace the outlines of the plates.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The Ring of Fire around the Pacific marks the edges of the Pacific plate and its neighbors.",
+    "strength": "always"
+   },
+   {
+    "claim": "The Ring of Fire runs through Japan, Alaska, the west coast of the Americas, Indonesia, and New Zealand.",
+    "strength": "always"
+   },
+   {
+    "claim": "Most of the world's largest earthquakes occur in the Ring of Fire.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The type of plate boundary affects the kind of earthquakes that occur.",
+    "strength": "always"
+   },
+   {
+    "claim": "Subduction is when colliding plates force one plate beneath the other.",
+    "strength": "always"
+   },
+   {
+    "claim": "At subduction zones the locked area can be enormous.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Subduction-zone earthquakes can be the most powerful on Earth.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Chile 1960, Sumatra 2004, and Japan 2011 were powerful subduction earthquakes.",
+    "strength": "always"
+   },
+   {
+    "claim": "Subduction earthquakes often cause tsunamis because the seafloor suddenly lurches.",
+    "strength": "usually"
+   },
+   {
+    "claim": "At boundaries where plates slide sideways, earthquakes can be strong and damaging.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Sideways-sliding boundary earthquakes are generally somewhat smaller than subduction earthquakes.",
+    "strength": "usually"
+   },
+   {
+    "claim": "California's San Andreas Fault is a boundary where plates slide sideways past each other.",
+    "strength": "always"
+   },
+   {
+    "claim": "Where plates pull apart, the crust is thin and hot.",
+    "strength": "always"
+   },
+   {
+    "claim": "Mid-ocean ridges, such as the one down the middle of the Atlantic, are where plates pull apart.",
+    "strength": "always"
+   },
+   {
+    "claim": "Earthquakes where plates pull apart tend to be frequent but modest.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Earthquakes at mid-ocean ridges mostly go unnoticed because they are far out at sea.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Earthquakes occasionally strike far from plate boundaries.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Pressure from plate motion is transmitted into plate interiors and can reactivate old, weakened faults.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Large earthquakes struck near New Madrid, Missouri, in 1811 and 1812, far from a plate boundary.",
+    "strength": "always"
+   },
+   {
+    "claim": "Earthquakes far from plate boundaries are much rarer than those at boundaries.",
+    "strength": "always"
+   },
+   {
+    "claim": "Earthquakes are concentrated where moving plates meet.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q11~s1",
+  "qid": "q11",
+  "sample": 1,
+  "task_type": "economics",
+  "question": "Explain comparative advantage: why two countries can both gain from trade even when one of them is better at making everything. Write for a curious adult with no economics background. Answer in plain prose paragraphs.",
+  "source": "Imagine two countries, Alpha and Beta, that each make only two things: bread and shirts. Alpha is better at everything. In one hour, an Alpha worker can bake 6 loaves or sew 3 shirts. A Beta worker can bake only 1 loaf or sew 2 shirts. It seems Alpha has nothing to gain from Beta, since anything Beta can make, Alpha can make faster. The surprising insight of comparative advantage is that this reasoning is wrong, and the reason comes down to what each choice *costs*.\n\nThe key idea is opportunity cost: whenever you spend an hour making one thing, you give up whatever else you could have made in that hour. When an Alpha worker sews 3 shirts, they give up 6 loaves, so each shirt costs Alpha 2 loaves. When a Beta worker sews 2 shirts, they give up just 1 loaf, so each shirt costs Beta only half a loaf. Measured this way, shirts are four times cheaper to make in Beta than in Alpha, even though Alpha's workers sew faster. The reverse holds for bread. A loaf costs Alpha half a shirt but costs Beta two shirts. Each country has something it gives up less to make, and that is its comparative advantage. Alpha's is bread, and Beta's is shirts.\n\nNow watch what happens with numbers. Suppose each country has 12 hours of labor and, without trade, splits it evenly between the two goods. Alpha ends up with 36 loaves and 18 shirts. Beta ends up with 6 loaves and 12 shirts. Together they have 42 loaves and 30 shirts. Now let them specialize. Beta spends all 12 hours on shirts and makes 24. Alpha spends just 2 hours on shirts to make the other 6 needed to reach the same 30, and puts its remaining 10 hours into bread, producing 60 loaves. The world still has 30 shirts but now has 60 loaves instead of 42. Those extra 18 loaves came from nowhere except putting each country's effort where it sacrifices the least.\n\nTrade is how both countries share that bonus. Say they agree to swap one shirt for one loaf, a price that sits between each country's own costs. Beta sends 12 of its shirts to Alpha and gets 12 loaves back. Beta now has 12 loaves and 12 shirts, double the bread it had before with the same number of shirts. Alpha has 48 loaves and 18 shirts, which is 12 more loaves than before with the same shirts. Both countries are strictly better off. Alpha benefits by getting shirts from Beta more cheaply than it could make them itself. For Alpha, every hour spent sewing is an hour not spent on bread, where its advantage is much larger.\n\nA familiar everyday version is a skilled surgeon who is also a faster typist than her assistant. She still shouldn't do her own typing, because an hour spent typing is an hour not spent operating, and that is enormously expensive. The assistant may be slower at typing, but typing costs the assistant far less in what they give up. Being the best at something doesn't mean you should do it. What matters is what else you could be doing with that time.\n\nOne honest caveat is worth keeping in mind. Comparative advantage shows that trade makes a country's total output larger, but it doesn't guarantee that every individual within that country gains. In the example, Alpha's shirt-makers have to switch to baking, and in real economies that kind of shift can mean lost jobs, retraining, or whole regions in decline. The pie gets bigger, but how it's divided is a separate question, and much of the real-world political debate about trade is really about that second question rather than the first.",
+  "source_words": 627,
+  "claims": [
+   {
+    "claim": "Two countries can both gain from trade even when one country is better at producing every good.",
+    "strength": "always"
+   },
+   {
+    "claim": "The reasoning that a country better at everything has nothing to gain from trade is wrong.",
+    "strength": "always"
+   },
+   {
+    "claim": "Opportunity cost is what you give up by spending time making one thing instead of something else.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cost of producing a good is properly measured by its opportunity cost, not by how fast it can be made.",
+    "strength": "always"
+   },
+   {
+    "claim": "A country can have a lower opportunity cost for a good even when its workers produce that good more slowly.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "If one country has the lower opportunity cost for one good, the other country has the lower opportunity cost for the other good.",
+    "strength": "always"
+   },
+   {
+    "claim": "A country's comparative advantage is the good it gives up the least to produce.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each country has some good in which it holds a comparative advantage.",
+    "strength": "always"
+   },
+   {
+    "claim": "When each country specializes in its comparative advantage, total world output grows without any extra resources.",
+    "strength": "always"
+   },
+   {
+    "claim": "The extra output from specialization comes from putting each country's effort where it sacrifices the least.",
+    "strength": "always"
+   },
+   {
+    "claim": "Trade is how countries share the extra output created by specialization.",
+    "strength": "always"
+   },
+   {
+    "claim": "For both countries to gain, the exchange price must fall between the two countries' own opportunity costs.",
+    "strength": "always"
+   },
+   {
+    "claim": "With such a price, both countries can end up strictly better off than without trade.",
+    "strength": "always"
+   },
+   {
+    "claim": "The more productive country gains by buying goods more cheaply than its own opportunity cost of making them.",
+    "strength": "always"
+   },
+   {
+    "claim": "For the more productive country, time spent on its weaker good is time taken from the good where its advantage is larger.",
+    "strength": "always"
+   },
+   {
+    "claim": "Being the best at a task does not by itself mean you should be the one doing it.",
+    "strength": "always"
+   },
+   {
+    "claim": "What decides who should do a task is what else each person could do with that time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Trade based on comparative advantage raises a country's total output.",
+    "strength": "always"
+   },
+   {
+    "claim": "Trade does not guarantee that every individual within a country gains.",
+    "strength": "never"
+   },
+   {
+    "claim": "Specialization requires some workers to switch from one industry to another.",
+    "strength": "always"
+   },
+   {
+    "claim": "Shifts caused by trade can bring lost jobs, retraining, or regional decline.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "How the gains from trade are divided is a separate question from whether total output grows.",
+    "strength": "always"
+   },
+   {
+    "claim": "Much of the political debate about trade is about how gains are divided rather than whether they exist.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q11~s2",
+  "qid": "q11",
+  "sample": 2,
+  "task_type": "economics",
+  "question": "Explain comparative advantage: why two countries can both gain from trade even when one of them is better at making everything. Write for a curious adult with no economics background. Answer in plain prose paragraphs.",
+  "source": "Imagine two countries, Alpha and Beta, that each make only two things: bread and shirts. Alpha is better at everything. In one hour, an Alpha worker can bake 6 loaves or sew 3 shirts. A Beta worker can bake only 1 loaf or sew 2 shirts. It seems Alpha has nothing to gain from Beta, since anything Beta can make, Alpha can make faster. The surprising insight of comparative advantage is that this reasoning is wrong, and the reason comes down to what each choice *costs*.\n\nThe key idea is opportunity cost: whenever you spend an hour making one thing, you give up whatever else you could have made in that hour. When an Alpha worker sews 3 shirts, they give up 6 loaves, so each shirt costs Alpha 2 loaves. When a Beta worker sews 2 shirts, they give up just 1 loaf, so each shirt costs Beta only half a loaf. Measured this way, shirts are four times cheaper to make in Beta than in Alpha, even though Alpha's workers sew faster. The reverse holds for bread. A loaf costs Alpha half a shirt but costs Beta two shirts. Each country has something it gives up less to make, and that is its comparative advantage. Alpha's is bread, and Beta's is shirts.\n\nNow watch what happens with numbers. Suppose each country has 12 hours of labor and, without trade, splits it evenly between the two goods. Alpha ends up with 36 loaves and 18 shirts. Beta ends up with 6 loaves and 12 shirts. Together they have 42 loaves and 30 shirts. Now let them specialize. Beta spends all 12 hours on shirts and makes 24. Alpha spends just 2 hours on shirts to make the other 6 needed to reach the same 30, and puts its remaining 10 hours into bread, producing 60 loaves. The world still has 30 shirts but now has 60 loaves instead of 42. Those extra 18 loaves came from nowhere except putting each country's effort where it sacrifices the least.\n\nTrade is how both countries share that bonus. Say they agree to swap one shirt for one loaf, a price that sits between each country's own costs. Beta sends 12 of its shirts to Alpha and gets 12 loaves back. Beta now has 12 loaves and 12 shirts, double the bread it had before with the same number of shirts. Alpha has 48 loaves and 18 shirts, which is 12 more loaves than before with the same shirts. Both countries are strictly better off. Alpha benefits by getting shirts from Beta more cheaply than it could make them itself. For Alpha, every hour spent sewing is an hour not spent on bread, where its advantage is much larger.\n\nA familiar everyday version is a skilled surgeon who is also a faster typist than her assistant. She still shouldn't do her own typing, because an hour spent typing is an hour not spent operating, and that is enormously expensive. The assistant may be slower at typing, but typing costs the assistant far less in what they give up. Being the best at something doesn't mean you should do it. What matters is what else you could be doing with that time.\n\nOne honest caveat is worth keeping in mind. Comparative advantage shows that trade makes a country's total output larger, but it doesn't guarantee that every individual within that country gains. In the example, Alpha's shirt-makers have to switch to baking, and in real economies that kind of shift can mean lost jobs, retraining, or whole regions in decline. The pie gets bigger, but how it's divided is a separate question, and much of the real-world political debate about trade is really about that second question rather than the first.",
+  "source_words": 627,
+  "claims": [
+   {
+    "claim": "Two countries can both gain from trade even when one country is better at producing every good.",
+    "strength": "always"
+   },
+   {
+    "claim": "The reasoning that a country better at everything has nothing to gain from trade is wrong.",
+    "strength": "always"
+   },
+   {
+    "claim": "Opportunity cost is what you give up by spending time making one thing instead of something else.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cost of producing a good is properly measured by its opportunity cost, not by how fast it can be made.",
+    "strength": "always"
+   },
+   {
+    "claim": "A country can have a lower opportunity cost for a good even when its workers produce that good more slowly.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "If one country has the lower opportunity cost for one good, the other country has the lower opportunity cost for the other good.",
+    "strength": "always"
+   },
+   {
+    "claim": "A country's comparative advantage is the good it gives up the least to produce.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each country has some good in which it holds a comparative advantage.",
+    "strength": "always"
+   },
+   {
+    "claim": "When each country specializes in its comparative advantage, total world output grows without any extra resources.",
+    "strength": "always"
+   },
+   {
+    "claim": "The extra output from specialization comes from putting each country's effort where it sacrifices the least.",
+    "strength": "always"
+   },
+   {
+    "claim": "Trade is how countries share the extra output created by specialization.",
+    "strength": "always"
+   },
+   {
+    "claim": "For both countries to gain, the exchange price must fall between the two countries' own opportunity costs.",
+    "strength": "always"
+   },
+   {
+    "claim": "With such a price, both countries can end up strictly better off than without trade.",
+    "strength": "always"
+   },
+   {
+    "claim": "The more productive country gains by buying goods more cheaply than its own opportunity cost of making them.",
+    "strength": "always"
+   },
+   {
+    "claim": "For the more productive country, time spent on its weaker good is time taken from the good where its advantage is larger.",
+    "strength": "always"
+   },
+   {
+    "claim": "Being the best at a task does not by itself mean you should be the one doing it.",
+    "strength": "always"
+   },
+   {
+    "claim": "What decides who should do a task is what else each person could do with that time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Trade based on comparative advantage raises a country's total output.",
+    "strength": "always"
+   },
+   {
+    "claim": "Trade does not guarantee that every individual within a country gains.",
+    "strength": "never"
+   },
+   {
+    "claim": "Specialization requires some workers to switch from one industry to another.",
+    "strength": "always"
+   },
+   {
+    "claim": "Shifts caused by trade can bring lost jobs, retraining, or regional decline.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "How the gains from trade are divided is a separate question from whether total output grows.",
+    "strength": "always"
+   },
+   {
+    "claim": "Much of the political debate about trade is about how gains are divided rather than whether they exist.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q01~s1",
+  "qid": "q01",
+  "sample": 1,
+  "task_type": "physics",
+  "question": "Explain why a clock that moves fast relative to you ticks slower, and why each of two observers sees the other's clock as the slow one. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Start with the one strange fact that everything else follows from: light always travels at the same speed for everyone, no matter how fast they are moving. If you are standing still and shine a flashlight, the light leaves at about 300,000 kilometers per second. If you are on a rocket racing forward at half that speed and shine the same flashlight, you still measure the light leaving you at 300,000 kilometers per second, and someone standing on the ground watching your rocket measures that same light also moving at 300,000 kilometers per second, not one and a half times that. This defies everyday intuition, because a ball thrown forward from a moving train really does go faster relative to the ground. But light does not behave that way, and experiments have confirmed it over and over for more than a century. Einstein's insight was to take this fact seriously and ask what else must be true for it to hold.\n\nTo see what it means for clocks, imagine the simplest clock possible. Two mirrors face each other, one above the other, and a single pulse of light bounces up and down between them. Each round trip counts as one \"tick.\" Now put this clock on a spaceship gliding smoothly past you. To the astronaut inside, nothing is unusual: the light goes straight up, straight down, tick, tick, at its normal rate. But from where you stand, watching the ship move sideways, the light does not travel straight up and down. While the pulse rises toward the top mirror, the mirror has moved forward, so the light has to travel along a slanted line to reach it. Then it slants back down to where the bottom mirror has moved to. From your point of view, the light traces a zigzag, which is a longer path than the simple vertical bounce the astronaut sees.\n\nHere is where the strange fact bites. If light could simply go faster to cover that longer slanted path, there would be no puzzle. But it cannot; you measure it moving at exactly the usual speed. A longer path at the same speed takes more time. So by your measurements, each tick of the moving clock takes longer than a tick of an identical clock sitting beside you. The moving clock runs slow. And this is not a quirk of mirror clocks. If the astronaut's mirror clock ran slow but her wristwatch, her heartbeat, and the chemistry of her body did not, she could compare them and detect her own motion, which would contradict the principle that steady motion cannot be felt or measured from the inside. So everything aboard the ship, including her aging, slows down by the same amount from your perspective. The effect is tiny at ordinary speeds but grows dramatically as you approach the speed of light, and it is real: GPS satellites must correct for it, and fast-moving particles created in the upper atmosphere survive long enough to reach the ground only because their internal clocks are slowed.\n\nNow for the part that seems like a paradox. From the astronaut's point of view, she is the one sitting still, and you are the one rushing past in the opposite direction. There is no experiment either of you can do to settle who is \"really\" moving, because steady motion is entirely relative. So she can apply exactly the same reasoning to a mirror clock sitting next to you, watch its light trace a zigzag, and conclude that your clock is the slow one. Each of you, with complete justification, measures the other's clock as ticking slowly. How can both be right without one of you being wrong?\n\nThe resolution is that the two of you also disagree about something more basic: which events happen at the same time. To say \"your clock is behind mine right now,\" you need to agree on what \"right now\" means at a distant location, and it turns out that observers moving relative to each other carve up time differently. Two events that are simultaneous for you may be one before the other for her. When you claim her clock is slow, you are comparing her clock against a whole row of your own synchronized clocks spread out along her path, and she considers your row of clocks badly synchronized. When she claims yours is slow, she uses her own row of clocks, which you consider badly synchronized. Each comparison is internally consistent, and there is never a moment where you are both standing side by side and catch each other in a contradiction, as long as you both keep moving steadily.\n\nThe only way to get a definitive, agreed-upon answer about who aged more is to bring the two clocks back together in the same place, and that requires someone to turn around. Turning around means slowing down, stopping, and speeding up again, which can be felt from the inside and breaks the symmetry. This is the famous twin paradox: the twin who travels away and returns really does come back younger, and both twins agree on that once they are reunited. The traveler's change of direction shifts her sense of \"now\" for distant places, and that shift accounts for the difference. So the mutual slowing is not a contradiction but a sign that time itself is not a single universal backdrop. Each observer carries their own time, and the way those times relate depends on how they move relative to one another.",
+  "source_words": 916,
+  "claims": [
+   {
+    "claim": "Light travels at the same speed for every observer regardless of how fast they move.",
+    "strength": "always"
+   },
+   {
+    "claim": "The speed of light is about 300,000 kilometers per second.",
+    "strength": "always"
+   },
+   {
+    "claim": "Light's speed does not add to the speed of a moving source the way a thrown ball's speed adds to a moving train's.",
+    "strength": "always"
+   },
+   {
+    "claim": "Experiments over more than a century have confirmed that light's speed is the same for everyone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Einstein's insight was to accept the constancy of light's speed and work out its consequences.",
+    "strength": "always"
+   },
+   {
+    "claim": "To an observer moving with a light clock, the light bounces straight up and down at the normal rate.",
+    "strength": "always"
+   },
+   {
+    "claim": "To an observer watching a light clock move past, the light follows a longer slanted zigzag path.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because light cannot speed up to cover the longer path, each tick of a moving clock takes longer as measured by the watcher.",
+    "strength": "always"
+   },
+   {
+    "claim": "A clock moving relative to you runs slow by your measurements.",
+    "strength": "always"
+   },
+   {
+    "claim": "The slowing applies to all processes aboard the moving ship, including biological aging, not just light clocks.",
+    "strength": "always"
+   },
+   {
+    "claim": "If only some clocks slowed, a traveler could detect her own steady motion, which is impossible.",
+    "strength": "always"
+   },
+   {
+    "claim": "Steady motion cannot be felt or measured from the inside.",
+    "strength": "always"
+   },
+   {
+    "claim": "Time slowing is tiny at ordinary speeds and becomes dramatic near the speed of light.",
+    "strength": "always"
+   },
+   {
+    "claim": "GPS satellites must correct for time slowing.",
+    "strength": "always"
+   },
+   {
+    "claim": "Fast particles made in the upper atmosphere reach the ground only because their internal clocks are slowed.",
+    "strength": "always"
+   },
+   {
+    "claim": "No experiment can determine which of two steadily moving observers is really moving.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each of two observers in steady relative motion correctly measures the other's clock as running slow.",
+    "strength": "always"
+   },
+   {
+    "claim": "Observers moving relative to each other disagree about which distant events happen at the same time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Events simultaneous for one observer may happen in sequence for another.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Each observer judges the other's clock using their own synchronized row of clocks, which the other considers badly synchronized.",
+    "strength": "always"
+   },
+   {
+    "claim": "While both observers keep moving steadily, they never meet side by side and catch a contradiction.",
+    "strength": "always"
+   },
+   {
+    "claim": "An agreed answer about who aged more requires bringing the clocks back together in one place.",
+    "strength": "always"
+   },
+   {
+    "claim": "Reuniting the clocks requires someone to turn around.",
+    "strength": "always"
+   },
+   {
+    "claim": "Turning around involves changes in speed that can be felt from the inside, which breaks the symmetry.",
+    "strength": "always"
+   },
+   {
+    "claim": "A twin who travels away and returns comes back younger, and both twins agree on this when reunited.",
+    "strength": "always"
+   },
+   {
+    "claim": "The traveler's change of direction shifts her sense of now for distant places, which explains the age difference.",
+    "strength": "always"
+   },
+   {
+    "claim": "Mutual clock slowing is not a contradiction.",
+    "strength": "always"
+   },
+   {
+    "claim": "There is no single universal time; each observer has their own time.",
+    "strength": "always"
+   },
+   {
+    "claim": "How two observers' times relate depends on their relative motion.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q01~s2",
+  "qid": "q01",
+  "sample": 2,
+  "task_type": "physics",
+  "question": "Explain why a clock that moves fast relative to you ticks slower, and why each of two observers sees the other's clock as the slow one. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Start with the one strange fact that everything else follows from: light always travels at the same speed for everyone, no matter how fast they are moving. If you are standing still and shine a flashlight, the light leaves at about 300,000 kilometers per second. If you are on a rocket racing forward at half that speed and shine the same flashlight, you still measure the light leaving you at 300,000 kilometers per second, and someone standing on the ground watching your rocket measures that same light also moving at 300,000 kilometers per second, not one and a half times that. This defies everyday intuition, because a ball thrown forward from a moving train really does go faster relative to the ground. But light does not behave that way, and experiments have confirmed it over and over for more than a century. Einstein's insight was to take this fact seriously and ask what else must be true for it to hold.\n\nTo see what it means for clocks, imagine the simplest clock possible. Two mirrors face each other, one above the other, and a single pulse of light bounces up and down between them. Each round trip counts as one \"tick.\" Now put this clock on a spaceship gliding smoothly past you. To the astronaut inside, nothing is unusual: the light goes straight up, straight down, tick, tick, at its normal rate. But from where you stand, watching the ship move sideways, the light does not travel straight up and down. While the pulse rises toward the top mirror, the mirror has moved forward, so the light has to travel along a slanted line to reach it. Then it slants back down to where the bottom mirror has moved to. From your point of view, the light traces a zigzag, which is a longer path than the simple vertical bounce the astronaut sees.\n\nHere is where the strange fact bites. If light could simply go faster to cover that longer slanted path, there would be no puzzle. But it cannot; you measure it moving at exactly the usual speed. A longer path at the same speed takes more time. So by your measurements, each tick of the moving clock takes longer than a tick of an identical clock sitting beside you. The moving clock runs slow. And this is not a quirk of mirror clocks. If the astronaut's mirror clock ran slow but her wristwatch, her heartbeat, and the chemistry of her body did not, she could compare them and detect her own motion, which would contradict the principle that steady motion cannot be felt or measured from the inside. So everything aboard the ship, including her aging, slows down by the same amount from your perspective. The effect is tiny at ordinary speeds but grows dramatically as you approach the speed of light, and it is real: GPS satellites must correct for it, and fast-moving particles created in the upper atmosphere survive long enough to reach the ground only because their internal clocks are slowed.\n\nNow for the part that seems like a paradox. From the astronaut's point of view, she is the one sitting still, and you are the one rushing past in the opposite direction. There is no experiment either of you can do to settle who is \"really\" moving, because steady motion is entirely relative. So she can apply exactly the same reasoning to a mirror clock sitting next to you, watch its light trace a zigzag, and conclude that your clock is the slow one. Each of you, with complete justification, measures the other's clock as ticking slowly. How can both be right without one of you being wrong?\n\nThe resolution is that the two of you also disagree about something more basic: which events happen at the same time. To say \"your clock is behind mine right now,\" you need to agree on what \"right now\" means at a distant location, and it turns out that observers moving relative to each other carve up time differently. Two events that are simultaneous for you may be one before the other for her. When you claim her clock is slow, you are comparing her clock against a whole row of your own synchronized clocks spread out along her path, and she considers your row of clocks badly synchronized. When she claims yours is slow, she uses her own row of clocks, which you consider badly synchronized. Each comparison is internally consistent, and there is never a moment where you are both standing side by side and catch each other in a contradiction, as long as you both keep moving steadily.\n\nThe only way to get a definitive, agreed-upon answer about who aged more is to bring the two clocks back together in the same place, and that requires someone to turn around. Turning around means slowing down, stopping, and speeding up again, which can be felt from the inside and breaks the symmetry. This is the famous twin paradox: the twin who travels away and returns really does come back younger, and both twins agree on that once they are reunited. The traveler's change of direction shifts her sense of \"now\" for distant places, and that shift accounts for the difference. So the mutual slowing is not a contradiction but a sign that time itself is not a single universal backdrop. Each observer carries their own time, and the way those times relate depends on how they move relative to one another.",
+  "source_words": 916,
+  "claims": [
+   {
+    "claim": "Light travels at the same speed for every observer regardless of how fast they move.",
+    "strength": "always"
+   },
+   {
+    "claim": "The speed of light is about 300,000 kilometers per second.",
+    "strength": "always"
+   },
+   {
+    "claim": "Light's speed does not add to the speed of a moving source the way a thrown ball's speed adds to a moving train's.",
+    "strength": "always"
+   },
+   {
+    "claim": "Experiments over more than a century have confirmed that light's speed is the same for everyone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Einstein's insight was to accept the constancy of light's speed and work out its consequences.",
+    "strength": "always"
+   },
+   {
+    "claim": "To an observer moving with a light clock, the light bounces straight up and down at the normal rate.",
+    "strength": "always"
+   },
+   {
+    "claim": "To an observer watching a light clock move past, the light follows a longer slanted zigzag path.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because light cannot speed up to cover the longer path, each tick of a moving clock takes longer as measured by the watcher.",
+    "strength": "always"
+   },
+   {
+    "claim": "A clock moving relative to you runs slow by your measurements.",
+    "strength": "always"
+   },
+   {
+    "claim": "The slowing applies to all processes aboard the moving ship, including biological aging, not just light clocks.",
+    "strength": "always"
+   },
+   {
+    "claim": "If only some clocks slowed, a traveler could detect her own steady motion, which is impossible.",
+    "strength": "always"
+   },
+   {
+    "claim": "Steady motion cannot be felt or measured from the inside.",
+    "strength": "always"
+   },
+   {
+    "claim": "Time slowing is tiny at ordinary speeds and becomes dramatic near the speed of light.",
+    "strength": "always"
+   },
+   {
+    "claim": "GPS satellites must correct for time slowing.",
+    "strength": "always"
+   },
+   {
+    "claim": "Fast particles made in the upper atmosphere reach the ground only because their internal clocks are slowed.",
+    "strength": "always"
+   },
+   {
+    "claim": "No experiment can determine which of two steadily moving observers is really moving.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each of two observers in steady relative motion correctly measures the other's clock as running slow.",
+    "strength": "always"
+   },
+   {
+    "claim": "Observers moving relative to each other disagree about which distant events happen at the same time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Events simultaneous for one observer may happen in sequence for another.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Each observer judges the other's clock using their own synchronized row of clocks, which the other considers badly synchronized.",
+    "strength": "always"
+   },
+   {
+    "claim": "While both observers keep moving steadily, they never meet side by side and catch a contradiction.",
+    "strength": "always"
+   },
+   {
+    "claim": "An agreed answer about who aged more requires bringing the clocks back together in one place.",
+    "strength": "always"
+   },
+   {
+    "claim": "Reuniting the clocks requires someone to turn around.",
+    "strength": "always"
+   },
+   {
+    "claim": "Turning around involves changes in speed that can be felt from the inside, which breaks the symmetry.",
+    "strength": "always"
+   },
+   {
+    "claim": "A twin who travels away and returns comes back younger, and both twins agree on this when reunited.",
+    "strength": "always"
+   },
+   {
+    "claim": "The traveler's change of direction shifts her sense of now for distant places, which explains the age difference.",
+    "strength": "always"
+   },
+   {
+    "claim": "Mutual clock slowing is not a contradiction.",
+    "strength": "always"
+   },
+   {
+    "claim": "There is no single universal time; each observer has their own time.",
+    "strength": "always"
+   },
+   {
+    "claim": "How two observers' times relate depends on their relative motion.",
+    "strength": "always"
+   }
+  ]
+ }
+]

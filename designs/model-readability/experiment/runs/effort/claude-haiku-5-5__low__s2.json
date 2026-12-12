@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__low__s2",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 5434,
+    "stop_reason": "end_turn",
+    "session_id": "b2d2f9e9-0b69-41a9-948e-5463eadf9308",
+    "total_cost_usd": 0.0005752999999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1058,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 727,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1058,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 727,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1058,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1058
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 727,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1058,
+        "webSearchRequests": 0,
+        "costUSD": 0.0005752999999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1058,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of the strangest features of nature. Two particles can be prepared in such a way that they share a single combined state, so that their properties are linked no matter how far apart they are. When you measure one particle, you find a definite result, and the other particle's corresponding measurement is correlated with it. If you measure both and compare notes, you find the pattern of results is tied together in ways that ordinary, independent objects could not replicate. This is the part that seems to suggest a faster-than-light message: it looks as though measuring one particle instantly fixes the outcome for the distant partner.\n\nThe reason this cannot actually carry a message comes down to a crucial detail: the results of measurements on each particle are random. When you measure one entangled particle, you get an outcome that, looking only at that particle, appears to be a coin flip. The distant observer, measuring the other particle, also sees a random-looking result. Neither person can control which result they get. The correlation only becomes visible when the two sets of results are brought together and compared, and that comparison has to travel by ordinary means, such as a phone call or a computer network, which is limited to the speed of light.\n\nThink of it this way. Suppose you and a friend each have one of a pair of cards that were sealed together, and you know that when you both look, your cards always match in a particular way. You open your card and see a red card. You know your friend's card will match, but you cannot choose what color you see. You cannot make your friend see a black card by choosing to look at yours differently, because you have no control over what you find. Your friend also cannot tell anything from their own card alone, since it looks random to them too. Only when you both call each other and compare results do you learn about the connection, and that call is ordinary communication that obeys the speed limit.\n\nPhysicists have checked this carefully. The rules of quantum mechanics imply that the local statistics seen by one party are the same whether or not the other party performs a measurement, so no information about the distant choice reaches you. This principle is sometimes called the no-communication theorem. Entanglement is a kind of shared resource for producing correlated randomness, not a channel for sending a chosen signal. Its correlations are real and surprising, but they can only be recognized after the usual, slower exchange of information has taken place, so they cannot be used to beat the speed of light.",
+    "ttft_ms": 5749,
+    "type": "result",
+    "duration_ms": 7837,
+    "uuid": "15315540-bdd1-44ba-b358-83ffcfc00b91",
+    "ttft_stream_ms": 979,
+    "time_to_request_ms": 348,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 4,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 62,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 71,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 8,
+      "message_prep": 4,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 15,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 110,
+      "message_normalization": 12,
+      "client_creation": 9,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 209,
+    "time_to_request_cpu_ms": 437,
+    "time_to_request_major_faults": 5023,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 47,
+      "cpu_ms": 63,
+      "major_faults": 941,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 9,
+      "ambient_wait_ms": 46,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 107,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 11,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 2,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 980,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of the strangest features of nature. Two particles can be prepared in such a way that they share a single combined state, so that their properties are linked no matter how far apart they are. When you measure one particle, you find a definite result, and the other particle's corresponding measurement is correlated with it. If you measure both and compare notes, you find the pattern of results is tied together in ways that ordinary, independent objects could not replicate. This is the part that seems to suggest a faster-than-light message: it looks as though measuring one particle instantly fixes the outcome for the distant partner.\n\nThe reason this cannot actually carry a message comes down to a crucial detail: the results of measurements on each particle are random. When you measure one entangled particle, you get an outcome that, looking only at that particle, appears to be a coin flip. The distant observer, measuring the other particle, also sees a random-looking result. Neither person can control which result they get. The correlation only becomes visible when the two sets of results are brought together and compared, and that comparison has to travel by ordinary means, such as a phone call or a computer network, which is limited to the speed of light.\n\nThink of it this way. Suppose you and a friend each have one of a pair of cards that were sealed together, and you know that when you both look, your cards always match in a particular way. You open your card and see a red card. You know your friend's card will match, but you cannot choose what color you see. You cannot make your friend see a black card by choosing to look at yours differently, because you have no control over what you find. Your friend also cannot tell anything from their own card alone, since it looks random to them too. Only when you both call each other and compare results do you learn about the connection, and that call is ordinary communication that obeys the speed limit.\n\nPhysicists have checked this carefully. The rules of quantum mechanics imply that the local statistics seen by one party are the same whether or not the other party performs a measurement, so no information about the distant choice reaches you. This principle is sometimes called the no-communication theorem. Entanglement is a kind of shared resource for producing correlated randomness, not a channel for sending a chosen signal. Its correlations are real and surprising, but they can only be recognized after the usual, slower exchange of information has taken place, so they cannot be used to beat the speed of light.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 727,
+  "cost_usd": 0.0005752999999999999,
+  "wall_s": 10.8
+}

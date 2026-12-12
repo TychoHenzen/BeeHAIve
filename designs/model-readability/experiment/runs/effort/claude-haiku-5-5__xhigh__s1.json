@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__xhigh__s1",
+  "model": "claude-haiku-5-5",
+  "effort": "xhigh",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 18359,
+    "stop_reason": "end_turn",
+    "session_id": "004c79f6-69f7-44c5-8647-25706644bab6",
+    "total_cost_usd": 0.0018131999999999998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1055,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3204,
+      "output_tokens_details": {
+        "thinking_tokens": 2254
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1055,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3204,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1055,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1055
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 3204,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1055,
+        "webSearchRequests": 0,
+        "costUSD": 0.0018131999999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2254,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1055,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement is strange because two particles can be linked so that measuring one seems to determine the result for the other, even across a great distance. That sounds like a telegraph that beats light speed, but the link can't carry a message because you can't control what you get.\n\nWhen you measure one particle in an entangled pair, the result is random. You might get \"up\" or \"down\" with roughly equal odds, and nothing you do lets you pick. Your partner, far away, measures their particle and also gets random results. Here is the key point: their results look exactly the same whether or not you measured anything, and whichever direction you chose to measure in. Your choice changes which correlations exist between the two sets of results, but it doesn't change what your partner sees in their own data. A message needs a difference that the receiver can detect, and the receiver never sees one.\n\nThe connection only becomes visible when the two sets of results are compared. If you both measured in the same direction, your lists will show matching patterns that your partner's list doesn't reveal on its own. But to see the match, someone has to bring the two lists together, and that comparison must travel by ordinary means: a phone call, a radio signal, or a person carrying a notebook. None of those can exceed the speed of light. So the entanglement creates a correlation that is only meaningful after a slow, conventional message has been exchanged. The fast part is the connection, and the slow part is the only way to read it.\n\nAn analogy helps, though it has limits. Suppose two people each carry an identical list of random digits, prepared in advance. If they compare lists later, they find the same digits, but nothing either person does to their own list can encode a message in the other's. The key insight is that a shared pattern is only useful once someone can read both halves. Quantum entanglement is subtler than this, because its correlations are stronger than any pre-agreed list could produce, and that is what makes it famous. But the no-messaging conclusion comes out the same either way.\n\nThis isn't just an observation physicists happened to make. The rules of quantum mechanics themselves imply that the measurement statistics on one side cannot depend on what is done on the other side. This is sometimes called the no-signaling principle, and it follows mathematically from the theory. Physicists have also considered clever schemes that might sidestep it, such as copying the measured result or amplifying a weak effect, but quantum mechanics forbids copying an unknown quantum state (the no-cloning theorem), which closes off the most obvious workarounds.\n\nYou may also hear that measuring one particle \"collapses\" the state of the other, as if something rushed across the gap. The word describes an update to our description of the joint system, specifically which correlations are possible. It is not a physical signal traveling between the particles. Different interpretations of quantum mechanics disagree about what is happening underneath, but they all agree on the practical result: the outcome you see locally is random, and no local action can transmit information faster than light. Entanglement is a real link between distant places, but it is a link of shared correlation, not a channel for sending messages.",
+    "ttft_ms": 13618,
+    "type": "result",
+    "duration_ms": 21683,
+    "uuid": "a5ae07f0-b1ca-4bd6-bd51-c3493caca747",
+    "ttft_stream_ms": 1052,
+    "time_to_request_ms": 363,
+    "time_to_request_phases_ms": {
+      "other": 16,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 9,
+      "input_attachments": 33,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 92,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 15,
+      "message_prep": 4,
+      "model_config_wait": 2,
+      "autocompact": 7,
+      "request_announcements": 17,
+      "query_setup": 3,
+      "model_gates": 1,
+      "tool_schema_build": 107,
+      "message_normalization": 5,
+      "client_creation": 11,
+      "request_build": 23
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 244,
+    "time_to_request_cpu_ms": 515,
+    "time_to_request_major_faults": 6502,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 17,
+      "cpu_ms": 47,
+      "major_faults": 514,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 10,
+      "ambient_wait_ms": 16,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 104,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 3,
+      "cache_break_record_ms": 2,
+      "plans_ms": 3,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 9,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1053,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement is strange because two particles can be linked so that measuring one seems to determine the result for the other, even across a great distance. That sounds like a telegraph that beats light speed, but the link can't carry a message because you can't control what you get.\n\nWhen you measure one particle in an entangled pair, the result is random. You might get \"up\" or \"down\" with roughly equal odds, and nothing you do lets you pick. Your partner, far away, measures their particle and also gets random results. Here is the key point: their results look exactly the same whether or not you measured anything, and whichever direction you chose to measure in. Your choice changes which correlations exist between the two sets of results, but it doesn't change what your partner sees in their own data. A message needs a difference that the receiver can detect, and the receiver never sees one.\n\nThe connection only becomes visible when the two sets of results are compared. If you both measured in the same direction, your lists will show matching patterns that your partner's list doesn't reveal on its own. But to see the match, someone has to bring the two lists together, and that comparison must travel by ordinary means: a phone call, a radio signal, or a person carrying a notebook. None of those can exceed the speed of light. So the entanglement creates a correlation that is only meaningful after a slow, conventional message has been exchanged. The fast part is the connection, and the slow part is the only way to read it.\n\nAn analogy helps, though it has limits. Suppose two people each carry an identical list of random digits, prepared in advance. If they compare lists later, they find the same digits, but nothing either person does to their own list can encode a message in the other's. The key insight is that a shared pattern is only useful once someone can read both halves. Quantum entanglement is subtler than this, because its correlations are stronger than any pre-agreed list could produce, and that is what makes it famous. But the no-messaging conclusion comes out the same either way.\n\nThis isn't just an observation physicists happened to make. The rules of quantum mechanics themselves imply that the measurement statistics on one side cannot depend on what is done on the other side. This is sometimes called the no-signaling principle, and it follows mathematically from the theory. Physicists have also considered clever schemes that might sidestep it, such as copying the measured result or amplifying a weak effect, but quantum mechanics forbids copying an unknown quantum state (the no-cloning theorem), which closes off the most obvious workarounds.\n\nYou may also hear that measuring one particle \"collapses\" the state of the other, as if something rushed across the gap. The word describes an update to our description of the joint system, specifically which correlations are possible. It is not a physical signal traveling between the particles. Different interpretations of quantum mechanics disagree about what is happening underneath, but they all agree on the practical result: the outcome you see locally is random, and no local action can transmit information faster than light. Entanglement is a real link between distant places, but it is a link of shared correlation, not a channel for sending messages.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3204,
+  "cost_usd": 0.0018131999999999998,
+  "wall_s": 24.7
+}

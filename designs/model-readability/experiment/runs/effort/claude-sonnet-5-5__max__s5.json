@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__max__s5",
+  "model": "claude-sonnet-5-5",
+  "effort": "max",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 137282,
+    "stop_reason": "end_turn",
+    "session_id": "bdb1eaf5-b9e0-4b9b-ac28-d491599d29cf",
+    "total_cost_usd": 0.198832,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1037,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 19468,
+      "output_tokens_details": {
+        "thinking_tokens": 17689
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1037,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 19468,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1037,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1037
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 19468,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1037,
+        "webSearchRequests": 0,
+        "costUSD": 0.198832,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 17689,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1037,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When physicists say two particles are entangled, they mean the particles have been created so that their properties are linked. A standard example is a property called spin. You can think of measuring spin as asking a particle a question that always gets one of two answers, which physicists call \"up\" and \"down.\" For a common type of entangled pair, if you ask both particles the same question, you always get opposite answers. If one says \"up,\" the other says \"down.\" This holds even if the particles are on opposite sides of the galaxy, and the match seems to be settled the instant the first particle is measured, with no time for anything to travel between them. Einstein famously called this \"spooky action at a distance.\" So it's natural to wonder why we can't use it as a cosmic telephone.\n\nThe catch is that you don't get to choose your answer. Suppose two people, traditionally called Alice and Bob, share a large supply of entangled pairs. Alice keeps one particle from each pair, Bob keeps its partner, and they move far apart. When Alice measures one of her particles, the result is completely random, like the flip of a fair coin. She can't make it come out \"up\"; nature decides. So even if they agree in advance that \"up\" means \"yes,\" Alice has no way to send \"yes.\" The entanglement guarantees that Bob's particle will give the opposite of whatever Alice got. But since her result was random, his is just as random. There's no message in it, because nobody could put one there.\n\nNow look at it from Bob's side. He measures his particles one after another and sees a jumble of ups and downs, roughly half and half, with no pattern. The crucial point is that his results look exactly the same no matter what Alice does. Alice might try to signal through her choices rather than her results. She could decide whether to measure her particles at all, or she could ask them a different question by turning her equipment to a different angle. None of it shows up on Bob's end. No test he can run on his particles alone will reveal what Alice did, or even whether she did anything. This is a proven consequence of the mathematics of quantum mechanics, known as the no-communication theorem, and it's the heart of the matter. If nothing Alice does changes what Bob sees, then nothing Alice does can carry information to him.\n\nSo where does the famous connection show up? Only when the two compare notes. If Alice sends Bob her list of results and he lines it up next to his own, a striking pattern leaps out: whenever they asked their particles the same question, their answers were opposite. The connection is a relationship between two lists, and you can't see a relationship between two lists until you have both in hand. Getting Alice's list to Bob takes an ordinary message, by radio, laser, or mail, and no ordinary message can travel faster than light. The pattern is real, but it only becomes visible after a slower-than-light message has arrived.\n\nAn everyday comparison helps, with one important warning attached. Imagine someone puts one glove from a pair into each of two boxes and mails them to two different cities. When you open your box and find a left glove, you instantly know the other person has the right one, however far away they are. Nothing traveled between the boxes, and you couldn't use them to send a message, because you didn't choose which glove you'd find. The warning is that entanglement is genuinely stranger than gloves. With gloves, the answer was settled when the boxes were packed. With entangled particles, decades of experiments, honored with the 2022 Nobel Prize in Physics, have shown that the pattern of results can't be explained by each particle simply carrying a pre-set answer the way each box carries a glove. Something deeper is going on. But the reason you can't send a message is the same: each person gets a random outcome they didn't choose and can't control.\n\nTwo other tempting tricks fail as well. Alice might try to force her particle into \"up\" rather than just measuring it, hoping to drag Bob's particle into \"down.\" But entanglement isn't a rope you can tug. Pushing her particle into a definite state simply breaks the link, and Bob's results stay random. Bob, for his part, might hope to make many copies of one of his particles and study them for some subtle sign of what Alice did. But quantum mechanics forbids making perfect copies of an unknown particle's state, a rule called the no-cloning theorem, and measuring a particle disturbs it. So Bob gets one look at each particle, and what he sees is random.\n\nIt's also worth knowing that physicists don't agree on what \"affect\" really means here. Some interpretations of quantum mechanics say that measuring one particle genuinely changes its distant partner instantly. Others say nothing physical changes at all, and only our knowledge of the situation updates. That debate remains unsettled, but all of these interpretations predict the same experimental results, and all agree that no usable signal gets through. Einstein's relativity adds an intriguing wrinkle. Suppose two measurements happen far apart and so close together in time that not even light could travel between them. Then observers moving at different speeds can disagree about which one came first. Entanglement experiments give the same results either way, which is one reason many physicists are wary of picturing one particle sending an instruction to the other.\n\nThe upshot is that nature permits connections stranger than anything in everyday life, yet arranges them so they can never be used to outrun light. Entanglement is still useful. It's a key ingredient in quantum computing and in some approaches to secure communication, and it enables a procedure called quantum teleportation. But even teleportation works only after Alice sends Bob an ordinary message telling him how to finish the job, which is exactly the limitation described above. The spookiness is real, but the shortcut isn't.",
+    "ttft_ms": 128554,
+    "type": "result",
+    "duration_ms": 139731,
+    "uuid": "dbfab402-d75c-443d-9378-8b62ce07cf6b",
+    "ttft_stream_ms": 945,
+    "time_to_request_ms": 288,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 4,
+      "resume_other": 1,
+      "process_user_input": 7,
+      "input_attachments": 27,
+      "input_hooks": 10,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 95,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 5,
+      "autocompact": 3,
+      "request_announcements": 13,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 60,
+      "message_normalization": 5,
+      "client_creation": 10,
+      "request_build": 18
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 186,
+    "time_to_request_cpu_ms": 454,
+    "time_to_request_major_faults": 6103,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 14,
+      "cpu_ms": 47,
+      "major_faults": 509,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 13,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 57,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 8,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 945,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When physicists say two particles are entangled, they mean the particles have been created so that their properties are linked. A standard example is a property called spin. You can think of measuring spin as asking a particle a question that always gets one of two answers, which physicists call \"up\" and \"down.\" For a common type of entangled pair, if you ask both particles the same question, you always get opposite answers. If one says \"up,\" the other says \"down.\" This holds even if the particles are on opposite sides of the galaxy, and the match seems to be settled the instant the first particle is measured, with no time for anything to travel between them. Einstein famously called this \"spooky action at a distance.\" So it's natural to wonder why we can't use it as a cosmic telephone.\n\nThe catch is that you don't get to choose your answer. Suppose two people, traditionally called Alice and Bob, share a large supply of entangled pairs. Alice keeps one particle from each pair, Bob keeps its partner, and they move far apart. When Alice measures one of her particles, the result is completely random, like the flip of a fair coin. She can't make it come out \"up\"; nature decides. So even if they agree in advance that \"up\" means \"yes,\" Alice has no way to send \"yes.\" The entanglement guarantees that Bob's particle will give the opposite of whatever Alice got. But since her result was random, his is just as random. There's no message in it, because nobody could put one there.\n\nNow look at it from Bob's side. He measures his particles one after another and sees a jumble of ups and downs, roughly half and half, with no pattern. The crucial point is that his results look exactly the same no matter what Alice does. Alice might try to signal through her choices rather than her results. She could decide whether to measure her particles at all, or she could ask them a different question by turning her equipment to a different angle. None of it shows up on Bob's end. No test he can run on his particles alone will reveal what Alice did, or even whether she did anything. This is a proven consequence of the mathematics of quantum mechanics, known as the no-communication theorem, and it's the heart of the matter. If nothing Alice does changes what Bob sees, then nothing Alice does can carry information to him.\n\nSo where does the famous connection show up? Only when the two compare notes. If Alice sends Bob her list of results and he lines it up next to his own, a striking pattern leaps out: whenever they asked their particles the same question, their answers were opposite. The connection is a relationship between two lists, and you can't see a relationship between two lists until you have both in hand. Getting Alice's list to Bob takes an ordinary message, by radio, laser, or mail, and no ordinary message can travel faster than light. The pattern is real, but it only becomes visible after a slower-than-light message has arrived.\n\nAn everyday comparison helps, with one important warning attached. Imagine someone puts one glove from a pair into each of two boxes and mails them to two different cities. When you open your box and find a left glove, you instantly know the other person has the right one, however far away they are. Nothing traveled between the boxes, and you couldn't use them to send a message, because you didn't choose which glove you'd find. The warning is that entanglement is genuinely stranger than gloves. With gloves, the answer was settled when the boxes were packed. With entangled particles, decades of experiments, honored with the 2022 Nobel Prize in Physics, have shown that the pattern of results can't be explained by each particle simply carrying a pre-set answer the way each box carries a glove. Something deeper is going on. But the reason you can't send a message is the same: each person gets a random outcome they didn't choose and can't control.\n\nTwo other tempting tricks fail as well. Alice might try to force her particle into \"up\" rather than just measuring it, hoping to drag Bob's particle into \"down.\" But entanglement isn't a rope you can tug. Pushing her particle into a definite state simply breaks the link, and Bob's results stay random. Bob, for his part, might hope to make many copies of one of his particles and study them for some subtle sign of what Alice did. But quantum mechanics forbids making perfect copies of an unknown particle's state, a rule called the no-cloning theorem, and measuring a particle disturbs it. So Bob gets one look at each particle, and what he sees is random.\n\nIt's also worth knowing that physicists don't agree on what \"affect\" really means here. Some interpretations of quantum mechanics say that measuring one particle genuinely changes its distant partner instantly. Others say nothing physical changes at all, and only our knowledge of the situation updates. That debate remains unsettled, but all of these interpretations predict the same experimental results, and all agree that no usable signal gets through. Einstein's relativity adds an intriguing wrinkle. Suppose two measurements happen far apart and so close together in time that not even light could travel between them. Then observers moving at different speeds can disagree about which one came first. Entanglement experiments give the same results either way, which is one reason many physicists are wary of picturing one particle sending an instruction to the other.\n\nThe upshot is that nature permits connections stranger than anything in everyday life, yet arranges them so they can never be used to outrun light. Entanglement is still useful. It's a key ingredient in quantum computing and in some approaches to secure communication, and it enables a procedure called quantum teleportation. But even teleportation works only after Alice sends Bob an ordinary message telling him how to finish the job, which is exactly the limitation described above. The spookiness is real, but the shortcut isn't.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 19468,
+  "cost_usd": 0.198832,
+  "wall_s": 144.0
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__medium__s1",
+  "model": "claude-opus-5",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 19440,
+    "stop_reason": "end_turn",
+    "session_id": "9c174625-b5dd-43f1-99a4-3eebc47318c2",
+    "total_cost_usd": 0.038134999999999995,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1045,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1107,
+      "output_tokens_details": {
+        "thinking_tokens": 17
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1045,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1107,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1045,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1045
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1107,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1045,
+        "webSearchRequests": 0,
+        "costUSD": 0.038134999999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 17,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1045,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine a factory that makes pairs of gloves, and for each pair it seals one glove in a box sent to you and the other in a box sent to a friend across the galaxy. Neither of you knows which glove you got. When you open your box and find a left glove, you instantly know your friend has a right one. Something changed in your knowledge the moment you looked, and it changed for a distant object — but obviously no signal traveled anywhere. The gloves were already opposite before they left the factory.\n\nQuantum entanglement is stranger than the glove story in an important way: experiments show the particles genuinely don't have their properties fixed in advance, and the correlations between them are too strong to be explained by any hidden prearrangement. That's the famous result behind Bell's theorem, and it's why physicists say measurement really does seem to settle something about both particles at once. But the glove story still captures the one feature that matters for sending messages: when you look at your own particle, the result you see is random. You cannot choose it. If you measure an entangled electron's spin, you get \"up\" or \"down\" with fifty-fifty odds, and nothing you do determines which one comes up.\n\nThat randomness is the whole blockade. A message requires a sender who can decide what the receiver sees. But the person holding the other particle sees their own stream of coin flips — up, down, down, up, up — and that stream looks exactly the same no matter what you do on your end. It looks the same whether you measure your particle or leave it in the drawer, whether you measure it along one axis or another, whether you're even there at all. There's no pattern in their data that you can wiggle. The correlation only becomes visible after the two of you compare notes, lining up which flip corresponds to which — and that comparison is an ordinary conversation, carried by light or radio or a letter, moving no faster than anything else.\n\nSo the spooky part and the useful part are cleanly separated. The spookiness lives in the relationship between the two sets of results, and you can only see a relationship once both sets are in the same place. Each set alone is featureless noise. It's a bit like two people each receiving a copy of a one-time pad: the pads are perfectly correlated, but a pad by itself carries no information, and you can't change what's printed on the other person's copy by reading your own.\n\nPhysicists have made this precise. There's a theorem — the no-communication theorem — showing that for any entangled state and any operation one party performs, the statistics available to the other party are mathematically unchanged. It's not that we haven't been clever enough to find the trick; the structure of quantum mechanics forbids the trick, and in that sense relativity's speed limit and quantum theory fit together rather neatly rather than being in conflict.\n\nWhat entanglement *is* good for is slightly subtler. In quantum teleportation, you can transfer a particle's quantum state to a distant location, but only if you also send a couple of ordinary bits over a normal channel, and until those bits arrive the receiver has nothing. Entanglement makes shared randomness that no eavesdropper can have copied, which is the basis of quantum cryptography, and it lets quantum computers correlate their parts in ways classical machines can't. In every case it's a resource that enhances communication, never a substitute for it. Think of it less as a telephone wire and more as a pair of impossibly well-matched dice: wonderful for proving to each other that nobody tampered with the roll, useless for shouting across the room.",
+    "ttft_ms": 1559,
+    "type": "result",
+    "duration_ms": 21898,
+    "uuid": "44344973-2be0-4009-aa33-9a980a8a13ef",
+    "ttft_stream_ms": 924,
+    "time_to_request_ms": 169,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 3,
+      "input_attachments": 27,
+      "input_hooks": 3,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 52,
+      "init_frame_send": 1,
+      "engine_pickup": 2,
+      "loop_entry": 3,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 38,
+      "message_normalization": 2,
+      "client_creation": 6,
+      "request_build": 7
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 91,
+    "time_to_request_cpu_ms": 266,
+    "time_to_request_major_faults": 6651,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 18,
+      "cpu_ms": 48,
+      "major_faults": 1152,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 18,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 36,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 0,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 925,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine a factory that makes pairs of gloves, and for each pair it seals one glove in a box sent to you and the other in a box sent to a friend across the galaxy. Neither of you knows which glove you got. When you open your box and find a left glove, you instantly know your friend has a right one. Something changed in your knowledge the moment you looked, and it changed for a distant object — but obviously no signal traveled anywhere. The gloves were already opposite before they left the factory.\n\nQuantum entanglement is stranger than the glove story in an important way: experiments show the particles genuinely don't have their properties fixed in advance, and the correlations between them are too strong to be explained by any hidden prearrangement. That's the famous result behind Bell's theorem, and it's why physicists say measurement really does seem to settle something about both particles at once. But the glove story still captures the one feature that matters for sending messages: when you look at your own particle, the result you see is random. You cannot choose it. If you measure an entangled electron's spin, you get \"up\" or \"down\" with fifty-fifty odds, and nothing you do determines which one comes up.\n\nThat randomness is the whole blockade. A message requires a sender who can decide what the receiver sees. But the person holding the other particle sees their own stream of coin flips — up, down, down, up, up — and that stream looks exactly the same no matter what you do on your end. It looks the same whether you measure your particle or leave it in the drawer, whether you measure it along one axis or another, whether you're even there at all. There's no pattern in their data that you can wiggle. The correlation only becomes visible after the two of you compare notes, lining up which flip corresponds to which — and that comparison is an ordinary conversation, carried by light or radio or a letter, moving no faster than anything else.\n\nSo the spooky part and the useful part are cleanly separated. The spookiness lives in the relationship between the two sets of results, and you can only see a relationship once both sets are in the same place. Each set alone is featureless noise. It's a bit like two people each receiving a copy of a one-time pad: the pads are perfectly correlated, but a pad by itself carries no information, and you can't change what's printed on the other person's copy by reading your own.\n\nPhysicists have made this precise. There's a theorem — the no-communication theorem — showing that for any entangled state and any operation one party performs, the statistics available to the other party are mathematically unchanged. It's not that we haven't been clever enough to find the trick; the structure of quantum mechanics forbids the trick, and in that sense relativity's speed limit and quantum theory fit together rather neatly rather than being in conflict.\n\nWhat entanglement *is* good for is slightly subtler. In quantum teleportation, you can transfer a particle's quantum state to a distant location, but only if you also send a couple of ordinary bits over a normal channel, and until those bits arrive the receiver has nothing. Entanglement makes shared randomness that no eavesdropper can have copied, which is the basis of quantum cryptography, and it lets quantum computers correlate their parts in ways classical machines can't. In every case it's a resource that enhances communication, never a substitute for it. Think of it less as a telephone wire and more as a pair of impossibly well-matched dice: wonderful for proving to each other that nobody tampered with the roll, useless for shouting across the room.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1107,
+  "cost_usd": 0.038134999999999995,
+  "wall_s": 23.0
+}

@@ -1,0 +1,368 @@
+<title>Rewrite Ratings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --text: #1d1c1a;
+  --muted: #5f5c55;
+  --border: #dcd8cf;
+  --quote: #efece5;
+  --accent: #2f5bd3;
+  --accent-text: #ffffff;
+  --yes: #1f7a3d;
+  --no: #b3261e;
+  --code: #ece9e1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161614;
+    --surface: #201f1c;
+    --text: #ecebe6;
+    --muted: #a7a49b;
+    --border: #3a3832;
+    --quote: #2a2925;
+    --accent: #7aa2ff;
+    --accent-text: #0f1424;
+    --yes: #5cc483;
+    --no: #ff8a80;
+    --code: #2d2b27;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161614;
+  --surface: #201f1c;
+  --text: #ecebe6;
+  --muted: #a7a49b;
+  --border: #3a3832;
+  --quote: #2a2925;
+  --accent: #7aa2ff;
+  --accent-text: #0f1424;
+  --yes: #5cc483;
+  --no: #ff8a80;
+  --code: #2d2b27;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+  overflow-wrap: anywhere;
+}
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+.intro p { margin: 0 0 10px; }
+.progress { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0; color: var(--muted); font-size: 0.9rem; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.notice { color: var(--no); font-size: 0.9rem; margin: 0 0 12px; }
+.notice:empty { display: none; }
+section.item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0 0 24px; }
+.item-head { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; }
+.asked { background: var(--quote); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; }
+.asked .lbl { display: block; font-size: 0.8rem; color: var(--muted); }
+details { margin: 0 0 8px; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; }
+details > summary { cursor: pointer; padding: 10px 0; color: var(--muted); font-size: 0.9rem; min-height: 44px; display: flex; align-items: center; }
+details[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.ctx { font-size: 0.92rem; padding-bottom: 8px; }
+.version { border: 1px solid var(--border); border-radius: 10px; margin: 16px 0 0; overflow: hidden; }
+.version .vhead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--quote); }
+.version .letter { font-weight: 700; font-size: 1.1rem; }
+.version .body { padding: 4px 14px 8px; overflow-wrap: anywhere; }
+.body p { margin: 10px 0; }
+.body ul, .body ol, .ctx ul, .ctx ol { margin: 8px 0; padding-left: 22px; }
+.body li, .ctx li { margin: 4px 0; }
+.body .h, .ctx .h { font-weight: 700; }
+code { background: var(--code); border-radius: 4px; padding: 1px 4px; font: 0.88em ui-monospace, Consolas, monospace; }
+pre { background: var(--code); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: pre; }
+pre code { background: none; padding: 0; }
+a { color: var(--accent); }
+.good { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.good .q { flex: 1 1 100%; font-size: 0.9rem; color: var(--muted); }
+button.opt {
+  min-height: 44px; min-width: 64px; padding: 6px 14px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+button.opt[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+button.opt.yes[aria-pressed="true"] { background: var(--yes); border-color: var(--yes); color: var(--bg); }
+button.opt.no[aria-pressed="true"] { background: var(--no); border-color: var(--no); color: var(--bg); }
+.best { margin: 18px 0 0; }
+.best .q, .note .q { font-weight: 600; margin: 0 0 8px; }
+.best .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.note { margin: 16px 0 0; }
+textarea { width: 100%; min-height: 72px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+.status { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; min-height: 1.3em; }
+.answers { margin-top: 8px; }
+.answers textarea { min-height: 160px; font: 0.85rem ui-monospace, Consolas, monospace; }
+</style>
+
+<main>
+  <h1>Rewrite Ratings</h1>
+  <div class="intro">
+    <p>Each block below is a message the readability hook rejected. Under it are three rewrites of that message, in random order.</p>
+    <p>For each rewrite, say whether it is good enough to send as is. Then pick the best one, and add a few words if you like. Your answers save as you go.</p>
+    <p>Text in [square brackets] marks a fact that rewrite was missing. Judge it as if that fact were filled in.</p>
+  </div>
+  <div class="progress" id="progress"></div>
+  <p class="notice" id="notice" role="status"></p>
+  <div id="items"></div>
+  <details class="answers">
+    <summary>Your answers as text (paste this into the chat if saving fails)</summary>
+    <textarea id="summary" readonly aria-label="Your answers as text"></textarea>
+  </details>
+</main>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+  const ITEMS = JSON.parse(document.getElementById("data").textContent);
+  const LETTERS = ["A", "B", "C"];
+  const state = {};
+  for (const item of ITEMS) state[item.id] = { best: null, good: { A: null, B: null, C: null }, note: "" };
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function inline(s) {
+    return s.split(/(`[^`]+`)/).map((part) => {
+      if (part.length > 1 && part.startsWith("`") && part.endsWith("`")) return "<code>" + esc(part.slice(1, -1)) + "</code>";
+      let h = esc(part);
+      h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      h = h.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m, t, u) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>");
+      return h;
+    }).join("");
+  }
+  function md(text) {
+    const lines = text.replace(/\r/g, "").split("\n");
+    let html = "", para = [], list = null, inCode = false, code = [];
+    const flushP = () => { if (para.length) { html += "<p>" + para.map(inline).join("<br>") + "</p>"; para = []; } };
+    const flushL = () => {
+      if (list) { html += "<" + list.tag + ">" + list.items.map((x) => "<li>" + inline(x) + "</li>").join("") + "</" + list.tag + ">"; list = null; }
+    };
+    for (const line of lines) {
+      if (line.trim().startsWith("```")) {
+        if (inCode) { html += "<pre><code>" + esc(code.join("\n")) + "</code></pre>"; code = []; inCode = false; }
+        else { flushP(); flushL(); inCode = true; }
+        continue;
+      }
+      if (inCode) { code.push(line); continue; }
+      if (!line.trim()) { flushP(); flushL(); continue; }
+      const ul = line.match(/^\s*[-*]\s+(.*)$/), ol = line.match(/^\s*\d+[.)]\s+(.*)$/), hd = line.match(/^#{1,6}\s+(.*)$/);
+      if (ul || ol) {
+        flushP();
+        const tag = ul ? "ul" : "ol";
+        if (!list || list.tag !== tag) { flushL(); list = { tag, items: [] }; }
+        list.items.push((ul || ol)[1]);
+        continue;
+      }
+      if (hd) { flushP(); flushL(); html += '<p class="h">' + inline(hd[1]) + "</p>"; continue; }
+      if (list && /^\s{2,}\S/.test(line)) { list.items[list.items.length - 1] += " " + line.trim(); continue; }
+      flushL();
+      para.push(line);
+    }
+    if (inCode) html += "<pre><code>" + esc(code.join("\n")) + "</code></pre>";
+    flushP(); flushL();
+    return html;
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function optButton(label, cls, onClick) {
+    const b = el("button", "opt" + (cls ? " " + cls : ""), label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function contextBlock(title, text) {
+    const d = el("details");
+    d.appendChild(el("summary", null, title));
+    const body = el("div", "ctx");
+    body.innerHTML = md(text);
+    d.appendChild(body);
+    return d;
+  }
+
+  const ui = {};
+  const root = document.getElementById("items");
+  for (const item of ITEMS) {
+    const sec = el("section", "item");
+    sec.id = "item-" + item.id;
+    sec.appendChild(el("p", "item-head", "Message " + item.n + " of " + ITEMS.length));
+    const asked = el("div", "asked");
+    asked.appendChild(el("span", "lbl", "You had written"));
+    asked.appendChild(el("span", null, item.request));
+    sec.appendChild(asked);
+    if (item.replied_to.trim()) sec.appendChild(contextBlock("The message of mine you were replying to", item.replied_to));
+    sec.appendChild(contextBlock("The message the hook rejected", item.draft));
+
+    const refs = { good: {}, best: {}, note: null, status: null };
+    for (const v of item.versions) {
+      const box = el("div", "version");
+      const head = el("div", "vhead");
+      head.appendChild(el("span", "letter", v.label));
+      head.appendChild(el("span", null, "Rewrite " + v.label));
+      box.appendChild(head);
+      const body = el("div", "body");
+      body.innerHTML = md(v.text);
+      box.appendChild(body);
+      const good = el("div", "good");
+      good.appendChild(el("span", "q", "Good enough to send as is?"));
+      const yes = optButton("Yes", "yes", () => setGood(item.id, v.label, true));
+      const no = optButton("No", "no", () => setGood(item.id, v.label, false));
+      good.appendChild(yes);
+      good.appendChild(no);
+      box.appendChild(good);
+      refs.good[v.label] = { yes, no };
+      sec.appendChild(box);
+    }
+    const best = el("div", "best");
+    best.appendChild(el("p", "q", "Which rewrite is best?"));
+    const row = el("div", "row");
+    for (const choice of LETTERS.concat(["None"])) {
+      const b = optButton(choice, null, () => setBest(item.id, choice));
+      refs.best[choice] = b;
+      row.appendChild(b);
+    }
+    best.appendChild(row);
+    sec.appendChild(best);
+    const note = el("div", "note");
+    const noteId = "note-" + item.id;
+    const lbl = el("label", "q", "Anything else? (optional)");
+    lbl.htmlFor = noteId;
+    lbl.style.display = "block";
+    note.appendChild(lbl);
+    const ta = el("textarea");
+    ta.id = noteId;
+    ta.placeholder = "For example: B is closest but still too long";
+    note.appendChild(ta);
+    sec.appendChild(note);
+    const status = el("p", "status");
+    status.setAttribute("role", "status");
+    sec.appendChild(status);
+    refs.note = ta;
+    refs.status = status;
+    ui[item.id] = refs;
+    root.appendChild(sec);
+
+    let noteTimer = null;
+    ta.addEventListener("input", () => {
+      state[item.id].note = ta.value;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => save(item.id), 1200);
+      refreshSummary();
+    });
+    ta.addEventListener("change", () => { clearTimeout(noteTimer); save(item.id); });
+  }
+
+  function paint(id) {
+    const s = state[id], refs = ui[id];
+    for (const L of LETTERS) {
+      refs.good[L].yes.setAttribute("aria-pressed", String(s.good[L] === true));
+      refs.good[L].no.setAttribute("aria-pressed", String(s.good[L] === false));
+    }
+    for (const choice of Object.keys(refs.best)) refs.best[choice].setAttribute("aria-pressed", String(s.best === choice));
+    if (document.activeElement !== refs.note) refs.note.value = s.note;
+  }
+  function refreshSummary() {
+    const done = ITEMS.filter((i) => state[i.id].best !== null).length;
+    document.getElementById("progress").textContent = done === ITEMS.length
+      ? "All " + ITEMS.length + " rated. Thank you."
+      : done + " of " + ITEMS.length + " rated";
+    const lines = ITEMS.map((i) => {
+      const s = state[i.id];
+      const g = LETTERS.map((L) => L + " " + (s.good[L] === true ? "yes" : s.good[L] === false ? "no" : "-")).join(", ");
+      return i.id + ": best " + (s.best || "-") + "; good enough: " + g + (s.note.trim() ? "; note: " + s.note.trim().replace(/\s+/g, " ") : "");
+    });
+    document.getElementById("summary").value = lines.join("\n");
+  }
+  function setGood(id, L, value) {
+    const s = state[id];
+    s.good[L] = s.good[L] === value ? null : value;
+    paint(id); refreshSummary(); save(id);
+  }
+  function setBest(id, choice) {
+    const s = state[id];
+    s.best = s.best === choice ? null : choice;
+    paint(id); refreshSummary(); save(id);
+  }
+  function notice(text) { document.getElementById("notice").textContent = text; }
+
+  let db = null, dbReady = false;
+  const dirty = new Set(), inflight = new Set();
+  async function save(id) {
+    dirty.add(id);
+    if (!dbReady) {
+      ui[id].status.textContent = db === null && dbChecked ? "Not saved here. Copy the text at the bottom instead." : "Saving...";
+      return;
+    }
+    if (inflight.has(id)) return;
+    inflight.add(id);
+    ui[id].status.textContent = "Saving...";
+    let retried = false;
+    while (dirty.has(id)) {
+      dirty.delete(id);
+      const s = state[id];
+      try {
+        await db.collection("ratings").doc(id).set({ best: s.best, good: { A: s.good.A, B: s.good.B, C: s.good.C }, note: s.note, at: new Date().toISOString() });
+        ui[id].status.textContent = "Saved";
+      } catch (e) {
+        const code = (e && e.code) || "error";
+        if (code === "unavailable" && !retried) {
+          retried = true;
+          dirty.add(id);
+          await new Promise((r) => setTimeout(r, 600 + Math.random() * 900));
+          continue;
+        }
+        ui[id].status.textContent = "Not saved (" + code + "). Copy the text at the bottom instead.";
+        break;
+      }
+    }
+    inflight.delete(id);
+  }
+
+  let dbChecked = false;
+  (async () => {
+    try { db = (window.claude && window.claude.use) ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    dbChecked = true;
+    if (!db) {
+      notice("Answers cannot be saved in this view. Open the page in claude.ai, or copy the text at the bottom into the chat.");
+      for (const id of dirty) ui[id].status.textContent = "Not saved here. Copy the text at the bottom instead.";
+      return;
+    }
+    const timer = setTimeout(() => notice("Saved answers could not be loaded yet. New answers still save."), 10000);
+    db.collection("ratings").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); notice(""); }
+      for (const d of snap.docs) {
+        const id = d.id;
+        if (!state[id] || dirty.has(id) || inflight.has(id)) continue;
+        const v = d.data() || {};
+        const g = (v.good && typeof v.good === "object") ? v.good : {};
+        state[id] = {
+          best: ["A", "B", "C", "None"].includes(v.best) ? v.best : null,
+          good: { A: typeof g.A === "boolean" ? g.A : null, B: typeof g.B === "boolean" ? g.B : null, C: typeof g.C === "boolean" ? g.C : null },
+          note: typeof v.note === "string" ? v.note : "",
+        };
+        paint(id);
+      }
+      refreshSummary();
+    }, (err) => {
+      clearTimeout(timer);
+      notice("Saved answers could not be loaded (" + ((err && err.code) || "error") + ").");
+    });
+    dbReady = true;
+    for (const id of Array.from(dirty)) save(id);
+  })();
+
+  for (const item of ITEMS) paint(item.id);
+  refreshSummary();
+})();
+</script>

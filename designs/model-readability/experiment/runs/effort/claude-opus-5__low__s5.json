@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__low__s5",
+  "model": "claude-opus-5",
+  "effort": "low",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 21074,
+    "stop_reason": "end_turn",
+    "session_id": "34f1235e-0a64-47a0-a421-ccb5327ccce4",
+    "total_cost_usd": 0.040005,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1047,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1181,
+      "output_tokens_details": {
+        "thinking_tokens": 10
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1047,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1181,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1047,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1047
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1181,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1047,
+        "webSearchRequests": 0,
+        "costUSD": 0.040005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 10,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1047,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine a factory that makes pairs of gloves. It seals one glove of each pair into a box and ships one box to you in Tokyo and the other to a friend in Lima. Neither of you knows which glove you've got until you open the box. When you open yours and find a left glove, you learn instantly that your friend has a right one — no matter how far away they are. Nothing traveled between the boxes; the correlation was baked in when the pair was made. Quantum entanglement is stranger than this in important ways, but it shares the crucial feature: what you actually *see* when you look is just one half of a correlated pair, and seeing it tells you about the other half without sending anything there.\n\nThe part that makes entanglement genuinely weird is that, unlike the gloves, the particles really don't seem to carry a predetermined answer before measurement. Experiments over the past several decades — the ones that won the 2022 Nobel Prize — have ruled out the simple story where each particle secretly knew its result all along. The correlations between distant measurements are too strong, in precise statistical ways, to be explained by any pre-packed instructions. So there is something irreducibly nonlocal going on. Physicists argue about what exactly that means, but it's real.\n\nAnd yet no message can ride on it, for a reason that is almost embarrassingly simple once you see it. When you measure your particle, you get a random result. You cannot choose it. You can choose *what question to ask* — which direction to measure a spin along, say — but not which answer comes out; the answer is a coin flip, and you have no influence over the coin. Your friend in Lima, looking only at their own particle, also gets a coin flip. If they measure a thousand entangled particles, they get a thousand random results that look exactly like random noise, statistically indistinguishable from what they'd get if you had never measured yours at all, or if you'd measured it differently, or if your lab had been destroyed by a meteor. There is nothing in their data for you to modulate. You cannot make their randomness lean one way to signal a \"1\" and the other way to signal a \"0,\" because you can't make your own randomness lean either.\n\nThe correlation only becomes visible when the two sets of results are compared side by side — and that comparison requires one of you to tell the other what you got, through an ordinary phone call, email, or radio signal, all of which crawl along at or below the speed of light. The entanglement is like having two identical pads of random numbers: astonishingly, mysteriously linked, but useless for conveying content until you also send, by conventional means, the information about how to read them. The spooky part and the useful part never coexist.\n\nThis isn't a lucky accident or a loophole that a cleverer experimenter might close. It's a theorem — often called the no-communication theorem — that follows from the mathematical structure of quantum mechanics itself. One can prove that no operation performed on one particle can change the statistics of measurements on a distant partner, for any entangled state, any measurement, any trick. Every scheme ever proposed to beat it has turned out to smuggle in a hidden assumption, usually the assumption that the experimenter can control their own outcome.\n\nSo the honest summary is this: entanglement establishes correlations that cannot be explained by any local pre-arranged story, which is deeply puzzling about the nature of reality. But correlation is not communication. A message requires a sender who can impose a chosen pattern on what a receiver observes, and quantum mechanics denies you exactly that power. Nature appears to have arranged things with remarkable delicacy — nonlocal enough to violate our intuitions about separate, independent objects, but not quite nonlocal enough to let us send a telegram to yesterday.",
+    "ttft_ms": 1429,
+    "type": "result",
+    "duration_ms": 23866,
+    "uuid": "060d7730-3e4d-4e29-a29e-cf9273d51749",
+    "ttft_stream_ms": 1313,
+    "time_to_request_ms": 509,
+    "time_to_request_phases_ms": {
+      "other": 14,
+      "system_prompt": 2,
+      "resume_other": 1,
+      "process_user_input": 6,
+      "input_attachments": 61,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 81,
+      "init_frame_send": 3,
+      "engine_pickup": 1,
+      "loop_entry": 8,
+      "message_prep": 4,
+      "model_config_wait": 3,
+      "autocompact": 3,
+      "request_announcements": 26,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 238,
+      "message_normalization": 5,
+      "client_creation": 18,
+      "request_build": 23
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 342,
+    "time_to_request_cpu_ms": 516,
+    "time_to_request_major_faults": 5389,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 44,
+      "cpu_ms": 109,
+      "major_faults": 922,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 12,
+      "ambient_wait_ms": 43,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 235,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 6,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 5,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1314,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine a factory that makes pairs of gloves. It seals one glove of each pair into a box and ships one box to you in Tokyo and the other to a friend in Lima. Neither of you knows which glove you've got until you open the box. When you open yours and find a left glove, you learn instantly that your friend has a right one — no matter how far away they are. Nothing traveled between the boxes; the correlation was baked in when the pair was made. Quantum entanglement is stranger than this in important ways, but it shares the crucial feature: what you actually *see* when you look is just one half of a correlated pair, and seeing it tells you about the other half without sending anything there.\n\nThe part that makes entanglement genuinely weird is that, unlike the gloves, the particles really don't seem to carry a predetermined answer before measurement. Experiments over the past several decades — the ones that won the 2022 Nobel Prize — have ruled out the simple story where each particle secretly knew its result all along. The correlations between distant measurements are too strong, in precise statistical ways, to be explained by any pre-packed instructions. So there is something irreducibly nonlocal going on. Physicists argue about what exactly that means, but it's real.\n\nAnd yet no message can ride on it, for a reason that is almost embarrassingly simple once you see it. When you measure your particle, you get a random result. You cannot choose it. You can choose *what question to ask* — which direction to measure a spin along, say — but not which answer comes out; the answer is a coin flip, and you have no influence over the coin. Your friend in Lima, looking only at their own particle, also gets a coin flip. If they measure a thousand entangled particles, they get a thousand random results that look exactly like random noise, statistically indistinguishable from what they'd get if you had never measured yours at all, or if you'd measured it differently, or if your lab had been destroyed by a meteor. There is nothing in their data for you to modulate. You cannot make their randomness lean one way to signal a \"1\" and the other way to signal a \"0,\" because you can't make your own randomness lean either.\n\nThe correlation only becomes visible when the two sets of results are compared side by side — and that comparison requires one of you to tell the other what you got, through an ordinary phone call, email, or radio signal, all of which crawl along at or below the speed of light. The entanglement is like having two identical pads of random numbers: astonishingly, mysteriously linked, but useless for conveying content until you also send, by conventional means, the information about how to read them. The spooky part and the useful part never coexist.\n\nThis isn't a lucky accident or a loophole that a cleverer experimenter might close. It's a theorem — often called the no-communication theorem — that follows from the mathematical structure of quantum mechanics itself. One can prove that no operation performed on one particle can change the statistics of measurements on a distant partner, for any entangled state, any measurement, any trick. Every scheme ever proposed to beat it has turned out to smuggle in a hidden assumption, usually the assumption that the experimenter can control their own outcome.\n\nSo the honest summary is this: entanglement establishes correlations that cannot be explained by any local pre-arranged story, which is deeply puzzling about the nature of reality. But correlation is not communication. A message requires a sender who can impose a chosen pattern on what a receiver observes, and quantum mechanics denies you exactly that power. Nature appears to have arranged things with remarkable delicacy — nonlocal enough to violate our intuitions about separate, independent objects, but not quite nonlocal enough to let us send a telegram to yesterday.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1181,
+  "cost_usd": 0.040005,
+  "wall_s": 26.1
+}

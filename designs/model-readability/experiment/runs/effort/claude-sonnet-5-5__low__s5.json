@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__low__s5",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 9925,
+    "stop_reason": "end_turn",
+    "session_id": "4563213c-c347-4115-bb1d-3e85c5d64a6c",
+    "total_cost_usd": 0.014646000000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1033,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1051,
+      "output_tokens_details": {
+        "thinking_tokens": 10
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1033,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1051,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1033,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1033
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1051,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1033,
+        "webSearchRequests": 0,
+        "costUSD": 0.014646000000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 10,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1033,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two people, Alice and Bob, who share a pair of entangled particles. Alice takes hers to Tokyo and Bob takes his to London. When Alice measures a certain property of her particle, she gets a result, say \"up\" or \"down.\" Entanglement guarantees that if Bob measures the same property on his particle, his result will be correlated with hers. If she got \"up,\" he'll get \"down,\" every time. The puzzling part is that before anyone measures, neither particle seems to have a definite answer, yet the results always match up no matter how far apart they are. It's natural to think that Alice's measurement must be reaching across the world and fixing Bob's result, and that this could be used to send a signal.\n\nThe catch is that Alice cannot choose her result. When she measures, nature hands her \"up\" or \"down\" completely at random, like a fair coin flip. She can decide *when* to measure and *what* to measure, but not *which answer comes out*. So she can't \"write\" a message into her particle. If she wanted to send \"yes,\" she has no way to force her particle to land on \"up\" so that Bob's lands on \"down.\"\n\nNow look at it from Bob's side. Whenever he measures his particle, he also sees what looks like a random sequence of \"ups\" and \"downs,\" fifty-fifty. Crucially, his results look exactly the same whether Alice measured her particle a second ago, a year ago, or never at all. There's no change in his statistics that he could detect and interpret as \"Alice just did something.\" From where he stands, his particle behaves like an ordinary coin, and nothing Alice does in Tokyo alters that.\n\nThe correlation is real, but it is only visible when the two of them compare notes. If Alice and Bob later write down their lists of results and put them side by side, they'll find the striking pattern: every \"up\" on her list lines up with a \"down\" on his. But to make that comparison, they have to communicate through ordinary means, such as a phone call, an email, or a letter, and those travel no faster than light. The entanglement provides the hidden matching pattern; the ordinary communication is what lets anyone see it.\n\nA rough everyday analogy, imperfect but helpful, is a pair of gloves. Someone puts one glove in each of two boxes and mails them to opposite sides of the world. When you open your box and see a left glove, you instantly know the other person has the right one. Nothing traveled between the boxes, and you can't use this to send a message, because you didn't choose which glove you'd find. Quantum entanglement is stranger than gloves, because experiments show the particles did not simply carry predetermined answers all along the way the gloves did. But the reason it can't carry messages is the same: the outcomes are random and uncontrollable, so the connection only shows up as a correlation after the fact, never as a signal you can send.\n\nPhysicists have formalized this as the \"no-signaling\" or \"no-communication\" principle, and it follows directly from the mathematics of quantum mechanics. Entanglement is still enormously useful, for example in quantum cryptography, where those matching random results let two people build a shared secret key. But in every such application, ordinary slower-than-light communication is still needed somewhere in the process, which is why entanglement and Einstein's speed limit manage to coexist peacefully.",
+    "ttft_ms": 1195,
+    "type": "result",
+    "duration_ms": 12210,
+    "uuid": "131e7fc0-8f36-4a99-bc45-d66bfb39658f",
+    "ttft_stream_ms": 1096,
+    "time_to_request_ms": 523,
+    "time_to_request_phases_ms": {
+      "other": 22,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 10,
+      "input_attachments": 60,
+      "input_hooks": 8,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 118,
+      "init_frame_send": 3,
+      "engine_pickup": 3,
+      "loop_entry": 9,
+      "message_prep": 10,
+      "model_config_wait": 2,
+      "autocompact": 5,
+      "request_announcements": 43,
+      "query_setup": 3,
+      "model_gates": 2,
+      "tool_schema_build": 176,
+      "message_normalization": 7,
+      "client_creation": 9,
+      "request_build": 28
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 382,
+    "time_to_request_cpu_ms": 453,
+    "time_to_request_major_faults": 5435,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 48,
+      "cpu_ms": 78,
+      "major_faults": 1167,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 48,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 172,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 3,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 3,
+      "system_ms": 6,
+      "headers_ms": 3,
+      "cache_break_record_ms": 5,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 7,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 2,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1097,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two people, Alice and Bob, who share a pair of entangled particles. Alice takes hers to Tokyo and Bob takes his to London. When Alice measures a certain property of her particle, she gets a result, say \"up\" or \"down.\" Entanglement guarantees that if Bob measures the same property on his particle, his result will be correlated with hers. If she got \"up,\" he'll get \"down,\" every time. The puzzling part is that before anyone measures, neither particle seems to have a definite answer, yet the results always match up no matter how far apart they are. It's natural to think that Alice's measurement must be reaching across the world and fixing Bob's result, and that this could be used to send a signal.\n\nThe catch is that Alice cannot choose her result. When she measures, nature hands her \"up\" or \"down\" completely at random, like a fair coin flip. She can decide *when* to measure and *what* to measure, but not *which answer comes out*. So she can't \"write\" a message into her particle. If she wanted to send \"yes,\" she has no way to force her particle to land on \"up\" so that Bob's lands on \"down.\"\n\nNow look at it from Bob's side. Whenever he measures his particle, he also sees what looks like a random sequence of \"ups\" and \"downs,\" fifty-fifty. Crucially, his results look exactly the same whether Alice measured her particle a second ago, a year ago, or never at all. There's no change in his statistics that he could detect and interpret as \"Alice just did something.\" From where he stands, his particle behaves like an ordinary coin, and nothing Alice does in Tokyo alters that.\n\nThe correlation is real, but it is only visible when the two of them compare notes. If Alice and Bob later write down their lists of results and put them side by side, they'll find the striking pattern: every \"up\" on her list lines up with a \"down\" on his. But to make that comparison, they have to communicate through ordinary means, such as a phone call, an email, or a letter, and those travel no faster than light. The entanglement provides the hidden matching pattern; the ordinary communication is what lets anyone see it.\n\nA rough everyday analogy, imperfect but helpful, is a pair of gloves. Someone puts one glove in each of two boxes and mails them to opposite sides of the world. When you open your box and see a left glove, you instantly know the other person has the right one. Nothing traveled between the boxes, and you can't use this to send a message, because you didn't choose which glove you'd find. Quantum entanglement is stranger than gloves, because experiments show the particles did not simply carry predetermined answers all along the way the gloves did. But the reason it can't carry messages is the same: the outcomes are random and uncontrollable, so the connection only shows up as a correlation after the fact, never as a signal you can send.\n\nPhysicists have formalized this as the \"no-signaling\" or \"no-communication\" principle, and it follows directly from the mathematics of quantum mechanics. Entanglement is still enormously useful, for example in quantum cryptography, where those matching random results let two people build a shared secret key. But in every such application, ordinary slower-than-light communication is still needed somewhere in the process, which is why entanglement and Einstein's speed limit manage to coexist peacefully.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1051,
+  "cost_usd": 0.014646000000000001,
+  "wall_s": 15.4
+}

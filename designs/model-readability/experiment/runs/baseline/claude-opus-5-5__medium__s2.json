@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5-5__medium__s2",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 10668,
+    "stop_reason": "end_turn",
+    "session_id": "79da2e8c-d0ff-4508-8fae-a04153d76f19",
+    "total_cost_usd": 0.026028000000000003,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1030,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 889,
+      "output_tokens_details": {
+        "thinking_tokens": 19
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1030,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 889,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1030,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1030
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 889,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1030,
+        "webSearchRequests": 0,
+        "costUSD": 0.026028000000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 19,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1030,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been specially prepared together and then carried far apart, one to London and one to Tokyo. These coins are \"entangled,\" which means that whenever someone flips both, the results always match. If the London coin lands heads, the Tokyo coin lands heads too. Quantum physics says something stranger than ordinary coins could do: before anyone looks, neither coin has a definite result. The outcome seems to be settled only at the moment one of them is measured, and the other instantly \"agrees\" no matter how far away it is. That sounds like an instant connection across space, so it's natural to wonder why nobody can use it to send messages faster than light.\n\nThe key is that nobody controls which result they get. When the person in London measures her particle, she gets heads or tails completely at random, fifty-fifty. She can't decide to make it come up heads. So although her result and the Tokyo result will match, she has no way to put any information into that result. It's like two people who will always roll the same number on their dice, but neither can choose what number comes up. They share a coincidence, not a conversation.\n\nNow look at it from Tokyo. The person there measures his particle and also sees a random string of heads and tails, fifty-fifty. Crucially, his results look exactly the same whether or not anyone in London has measured anything at all, and whatever London chose to do. Nothing he can observe on his own tells him what happened on the other side. If London measured first, or not at all, or measured in some different way, Tokyo's results still look like plain random noise. A message has to show up as some detectable difference at the receiving end, and here there is none.\n\nThe matching only becomes visible when the two people compare notes. Once they lay their lists side by side, they discover the striking pattern: every time London got heads, Tokyo did too. But comparing notes requires sending the lists to each other by an ordinary method, such as a phone call, a radio signal, or a letter, and all of those travel at or below the speed of light. So the surprising correlation is real, but you can only see it after the slow, ordinary communication has happened.\n\nThis is why physicists say entanglement creates correlations, not signals. Whatever is going on between the particles, it is arranged in such a way that the randomness on each side hides it completely from anyone looking at just one side. Physicists have proved this generally, in a result sometimes called the \"no-communication theorem\": no matter how cleverly you measure your half of an entangled pair, you cannot change the statistics the other person sees. Entanglement is still genuinely useful, for things like secure encryption and quantum computing, but in every one of those uses an ordinary, light-speed channel is needed to finish the job. The universe seems to allow these mysterious connections while still forbidding anyone from using them to beat light.",
+    "ttft_ms": 1143,
+    "type": "result",
+    "duration_ms": 14004,
+    "uuid": "4ba64f1f-dfc6-48c0-a945-fb75f3e9d0a0",
+    "ttft_stream_ms": 982,
+    "time_to_request_ms": 505,
+    "time_to_request_phases_ms": {
+      "other": 13,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 12,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 57,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 320,
+      "autocompact": 3,
+      "request_announcements": 16,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 31,
+      "message_normalization": 5,
+      "client_creation": 9,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 82,
+    "time_to_request_cpu_ms": 875,
+    "time_to_request_major_faults": 7174,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 4,
+      "cpu_ms": 31,
+      "major_faults": 69,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 4,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 28,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 983,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been specially prepared together and then carried far apart, one to London and one to Tokyo. These coins are \"entangled,\" which means that whenever someone flips both, the results always match. If the London coin lands heads, the Tokyo coin lands heads too. Quantum physics says something stranger than ordinary coins could do: before anyone looks, neither coin has a definite result. The outcome seems to be settled only at the moment one of them is measured, and the other instantly \"agrees\" no matter how far away it is. That sounds like an instant connection across space, so it's natural to wonder why nobody can use it to send messages faster than light.\n\nThe key is that nobody controls which result they get. When the person in London measures her particle, she gets heads or tails completely at random, fifty-fifty. She can't decide to make it come up heads. So although her result and the Tokyo result will match, she has no way to put any information into that result. It's like two people who will always roll the same number on their dice, but neither can choose what number comes up. They share a coincidence, not a conversation.\n\nNow look at it from Tokyo. The person there measures his particle and also sees a random string of heads and tails, fifty-fifty. Crucially, his results look exactly the same whether or not anyone in London has measured anything at all, and whatever London chose to do. Nothing he can observe on his own tells him what happened on the other side. If London measured first, or not at all, or measured in some different way, Tokyo's results still look like plain random noise. A message has to show up as some detectable difference at the receiving end, and here there is none.\n\nThe matching only becomes visible when the two people compare notes. Once they lay their lists side by side, they discover the striking pattern: every time London got heads, Tokyo did too. But comparing notes requires sending the lists to each other by an ordinary method, such as a phone call, a radio signal, or a letter, and all of those travel at or below the speed of light. So the surprising correlation is real, but you can only see it after the slow, ordinary communication has happened.\n\nThis is why physicists say entanglement creates correlations, not signals. Whatever is going on between the particles, it is arranged in such a way that the randomness on each side hides it completely from anyone looking at just one side. Physicists have proved this generally, in a result sometimes called the \"no-communication theorem\": no matter how cleverly you measure your half of an entangled pair, you cannot change the statistics the other person sees. Entanglement is still genuinely useful, for things like secure encryption and quantum computing, but in every one of those uses an ordinary, light-speed channel is needed to finish the job. The universe seems to allow these mysterious connections while still forbidding anyone from using them to beat light.",
+  "served_models": [
+    "claude-opus-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 889,
+  "cost_usd": 0.026028000000000003,
+  "wall_s": 15.4
+}

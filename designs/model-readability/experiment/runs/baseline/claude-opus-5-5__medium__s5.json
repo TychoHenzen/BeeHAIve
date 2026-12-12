@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5-5__medium__s5",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 12675,
+    "stop_reason": "end_turn",
+    "session_id": "5d80a7c7-3fe7-448e-84f4-4f018e095202",
+    "total_cost_usd": 0.029688000000000003,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1030,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1072,
+      "output_tokens_details": {
+        "thinking_tokens": 11
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1030,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1072,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1030,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1030
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1072,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1030,
+        "webSearchRequests": 0,
+        "costUSD": 0.029688000000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 11,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1030,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been \"entangled\" in a special quantum way and then carried to opposite ends of the galaxy. Each coin, when you look at it, lands heads or tails completely at random, with a fifty-fifty chance. But the two are linked: whenever you compare notes afterward, you find that if one came up heads, the other came up tails, every single time. This is roughly what entanglement looks like in the lab, and it is genuinely strange. Physicists have done careful experiments showing that the particles cannot simply have been carrying hidden instructions all along, the way a pair of gloves split into two boxes \"knows\" which is left and which is right. Something about the pair really is connected in a way that ignores the distance between them.\n\nSo why can't you use this to send a message? The key is that neither person gets to choose what result they see. When Alice measures her particle, she gets heads or tails at random. She cannot make it come up heads to signal \"yes\" or tails to signal \"no.\" Nature picks the outcome for her. Bob, far away, measures his particle and also sees what looks like a perfectly random result. The connection between them is real, but it lives entirely in the correlation between two random sequences, not in either sequence by itself.\n\nThink about it from Bob's side. Suppose he measures a thousand entangled particles, one after another. He writes down a string like heads, tails, tails, heads, and so on. That string looks exactly like coin flips, with no pattern at all. Crucially, it looks the same whether Alice measured her particles a moment before him, measured them a year later, or never touched them at all. Nothing Alice does changes the statistics of what Bob sees on his own. Since Bob's results look identical no matter what Alice does, there is no way for her actions to carry information to him.\n\nThe striking correlation only shows up when Alice and Bob bring their lists together and compare them line by line. Only then do they discover that every heads on one side matches a tails on the other. But bringing the lists together requires an ordinary means of communication, such as a phone call, a radio signal, or a letter, and those are all limited by the speed of light. The \"instant\" part of entanglement is hidden inside the random noise until a slower-than-light message reveals it.\n\nIt can help to think of it like this. Two people each get a sealed envelope that, through some deep quantum process, will always contain opposite answers. When Alice opens hers and reads \"heads,\" she instantly knows Bob's says \"tails.\" That feels like faster-than-light knowledge, and in a sense it is. But she learned something about Bob's envelope; she did not send anything to him. Bob, opening his, simply sees a random answer and has no idea whether Alice has opened hers yet. Knowing something about a distant place is not the same as being able to change what happens there in a way someone can detect.\n\nPhysicists sum this up in a principle called the \"no-communication theorem.\" It shows mathematically that, however clever the setup, the local results each person sees are always unaffected by what the distant person chooses to do. Entanglement gives you shared randomness that is correlated in a way classical physics cannot explain, and that turns out to be very useful for things like unbreakable encryption. But it never gives anyone a dial they can turn to make the far end light up. So the universe manages to be strangely connected without letting anyone break its speed limit on sending messages.",
+    "ttft_ms": 671,
+    "type": "result",
+    "duration_ms": 14308,
+    "uuid": "2fb90341-f08c-4b1b-b1a8-3fef631c2642",
+    "ttft_stream_ms": 616,
+    "time_to_request_ms": 153,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 14,
+      "input_hooks": 5,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 50,
+      "init_frame_send": 1,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 7,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 36,
+      "message_normalization": 3,
+      "client_creation": 4,
+      "request_build": 9
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 74,
+    "time_to_request_cpu_ms": 250,
+    "time_to_request_major_faults": 6124,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 7,
+      "cpu_ms": 16,
+      "major_faults": 545,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 3,
+      "ambient_wait_ms": 6,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 34,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 616,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been \"entangled\" in a special quantum way and then carried to opposite ends of the galaxy. Each coin, when you look at it, lands heads or tails completely at random, with a fifty-fifty chance. But the two are linked: whenever you compare notes afterward, you find that if one came up heads, the other came up tails, every single time. This is roughly what entanglement looks like in the lab, and it is genuinely strange. Physicists have done careful experiments showing that the particles cannot simply have been carrying hidden instructions all along, the way a pair of gloves split into two boxes \"knows\" which is left and which is right. Something about the pair really is connected in a way that ignores the distance between them.\n\nSo why can't you use this to send a message? The key is that neither person gets to choose what result they see. When Alice measures her particle, she gets heads or tails at random. She cannot make it come up heads to signal \"yes\" or tails to signal \"no.\" Nature picks the outcome for her. Bob, far away, measures his particle and also sees what looks like a perfectly random result. The connection between them is real, but it lives entirely in the correlation between two random sequences, not in either sequence by itself.\n\nThink about it from Bob's side. Suppose he measures a thousand entangled particles, one after another. He writes down a string like heads, tails, tails, heads, and so on. That string looks exactly like coin flips, with no pattern at all. Crucially, it looks the same whether Alice measured her particles a moment before him, measured them a year later, or never touched them at all. Nothing Alice does changes the statistics of what Bob sees on his own. Since Bob's results look identical no matter what Alice does, there is no way for her actions to carry information to him.\n\nThe striking correlation only shows up when Alice and Bob bring their lists together and compare them line by line. Only then do they discover that every heads on one side matches a tails on the other. But bringing the lists together requires an ordinary means of communication, such as a phone call, a radio signal, or a letter, and those are all limited by the speed of light. The \"instant\" part of entanglement is hidden inside the random noise until a slower-than-light message reveals it.\n\nIt can help to think of it like this. Two people each get a sealed envelope that, through some deep quantum process, will always contain opposite answers. When Alice opens hers and reads \"heads,\" she instantly knows Bob's says \"tails.\" That feels like faster-than-light knowledge, and in a sense it is. But she learned something about Bob's envelope; she did not send anything to him. Bob, opening his, simply sees a random answer and has no idea whether Alice has opened hers yet. Knowing something about a distant place is not the same as being able to change what happens there in a way someone can detect.\n\nPhysicists sum this up in a principle called the \"no-communication theorem.\" It shows mathematically that, however clever the setup, the local results each person sees are always unaffected by what the distant person chooses to do. Entanglement gives you shared randomness that is correlated in a way classical physics cannot explain, and that turns out to be very useful for things like unbreakable encryption. But it never gives anyone a dial they can turn to make the far end light up. So the universe manages to be strangely connected without letting anyone break its speed limit on sending messages.",
+  "served_models": [
+    "claude-opus-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1072,
+  "cost_usd": 0.029688000000000003,
+  "wall_s": 15.7
+}

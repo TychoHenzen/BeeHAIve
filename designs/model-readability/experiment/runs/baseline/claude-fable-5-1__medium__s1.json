@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5-1__medium__s1",
+  "model": "claude-fable-5-1",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 17541,
+    "stop_reason": "end_turn",
+    "session_id": "5d4e38d9-044c-45e6-82d5-34dbf6ecf45e",
+    "total_cost_usd": 0.06375,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1059,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 851,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1059,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 851,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1059,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1059
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-1": {
+        "inputTokens": 2,
+        "outputTokens": 851,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1059,
+        "webSearchRequests": 0,
+        "costUSD": 0.06375,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1059,
+        "canonicalModel": "claude-fable-5-1",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been prepared in a special way: whenever you flip them, they always land the same, both heads or both tails. You take one to Tokyo, your friend takes the other to Buenos Aires. You flip yours, it comes up heads, and you now know with certainty that your friend's coin, when flipped, will also show heads. That is roughly what quantum entanglement looks like from the outside, and it is why people say that measuring one particle \"instantly affects\" the other. The correlation really does hold no matter how far apart the particles are, and it really does show up the moment you measure.\n\nThe catch is in what you actually control. You do not get to choose whether your coin lands heads or tails. The outcome is genuinely random, and so is your friend's. Each of you, looking only at your own results, sees nothing but a string of coin flips: heads, tails, tails, heads, with no pattern and no information in it. The fact that the two strings match is only visible when you later compare notes, and comparing notes requires an ordinary phone call, letter, or radio signal, none of which can outrun light. The entanglement guarantees agreement between the two lists, but it gives you no handle for deciding what goes on the list.\n\nYou might hope to be cleverer than that. Perhaps you could send a message not by choosing outcomes but by choosing whether or not to measure at all, or by choosing which property to measure, and have your friend somehow detect that choice on their end. Quantum mechanics closes this door firmly. Whatever you do or do not do to your particle, the statistics your friend sees from their particle alone stay exactly the same: still random, still fifty-fifty, still indistinguishable from a particle that was never entangled with anything. Your choice changes the way the two sets of results will line up when they are eventually compared, but it leaves no fingerprint on your friend's results by themselves. This is not a practical limitation that better engineering might overcome; it is baked into the mathematics of the theory, and it has been confirmed in every experiment ever done.\n\nSo the right way to picture entanglement is not as a hidden wire carrying signals between the particles, but as a shared secret that neither party can read without the other. The two particles produce matching randomness, and randomness that matches is useful for some things, such as generating cryptographic keys that no eavesdropper can copy. But randomness, however perfectly correlated, is not a message. A message needs a sender who decides what to say, and entanglement never lets anyone decide. That is why the apparent \"spooky action\" and Einstein's cosmic speed limit coexist without contradiction: the universe lets the particles agree instantly, but it never lets you use that agreement to say anything.",
+    "ttft_ms": 17676,
+    "type": "result",
+    "duration_ms": 20770,
+    "uuid": "da52e594-f645-4838-a984-698ded8f263b",
+    "ttft_stream_ms": 2213,
+    "time_to_request_ms": 158,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 14,
+      "input_hooks": 6,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 52,
+      "init_frame_send": 1,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 9,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 34,
+      "message_normalization": 4,
+      "client_creation": 5,
+      "request_build": 8
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 78,
+    "time_to_request_cpu_ms": 235,
+    "time_to_request_major_faults": 6119,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 7,
+      "cpu_ms": 16,
+      "major_faults": 562,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 3,
+      "ambient_wait_ms": 7,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 33,
+      "placement_ms": 0,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 2213,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been prepared in a special way: whenever you flip them, they always land the same, both heads or both tails. You take one to Tokyo, your friend takes the other to Buenos Aires. You flip yours, it comes up heads, and you now know with certainty that your friend's coin, when flipped, will also show heads. That is roughly what quantum entanglement looks like from the outside, and it is why people say that measuring one particle \"instantly affects\" the other. The correlation really does hold no matter how far apart the particles are, and it really does show up the moment you measure.\n\nThe catch is in what you actually control. You do not get to choose whether your coin lands heads or tails. The outcome is genuinely random, and so is your friend's. Each of you, looking only at your own results, sees nothing but a string of coin flips: heads, tails, tails, heads, with no pattern and no information in it. The fact that the two strings match is only visible when you later compare notes, and comparing notes requires an ordinary phone call, letter, or radio signal, none of which can outrun light. The entanglement guarantees agreement between the two lists, but it gives you no handle for deciding what goes on the list.\n\nYou might hope to be cleverer than that. Perhaps you could send a message not by choosing outcomes but by choosing whether or not to measure at all, or by choosing which property to measure, and have your friend somehow detect that choice on their end. Quantum mechanics closes this door firmly. Whatever you do or do not do to your particle, the statistics your friend sees from their particle alone stay exactly the same: still random, still fifty-fifty, still indistinguishable from a particle that was never entangled with anything. Your choice changes the way the two sets of results will line up when they are eventually compared, but it leaves no fingerprint on your friend's results by themselves. This is not a practical limitation that better engineering might overcome; it is baked into the mathematics of the theory, and it has been confirmed in every experiment ever done.\n\nSo the right way to picture entanglement is not as a hidden wire carrying signals between the particles, but as a shared secret that neither party can read without the other. The two particles produce matching randomness, and randomness that matches is useful for some things, such as generating cryptographic keys that no eavesdropper can copy. But randomness, however perfectly correlated, is not a message. A message needs a sender who decides what to say, and entanglement never lets anyone decide. That is why the apparent \"spooky action\" and Einstein's cosmic speed limit coexist without contradiction: the universe lets the particles agree instantly, but it never lets you use that agreement to say anything.",
+  "served_models": [
+    "claude-fable-5-1"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 851,
+  "cost_usd": 0.06375,
+  "wall_s": 21.8
+}

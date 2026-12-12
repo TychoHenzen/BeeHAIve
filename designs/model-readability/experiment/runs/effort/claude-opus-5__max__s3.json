@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__max__s3",
+  "model": "claude-opus-5",
+  "effort": "max",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 54194,
+    "stop_reason": "end_turn",
+    "session_id": "ca5dc62d-a75d-4a65-8387-273c4f1cbe4c",
+    "total_cost_usd": 0.09829,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1048,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3512,
+      "output_tokens_details": {
+        "thinking_tokens": 1728
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1048,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3512,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1048,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1048
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3512,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1048,
+        "webSearchRequests": 0,
+        "costUSD": 0.09829,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 1728,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1048,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Picture a pair of particles created together in such a way that their properties are linked, then carried off in opposite directions — one to a lab in Sydney, one to a lab in Reykjavík. A physicist in Sydney measures some property of her particle, let's say whether it spins clockwise or counterclockwise, and gets \"clockwise.\" At that instant, her colleague's particle in Reykjavík is committed to \"counterclockwise.\" No matter how far apart they are, the answers always match up in this way. It looks exactly like a telegraph wire with no delay, and the obvious question is why we can't tap out messages on it.\n\nThe answer hinges on one deceptively small detail: the physicist in Sydney does not get to choose her result. When she measures, the outcome is random. She can decide *whether* to measure, and she can decide *what property* to measure, but she cannot decide what answer comes out — it is, as far as anyone has ever been able to tell, an uncontrollable coin flip. So the thing she \"instantly transmits\" to Reykjavík is a coin flip she had no hand in. And a message is, by definition, something you choose. If the only thing you can make happen at the far end is a random result, you haven't said anything. You've just made noise there that happens to be correlated with the noise here.\n\nLook at it from the receiver's side and this becomes even clearer. The physicist in Reykjavík, staring at his own particle, sees a string of outcomes that looks like a coin-toss record: clockwise, clockwise, counter, clockwise, counter, counter. That's all he ever sees. Crucially, nothing in his data changes depending on what his colleague does. Whether she measures or doesn't measure, whether she measures early or late, whether she measures spin up-and-down or left-and-right — his results have the same fifty-fifty character either way. There is no statistical trace, no subtle pattern, no clever analysis that could extract her choices from his numbers. This is not a practical limitation awaiting better equipment; it is a provable consequence of how quantum mechanics is put together, and it has a name: the no-communication theorem. Anything one party does to their own particle leaves the other party's local observations completely untouched.\n\nSo where does the famous spookiness actually live? Entirely in the comparison. The strange, too-perfect correlations only become visible when you lay the two lists of results side by side and notice that they line up far better than chance allows. But putting the two lists side by side means getting them into the same place — by phone call, email, or courier — and all of those crawl along at or below the speed of light. Entanglement hands two people the matching halves of a secret that is meaningless until the halves are reunited by perfectly ordinary means. The quantum part is free and instant; the part that carries information is slow and conventional.\n\nA rough analogy helps. Imagine someone splits a pair of gloves, seals each in a box, and ships one to each city. You open yours, find the left glove, and instantly know your colleague has the right one, even if she's on Mars. Nobody thinks a signal flew to Mars; the correlation was baked in at the start. And you obviously can't send a message by opening your box, for exactly the two reasons above: you can't choose which glove you find, and she learns nothing new by looking at hers.\n\nI should be honest that the gloves analogy is not the whole truth, because the most famous result in this area — Bell's theorem, confirmed by decades of experiments — shows that entangled particles are *not* just carrying pre-packed labels. When you compare the correlations across many different combinations of measurement choices, they are stronger and stranger than any set of pre-assigned properties could produce. Something genuinely non-classical is going on. But here is the remarkable balance nature strikes: that extra strangeness shows up only in the correlations between the two sides, never in either side's own data. The world is \"non-local\" in the sense that the correlations can't be explained by local pre-arranged facts, and yet it is still rigidly \"no-signalling.\" You get correlation without control, and only control can carry a message.\n\nIt's also worth questioning the phrase \"instantly affects the other particle,\" because that phrase smuggles in an assumption. What certainly changes instantly is the *description* you should use, and the knowledge the Sydney physicist has about a distant object. Whether anything physical happens there is a matter of genuine interpretive dispute among physicists. And relativity gives us a reason to be suspicious of the causal reading: for two events far apart and nearly simultaneous, different observers moving at different speeds will genuinely disagree about which happened first. If Sydney's measurement truly *caused* Reykjavík's particle to change, then some observers would see the effect precede its cause — a logical mess. The reason this never becomes a paradox is precisely that nothing is sent. Both orderings predict identical correlations, so no one can ever catch the universe in a contradiction.\n\nOne last point, because it trips people up: quantum teleportation, despite the name, obeys all of this. To teleport a quantum state, you must also send a couple of ordinary bits of information over a normal channel. Without those bits, the receiver holds nothing but randomness. The classical message is the bottleneck, and it travels at light speed like everything else.\n\nThe best way to hold entanglement in your head, then, is not as a wire between two places, but as a shared source of perfectly matched randomness, distributed in advance. That turns out to be genuinely useful — it underpins quantum cryptography and quantum computing — but matched randomness is exactly the kind of resource that cannot carry a word of news.",
+    "ttft_ms": 28097,
+    "type": "result",
+    "duration_ms": 56816,
+    "uuid": "cee92da0-c730-4c57-b751-e27ff89539d3",
+    "ttft_stream_ms": 1127,
+    "time_to_request_ms": 365,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 24,
+      "input_attachments": 27,
+      "input_hooks": 10,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 89,
+      "init_frame_send": 2,
+      "engine_pickup": 3,
+      "loop_entry": 6,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 16,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 134,
+      "message_normalization": 5,
+      "client_creation": 8,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 256,
+    "time_to_request_cpu_ms": 437,
+    "time_to_request_major_faults": 4383,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 13,
+      "cpu_ms": 31,
+      "major_faults": 381,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 13,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 132,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 2,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1127,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Picture a pair of particles created together in such a way that their properties are linked, then carried off in opposite directions — one to a lab in Sydney, one to a lab in Reykjavík. A physicist in Sydney measures some property of her particle, let's say whether it spins clockwise or counterclockwise, and gets \"clockwise.\" At that instant, her colleague's particle in Reykjavík is committed to \"counterclockwise.\" No matter how far apart they are, the answers always match up in this way. It looks exactly like a telegraph wire with no delay, and the obvious question is why we can't tap out messages on it.\n\nThe answer hinges on one deceptively small detail: the physicist in Sydney does not get to choose her result. When she measures, the outcome is random. She can decide *whether* to measure, and she can decide *what property* to measure, but she cannot decide what answer comes out — it is, as far as anyone has ever been able to tell, an uncontrollable coin flip. So the thing she \"instantly transmits\" to Reykjavík is a coin flip she had no hand in. And a message is, by definition, something you choose. If the only thing you can make happen at the far end is a random result, you haven't said anything. You've just made noise there that happens to be correlated with the noise here.\n\nLook at it from the receiver's side and this becomes even clearer. The physicist in Reykjavík, staring at his own particle, sees a string of outcomes that looks like a coin-toss record: clockwise, clockwise, counter, clockwise, counter, counter. That's all he ever sees. Crucially, nothing in his data changes depending on what his colleague does. Whether she measures or doesn't measure, whether she measures early or late, whether she measures spin up-and-down or left-and-right — his results have the same fifty-fifty character either way. There is no statistical trace, no subtle pattern, no clever analysis that could extract her choices from his numbers. This is not a practical limitation awaiting better equipment; it is a provable consequence of how quantum mechanics is put together, and it has a name: the no-communication theorem. Anything one party does to their own particle leaves the other party's local observations completely untouched.\n\nSo where does the famous spookiness actually live? Entirely in the comparison. The strange, too-perfect correlations only become visible when you lay the two lists of results side by side and notice that they line up far better than chance allows. But putting the two lists side by side means getting them into the same place — by phone call, email, or courier — and all of those crawl along at or below the speed of light. Entanglement hands two people the matching halves of a secret that is meaningless until the halves are reunited by perfectly ordinary means. The quantum part is free and instant; the part that carries information is slow and conventional.\n\nA rough analogy helps. Imagine someone splits a pair of gloves, seals each in a box, and ships one to each city. You open yours, find the left glove, and instantly know your colleague has the right one, even if she's on Mars. Nobody thinks a signal flew to Mars; the correlation was baked in at the start. And you obviously can't send a message by opening your box, for exactly the two reasons above: you can't choose which glove you find, and she learns nothing new by looking at hers.\n\nI should be honest that the gloves analogy is not the whole truth, because the most famous result in this area — Bell's theorem, confirmed by decades of experiments — shows that entangled particles are *not* just carrying pre-packed labels. When you compare the correlations across many different combinations of measurement choices, they are stronger and stranger than any set of pre-assigned properties could produce. Something genuinely non-classical is going on. But here is the remarkable balance nature strikes: that extra strangeness shows up only in the correlations between the two sides, never in either side's own data. The world is \"non-local\" in the sense that the correlations can't be explained by local pre-arranged facts, and yet it is still rigidly \"no-signalling.\" You get correlation without control, and only control can carry a message.\n\nIt's also worth questioning the phrase \"instantly affects the other particle,\" because that phrase smuggles in an assumption. What certainly changes instantly is the *description* you should use, and the knowledge the Sydney physicist has about a distant object. Whether anything physical happens there is a matter of genuine interpretive dispute among physicists. And relativity gives us a reason to be suspicious of the causal reading: for two events far apart and nearly simultaneous, different observers moving at different speeds will genuinely disagree about which happened first. If Sydney's measurement truly *caused* Reykjavík's particle to change, then some observers would see the effect precede its cause — a logical mess. The reason this never becomes a paradox is precisely that nothing is sent. Both orderings predict identical correlations, so no one can ever catch the universe in a contradiction.\n\nOne last point, because it trips people up: quantum teleportation, despite the name, obeys all of this. To teleport a quantum state, you must also send a couple of ordinary bits of information over a normal channel. Without those bits, the receiver holds nothing but randomness. The classical message is the bottleneck, and it travels at light speed like everything else.\n\nThe best way to hold entanglement in your head, then, is not as a wire between two places, but as a shared source of perfectly matched randomness, distributed in advance. That turns out to be genuinely useful — it underpins quantum cryptography and quantum computing — but matched randomness is exactly the kind of resource that cannot carry a word of news.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3512,
+  "cost_usd": 0.09829,
+  "wall_s": 58.7
+}

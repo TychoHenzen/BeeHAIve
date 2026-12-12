@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__high__s4",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 10010,
+    "stop_reason": "end_turn",
+    "session_id": "93dc9d4a-c492-4398-a6af-a31dd6c05b6e",
+    "total_cost_usd": 0.014556,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1038,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1040,
+      "output_tokens_details": {
+        "thinking_tokens": 35
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1038,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1040,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1038,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1038
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1040,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1038,
+        "webSearchRequests": 0,
+        "costUSD": 0.014556,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 35,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1038,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you and a friend each take one of a pair of entangled particles, and your friend flies to the other side of the galaxy. When you measure some property of your particle, say whether it \"spins up\" or \"spins down,\" you get a result, and your friend's particle is then guaranteed to give the matching (or opposite) result when they measure it. That correlation holds no matter how far apart you are, and it seems to arise instantly. It sounds like the perfect setup for faster-than-light messaging. Yet it can't be used that way, and the reason comes down to one stubborn fact: you cannot control what result you get.\n\nWhen you measure your particle, the outcome is genuinely random. You can't choose to make it come out \"up\" to mean \"yes\" and \"down\" to mean \"no.\" Nature picks, like a perfectly fair coin flip. So although your result and your friend's result are linked, neither of you decided what they would be. To send a message you need to choose something and have that choice show up on the other end. With entanglement, the only thing that shows up on the other end is a random result that happens to match yours, and since you didn't pick yours, no information you chose gets across.\n\nFrom your friend's point of view, things look even less impressive. If they measure their particle, they also just see a random string of ups and downs, like coin flips. Their results look exactly the same statistically whether you measured your particles first, measured them in a different way, or never touched them at all. Nothing you do on your end changes the pattern they see on theirs. There is no flicker or shift they could watch for as a signal.\n\nThe correlation only becomes visible when the two of you get together and compare notes. Then you can line up your lists and see that every time you got \"up,\" they got \"down,\" or whatever the relationship is. But comparing notes requires an ordinary phone call, letter, or radio signal, and those travel at or below the speed of light. So the remarkable connection exists, but you can only discover it after the fact, using slow conventional communication.\n\nAn everyday analogy, imperfect but helpful, is a pair of gloves. Someone puts one glove in each of two boxes without looking and mails one box to you and one to your friend. When you open yours and see a left glove, you instantly know your friend has the right one. Nothing traveled faster than light, and you couldn't have used this to send a message, because you didn't choose which glove you'd get. Quantum entanglement is stranger than the gloves: experiments show the results weren't simply fixed in advance the way the gloves were, which is why physicists find it so puzzling. But it shares the key feature that matters here, namely that the matching outcomes are random from each person's perspective, so they carry no message.\n\nSo the \"instant\" effect is real in the sense that the correlation holds across any distance, but it is a correlation, not a channel. Physicists have formalized this as the \"no-communication theorem,\" which proves that no clever arrangement of measurements on entangled particles can transmit information on its own. Entanglement is still enormously useful, for example in quantum cryptography, where it helps two parties create shared secret keys, but every such scheme still requires a normal, light-speed-limited signal to finish the job. The universe's speed limit on information remains intact.",
+    "ttft_ms": 1090,
+    "type": "result",
+    "duration_ms": 12959,
+    "uuid": "3e7df8a1-ad30-4fde-9196-5ad13b878fab",
+    "ttft_stream_ms": 914,
+    "time_to_request_ms": 312,
+    "time_to_request_phases_ms": {
+      "other": 13,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 63,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 56,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 10,
+      "request_announcements": 13,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 94,
+      "message_normalization": 6,
+      "client_creation": 7,
+      "request_build": 17
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 201,
+    "time_to_request_cpu_ms": 485,
+    "time_to_request_major_faults": 4586,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 50,
+      "cpu_ms": 79,
+      "major_faults": 828,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 49,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 92,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 915,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you and a friend each take one of a pair of entangled particles, and your friend flies to the other side of the galaxy. When you measure some property of your particle, say whether it \"spins up\" or \"spins down,\" you get a result, and your friend's particle is then guaranteed to give the matching (or opposite) result when they measure it. That correlation holds no matter how far apart you are, and it seems to arise instantly. It sounds like the perfect setup for faster-than-light messaging. Yet it can't be used that way, and the reason comes down to one stubborn fact: you cannot control what result you get.\n\nWhen you measure your particle, the outcome is genuinely random. You can't choose to make it come out \"up\" to mean \"yes\" and \"down\" to mean \"no.\" Nature picks, like a perfectly fair coin flip. So although your result and your friend's result are linked, neither of you decided what they would be. To send a message you need to choose something and have that choice show up on the other end. With entanglement, the only thing that shows up on the other end is a random result that happens to match yours, and since you didn't pick yours, no information you chose gets across.\n\nFrom your friend's point of view, things look even less impressive. If they measure their particle, they also just see a random string of ups and downs, like coin flips. Their results look exactly the same statistically whether you measured your particles first, measured them in a different way, or never touched them at all. Nothing you do on your end changes the pattern they see on theirs. There is no flicker or shift they could watch for as a signal.\n\nThe correlation only becomes visible when the two of you get together and compare notes. Then you can line up your lists and see that every time you got \"up,\" they got \"down,\" or whatever the relationship is. But comparing notes requires an ordinary phone call, letter, or radio signal, and those travel at or below the speed of light. So the remarkable connection exists, but you can only discover it after the fact, using slow conventional communication.\n\nAn everyday analogy, imperfect but helpful, is a pair of gloves. Someone puts one glove in each of two boxes without looking and mails one box to you and one to your friend. When you open yours and see a left glove, you instantly know your friend has the right one. Nothing traveled faster than light, and you couldn't have used this to send a message, because you didn't choose which glove you'd get. Quantum entanglement is stranger than the gloves: experiments show the results weren't simply fixed in advance the way the gloves were, which is why physicists find it so puzzling. But it shares the key feature that matters here, namely that the matching outcomes are random from each person's perspective, so they carry no message.\n\nSo the \"instant\" effect is real in the sense that the correlation holds across any distance, but it is a correlation, not a channel. Physicists have formalized this as the \"no-communication theorem,\" which proves that no clever arrangement of measurements on entangled particles can transmit information on its own. Entanglement is still enormously useful, for example in quantum cryptography, where it helps two parties create shared secret keys, but every such scheme still requires a normal, light-speed-limited signal to finish the job. The universe's speed limit on information remains intact.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1040,
+  "cost_usd": 0.014556,
+  "wall_s": 15.0
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-6__low__s3",
+  "model": "claude-sonnet-4-6",
+  "effort": "low",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 19185,
+    "stop_reason": "end_turn",
+    "session_id": "14101f8e-0c2c-4e94-b795-7a502d10703c",
+    "total_cost_usd": 0.014547000000000001,
+    "usage": {
+      "input_tokens": 829,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 804,
+      "output_tokens_details": {
+        "thinking_tokens": 26
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 829,
+          "output_tokens": 804,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-6": {
+        "inputTokens": 829,
+        "outputTokens": 804,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.014547000000000001,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 26,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of the strangest and most misunderstood phenomena in physics, and the confusion about why it can't send messages faster than light is completely understandable. The short answer is this: while something does seem to happen instantly across any distance when you measure an entangled particle, that \"something\" turns out to be completely useless for sending a message. Here's why.\n\nStart with what entanglement actually is. When two particles become entangled, their properties become linked in a deep way. Think of it like a pair of magic gloves packed into separate boxes and shipped to opposite ends of the world. The moment you open your box and see a left-hand glove, you instantly know the other box contains a right-hand glove — no matter how far away it is. The \"information\" travels instantly, in a sense. But of course, it doesn't really travel at all. The gloves were always a left and a right; you just didn't know which was which until you looked.\n\nQuantum particles are stranger than gloves, though. Before you measure them, they genuinely don't have definite properties — it's not that the values are hidden from you, it's that the values don't exist yet in any meaningful sense. When you measure one particle, its partner instantly takes on the complementary state, no matter the distance. Einstein famously hated this, calling it \"spooky action at a distance.\" But here's the critical thing: the result you get when you measure your particle is random. You can't choose or control what value pops out. You might get \"spin up\" or \"spin down,\" but nature decides, not you.\n\nThis randomness is the wall that blocks faster-than-light communication. Imagine you're on Earth and your friend is on a distant planet, and you each hold one particle from an entangled pair. You measure yours and get \"spin up.\" Your friend simultaneously measures theirs and gets \"spin down.\" The correlation is instant and perfect — but your friend just sees a random result on their end. They have no way of knowing whether your measurement caused their result, or whether they just happened to measure first, or whether the particles were always going to give those results. From your friend's perspective, nothing unusual happened. They got a random outcome, same as they always do.\n\nTo send a message, you need to be able to encode a choice — something like \"I'll send a 1 by making my particle spin up, and a 0 by making it spin down.\" But you can't do that. You have no control over what result your measurement gives. You press the button and nature flips its own coin. Your friend sees their own random result and has no way of extracting any signal from it, because there's no signal there, only randomness. The only way to discover that your results are correlated is to compare notes afterward — which requires a regular, slower-than-light communication channel like a phone call or email. The correlation itself is invisible until you bring the two records together the old-fashioned way.\n\nPhysicists have proven this rigorously. Any attempt to use entanglement to signal faster than light runs into the same wall: the receiver always sees pure random noise. The spooky connection is real, but it's a connection you can only appreciate in hindsight, never exploit in the moment. Nature, it seems, is very careful to preserve the rule that cause must come before effect — and that no signal can outrun light — even when it's doing something as genuinely weird as linking the fates of particles across vast distances.",
+    "ttft_ms": 1460,
+    "type": "result",
+    "duration_ms": 22499,
+    "uuid": "493ed5da-428a-4cac-aa15-71e9cc776663",
+    "ttft_stream_ms": 1117,
+    "time_to_request_ms": 277,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 29,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 4,
+      "init_message": 73,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 10,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 93,
+      "message_normalization": 4,
+      "client_creation": 8,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 155,
+    "time_to_request_cpu_ms": 453,
+    "time_to_request_major_faults": 6968,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 15,
+      "cpu_ms": 32,
+      "major_faults": 611,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 15,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 91,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 4,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1117,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of the strangest and most misunderstood phenomena in physics, and the confusion about why it can't send messages faster than light is completely understandable. The short answer is this: while something does seem to happen instantly across any distance when you measure an entangled particle, that \"something\" turns out to be completely useless for sending a message. Here's why.\n\nStart with what entanglement actually is. When two particles become entangled, their properties become linked in a deep way. Think of it like a pair of magic gloves packed into separate boxes and shipped to opposite ends of the world. The moment you open your box and see a left-hand glove, you instantly know the other box contains a right-hand glove — no matter how far away it is. The \"information\" travels instantly, in a sense. But of course, it doesn't really travel at all. The gloves were always a left and a right; you just didn't know which was which until you looked.\n\nQuantum particles are stranger than gloves, though. Before you measure them, they genuinely don't have definite properties — it's not that the values are hidden from you, it's that the values don't exist yet in any meaningful sense. When you measure one particle, its partner instantly takes on the complementary state, no matter the distance. Einstein famously hated this, calling it \"spooky action at a distance.\" But here's the critical thing: the result you get when you measure your particle is random. You can't choose or control what value pops out. You might get \"spin up\" or \"spin down,\" but nature decides, not you.\n\nThis randomness is the wall that blocks faster-than-light communication. Imagine you're on Earth and your friend is on a distant planet, and you each hold one particle from an entangled pair. You measure yours and get \"spin up.\" Your friend simultaneously measures theirs and gets \"spin down.\" The correlation is instant and perfect — but your friend just sees a random result on their end. They have no way of knowing whether your measurement caused their result, or whether they just happened to measure first, or whether the particles were always going to give those results. From your friend's perspective, nothing unusual happened. They got a random outcome, same as they always do.\n\nTo send a message, you need to be able to encode a choice — something like \"I'll send a 1 by making my particle spin up, and a 0 by making it spin down.\" But you can't do that. You have no control over what result your measurement gives. You press the button and nature flips its own coin. Your friend sees their own random result and has no way of extracting any signal from it, because there's no signal there, only randomness. The only way to discover that your results are correlated is to compare notes afterward — which requires a regular, slower-than-light communication channel like a phone call or email. The correlation itself is invisible until you bring the two records together the old-fashioned way.\n\nPhysicists have proven this rigorously. Any attempt to use entanglement to signal faster than light runs into the same wall: the receiver always sees pure random noise. The spooky connection is real, but it's a connection you can only appreciate in hindsight, never exploit in the moment. Nature, it seems, is very careful to preserve the rule that cause must come before effect — and that no signal can outrun light — even when it's doing something as genuinely weird as linking the fates of particles across vast distances.",
+  "served_models": [
+    "claude-sonnet-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 804,
+  "cost_usd": 0.014547000000000001,
+  "wall_s": 24.0
+}

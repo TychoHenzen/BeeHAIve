@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__medium__s4",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 6347,
+    "stop_reason": "end_turn",
+    "session_id": "7322b2d3-fb7f-4b00-8c82-7567cf575186",
+    "total_cost_usd": 0.0006934,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1056,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 964,
+      "output_tokens_details": {
+        "thinking_tokens": 219
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1056,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 964,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1056,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1056
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 964,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1056,
+        "webSearchRequests": 0,
+        "costUSD": 0.0006934,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 219,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1056,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement links two particles so that their measurement results are correlated. If you and a friend each take one particle from an entangled pair, and you both measure the same property, your results will match in a specific way. The puzzle is that this connection seems to act instantly, even across great distances. So why can't you use it to send a message?\n\nThe key is that each measurement outcome is random. When you measure your particle, the result you get is unpredictable. Quantum mechanics says that even with complete knowledge of the entangled pair, you cannot control which result you get. You might get \"up\" or \"down\" with equal chances, and nothing you do changes those odds. Your friend, measuring their particle, sees the same kind of random result, with the same odds, whatever you did to yours.\n\nYou might try to encode a message by choosing what to measure. Suppose you measure in one way for a \"1\" and another way for a \"0.\" But your friend, looking only at their own particle and its results, cannot tell what you chose. Their results look like random noise either way. The pattern that reveals the link between the two particles only shows up when you compare your records and check which results matched. You cannot see the correlation from your half alone, and your friend cannot see it from theirs.\n\nThat comparison is the crucial step. To learn anything, your friend has to receive your results through an ordinary channel, such as a phone call, a text, or a letter. Those signals travel no faster than light. Without that slower information, the entanglement gives your friend only a stream of random numbers that tells them nothing about your message. Physicists call this the no-communication theorem, and it follows from the mathematics of quantum mechanics. Local measurements can't change the overall statistics seen on the other side.\n\nA common analogy is a pair of gloves, one left and one right, placed in separate boxes. Open one box and you know the other glove's handedness. But the analogy breaks down, because with real entangled particles the results are not decided in advance the way gloves are. Bell's theorem showed that no hidden set of predetermined instructions could account for the correlations seen in experiments. The randomness is genuine.\n\nSo entanglement does produce a strange, instant-seeming link, but the link carries no information by itself. It can only be used to show that two sets of results are related, and that comparison requires ordinary communication. Since nothing faster than light is involved in transmitting the message itself, relativity is not violated.",
+    "ttft_ms": 2865,
+    "type": "result",
+    "duration_ms": 9687,
+    "uuid": "9ed51b9d-864c-4744-9d6d-c13dc8e9b4ce",
+    "ttft_stream_ms": 1607,
+    "time_to_request_ms": 965,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 21,
+      "input_hooks": 5,
+      "conversation_append": 0,
+      "tool_pool_refresh": 4,
+      "init_message": 89,
+      "init_frame_send": 4,
+      "engine_pickup": 2,
+      "loop_entry": 9,
+      "message_prep": 3,
+      "model_config_wait": 737,
+      "autocompact": 5,
+      "request_announcements": 18,
+      "query_setup": 2,
+      "model_gates": 0,
+      "tool_schema_build": 11,
+      "message_normalization": 5,
+      "client_creation": 8,
+      "request_build": 18
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 91,
+    "time_to_request_cpu_ms": 953,
+    "time_to_request_major_faults": 9005,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 8,
+      "cpu_ms": 15,
+      "major_faults": 294,
+      "setup_ms": 1,
+      "prompt_producers_ms": 2,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 7,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 8,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 5,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1607,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement links two particles so that their measurement results are correlated. If you and a friend each take one particle from an entangled pair, and you both measure the same property, your results will match in a specific way. The puzzle is that this connection seems to act instantly, even across great distances. So why can't you use it to send a message?\n\nThe key is that each measurement outcome is random. When you measure your particle, the result you get is unpredictable. Quantum mechanics says that even with complete knowledge of the entangled pair, you cannot control which result you get. You might get \"up\" or \"down\" with equal chances, and nothing you do changes those odds. Your friend, measuring their particle, sees the same kind of random result, with the same odds, whatever you did to yours.\n\nYou might try to encode a message by choosing what to measure. Suppose you measure in one way for a \"1\" and another way for a \"0.\" But your friend, looking only at their own particle and its results, cannot tell what you chose. Their results look like random noise either way. The pattern that reveals the link between the two particles only shows up when you compare your records and check which results matched. You cannot see the correlation from your half alone, and your friend cannot see it from theirs.\n\nThat comparison is the crucial step. To learn anything, your friend has to receive your results through an ordinary channel, such as a phone call, a text, or a letter. Those signals travel no faster than light. Without that slower information, the entanglement gives your friend only a stream of random numbers that tells them nothing about your message. Physicists call this the no-communication theorem, and it follows from the mathematics of quantum mechanics. Local measurements can't change the overall statistics seen on the other side.\n\nA common analogy is a pair of gloves, one left and one right, placed in separate boxes. Open one box and you know the other glove's handedness. But the analogy breaks down, because with real entangled particles the results are not decided in advance the way gloves are. Bell's theorem showed that no hidden set of predetermined instructions could account for the correlations seen in experiments. The randomness is genuine.\n\nSo entanglement does produce a strange, instant-seeming link, but the link carries no information by itself. It can only be used to show that two sets of results are related, and that comparison requires ordinary communication. Since nothing faster than light is involved in transmitting the message itself, relativity is not violated.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 964,
+  "cost_usd": 0.0006934,
+  "wall_s": 12.1
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-4-5__none__s2",
+  "model": "claude-haiku-4-5",
+  "effort": "none",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 12611,
+    "stop_reason": "end_turn",
+    "session_id": "b5ccdac7-5058-4b57-97d2-db593c69e28d",
+    "total_cost_usd": 0.006933999999999999,
+    "usage": {
+      "input_tokens": 859,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1215,
+      "output_tokens_details": {
+        "thinking_tokens": 268
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 859,
+          "output_tokens": 1215,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-4-5": {
+        "inputTokens": 859,
+        "outputTokens": 1215,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.006933999999999999,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 268,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Why Quantum Entanglement Can't Transmit Messages Faster Than Light\n\nQuantum entanglement really does seem strange—and it genuinely is one of the most puzzling phenomena in physics. Two particles can become connected in such a way that measuring one particle instantly appears to affect the other, no matter how far apart they are. Einstein famously called this \"spooky action at a distance\" because he found it deeply unsettling. But here's the key insight: even though something instantaneous happens, you can't use it to send a message. The reason comes down to a subtle but crucial distinction between correlation and communication.\n\n## The Measurement Problem\n\nHere's where the magic appears to break down. Imagine you and a friend are separated by a vast distance, each holding one particle from an entangled pair. You measure your particle and get a result—say, it spins \"up.\" Instantly, your friend's particle is in a state where it will show \"down\" if measured. That instantaneous correlation is real. But here's the catch: your friend doesn't know what result they're going to get until they measure their own particle. The measurement result appears random to them, just like a coin flip.\n\nCrucially, they have no way of knowing whether they got the result they did because (a) you measured your particle just now, or (b) you measured it yesterday, or (c) you haven't measured yours yet. All they see is a random outcome. The correlation only becomes visible when you and your friend compare notes by sending each other your measurement results through ordinary means—radio waves, phone calls, emails—all of which travel at or below the speed of light.\n\n## Why Comparison Requires Classical Communication\n\nThis is the essential point: the universe doesn't let you cheat the speed limit. The particles are definitely correlated with each other in a way that seems instant. But that correlation is \"hidden\" inside the randomness of quantum measurement. The only way to reveal the correlation and extract any information from it is to compare your results with your friend's results, and that comparison must travel at the speed of light or slower.\n\nThink of it like this: imagine you and your friend each have a magic coin that's perfectly correlated. When you flip yours and get heads, you know their coin will land on tails. But you can't see their coin from where you are, so you don't know if they flipped heads or tails today. All you know is your own random-looking result. To share the secret message encoded in your correlated flips, you'd still have to call your friend and talk about what you each got. That phone call travels at the speed of light.\n\n## The No-Signaling Theorem\n\nPhysicists have proven something called the \"no-signaling theorem,\" which states that you cannot use quantum entanglement to send information faster than light. This isn't just a limitation of current technology—it's a fundamental law. It emerges from the mathematics of quantum mechanics itself. No matter how clever you try to be, you cannot control what result you get when you measure your entangled particle. That randomness is intrinsic to quantum mechanics. And since you can't control your measurement result, you can't encode a message into it. Without being able to encode information, you can't transmit it.\n\n## The Deeper Picture\n\nWhat makes this so subtle is that entanglement *does* do something instantaneous—it establishes correlations that hold across any distance. Those correlations are real and experimentally verified. But correlations are not the same as signals. A signal requires that someone can deliberately send information and someone else can deliberately receive it. Entanglement gives you correlations but not control, so it fails the basic requirement for transmitting a message.\n\nThis is actually a beautiful feature of nature, not a bug. If quantum entanglement could send messages faster than light, it would violate causality itself—it could create time-travel paradoxes and logical contradictions. The universe, it turns out, has built-in protection against this. That protection is so robust and so fundamental that no known quantum phenomenon gets around it. So while entanglement remains genuinely spooky and deserves all the attention it gets from physicists, it cannot be weaponized into an FTL communication device. The speed of light remains nature's ultimate speed limit for transmitting information.",
+    "ttft_ms": 4136,
+    "type": "result",
+    "duration_ms": 16103,
+    "uuid": "27a766be-e0f2-47aa-adbf-1cec0fd8662e",
+    "ttft_stream_ms": 1498,
+    "time_to_request_ms": 1002,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 31,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 4,
+      "init_message": 64,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 788,
+      "autocompact": 2,
+      "request_announcements": 11,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 13,
+      "message_normalization": 6,
+      "client_creation": 10,
+      "request_build": 25
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 95,
+    "time_to_request_cpu_ms": 938,
+    "time_to_request_major_faults": 7521,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 13,
+      "cpu_ms": 47,
+      "major_faults": 336,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 10,
+      "ambient_wait_ms": 13,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 3,
+      "waits_ms": 7,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 4,
+      "headers_ms": 6,
+      "cache_break_record_ms": 2,
+      "plans_ms": 4,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1499,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "# Why Quantum Entanglement Can't Transmit Messages Faster Than Light\n\nQuantum entanglement really does seem strange—and it genuinely is one of the most puzzling phenomena in physics. Two particles can become connected in such a way that measuring one particle instantly appears to affect the other, no matter how far apart they are. Einstein famously called this \"spooky action at a distance\" because he found it deeply unsettling. But here's the key insight: even though something instantaneous happens, you can't use it to send a message. The reason comes down to a subtle but crucial distinction between correlation and communication.\n\n## The Measurement Problem\n\nHere's where the magic appears to break down. Imagine you and a friend are separated by a vast distance, each holding one particle from an entangled pair. You measure your particle and get a result—say, it spins \"up.\" Instantly, your friend's particle is in a state where it will show \"down\" if measured. That instantaneous correlation is real. But here's the catch: your friend doesn't know what result they're going to get until they measure their own particle. The measurement result appears random to them, just like a coin flip.\n\nCrucially, they have no way of knowing whether they got the result they did because (a) you measured your particle just now, or (b) you measured it yesterday, or (c) you haven't measured yours yet. All they see is a random outcome. The correlation only becomes visible when you and your friend compare notes by sending each other your measurement results through ordinary means—radio waves, phone calls, emails—all of which travel at or below the speed of light.\n\n## Why Comparison Requires Classical Communication\n\nThis is the essential point: the universe doesn't let you cheat the speed limit. The particles are definitely correlated with each other in a way that seems instant. But that correlation is \"hidden\" inside the randomness of quantum measurement. The only way to reveal the correlation and extract any information from it is to compare your results with your friend's results, and that comparison must travel at the speed of light or slower.\n\nThink of it like this: imagine you and your friend each have a magic coin that's perfectly correlated. When you flip yours and get heads, you know their coin will land on tails. But you can't see their coin from where you are, so you don't know if they flipped heads or tails today. All you know is your own random-looking result. To share the secret message encoded in your correlated flips, you'd still have to call your friend and talk about what you each got. That phone call travels at the speed of light.\n\n## The No-Signaling Theorem\n\nPhysicists have proven something called the \"no-signaling theorem,\" which states that you cannot use quantum entanglement to send information faster than light. This isn't just a limitation of current technology—it's a fundamental law. It emerges from the mathematics of quantum mechanics itself. No matter how clever you try to be, you cannot control what result you get when you measure your entangled particle. That randomness is intrinsic to quantum mechanics. And since you can't control your measurement result, you can't encode a message into it. Without being able to encode information, you can't transmit it.\n\n## The Deeper Picture\n\nWhat makes this so subtle is that entanglement *does* do something instantaneous—it establishes correlations that hold across any distance. Those correlations are real and experimentally verified. But correlations are not the same as signals. A signal requires that someone can deliberately send information and someone else can deliberately receive it. Entanglement gives you correlations but not control, so it fails the basic requirement for transmitting a message.\n\nThis is actually a beautiful feature of nature, not a bug. If quantum entanglement could send messages faster than light, it would violate causality itself—it could create time-travel paradoxes and logical contradictions. The universe, it turns out, has built-in protection against this. That protection is so robust and so fundamental that no known quantum phenomenon gets around it. So while entanglement remains genuinely spooky and deserves all the attention it gets from physicists, it cannot be weaponized into an FTL communication device. The speed of light remains nature's ultimate speed limit for transmitting information.",
+  "served_models": [
+    "claude-haiku-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1215,
+  "cost_usd": 0.006933999999999999,
+  "wall_s": 18.0
+}

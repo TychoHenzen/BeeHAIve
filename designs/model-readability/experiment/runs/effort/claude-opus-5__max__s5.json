@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__max__s5",
+  "model": "claude-opus-5",
+  "effort": "max",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 59856,
+    "stop_reason": "end_turn",
+    "session_id": "af1e8699-8265-4b55-bf65-1f7701a7c853",
+    "total_cost_usd": 0.107075,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1044,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3865,
+      "output_tokens_details": {
+        "thinking_tokens": 2259
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1044,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3865,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1044,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1044
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3865,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1044,
+        "webSearchRequests": 0,
+        "costUSD": 0.107075,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 2259,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1044,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Start with what entanglement actually gives you. Two particles are prepared together in a single event, in such a way that a particular property of each — call it \"up or down,\" since the details don't matter — is not settled for either one individually, but is guaranteed to match when both are eventually checked. You separate them, carry one to Tokyo and one to Lima, and measure. You get \"up,\" apparently at random. Your colleague in Lima gets \"up\" too, guaranteed, no matter how little time has passed. Repeat a thousand times and you get a thousand coin flips that agree perfectly every single time. That really does happen, and it really is strange.\n\nNow notice the thing that quietly kills the dream of a faster-than-light telegraph: you don't get to choose your result. The randomness is not yours to steer. You press the button and nature hands you \"up\" or \"down\" with no input from you. Your colleague's particle does then match — but what matched was a coin flip you didn't pick. Imagine two vending machines that always dispense the same flavor as each other, but neither machine has flavor buttons. Pressing one does determine what the other gives out. You still can't use them to tell your friend which flavor to expect, because you can't pick. All you can transmit is noise, and noise, however perfectly shared, isn't a message.\n\nLook at it from the receiving end and the point gets sharper. Your colleague in Lima sees a sequence of ups and downs that looks like an ordinary fair coin. It looks exactly like that whether you measured your particle an hour before, a nanosecond before, or never at all. There is no click, no flicker, no shift in the odds, nothing he could watch for. This isn't a limitation of current detectors; it's provable from the mathematics of the theory. The strangeness is entirely invisible to either person alone, and only materializes when you lay the two lists of results side by side and notice they're identical. Laying them side by side requires a phone call, an email, a letter — ordinary communication, which crawls along at the speed of light or slower.\n\nThe natural next move is to look for a cleverer encoding. Fine, you can't control your outcome, but you can control what you choose to measure. You could measure along the vertical axis to send a 1 and along a tilted axis to send a 0. That's a genuine free choice on your end. The trouble is that your choice makes no difference whatsoever to the spread of results your colleague sees — his are still fifty-fifty, under every choice you could make. What your choice changes is how his results correlate with yours, and a correlation is a relationship between two sets of data, not a feature of either one. He cannot see a correlation while holding only half of it. To extract it he has to get your list, and now we're back to the phone call.\n\nAt this point a skeptic usually suggests that this is all much ado about socks: maybe the particles simply left the factory with their answers already written on them, like one glove in each of two boxes, and measuring just reveals a fact that was true all along. That would make the whole business boring, and it's the explanation Einstein wanted. It's also been ruled out. In the 1960s John Bell showed that certain combinations of entangled measurements produce correlations too strong to be reproduced by any scheme of pre-written answers, and experiments since the 1970s have confirmed the strong correlations repeatedly. So something genuinely non-local is going on. The remarkable thing — the part that should feel almost suspicious — is that nature is non-local in exactly the way that carries no information, and not one bit more.\n\nRelativity adds a final twist that suggests the word \"instantly\" was never quite coherent here. In relativity, observers moving differently disagree about the order of two distant events: there is no universal fact about which of two widely separated measurements happened first. So for your Tokyo and Lima measurements, one observer will say yours collapsed his, another will say his collapsed yours, and both descriptions are equally valid. If an actual causal influence were traveling from one to the other, there would have to be a fact about which end was the cause. There isn't, and nothing breaks, which is a strong hint that the \"collapse\" isn't an influence crossing the gap so much as a change in what can be said about the pair.\n\nNone of which makes entanglement useless — it's just useful in a different shape than a telegraph wire. Think of it as two halves of a shared random notebook, generated in advance and impossible for anyone else to have copied. That's exactly what quantum cryptography exploits: the shared randomness becomes an encryption key, and the encrypted message itself still travels by fiber optic cable at ordinary speeds. Quantum teleportation, despite the name, works the same way: it moves a quantum state using entanglement plus a couple of ordinary classical bits that must be sent through a normal channel, and until those bits arrive the receiver has nothing but noise. Entanglement is a resource banked ahead of time that makes a classical channel more powerful. It is never a substitute for the channel. \"Spooky action at a distance\" got the spooky right, and the distance; \"action\" was always the questionable word.",
+    "ttft_ms": 35496,
+    "type": "result",
+    "duration_ms": 63346,
+    "uuid": "46327f5f-9845-4959-8a65-05607edbebc2",
+    "ttft_stream_ms": 1088,
+    "time_to_request_ms": 282,
+    "time_to_request_phases_ms": {
+      "other": 13,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 58,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 45,
+      "init_frame_send": 3,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 13,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 86,
+      "message_normalization": 6,
+      "client_creation": 13,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 146,
+    "time_to_request_cpu_ms": 421,
+    "time_to_request_major_faults": 8108,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 46,
+      "cpu_ms": 77,
+      "major_faults": 1784,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 46,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 83,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 2,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 0,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1088,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Start with what entanglement actually gives you. Two particles are prepared together in a single event, in such a way that a particular property of each — call it \"up or down,\" since the details don't matter — is not settled for either one individually, but is guaranteed to match when both are eventually checked. You separate them, carry one to Tokyo and one to Lima, and measure. You get \"up,\" apparently at random. Your colleague in Lima gets \"up\" too, guaranteed, no matter how little time has passed. Repeat a thousand times and you get a thousand coin flips that agree perfectly every single time. That really does happen, and it really is strange.\n\nNow notice the thing that quietly kills the dream of a faster-than-light telegraph: you don't get to choose your result. The randomness is not yours to steer. You press the button and nature hands you \"up\" or \"down\" with no input from you. Your colleague's particle does then match — but what matched was a coin flip you didn't pick. Imagine two vending machines that always dispense the same flavor as each other, but neither machine has flavor buttons. Pressing one does determine what the other gives out. You still can't use them to tell your friend which flavor to expect, because you can't pick. All you can transmit is noise, and noise, however perfectly shared, isn't a message.\n\nLook at it from the receiving end and the point gets sharper. Your colleague in Lima sees a sequence of ups and downs that looks like an ordinary fair coin. It looks exactly like that whether you measured your particle an hour before, a nanosecond before, or never at all. There is no click, no flicker, no shift in the odds, nothing he could watch for. This isn't a limitation of current detectors; it's provable from the mathematics of the theory. The strangeness is entirely invisible to either person alone, and only materializes when you lay the two lists of results side by side and notice they're identical. Laying them side by side requires a phone call, an email, a letter — ordinary communication, which crawls along at the speed of light or slower.\n\nThe natural next move is to look for a cleverer encoding. Fine, you can't control your outcome, but you can control what you choose to measure. You could measure along the vertical axis to send a 1 and along a tilted axis to send a 0. That's a genuine free choice on your end. The trouble is that your choice makes no difference whatsoever to the spread of results your colleague sees — his are still fifty-fifty, under every choice you could make. What your choice changes is how his results correlate with yours, and a correlation is a relationship between two sets of data, not a feature of either one. He cannot see a correlation while holding only half of it. To extract it he has to get your list, and now we're back to the phone call.\n\nAt this point a skeptic usually suggests that this is all much ado about socks: maybe the particles simply left the factory with their answers already written on them, like one glove in each of two boxes, and measuring just reveals a fact that was true all along. That would make the whole business boring, and it's the explanation Einstein wanted. It's also been ruled out. In the 1960s John Bell showed that certain combinations of entangled measurements produce correlations too strong to be reproduced by any scheme of pre-written answers, and experiments since the 1970s have confirmed the strong correlations repeatedly. So something genuinely non-local is going on. The remarkable thing — the part that should feel almost suspicious — is that nature is non-local in exactly the way that carries no information, and not one bit more.\n\nRelativity adds a final twist that suggests the word \"instantly\" was never quite coherent here. In relativity, observers moving differently disagree about the order of two distant events: there is no universal fact about which of two widely separated measurements happened first. So for your Tokyo and Lima measurements, one observer will say yours collapsed his, another will say his collapsed yours, and both descriptions are equally valid. If an actual causal influence were traveling from one to the other, there would have to be a fact about which end was the cause. There isn't, and nothing breaks, which is a strong hint that the \"collapse\" isn't an influence crossing the gap so much as a change in what can be said about the pair.\n\nNone of which makes entanglement useless — it's just useful in a different shape than a telegraph wire. Think of it as two halves of a shared random notebook, generated in advance and impossible for anyone else to have copied. That's exactly what quantum cryptography exploits: the shared randomness becomes an encryption key, and the encrypted message itself still travels by fiber optic cable at ordinary speeds. Quantum teleportation, despite the name, works the same way: it moves a quantum state using entanglement plus a couple of ordinary classical bits that must be sent through a normal channel, and until those bits arrive the receiver has nothing but noise. Entanglement is a resource banked ahead of time that makes a classical channel more powerful. It is never a substitute for the channel. \"Spooky action at a distance\" got the spooky right, and the distance; \"action\" was always the questionable word.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3865,
+  "cost_usd": 0.107075,
+  "wall_s": 64.9
+}

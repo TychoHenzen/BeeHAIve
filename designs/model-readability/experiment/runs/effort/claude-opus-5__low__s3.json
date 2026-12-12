@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__low__s3",
+  "model": "claude-opus-5",
+  "effort": "low",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 23093,
+    "stop_reason": "end_turn",
+    "session_id": "b0bf6438-625e-415b-8eaf-e1032938433f",
+    "total_cost_usd": 0.042140000000000004,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1043,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1268,
+      "output_tokens_details": {
+        "thinking_tokens": 10
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1043,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1268,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1043,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1043
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1268,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1043,
+        "webSearchRequests": 0,
+        "costUSD": 0.042140000000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 10,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1043,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement is one of those ideas that sounds like it should break the speed limit of the universe, and the reason it doesn't comes down to a single stubborn fact: the person doing the measuring has no control over what they get.\n\nHere's the setup. Two particles are prepared together in a way that links their properties, and then they're carried far apart — one to you, one to a friend on Mars. Each particle has some property, say a spin that can come out \"up\" or \"down\" when you measure it. Before anyone looks, neither particle has a definite answer. But the pair is correlated: if you get \"up,\" your friend is guaranteed to get \"down,\" and vice versa. Measure yours, and in some sense the other one's fate is settled immediately, no matter how far away it is.\n\nThe temptation is to say: there's your telegraph. But look at what you actually receive. You measure your particle and get \"up.\" Was that because you chose to measure, or because of some signal from Mars, or just because that's how it came out? You have no way to tell, because the result you get is random. You cannot decide to get \"up.\" You can't nudge the odds, you can't bias the outcome, you can't encode a 1 or a 0. You just look, and the universe hands you a coin flip. Your friend on Mars sees the same thing on their end: a string of random results, fifty-fifty, with no discernible pattern. Nothing your friend does to their particle changes what your string of results looks like. It's random before they act, random after, and random whether or not they measured at all.\n\nThis is the crux. A message requires that the sender be able to make a choice that shows up as a difference on the receiving end. If the receiver's data looks statistically identical no matter what the sender does, no information has crossed the gap — and that's exactly the situation with entanglement. The correlation is real and it's spooky, but it only becomes visible when the two parties compare their lists of results. And comparing lists requires a phone call, an email, a radio transmission — some ordinary channel that crawls along at or below the speed of light.\n\nA useful analogy: imagine someone prints a long list of random numbers, puts a copy in two sealed envelopes, and mails one to you and one to Mars. When you open yours, you instantly \"know\" what's in the other envelope. Nothing traveled; the correlation was baked in from the start. Entanglement is genuinely stranger than this — experiments have shown the correlations are too strong to be explained by pre-written envelopes, which is the real discovery here — but it's strange in a way that doesn't help you send anything. The extra strangeness shows up in the *pattern* of correlations across different measurement choices, and patterns can only be seen after the fact, by pooling data.\n\nSo entanglement gives you a shared, perfectly coordinated source of randomness spread across any distance. That turns out to be enormously useful — it's the backbone of quantum cryptography, where two parties can generate an identical secret key that no eavesdropper can have copied. But shared randomness is not a message. The \"instant effect\" is real in the sense that the correlation admits no slower explanation; it's useless as a channel because randomness carries no content. Physicists sum this up with what's called the no-communication theorem: no matter what operations you perform on your half of an entangled pair, the statistics available to the distant party remain untouched.\n\nOne last wrinkle worth mentioning, since it often trips people up. It's tempting to ask *which* measurement happened first and therefore caused the other. Relativity says that for two events far apart in space and close together in time, different observers moving at different speeds will genuinely disagree about the order. There's no fact of the matter about who collapsed whose particle. That ambiguity would be a disaster if a real signal were passing — you could construct scenarios where effects precede causes. The fact that no signal passes is what keeps the whole structure consistent. Entanglement sneaks through a narrow gap: strong enough to be deeply weird, weak enough to leave causality intact.",
+    "ttft_ms": 1507,
+    "type": "result",
+    "duration_ms": 25338,
+    "uuid": "c471d4da-c489-4473-95ee-e1538987d5f4",
+    "ttft_stream_ms": 1334,
+    "time_to_request_ms": 477,
+    "time_to_request_phases_ms": {
+      "other": 13,
+      "system_prompt": 4,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 59,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 168,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 17,
+      "request_announcements": 19,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 87,
+      "message_normalization": 34,
+      "client_creation": 18,
+      "request_build": 23
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 192,
+    "time_to_request_cpu_ms": 485,
+    "time_to_request_major_faults": 4857,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 47,
+      "cpu_ms": 78,
+      "major_faults": 965,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 47,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 84,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 32,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 9,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1335,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement is one of those ideas that sounds like it should break the speed limit of the universe, and the reason it doesn't comes down to a single stubborn fact: the person doing the measuring has no control over what they get.\n\nHere's the setup. Two particles are prepared together in a way that links their properties, and then they're carried far apart — one to you, one to a friend on Mars. Each particle has some property, say a spin that can come out \"up\" or \"down\" when you measure it. Before anyone looks, neither particle has a definite answer. But the pair is correlated: if you get \"up,\" your friend is guaranteed to get \"down,\" and vice versa. Measure yours, and in some sense the other one's fate is settled immediately, no matter how far away it is.\n\nThe temptation is to say: there's your telegraph. But look at what you actually receive. You measure your particle and get \"up.\" Was that because you chose to measure, or because of some signal from Mars, or just because that's how it came out? You have no way to tell, because the result you get is random. You cannot decide to get \"up.\" You can't nudge the odds, you can't bias the outcome, you can't encode a 1 or a 0. You just look, and the universe hands you a coin flip. Your friend on Mars sees the same thing on their end: a string of random results, fifty-fifty, with no discernible pattern. Nothing your friend does to their particle changes what your string of results looks like. It's random before they act, random after, and random whether or not they measured at all.\n\nThis is the crux. A message requires that the sender be able to make a choice that shows up as a difference on the receiving end. If the receiver's data looks statistically identical no matter what the sender does, no information has crossed the gap — and that's exactly the situation with entanglement. The correlation is real and it's spooky, but it only becomes visible when the two parties compare their lists of results. And comparing lists requires a phone call, an email, a radio transmission — some ordinary channel that crawls along at or below the speed of light.\n\nA useful analogy: imagine someone prints a long list of random numbers, puts a copy in two sealed envelopes, and mails one to you and one to Mars. When you open yours, you instantly \"know\" what's in the other envelope. Nothing traveled; the correlation was baked in from the start. Entanglement is genuinely stranger than this — experiments have shown the correlations are too strong to be explained by pre-written envelopes, which is the real discovery here — but it's strange in a way that doesn't help you send anything. The extra strangeness shows up in the *pattern* of correlations across different measurement choices, and patterns can only be seen after the fact, by pooling data.\n\nSo entanglement gives you a shared, perfectly coordinated source of randomness spread across any distance. That turns out to be enormously useful — it's the backbone of quantum cryptography, where two parties can generate an identical secret key that no eavesdropper can have copied. But shared randomness is not a message. The \"instant effect\" is real in the sense that the correlation admits no slower explanation; it's useless as a channel because randomness carries no content. Physicists sum this up with what's called the no-communication theorem: no matter what operations you perform on your half of an entangled pair, the statistics available to the distant party remain untouched.\n\nOne last wrinkle worth mentioning, since it often trips people up. It's tempting to ask *which* measurement happened first and therefore caused the other. Relativity says that for two events far apart in space and close together in time, different observers moving at different speeds will genuinely disagree about the order. There's no fact of the matter about who collapsed whose particle. That ambiguity would be a disaster if a real signal were passing — you could construct scenarios where effects precede causes. The fact that no signal passes is what keeps the whole structure consistent. Entanglement sneaks through a narrow gap: strong enough to be deeply weird, weak enough to leave causality intact.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1268,
+  "cost_usd": 0.042140000000000004,
+  "wall_s": 27.4
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__high__s3",
+  "model": "claude-opus-4-7",
+  "effort": "high",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 16747,
+    "stop_reason": "end_turn",
+    "session_id": "ce2c941c-e0b8-4569-8ce7-2004818cb109",
+    "total_cost_usd": 0.026625,
+    "usage": {
+      "input_tokens": 1115,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 842,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1115,
+          "output_tokens": 842,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1115,
+        "outputTokens": 842,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.026625,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, their properties are linked in such a way that measuring one appears to instantly determine the state of the other, no matter how far apart they are. If you measure the spin of one electron and find it pointing \"up,\" you immediately know its partner's spin is \"down.\" This spooky connection, as Einstein called it, feels like it should be a perfect telegraph: wiggle one particle in New York, read the message in Tokyo, no waiting for light to travel. But nature has quietly closed this loophole, and the reason comes down to a simple point about what the person on the receiving end actually sees.\n\nThe catch is that the outcome of any single measurement on an entangled particle is completely random. When you measure your particle, you get \"up\" or \"down\" with equal probability, and you have no control over which one you get. The person holding the other particle also sees a random stream of ups and downs when they measure theirs. Only later, when the two of you compare notes over an ordinary phone call or email, do you discover that your random results were perfectly correlated, like two coins that always landed opposite each other despite being flipped independently. Each stream on its own looks like meaningless noise. There is no pattern the distant observer can decode until they learn what you got, and that information has to travel through a conventional channel that obeys the usual speed limit of light.\n\nTo send a message, the sender needs some way to impose a choice on what the receiver sees. In classical communication, you do this by choosing to transmit a one or a zero. With entanglement, you can choose what to measure, or whether to measure at all, but you cannot choose the result. The receiver's data looks identical whether you measured your particle, didn't measure it, or threw it into the ocean. The statistics on their end are the same fifty-fifty randomness in every case. Without a difference the receiver can detect, there is no signal, and without a signal, there is no message.\n\nPhysicists have formalized this with what is called the no-communication theorem, which proves mathematically that no manipulation of one half of an entangled pair can change the probabilities observed on the other half. The correlations only reveal themselves in retrospect, after both sides compare their records. In this sense, entanglement is less like a magical telephone and more like splitting a deck of cards in half and mailing the halves to opposite ends of the galaxy. When one person draws a red card, they instantly know the other person's matching card is red too, but no information has traveled between them. The surprising thing about quantum entanglement is not that it carries messages, because it doesn't, but that the correlations it produces are stronger and stranger than any deck of cards could ever create, while still respecting the cosmic rule that nothing useful outruns light.",
+    "ttft_ms": 16901,
+    "type": "result",
+    "duration_ms": 18426,
+    "uuid": "7c757be6-25bb-4aa4-bc2b-25e31f1d1735",
+    "ttft_stream_ms": 860,
+    "time_to_request_ms": 194,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 19,
+      "input_hooks": 9,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 51,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 7,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 60,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 91,
+    "time_to_request_cpu_ms": 344,
+    "time_to_request_major_faults": 6297,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 10,
+      "cpu_ms": 31,
+      "major_faults": 628,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 10,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 59,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 860,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, their properties are linked in such a way that measuring one appears to instantly determine the state of the other, no matter how far apart they are. If you measure the spin of one electron and find it pointing \"up,\" you immediately know its partner's spin is \"down.\" This spooky connection, as Einstein called it, feels like it should be a perfect telegraph: wiggle one particle in New York, read the message in Tokyo, no waiting for light to travel. But nature has quietly closed this loophole, and the reason comes down to a simple point about what the person on the receiving end actually sees.\n\nThe catch is that the outcome of any single measurement on an entangled particle is completely random. When you measure your particle, you get \"up\" or \"down\" with equal probability, and you have no control over which one you get. The person holding the other particle also sees a random stream of ups and downs when they measure theirs. Only later, when the two of you compare notes over an ordinary phone call or email, do you discover that your random results were perfectly correlated, like two coins that always landed opposite each other despite being flipped independently. Each stream on its own looks like meaningless noise. There is no pattern the distant observer can decode until they learn what you got, and that information has to travel through a conventional channel that obeys the usual speed limit of light.\n\nTo send a message, the sender needs some way to impose a choice on what the receiver sees. In classical communication, you do this by choosing to transmit a one or a zero. With entanglement, you can choose what to measure, or whether to measure at all, but you cannot choose the result. The receiver's data looks identical whether you measured your particle, didn't measure it, or threw it into the ocean. The statistics on their end are the same fifty-fifty randomness in every case. Without a difference the receiver can detect, there is no signal, and without a signal, there is no message.\n\nPhysicists have formalized this with what is called the no-communication theorem, which proves mathematically that no manipulation of one half of an entangled pair can change the probabilities observed on the other half. The correlations only reveal themselves in retrospect, after both sides compare their records. In this sense, entanglement is less like a magical telephone and more like splitting a deck of cards in half and mailing the halves to opposite ends of the galaxy. When one person draws a red card, they instantly know the other person's matching card is red too, but no information has traveled between them. The surprising thing about quantum entanglement is not that it carries messages, because it doesn't, but that the correlations it produces are stronger and stranger than any deck of cards could ever create, while still respecting the cosmic rule that nothing useful outruns light.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 842,
+  "cost_usd": 0.026625,
+  "wall_s": 19.9
+}

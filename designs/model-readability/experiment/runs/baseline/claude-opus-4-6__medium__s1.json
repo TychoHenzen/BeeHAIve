@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-6__medium__s1",
+  "model": "claude-opus-4-6",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 23598,
+    "stop_reason": "end_turn",
+    "session_id": "67386e4e-929f-4678-a800-3aacf3e3a11c",
+    "total_cost_usd": 0.023985,
+    "usage": {
+      "input_tokens": 827,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 794,
+      "output_tokens_details": {
+        "thinking_tokens": 36
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 827,
+          "output_tokens": 794,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-6": {
+        "inputTokens": 827,
+        "outputTokens": 794,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.023985,
+        "contextWindow": 200000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 36,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "## Why Entanglement Can't Send Messages Faster Than Light\n\nQuantum entanglement is one of those ideas that sounds like it should obviously allow instant communication across any distance. Two particles are linked in such a way that when you measure one, you immediately know something about the other, no matter how far apart they are. Einstein famously called it \"spooky action at a distance.\" So why can't you use this to send a message? The answer comes down to what you actually *control* when you make a measurement, which turns out to be nothing at all.\n\nHere's the core issue: when you measure your entangled particle, you get a random result. Say you're measuring whether a particle spins \"up\" or \"down.\" You'll get one or the other with a fifty-fifty chance, and you have no way to force a particular outcome. Yes, the instant you see \"up,\" you know your partner's particle (measured the same way) would come out \"down.\" But your partner, looking at their particle on the other side of the galaxy, just sees a random result too. There is nothing about their measurement that tells them whether you've already looked at yours or not. Their sequence of results looks like a perfectly ordinary coin-flip pattern — no hidden message in it.\n\nTo send a message, you'd need to be able to *choose* what outcome your partner sees. You'd need some way to make their particle reliably come out \"up\" to mean a 1, or \"down\" to mean a 0. But quantum mechanics doesn't give you that dial. You can choose *what property* to measure, but you can't choose *what answer* you get. And here's the really crucial part: it's been proven mathematically (in what physicists call the \"no-communication theorem\") that no matter what measurement you choose to perform on your particle, the statistical pattern your partner sees on their end is completely unchanged. They cannot tell, from their results alone, what you did or whether you did anything at all.\n\nThink of it this way with an analogy. Imagine you and a friend each receive one glove from a pair, sealed in a box, and you travel to opposite sides of the world. When you open your box and find a left glove, you *instantly* know your friend has the right one. But no information traveled between you — you just revealed a correlation that was established when the gloves were packed. You can't use the glove trick to send a message, because you can't control which glove you'll find. Entanglement is stranger than this (the quantum version doesn't have predetermined answers the way gloves do), but it shares the same communication limitation: the randomness at each end is uncontrollable, so there's no way to encode a signal in it.\n\nThe only way the entanglement correlation becomes *visible* is when the two of you get back together — or communicate through a normal channel like a phone call or a radio signal — and compare your results side by side. Only then do you see the spooky pattern: every time one got \"up,\" the other got \"down.\" But that comparison step requires ordinary communication, which is limited to the speed of light. So entanglement gives you correlated randomness, which is a genuinely useful resource (it's the backbone of quantum cryptography and parts of quantum computing), but correlated randomness is not a message. A message requires control over what the other person receives, and that is precisely what entanglement doesn't provide.",
+    "ttft_ms": 2182,
+    "type": "result",
+    "duration_ms": 26316,
+    "uuid": "61d89673-c017-432b-aef0-cc3a863ede2a",
+    "ttft_stream_ms": 1546,
+    "time_to_request_ms": 455,
+    "time_to_request_phases_ms": {
+      "other": 9,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 21,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 46,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 1,
+      "model_config_wait": 312,
+      "autocompact": 4,
+      "request_announcements": 6,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 11,
+      "message_normalization": 4,
+      "client_creation": 6,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 16,
+    "time_to_request_cpu_ms": 657,
+    "time_to_request_major_faults": 7583,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 12,
+      "cpu_ms": 47,
+      "major_faults": 111,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 11,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 9,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1546,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "## Why Entanglement Can't Send Messages Faster Than Light\n\nQuantum entanglement is one of those ideas that sounds like it should obviously allow instant communication across any distance. Two particles are linked in such a way that when you measure one, you immediately know something about the other, no matter how far apart they are. Einstein famously called it \"spooky action at a distance.\" So why can't you use this to send a message? The answer comes down to what you actually *control* when you make a measurement, which turns out to be nothing at all.\n\nHere's the core issue: when you measure your entangled particle, you get a random result. Say you're measuring whether a particle spins \"up\" or \"down.\" You'll get one or the other with a fifty-fifty chance, and you have no way to force a particular outcome. Yes, the instant you see \"up,\" you know your partner's particle (measured the same way) would come out \"down.\" But your partner, looking at their particle on the other side of the galaxy, just sees a random result too. There is nothing about their measurement that tells them whether you've already looked at yours or not. Their sequence of results looks like a perfectly ordinary coin-flip pattern — no hidden message in it.\n\nTo send a message, you'd need to be able to *choose* what outcome your partner sees. You'd need some way to make their particle reliably come out \"up\" to mean a 1, or \"down\" to mean a 0. But quantum mechanics doesn't give you that dial. You can choose *what property* to measure, but you can't choose *what answer* you get. And here's the really crucial part: it's been proven mathematically (in what physicists call the \"no-communication theorem\") that no matter what measurement you choose to perform on your particle, the statistical pattern your partner sees on their end is completely unchanged. They cannot tell, from their results alone, what you did or whether you did anything at all.\n\nThink of it this way with an analogy. Imagine you and a friend each receive one glove from a pair, sealed in a box, and you travel to opposite sides of the world. When you open your box and find a left glove, you *instantly* know your friend has the right one. But no information traveled between you — you just revealed a correlation that was established when the gloves were packed. You can't use the glove trick to send a message, because you can't control which glove you'll find. Entanglement is stranger than this (the quantum version doesn't have predetermined answers the way gloves do), but it shares the same communication limitation: the randomness at each end is uncontrollable, so there's no way to encode a signal in it.\n\nThe only way the entanglement correlation becomes *visible* is when the two of you get back together — or communicate through a normal channel like a phone call or a radio signal — and compare your results side by side. Only then do you see the spooky pattern: every time one got \"up,\" the other got \"down.\" But that comparison step requires ordinary communication, which is limited to the speed of light. So entanglement gives you correlated randomness, which is a genuinely useful resource (it's the backbone of quantum cryptography and parts of quantum computing), but correlated randomness is not a message. A message requires control over what the other person receives, and that is precisely what entanglement doesn't provide.",
+  "served_models": [
+    "claude-opus-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 794,
+  "cost_usd": 0.023985,
+  "wall_s": 27.6
+}

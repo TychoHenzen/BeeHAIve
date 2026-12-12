@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__xhigh__s5",
+  "model": "claude-opus-5",
+  "effort": "xhigh",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 56519,
+    "stop_reason": "end_turn",
+    "session_id": "84556779-2a52-4edf-8d12-b233c2f00cab",
+    "total_cost_usd": 0.099725,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1044,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3571,
+      "output_tokens_details": {
+        "thinking_tokens": 1865
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1044,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3571,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1044,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1044
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3571,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1044,
+        "webSearchRequests": 0,
+        "costUSD": 0.099725,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 1865,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1044,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Start with what entanglement actually hands you. Two particles are created together in such a way that a certain property of each one is undecided until it's measured, but the two are guaranteed to come out related — say, whenever one reads \"up,\" the other reads \"down.\" Now carry one particle to Earth and one to Mars. Alice measures hers and gets \"up.\" She knows instantly that Bob's will read \"down.\" That really does seem like news traveling across the solar system in no time at all.\n\nThe problem for would-be messengers is that Alice doesn't get to choose her result. It comes out \"up\" or \"down\" at random, 50/50, as uncontrollably as a coin flip. She is a receiver of noise, not a sender of anything. To transmit a message you need to be able to impose your will on something at your end — to make a choice that shows up as a difference at the far end. Alice can't make her particle read \"up\" to mean *yes* and \"down\" to mean *no*; the universe decides, and it decides by flipping a coin.\n\nSo the message would have to be hidden somewhere else — in *whether* Alice measured, or in *how* she measured. And this is where quantum mechanics closes the door firmly. Whatever Alice does with her particle — measure it, ignore it, measure it along a different axis, drop it into a furnace — the sequence of results Bob collects on his side is a featureless string of ups and downs with exactly 50/50 statistics. Nothing about his local data shifts, not by the tiniest bias, not in any pattern he could tease out with any amount of cleverness or data. This isn't a practical obstacle that a better experiment might overcome. It is a theorem, usually called the no-communication theorem, that falls straight out of the mathematics: the predictions for everything Bob can observe on his own are completely independent of Alice's choices.\n\nThe correlation is perfectly real, but it only ever becomes visible in hindsight, through comparison. Picture two long lists of coin flips, one in Alice's hand and one in Bob's. Each list, examined alone, is meaningless randomness. Lay them side by side and every single entry is the opposite of its partner — an astonishing pattern that neither person could see while holding only half of it. And to lay them side by side, somebody has to physically carry or transmit their list to the other, by radio or courier or telephone, all of which obey the ordinary speed limit. Entanglement supplies pre-arranged coordination, not a channel.\n\nAt this point the natural objection is that none of this sounds mysterious at all. If I put a left glove in one box and a right glove in another and ship them to opposite ends of the galaxy, opening one box tells me instantly what's in the other, and obviously nothing traveled. For the narrow purpose of understanding why you can't send a message, that intuition is exactly right. But it would be dishonest to leave it there, because the glove picture turns out to be wrong about the deeper physics. If the experimenters are allowed to choose among several different measurement angles rather than just one, the pattern of agreement across those various choices is *stronger* than any pre-packed answer could produce. John Bell worked out precisely how strong the correlations could be if the particles were simply carrying predetermined answers around with them, and experiments — now done many times, with the obvious loopholes sealed — find correlations that exceed that limit. So the particles are not gloves. There is no secret list of answers written down at the factory.\n\nWhich makes the situation genuinely strange rather than trivially explainable: the coordination between the two sides is deeper than anything classical physics permits, and yet it is still exactly, precisely useless for sending a signal. The extra strength lives entirely in the joint pattern, the thing you can only see by bringing the two halves together. Each half taken alone remains pure noise. Nature has threaded a very fine needle here — the underlying description of the world is nonlocal in a way that unsettled Einstein, while everything you can actually *do* respects the speed of light.\n\nPeople regularly think they've found a way around this, and the escape routes all collapse in instructive ways. You can't measure your own particle repeatedly to detect whether it has \"already collapsed,\" because a single particle yields a single answer and measuring it destroys the information you'd need; relatedly, you can't photocopy an unknown quantum state to get extra tries, which is the no-cloning theorem. You can't run millions of pairs and hunt for an interference pattern that depends on your partner's choice, because when you grind through the arithmetic, the dependence cancels identically. And quantum teleportation, whose name promises so much, actually proves the point: it requires the sender to transmit a couple of ordinary bits by ordinary means, and without that phone call the receiver holds nothing but randomness.\n\nThe honest mental image, then, is not a telephone line connecting the two particles but two halves of a torn ticket stub, or a shared secret that was never written anywhere. Entanglement is a resource — a supply of coordinated randomness, distributed in advance at ordinary speeds, deeper than any classical arrangement could be. It's genuinely valuable, underpinning quantum cryptography and teleportation and quantum computing. But every application pairs it with a plain old message that crawls along at the speed of light or slower. The spookiness and the speed limit turn out to be perfectly compatible roommates.",
+    "ttft_ms": 31234,
+    "type": "result",
+    "duration_ms": 58142,
+    "uuid": "8616da79-ea9e-4088-bcbb-210755fc440b",
+    "ttft_stream_ms": 1195,
+    "time_to_request_ms": 431,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 2,
+      "resume_other": 1,
+      "process_user_input": 22,
+      "input_attachments": 35,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 113,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 17,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 135,
+      "message_normalization": 27,
+      "client_creation": 9,
+      "request_build": 28
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 243,
+    "time_to_request_cpu_ms": 437,
+    "time_to_request_major_faults": 5383,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 18,
+      "cpu_ms": 47,
+      "major_faults": 477,
+      "setup_ms": 2,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 10,
+      "ambient_wait_ms": 18,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 132,
+      "placement_ms": 1,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 11,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 14,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 2,
+      "system_ms": 5,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 10,
+      "record_attempt_ms": 5,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1195,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Start with what entanglement actually hands you. Two particles are created together in such a way that a certain property of each one is undecided until it's measured, but the two are guaranteed to come out related — say, whenever one reads \"up,\" the other reads \"down.\" Now carry one particle to Earth and one to Mars. Alice measures hers and gets \"up.\" She knows instantly that Bob's will read \"down.\" That really does seem like news traveling across the solar system in no time at all.\n\nThe problem for would-be messengers is that Alice doesn't get to choose her result. It comes out \"up\" or \"down\" at random, 50/50, as uncontrollably as a coin flip. She is a receiver of noise, not a sender of anything. To transmit a message you need to be able to impose your will on something at your end — to make a choice that shows up as a difference at the far end. Alice can't make her particle read \"up\" to mean *yes* and \"down\" to mean *no*; the universe decides, and it decides by flipping a coin.\n\nSo the message would have to be hidden somewhere else — in *whether* Alice measured, or in *how* she measured. And this is where quantum mechanics closes the door firmly. Whatever Alice does with her particle — measure it, ignore it, measure it along a different axis, drop it into a furnace — the sequence of results Bob collects on his side is a featureless string of ups and downs with exactly 50/50 statistics. Nothing about his local data shifts, not by the tiniest bias, not in any pattern he could tease out with any amount of cleverness or data. This isn't a practical obstacle that a better experiment might overcome. It is a theorem, usually called the no-communication theorem, that falls straight out of the mathematics: the predictions for everything Bob can observe on his own are completely independent of Alice's choices.\n\nThe correlation is perfectly real, but it only ever becomes visible in hindsight, through comparison. Picture two long lists of coin flips, one in Alice's hand and one in Bob's. Each list, examined alone, is meaningless randomness. Lay them side by side and every single entry is the opposite of its partner — an astonishing pattern that neither person could see while holding only half of it. And to lay them side by side, somebody has to physically carry or transmit their list to the other, by radio or courier or telephone, all of which obey the ordinary speed limit. Entanglement supplies pre-arranged coordination, not a channel.\n\nAt this point the natural objection is that none of this sounds mysterious at all. If I put a left glove in one box and a right glove in another and ship them to opposite ends of the galaxy, opening one box tells me instantly what's in the other, and obviously nothing traveled. For the narrow purpose of understanding why you can't send a message, that intuition is exactly right. But it would be dishonest to leave it there, because the glove picture turns out to be wrong about the deeper physics. If the experimenters are allowed to choose among several different measurement angles rather than just one, the pattern of agreement across those various choices is *stronger* than any pre-packed answer could produce. John Bell worked out precisely how strong the correlations could be if the particles were simply carrying predetermined answers around with them, and experiments — now done many times, with the obvious loopholes sealed — find correlations that exceed that limit. So the particles are not gloves. There is no secret list of answers written down at the factory.\n\nWhich makes the situation genuinely strange rather than trivially explainable: the coordination between the two sides is deeper than anything classical physics permits, and yet it is still exactly, precisely useless for sending a signal. The extra strength lives entirely in the joint pattern, the thing you can only see by bringing the two halves together. Each half taken alone remains pure noise. Nature has threaded a very fine needle here — the underlying description of the world is nonlocal in a way that unsettled Einstein, while everything you can actually *do* respects the speed of light.\n\nPeople regularly think they've found a way around this, and the escape routes all collapse in instructive ways. You can't measure your own particle repeatedly to detect whether it has \"already collapsed,\" because a single particle yields a single answer and measuring it destroys the information you'd need; relatedly, you can't photocopy an unknown quantum state to get extra tries, which is the no-cloning theorem. You can't run millions of pairs and hunt for an interference pattern that depends on your partner's choice, because when you grind through the arithmetic, the dependence cancels identically. And quantum teleportation, whose name promises so much, actually proves the point: it requires the sender to transmit a couple of ordinary bits by ordinary means, and without that phone call the receiver holds nothing but randomness.\n\nThe honest mental image, then, is not a telephone line connecting the two particles but two halves of a torn ticket stub, or a shared secret that was never written anywhere. Entanglement is a resource — a supply of coordinated randomness, distributed in advance at ordinary speeds, deeper than any classical arrangement could be. It's genuinely valuable, underpinning quantum cryptography and teleportation and quantum computing. But every application pairs it with a plain old message that crawls along at the speed of light or slower. The spookiness and the speed limit turn out to be perfectly compatible roommates.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3571,
+  "cost_usd": 0.099725,
+  "wall_s": 61.0
+}

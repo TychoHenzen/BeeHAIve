@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__max__s2",
+  "model": "claude-opus-5",
+  "effort": "max",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 57714,
+    "stop_reason": "end_turn",
+    "session_id": "c3b65efa-342b-495e-828e-44a7ba6f0877",
+    "total_cost_usd": 0.10775,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1044,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3892,
+      "output_tokens_details": {
+        "thinking_tokens": 2307
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1044,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3892,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1044,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1044
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3892,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1044,
+        "webSearchRequests": 0,
+        "costUSD": 0.10775,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 2307,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1044,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two particles created together in a single event and then carried far apart — one stays with Alice in Tokyo, the other travels with Bob to Mars. Each particle has a property that will turn out to be one of two values when it's looked at; call them heads and tails for convenience. The particles are entangled, which means their outcomes are linked: when both are eventually measured, the results agree (or reliably disagree) in a way that can't be explained away as coincidence.\n\nThe key to the whole puzzle is what Alice actually sees on her own. Her results are random. Heads, tails, tails, heads, tails — roughly fifty-fifty, with no discernible pattern. And critically, her data looks exactly the same no matter what Bob does. She cannot tell from her own measurements whether Bob has measured his particle yet, whether he measured it in one way or another, or whether his particle fell into a volcano on the way. Whatever he does, her list is indistinguishable from the output of a fair coin. The same is true in reverse for Bob.\n\nSo each of them, alone, is holding nothing but a page of random noise. The strangeness only materializes when they put their two pages side by side and notice that the noise matches. But comparing pages requires sending one of them to the other person — by radio, by laser, by letter — and that transmission is bound by the speed of light like everything else. The correlation is real and it is genuinely bizarre, but it's sealed inside the act of comparison, and the comparison crawls.\n\nThe natural next thought is: fine, so Alice can't read a message in her own results, but couldn't she *send* one by choosing what to do on her end? Measure at noon for a one, don't measure for a zero? The obstacle is that measurement isn't a lever you push; it's a coin flip you watch. Alice has no control over which outcome she gets — it's as uncontrollable as the moment a radioactive atom decides to decay. The only thing she controls is whether and how she measures, and the mathematics of quantum theory guarantees that none of those choices alters anything Bob can detect. Not the proportion of heads to tails in his results, not any subtler pattern buried in them, nothing. This is a proven consequence of the theory's structure, sometimes called the no-signaling theorem, not a mere engineering limitation waiting on better equipment. For a message to arrive, something in Bob's data would have to look different depending on Alice's choice, and provably nothing does.\n\nA tempting way to make peace with this is the glove analogy: split a pair of gloves, seal each in a box, ship them to opposite ends of the Earth. Open yours, find a left glove, and you instantly know the other is a right. Nothing travelled — the answer was packed in the box from the start. That intuition does correctly explain why no message is sent. But it isn't the full truth, and here's where things get genuinely peculiar. In the 1960s John Bell showed, and experiments have confirmed repeatedly since, that entangled particles are correlated *more strongly* than any packed-in-advance scheme could manage. If you don't just check heads-or-tails but vary the angle at which you measure, the degree of agreement between Alice's and Bob's results exceeds anything achievable if each particle were carrying a predetermined answer sheet. So something non-classical really is happening. But it turns out to be a non-classical kind of *correlation*, not a non-classical kind of *communication*. Nature has arranged matters so the weirdness is exactly strong enough to be undeniable and exactly weak enough to be useless as a telegraph.\n\nIt's also worth questioning the phrase \"measuring one particle instantly affects the other,\" because it's shakier than it sounds. When two events happen far apart and close together in time, relativity says there is no universal fact about which came first — observers moving at different speeds genuinely disagree about the order. So one observer will say Alice measured first and her result fixed Bob's, while another says Bob measured first and fixed Alice's, and both accounts reproduce the observed correlations perfectly. When the direction of a supposed influence depends on who's watching, that's a strong sign that \"this caused that\" is the wrong description. A better picture is that the pair was never really two separate things with separate properties waiting to be revealed; it was one indivisible system spread across a distance, and measuring it anywhere is measuring the whole of it.\n\nNone of this makes entanglement useless. It underpins quantum cryptography, where two parties use their shared randomness as an encryption key that no eavesdropper can copy without leaving fingerprints. It powers quantum teleportation, which, despite the name, transfers a quantum state only with the help of a couple of ordinary bits sent through an ordinary channel at ordinary speed. In every practical application the pattern is the same: entanglement does something no classical resource could do, and it always requires a conventional, light-limited message to cash in. The randomness is the lock, and the slow classical channel is the only key.",
+    "ttft_ms": 37938,
+    "type": "result",
+    "duration_ms": 60737,
+    "uuid": "b5b3d154-ea70-4f83-ad9e-dcf234cc07db",
+    "ttft_stream_ms": 1230,
+    "time_to_request_ms": 432,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 10,
+      "input_attachments": 112,
+      "input_hooks": 5,
+      "conversation_append": 0,
+      "tool_pool_refresh": 8,
+      "init_message": 83,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 8,
+      "message_prep": 3,
+      "model_config_wait": 3,
+      "autocompact": 3,
+      "request_announcements": 17,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 132,
+      "message_normalization": 4,
+      "client_creation": 8,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 285,
+    "time_to_request_cpu_ms": 452,
+    "time_to_request_major_faults": 6093,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 91,
+      "cpu_ms": 94,
+      "major_faults": 1147,
+      "setup_ms": 1,
+      "prompt_producers_ms": 3,
+      "ambient_start_ms": 9,
+      "ambient_wait_ms": 91,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 2,
+      "waits_ms": 128,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 4,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1231,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two particles created together in a single event and then carried far apart — one stays with Alice in Tokyo, the other travels with Bob to Mars. Each particle has a property that will turn out to be one of two values when it's looked at; call them heads and tails for convenience. The particles are entangled, which means their outcomes are linked: when both are eventually measured, the results agree (or reliably disagree) in a way that can't be explained away as coincidence.\n\nThe key to the whole puzzle is what Alice actually sees on her own. Her results are random. Heads, tails, tails, heads, tails — roughly fifty-fifty, with no discernible pattern. And critically, her data looks exactly the same no matter what Bob does. She cannot tell from her own measurements whether Bob has measured his particle yet, whether he measured it in one way or another, or whether his particle fell into a volcano on the way. Whatever he does, her list is indistinguishable from the output of a fair coin. The same is true in reverse for Bob.\n\nSo each of them, alone, is holding nothing but a page of random noise. The strangeness only materializes when they put their two pages side by side and notice that the noise matches. But comparing pages requires sending one of them to the other person — by radio, by laser, by letter — and that transmission is bound by the speed of light like everything else. The correlation is real and it is genuinely bizarre, but it's sealed inside the act of comparison, and the comparison crawls.\n\nThe natural next thought is: fine, so Alice can't read a message in her own results, but couldn't she *send* one by choosing what to do on her end? Measure at noon for a one, don't measure for a zero? The obstacle is that measurement isn't a lever you push; it's a coin flip you watch. Alice has no control over which outcome she gets — it's as uncontrollable as the moment a radioactive atom decides to decay. The only thing she controls is whether and how she measures, and the mathematics of quantum theory guarantees that none of those choices alters anything Bob can detect. Not the proportion of heads to tails in his results, not any subtler pattern buried in them, nothing. This is a proven consequence of the theory's structure, sometimes called the no-signaling theorem, not a mere engineering limitation waiting on better equipment. For a message to arrive, something in Bob's data would have to look different depending on Alice's choice, and provably nothing does.\n\nA tempting way to make peace with this is the glove analogy: split a pair of gloves, seal each in a box, ship them to opposite ends of the Earth. Open yours, find a left glove, and you instantly know the other is a right. Nothing travelled — the answer was packed in the box from the start. That intuition does correctly explain why no message is sent. But it isn't the full truth, and here's where things get genuinely peculiar. In the 1960s John Bell showed, and experiments have confirmed repeatedly since, that entangled particles are correlated *more strongly* than any packed-in-advance scheme could manage. If you don't just check heads-or-tails but vary the angle at which you measure, the degree of agreement between Alice's and Bob's results exceeds anything achievable if each particle were carrying a predetermined answer sheet. So something non-classical really is happening. But it turns out to be a non-classical kind of *correlation*, not a non-classical kind of *communication*. Nature has arranged matters so the weirdness is exactly strong enough to be undeniable and exactly weak enough to be useless as a telegraph.\n\nIt's also worth questioning the phrase \"measuring one particle instantly affects the other,\" because it's shakier than it sounds. When two events happen far apart and close together in time, relativity says there is no universal fact about which came first — observers moving at different speeds genuinely disagree about the order. So one observer will say Alice measured first and her result fixed Bob's, while another says Bob measured first and fixed Alice's, and both accounts reproduce the observed correlations perfectly. When the direction of a supposed influence depends on who's watching, that's a strong sign that \"this caused that\" is the wrong description. A better picture is that the pair was never really two separate things with separate properties waiting to be revealed; it was one indivisible system spread across a distance, and measuring it anywhere is measuring the whole of it.\n\nNone of this makes entanglement useless. It underpins quantum cryptography, where two parties use their shared randomness as an encryption key that no eavesdropper can copy without leaving fingerprints. It powers quantum teleportation, which, despite the name, transfers a quantum state only with the help of a couple of ordinary bits sent through an ordinary channel at ordinary speed. In every practical application the pattern is the same: entanglement does something no classical resource could do, and it always requires a conventional, light-limited message to cash in. The randomness is the lock, and the slow classical channel is the only key.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3892,
+  "cost_usd": 0.10775,
+  "wall_s": 62.8
+}

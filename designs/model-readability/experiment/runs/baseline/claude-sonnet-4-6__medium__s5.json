@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-6__medium__s5",
+  "model": "claude-sonnet-4-6",
+  "effort": "medium",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 19736,
+    "stop_reason": "end_turn",
+    "session_id": "1e841aa9-0d5d-44df-ba11-ff0a7f1699bc",
+    "total_cost_usd": 0.013848,
+    "usage": {
+      "input_tokens": 826,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 758,
+      "output_tokens_details": {
+        "thinking_tokens": 43
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 826,
+          "output_tokens": 758,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-6": {
+        "inputTokens": 826,
+        "outputTokens": 758,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.013848,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 43,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you and a friend each take one glove from a pair, seal them in boxes, and travel to opposite ends of the Earth without looking inside. The moment you open your box and see a left glove, you instantly \"know\" your friend has the right glove — no matter how far away they are. That knowledge arrives faster than light, in a sense, but you haven't actually sent your friend any information. The result was fixed (or at least correlated) from the start, and neither of you chose it.\n\nQuantum entanglement is stranger than gloves, but it runs into the same fundamental wall when you try to use it as a telegraph. When two particles are entangled, measuring one really does seem to influence the other instantaneously across any distance. If you measure the \"spin\" of your particle and find it pointing up, your partner's particle will be found pointing down — every single time, no matter how far apart you are. That correlation is real and has been confirmed by experiments. The strangeness is genuine.\n\nThe problem is that you cannot control what result you get when you measure your particle. The outcome is random. You might get \"up\" or you might get \"down,\" and quantum mechanics says there is no way to force a particular answer — not even in principle. It's not that the technology isn't good enough yet; the randomness is baked into the fabric of how quantum systems work. So when your partner measures their particle and sees \"down,\" all they learn is that you must have seen \"up.\" They cannot tell whether you measured your particle on purpose to send them a message, or whether you haven't measured it yet at all, or whether a stray cosmic ray triggered the measurement without your knowledge.\n\nTo send a message, you need to be able to encode a choice — something like \"up means yes, down means no.\" But the choice of what result you get is not yours to make. What you can choose is whether to measure your particle and which direction to point your measuring device. Those choices do subtly change the statistics of what your partner observes over many measurements. This is exactly what physicists study in experiments testing the foundations of quantum mechanics. But here's the catch: your partner can only see those statistical patterns after collecting a large number of results and then comparing notes with you through an ordinary, slower-than-light channel like a phone call. Without that classical comparison, the string of random results on their end looks like pure noise — indistinguishable from what they'd see if entanglement weren't involved at all.\n\nSo the entanglement link is real, but it's like a cosmic game of chance in which neither player controls the dice. The correlation between the two dice only becomes visible when the two players get together and compare their scorecards — and getting together requires old-fashioned travel or communication at the speed of light or slower. The universe seems to have been carefully arranged so that the spooky connection between entangled particles always stays just out of reach as a signaling device. No matter how clever the scheme, every proposed method of using entanglement to send a faster-than-light message turns out to require some ordinary information — a \"key\" to decode the random noise — that itself must travel the slow way. The shortcut always turns out to have a gate that only opens from the conventional side.",
+    "ttft_ms": 2330,
+    "type": "result",
+    "duration_ms": 23471,
+    "uuid": "b76e676f-aee7-4d2c-a488-42bfe55aaf09",
+    "ttft_stream_ms": 1820,
+    "time_to_request_ms": 989,
+    "time_to_request_phases_ms": {
+      "other": 14,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 27,
+      "input_hooks": 4,
+      "conversation_append": 2,
+      "tool_pool_refresh": 4,
+      "init_message": 72,
+      "init_frame_send": 2,
+      "engine_pickup": 3,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 769,
+      "autocompact": 3,
+      "request_announcements": 12,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 24,
+      "message_normalization": 4,
+      "client_creation": 8,
+      "request_build": 18
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 166,
+    "time_to_request_cpu_ms": 1031,
+    "time_to_request_major_faults": 6950,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 47,
+      "major_faults": 253,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 11,
+      "ambient_wait_ms": 9,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 21,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 5,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 3,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 2,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1820,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you and a friend each take one glove from a pair, seal them in boxes, and travel to opposite ends of the Earth without looking inside. The moment you open your box and see a left glove, you instantly \"know\" your friend has the right glove — no matter how far away they are. That knowledge arrives faster than light, in a sense, but you haven't actually sent your friend any information. The result was fixed (or at least correlated) from the start, and neither of you chose it.\n\nQuantum entanglement is stranger than gloves, but it runs into the same fundamental wall when you try to use it as a telegraph. When two particles are entangled, measuring one really does seem to influence the other instantaneously across any distance. If you measure the \"spin\" of your particle and find it pointing up, your partner's particle will be found pointing down — every single time, no matter how far apart you are. That correlation is real and has been confirmed by experiments. The strangeness is genuine.\n\nThe problem is that you cannot control what result you get when you measure your particle. The outcome is random. You might get \"up\" or you might get \"down,\" and quantum mechanics says there is no way to force a particular answer — not even in principle. It's not that the technology isn't good enough yet; the randomness is baked into the fabric of how quantum systems work. So when your partner measures their particle and sees \"down,\" all they learn is that you must have seen \"up.\" They cannot tell whether you measured your particle on purpose to send them a message, or whether you haven't measured it yet at all, or whether a stray cosmic ray triggered the measurement without your knowledge.\n\nTo send a message, you need to be able to encode a choice — something like \"up means yes, down means no.\" But the choice of what result you get is not yours to make. What you can choose is whether to measure your particle and which direction to point your measuring device. Those choices do subtly change the statistics of what your partner observes over many measurements. This is exactly what physicists study in experiments testing the foundations of quantum mechanics. But here's the catch: your partner can only see those statistical patterns after collecting a large number of results and then comparing notes with you through an ordinary, slower-than-light channel like a phone call. Without that classical comparison, the string of random results on their end looks like pure noise — indistinguishable from what they'd see if entanglement weren't involved at all.\n\nSo the entanglement link is real, but it's like a cosmic game of chance in which neither player controls the dice. The correlation between the two dice only becomes visible when the two players get together and compare their scorecards — and getting together requires old-fashioned travel or communication at the speed of light or slower. The universe seems to have been carefully arranged so that the spooky connection between entangled particles always stays just out of reach as a signaling device. No matter how clever the scheme, every proposed method of using entanglement to send a faster-than-light message turns out to require some ordinary information — a \"key\" to decode the random noise — that itself must travel the slow way. The shortcut always turns out to have a gate that only opens from the conventional side.",
+  "served_models": [
+    "claude-sonnet-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 758,
+  "cost_usd": 0.013848,
+  "wall_s": 25.5
+}

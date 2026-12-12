@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5-5__medium__s1",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 13589,
+    "stop_reason": "end_turn",
+    "session_id": "a1e4085f-e45f-4094-931a-0082ac6a042e",
+    "total_cost_usd": 0.029852000000000004,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1033,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1079,
+      "output_tokens_details": {
+        "thinking_tokens": 17
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1033,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1079,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1033,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1033
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1079,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1033,
+        "webSearchRequests": 0,
+        "costUSD": 0.029852000000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 17,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1033,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you and a friend each receive a sealed envelope. One contains a red card and the other a blue card, but neither of you knows which you have. Your friend flies to the other side of the world. When you open your envelope and see red, you instantly know your friend has blue. Nothing traveled between you. You simply learned something. Quantum entanglement is stranger than this, but the envelope picture gets the most important point right: what you get from your measurement is knowledge about the other particle. You get no control over it.\n\nThe strange part is this. With entangled particles, physicists have shown through careful experiments that the outcomes were not secretly settled in advance, the way the cards were. Before measurement, neither particle has a definite answer. Yet when both are measured, the results are correlated in ways no pre-arranged plan could produce. This is why entanglement seems to involve an \"instant influence,\" and why Einstein called it \"spooky action at a distance.\" Something about the connection really is non-local, meaning it doesn't fit our everyday picture of things affecting each other only by sending something through space.\n\nThe reason this can't carry a message comes down to randomness. When you measure your particle, you can't choose the result. You might get \"up\" or \"down,\" and each comes out with a 50/50 chance, completely unpredictable. Your friend's result is also random on its own. If you look at your friend's string of results by itself, it looks like a series of coin flips, and it looks exactly that way whether or not you measured your particle, and whatever kind of measurement you chose. Nothing you do on your end changes the statistics of what your friend sees. Since a message needs the receiver to see a difference depending on what the sender did, and no such difference shows up, no message gets through.\n\nThe correlation is real, but it is hidden inside two separate piles of random results. It only appears when the two of you get together and compare notes: \"On the third try I got up and you got down; on the fourth I got down and you got up.\" Comparing notes requires an ordinary phone call, radio signal, or letter, all of which travel at or below the speed of light. Until that comparison happens, each of you holds a list of what looks like pure noise. The pattern exists, but neither of you can read it alone.\n\nIt might seem you could get around this by being clever, for example by choosing to measure or not measure, or by measuring in different ways to encode a pattern. Physicists have examined these ideas closely, and there is a general result, often called the \"no-signaling\" or \"no-communication\" theorem, which shows that in standard quantum mechanics none of these tricks work. Whatever you do to your particle, the odds of every possible outcome on your friend's side stay exactly the same. You also can't simply copy your friend's particle many times to study it more closely, because quantum mechanics forbids making perfect copies of an unknown quantum state.\n\nSo the honest summary is that entanglement creates correlations that are genuinely stranger than anything in everyday life, and that do seem to ignore distance. But nature arranges things so that these correlations can't be used to push information across space. You can share a secret pattern instantly, but you can only discover that you share it by talking through ordinary channels, and those are limited by the speed of light. That is also why entanglement is useful for things like quantum cryptography, where two parties use it to build a shared secret key, while still leaving Einstein's cosmic speed limit intact.",
+    "ttft_ms": 1167,
+    "type": "result",
+    "duration_ms": 15604,
+    "uuid": "099beb42-a3df-4be5-a563-f0c2ea9069ab",
+    "ttft_stream_ms": 918,
+    "time_to_request_ms": 463,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 4,
+      "input_attachments": 16,
+      "input_hooks": 6,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 66,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 298,
+      "autocompact": 2,
+      "request_announcements": 10,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 15,
+      "message_normalization": 3,
+      "client_creation": 6,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 50,
+    "time_to_request_cpu_ms": 843,
+    "time_to_request_major_faults": 8000,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 5,
+      "cpu_ms": 31,
+      "major_faults": 204,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 4,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 13,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 919,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you and a friend each receive a sealed envelope. One contains a red card and the other a blue card, but neither of you knows which you have. Your friend flies to the other side of the world. When you open your envelope and see red, you instantly know your friend has blue. Nothing traveled between you. You simply learned something. Quantum entanglement is stranger than this, but the envelope picture gets the most important point right: what you get from your measurement is knowledge about the other particle. You get no control over it.\n\nThe strange part is this. With entangled particles, physicists have shown through careful experiments that the outcomes were not secretly settled in advance, the way the cards were. Before measurement, neither particle has a definite answer. Yet when both are measured, the results are correlated in ways no pre-arranged plan could produce. This is why entanglement seems to involve an \"instant influence,\" and why Einstein called it \"spooky action at a distance.\" Something about the connection really is non-local, meaning it doesn't fit our everyday picture of things affecting each other only by sending something through space.\n\nThe reason this can't carry a message comes down to randomness. When you measure your particle, you can't choose the result. You might get \"up\" or \"down,\" and each comes out with a 50/50 chance, completely unpredictable. Your friend's result is also random on its own. If you look at your friend's string of results by itself, it looks like a series of coin flips, and it looks exactly that way whether or not you measured your particle, and whatever kind of measurement you chose. Nothing you do on your end changes the statistics of what your friend sees. Since a message needs the receiver to see a difference depending on what the sender did, and no such difference shows up, no message gets through.\n\nThe correlation is real, but it is hidden inside two separate piles of random results. It only appears when the two of you get together and compare notes: \"On the third try I got up and you got down; on the fourth I got down and you got up.\" Comparing notes requires an ordinary phone call, radio signal, or letter, all of which travel at or below the speed of light. Until that comparison happens, each of you holds a list of what looks like pure noise. The pattern exists, but neither of you can read it alone.\n\nIt might seem you could get around this by being clever, for example by choosing to measure or not measure, or by measuring in different ways to encode a pattern. Physicists have examined these ideas closely, and there is a general result, often called the \"no-signaling\" or \"no-communication\" theorem, which shows that in standard quantum mechanics none of these tricks work. Whatever you do to your particle, the odds of every possible outcome on your friend's side stay exactly the same. You also can't simply copy your friend's particle many times to study it more closely, because quantum mechanics forbids making perfect copies of an unknown quantum state.\n\nSo the honest summary is that entanglement creates correlations that are genuinely stranger than anything in everyday life, and that do seem to ignore distance. But nature arranges things so that these correlations can't be used to push information across space. You can share a secret pattern instantly, but you can only discover that you share it by talking through ordinary channels, and those are limited by the speed of light. That is also why entanglement is useful for things like quantum cryptography, where two parties use it to build a shared secret key, while still leaving Einstein's cosmic speed limit intact.",
+  "served_models": [
+    "claude-opus-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1079,
+  "cost_usd": 0.029852000000000004,
+  "wall_s": 16.8
+}

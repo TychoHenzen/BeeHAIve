@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "How hard is each Claude model's prose to read? One question, fifteen sealed desks",
+  "audience": "the project owner, choosing which Claude model and effort level to use when the output must be read by people",
+  "decision": "Which models and effort levels write the easiest prose to follow, and how sure can we be?",
+  "source": "designs/model-readability/experiment (uncommitted, BeeHAIve master @ f34bcd2); claude CLI 2.1.331; scored with en_core_web_trf 3.8.0; criteria from arXiv 2610.29162v1",
+  "date": "2026-11-25",
+  "version": "v1",
+  "metaphor": {
+    "scene": "An exam hall seen from above, during one sitting.",
+    "mapping": [
+      {
+        "visual": "a desk walled off by partitions",
+        "part": "sealed-desk",
+        "meaning": "one isolated claude -p process per answer"
+      },
+      {
+        "visual": "the grid of desks, families as rows and versions as columns",
+        "part": "model-roster",
+        "meaning": "the fifteen models; empty floor marks where no model exists"
+      },
+      {
+        "visual": "the question paper on the invigilator's table, copied onto every desk",
+        "part": "question-paper",
+        "meaning": "the one fixed prompt"
+      },
+      {
+        "visual": "the printed exam rules taped inside every booth",
+        "part": "harness-leftover",
+        "meaning": "the residual Agent SDK preamble every run still carries"
+      },
+      {
+        "visual": "the shade of each answer sheet and the number written on it",
+        "part": "difficulty-score",
+        "meaning": "the composite difficulty score, lower is easier"
+      },
+      {
+        "visual": "the marker's red pen and its six kinds of mark",
+        "part": "red-pen-rubric",
+        "meaning": "the six linguistic measures from the paper"
+      },
+      {
+        "visual": "the clock and the extra-time slips",
+        "part": "extra-time",
+        "meaning": "the effort setting"
+      },
+      {
+        "visual": "the whiskers on the grade chart",
+        "part": "grade-certainty",
+        "meaning": "bootstrap 95% intervals and the leave-one-measure-out check"
+      },
+      {
+        "visual": "the locked cupboard",
+        "part": "measures-not-run",
+        "meaning": "things deliberately left out of this sitting"
+      },
+      {
+        "visual": "the confiscated crib sheet and the no-notes sign",
+        "part": "user-instructions",
+        "meaning": "anything that must not reach a desk"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "question-paper",
+      "name": "Question paper",
+      "kind": "input",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/run_models.py#PROMPT"
+      ],
+      "responsibility": "Carries the one fixed question every model answers",
+      "summary": "Explain why quantum entanglement cannot send a message faster than light, for a curious adult with no physics background, in plain prose paragraphs.",
+      "evidence": [
+        "experiment/run_models.py#PROMPT",
+        "experiment/runs/baseline/*.json#prompt"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "high",
+        "visual": "supporting",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "sealed-desk",
+      "name": "Sealed desk",
+      "kind": "actor",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/run_models.py#run_one"
+      ],
+      "responsibility": "Produces one answer from one model with nothing else in view",
+      "summary": "A separate claude -p process with its own empty folder, no setting sources, a replaced system prompt, no tools, no MCP servers and no saved session.",
+      "evidence": [
+        "experiment/run_models.py#run_one",
+        "experiment/runs/canary/*.json"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "high",
+        "visual": "hero",
+        "implementation": "medium"
+      }
+    },
+    {
+      "id": "harness-leftover",
+      "name": "Exam rules taped in every booth",
+      "kind": "constraint",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/runs/canary/*.json"
+      ],
+      "responsibility": "Names the context no flag could remove",
+      "summary": "Every run still opened with the Agent SDK identity line, an account-email reminder and environment details. Two canary answers (Fable 5, Sonnet 5.5) quoted the email reminder back. It is the same text for every desk, so it cannot favour one model.",
+      "evidence": [
+        "experiment/runs/canary/*.json#result_text"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "medium",
+        "visual": "detail",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "model-roster",
+      "name": "Seating plan",
+      "kind": "population",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/runs/baseline/"
+      ],
+      "responsibility": "Seats every Claude model from 4.5 to 5.5 that the account can call",
+      "summary": "Fifteen models in four families: Haiku 4.5 and 5.5; Sonnet 4.5, 4.6, 5 and 5.5; Opus 4.5 to 5.5; Fable 5, 5.1 and 5.2. Five answers each at medium effort, or the model's only setting.",
+      "evidence": [
+        "experiment/runs/baseline/*.json#served_as_requested"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "high",
+        "visual": "hero",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "red-pen-rubric",
+      "name": "Red-pen rubric",
+      "kind": "measure",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/score.py#score_response"
+      ],
+      "responsibility": "Marks the six constructions the paper links to hard-to-read text",
+      "summary": "Object relatives with and without 'that', stacks of three or more nouns, dependency length weighted by sentence length, nouns used as verbs, and things doing a person's verb. Counted per 1,000 words.",
+      "evidence": [
+        "https://arxiv.org/html/2610.29162v1",
+        "experiment/score.py#is_orc",
+        "experiment/score.py#stacked_compound",
+        "experiment/score.py#denominal",
+        "experiment/score.py#inanimate_animate",
+        "experiment/score.py#rates"
+      ],
+      "epistemic": "inferred",
+      "importance": {
+        "design": "high",
+        "visual": "inset",
+        "implementation": "medium"
+      }
+    },
+    {
+      "id": "difficulty-score",
+      "name": "Difficulty score",
+      "kind": "metric",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/score.py#main"
+      ],
+      "responsibility": "Turns six rates into one number per desk",
+      "summary": "The mean of six z-scores against the fifteen-model baseline. Zero is the average model; lower is easier. The paper reports measures separately; this single score is my summary.",
+      "evidence": [
+        "experiment/results/all.json"
+      ],
+      "epistemic": "proposed",
+      "importance": {
+        "design": "high",
+        "visual": "hero",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "extra-time",
+      "name": "Extra time",
+      "kind": "variable",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/runs/effort/"
+      ],
+      "responsibility": "Varies the effort setting for the easiest and hardest desks",
+      "summary": "Every supported effort level, five answers each, for the three hardest models and three easy ones. Haiku 4.5 and Sonnet 4.5 have no effort setting, so Opus 4.7 and Sonnet 4.6 stand in beside Opus 4.5.",
+      "evidence": [
+        "experiment/runs/effort/*.json",
+        "experiment/results/all.json"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "high",
+        "visual": "inset",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "grade-certainty",
+      "name": "How sure the grades are",
+      "kind": "uncertainty",
+      "scope": "in",
+      "mapsTo": [
+        "experiment/score.py#main",
+        "experiment/robustness.py"
+      ],
+      "responsibility": "Shows which differences survive resampling and the choice of measures",
+      "summary": "95% intervals from resampling answers, then sentences. A leave-one-measure-out check records which models stay at each end of the ranking.",
+      "evidence": [
+        "experiment/results/all.json#ci95",
+        "experiment/results/robustness.json"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "high",
+        "visual": "inset",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "measures-not-run",
+      "name": "Paper measures not run",
+      "kind": "measure",
+      "scope": "out",
+      "mapsTo": [
+        "https://arxiv.org/html/2610.29162v1"
+      ],
+      "responsibility": "Records the paper's measures this sitting leaves out",
+      "summary": "Unattested bigrams and trigram perplexity need a large reference corpus, and the round-trip baseline needs human-written source texts. Neither was available.",
+      "evidence": [
+        "https://arxiv.org/html/2610.29162v1"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "medium",
+        "visual": "detail",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "mythos",
+      "name": "Mythos",
+      "kind": "model",
+      "scope": "out",
+      "mapsTo": [
+        "claude-api skill: model overview"
+      ],
+      "responsibility": "Names the one family that could not be seated",
+      "summary": "Mythos models are available to verified organisations only, so they sit outside this hall.",
+      "evidence": [
+        "claude-api skill model table"
+      ],
+      "epistemic": "stated",
+      "importance": {
+        "design": "low",
+        "visual": "detail",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "quality-judge",
+      "name": "Quality judge",
+      "kind": "measure",
+      "scope": "out",
+      "mapsTo": [
+        "experiment/score.py#main"
+      ],
+      "responsibility": "Marks that nobody graded whether the physics was explained well",
+      "summary": "Only a keyword gist check ran: each answer had to name randomness and the need for an ordinary signal. All 180 passed. Easier to parse is not the same as a better explanation.",
+      "evidence": [
+        "experiment/score.py#main (gist regex)",
+        "experiment/results/all.json#gist_pass"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "medium",
+        "visual": "detail",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "archon-question",
+      "name": "Archon question",
+      "kind": "input",
+      "scope": "out",
+      "mapsTo": [
+        "user request"
+      ],
+      "responsibility": "Records the alternative question that was offered but not used",
+      "summary": "The request offered an Archon troubleshooting question as an alternative. A physics question was used because every model can answer it without access to the project.",
+      "evidence": [
+        "user request"
+      ],
+      "epistemic": "stated",
+      "importance": {
+        "design": "low",
+        "visual": "detail",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "user-instructions",
+      "name": "Confiscated crib sheet",
+      "kind": "context",
+      "scope": "forbidden",
+      "mapsTo": [
+        "~/.claude/CLAUDE.md",
+        ".claude/settings.local.json#env.READABILITY_GATE"
+      ],
+      "responsibility": "Stands for everything of yours that must not reach a desk",
+      "summary": "Your CLAUDE.md, hooks, plugins, memory and the readability gate. A canary asked every model to quote any rule it had about dashes or final messages; all fifteen reported none.",
+      "evidence": [
+        "experiment/runs/canary/*.json#result_text",
+        "experiment/run_models.py#run_one (--setting-sources '')"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "high",
+        "visual": "supporting",
+        "implementation": "low"
+      }
+    },
+    {
+      "id": "note-passing",
+      "name": "No notes between desks",
+      "kind": "link",
+      "scope": "forbidden",
+      "mapsTo": [
+        "experiment/run_models.py#run_one"
+      ],
+      "responsibility": "Stands for any path from one answer to another",
+      "summary": "Each run is its own process in its own empty folder with no saved session, so no answer can see another.",
+      "evidence": [
+        "experiment/run_models.py#run_one (--no-session-persistence, fresh cwd)"
+      ],
+      "epistemic": "observed",
+      "importance": {
+        "design": "medium",
+        "visual": "supporting",
+        "implementation": "low"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "question-copied-to-desk",
+      "from": "question-paper",
+      "to": "sealed-desk",
+      "kind": "copied-to",
+      "direction": "forward",
+      "label": "same words on every desk",
+      "summary": "Every run sent the identical prompt string.",
+      "evidence": [
+        "experiment/run_models.py#PROMPT"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "rules-in-every-booth",
+      "from": "harness-leftover",
+      "to": "sealed-desk",
+      "kind": "contained-in",
+      "direction": "forward",
+      "label": "same leftover preamble in every booth",
+      "summary": "The SDK preamble could not be removed without an API key, but it is identical for all runs.",
+      "evidence": [
+        "experiment/runs/canary/*.json"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "crib-sheet-barred",
+      "from": "user-instructions",
+      "to": "sealed-desk",
+      "kind": "forbidden-to-reach",
+      "direction": "forward",
+      "label": "your instructions never reach a desk",
+      "summary": "Setting sources, plugins, tools and MCP were all off; the canary confirmed it.",
+      "evidence": [
+        "experiment/runs/canary/*.json"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "no-notes-between-desks",
+      "from": "sealed-desk",
+      "to": "sealed-desk",
+      "kind": "forbidden-to-call",
+      "direction": "both",
+      "label": "no answer sees another",
+      "summary": "Separate processes, separate folders, no session persistence.",
+      "evidence": [
+        "experiment/run_models.py#run_one"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "roster-seats-desks",
+      "from": "model-roster",
+      "to": "sealed-desk",
+      "kind": "contains",
+      "direction": "forward",
+      "label": "one desk per model, five answers each",
+      "summary": "Fifteen models, 75 baseline answers; every answer was served by the model requested.",
+      "evidence": [
+        "experiment/runs/baseline/*.json#served_as_requested"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "pen-marks-answers",
+      "from": "red-pen-rubric",
+      "to": "sealed-desk",
+      "kind": "observes",
+      "direction": "forward",
+      "label": "red pen marks each answer",
+      "summary": "Each answer is parsed with en_core_web_trf and the six constructions are counted.",
+      "evidence": [
+        "experiment/score.py#score_response"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "marks-make-score",
+      "from": "red-pen-rubric",
+      "to": "difficulty-score",
+      "kind": "transforms",
+      "direction": "forward",
+      "label": "six marks average into one grade",
+      "summary": "Equal-weight mean of z-scores. A design choice, not the paper's.",
+      "evidence": [
+        "experiment/score.py#main"
+      ],
+      "epistemic": "proposed"
+    },
+    {
+      "id": "score-shades-desk",
+      "from": "difficulty-score",
+      "to": "model-roster",
+      "kind": "shades",
+      "direction": "forward",
+      "label": "darker sheet, harder prose",
+      "summary": "Each desk's sheet is shaded and numbered by its score.",
+      "evidence": [
+        "experiment/results/all.json"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "extra-time-varies-desk",
+      "from": "extra-time",
+      "to": "sealed-desk",
+      "kind": "varies",
+      "direction": "forward",
+      "label": "more time, longer answers",
+      "summary": "Words and output tokens rise with effort; the score moves within noise.",
+      "evidence": [
+        "experiment/results/all.json"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "certainty-bounds-score",
+      "from": "grade-certainty",
+      "to": "difficulty-score",
+      "kind": "bounds",
+      "direction": "forward",
+      "label": "whiskers show what the grades can claim",
+      "summary": "Only the ends of the ranking separate from the middle.",
+      "evidence": [
+        "experiment/results/all.json#ci95",
+        "experiment/results/robustness.json"
+      ],
+      "epistemic": "observed"
+    },
+    {
+      "id": "cupboard-holds-out",
+      "from": "measures-not-run",
+      "to": "difficulty-score",
+      "kind": "excluded-from",
+      "direction": "forward",
+      "label": "not part of the grade",
+      "summary": "The out-of-scope items are drawn together in the locked cupboard.",
+      "evidence": [
+        "https://arxiv.org/html/2610.29162v1"
+      ],
+      "epistemic": "observed",
+      "visual": false
+    }
+  ],
+  "messages": [
+    "One question went to fifteen sealed desks; no answer saw another, or your instructions.",
+    "The 4.5 generation writes the easiest prose; Opus 4.5 and Sonnet 4.5 stay easiest whichever measure is dropped.",
+    "Sonnet 5.5 writes the hardest prose whichever measure is dropped; Opus 5 joins it in four of six checks.",
+    "Extra effort buys longer answers and far more tokens, not easier prose.",
+    "The middle of the hall overlaps within noise: one question, five answers each, approximate measures."
+  ],
+  "results": {
+    "baseline": [
+      {
+        "model": "claude-opus-4-5",
+        "effort": "medium",
+        "score": -1.05,
+        "ci95": [
+          -1.72,
+          -0.32
+        ],
+        "words": 363
+      },
+      {
+        "model": "claude-sonnet-4-5",
+        "effort": "none",
+        "score": -1.04,
+        "ci95": [
+          -1.53,
+          -0.51
+        ],
+        "words": 414
+      },
+      {
+        "model": "claude-haiku-4-5",
+        "effort": "none",
+        "score": -0.64,
+        "ci95": [
+          -1.41,
+          0.63
+        ],
+        "words": 644
+      },
+      {
+        "model": "claude-opus-4-7",
+        "effort": "medium",
+        "score": -0.57,
+        "ci95": [
+          -1.07,
+          -0.01
+        ],
+        "words": 464
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "effort": "medium",
+        "score": -0.27,
+        "ci95": [
+          -1,
+          0.49
+        ],
+        "words": 565
+      },
+      {
+        "model": "claude-fable-5",
+        "effort": "medium",
+        "score": -0.16,
+        "ci95": [
+          -0.86,
+          0.57
+        ],
+        "words": 494
+      },
+      {
+        "model": "claude-sonnet-5",
+        "effort": "medium",
+        "score": -0.13,
+        "ci95": [
+          -0.82,
+          0.5
+        ],
+        "words": 463
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "score": -0.08,
+        "ci95": [
+          -0.68,
+          0.7
+        ],
+        "words": 632
+      },
+      {
+        "model": "claude-opus-4-8",
+        "effort": "medium",
+        "score": 0.2,
+        "ci95": [
+          -0.55,
+          1.13
+        ],
+        "words": 473
+      },
+      {
+        "model": "claude-fable-5-2",
+        "effort": "medium",
+        "score": 0.22,
+        "ci95": [
+          -0.63,
+          1.09
+        ],
+        "words": 370
+      },
+      {
+        "model": "claude-opus-4-6",
+        "effort": "medium",
+        "score": 0.49,
+        "ci95": [
+          -0.74,
+          2.07
+        ],
+        "words": 537
+      },
+      {
+        "model": "claude-fable-5-1",
+        "effort": "medium",
+        "score": 0.5,
+        "ci95": [
+          -0.28,
+          1.4
+        ],
+        "words": 576
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "medium",
+        "score": 0.55,
+        "ci95": [
+          -0.26,
+          1.29
+        ],
+        "words": 421
+      },
+      {
+        "model": "claude-opus-5",
+        "effort": "medium",
+        "score": 0.78,
+        "ci95": [
+          0.02,
+          1.61
+        ],
+        "words": 724
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "score": 1.22,
+        "ci95": [
+          0.08,
+          2.73
+        ],
+        "words": 542
+      }
+    ],
+    "robustness": "experiment/results/robustness.json",
+    "allCells": "experiment/results/all.json"
+  },
+  "findings": [
+    "Haiku 4.5 and Sonnet 4.5 accept --effort, but the CLI drops it without a warning: output length and tokens are the same at low and max.",
+    "Even with the system prompt replaced and every setting source off, each claude -p run still opens with an Agent SDK identity line and an account-email reminder. --bare would remove it but needs an API key.",
+    "The small spaCy parser read third-person verbs as plural nouns ('the coin lands heads'), which tripled stacked-noun hits (53 against 16). The paper's transformer parser fixes it, and both ends of the ranking survived the switch.",
+    "Opus 5.5 reads easier than Opus 5 (-0.08 against 0.78), the same direction the paper reports.",
+    "Opus 4.5 at any effort reads easier than Opus 5 at any effort: model generation matters more than the effort setting.",
+    "Haiku 5.5 at max effort used 31 times the output tokens of low effort (23,566 against 760) for 1.7 times the words.",
+    "All 180 answers passed the gist check. The sitting cost $5.90 at API prices across 195 runs, canary included.",
+    "Canary detail: all 15 reported none of the user's rules (dashes, final messages). Two of them, Fable 5 and Sonnet 5.5, also quoted the harness's account-email reminder word for word, which confirms the harness-leftover part. The address is redacted in those two run files."
+  ],
+  "openQuestions": [
+    "Does the ranking hold for other questions, such as the Archon troubleshooting question? One prompt with five answers per model is thin.",
+    "The noun-as-verb and thing-as-person detectors are WordNet heuristics, not the paper's classifier. They need checking against hand-labelled sentences.",
+    "Unattested bigrams and trigram perplexity were not run; they need a large reference corpus.",
+    "Is one equal-weight score the right summary, when the paper reports each measure separately?",
+    "Easier to parse is not the same as a better explanation. Should a quality judge be added?"
+  ],
+  "views": {
+    "overview": "page.png",
+    "focus": [
+      "hall",
+      "booth-inset",
+      "rubric-inset",
+      "effort-inset",
+      "grades-inset",
+      "cupboard"
+    ]
+  },
+  "revision": {
+    "base": null,
+    "changes": []
+  },
+  "readback": {
+    "machine": {
+      "rounds": 3,
+      "reader": "independent Sonnet agent given only manifest.json and the SVG's semantic attributes",
+      "agreesWith": [
+        "messages 1-5",
+        "scope out: measures-not-run, quality-judge, mythos, archon-question",
+        "scope forbidden: user-instructions, note-passing",
+        "epistemic: red-pen-rubric inferred, difficulty-score proposed"
+      ],
+      "fixed": [
+        "round 1: nine relationships had no data-relationship-id; each is now bound to the group that draws it",
+        "round 1: desk, clock and kept-out groups lacked data-scope",
+        "round 2: two relationship ids sat on zoom leaders whose direction ran against the manifest; moved to effort-panels and grade-chart, and every leader is marked data-kind=zoom",
+        "round 2: the canary claim was narrowed to what held (no model quoted a rule about dashes or final messages); the two email quotes now support harness-leftover"
+      ],
+      "unresolved": [],
+      "notes": [
+        "round 3 found no new semantic fault; its reading matched messages 1-5, scope and epistemic status",
+        "round 3 asked why only note-passing carries data-from/data-to: by the drawing convention those attributes mark forbidden links only, and relationship direction lives in the manifest",
+        "empty desk slots and the pen notes carry no semantics on purpose: they are layout, not parts"
+      ]
+    },
+    "human": "pending: the four questions go to the user with the delivery"
+  }
+}

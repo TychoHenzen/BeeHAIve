@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__max__s1",
+  "model": "claude-opus-5",
+  "effort": "max",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 37298,
+    "stop_reason": "end_turn",
+    "session_id": "433f63e4-aec5-4cab-b735-dd1feab93add",
+    "total_cost_usd": 0.068415,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1043,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2319,
+      "output_tokens_details": {
+        "thinking_tokens": 497
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1043,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2319,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1043,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1043
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 2319,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1043,
+        "webSearchRequests": 0,
+        "costUSD": 0.068415,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 497,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1043,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine a pair of particles created together in such a way that their properties are linked. Send one to a lab in Chile and the other to a lab in Norway. Each experimenter has a device that measures some property — call it \"spin,\" though the specific property doesn't matter much — and the device can only report one of two answers, which we'll call up and down. The remarkable fact, confirmed in thousands of experiments, is that when both experimenters measure along the same direction, their answers are always perfectly related: if she gets up, he gets down, every single time, no matter how far apart they are and with no time for any signal to pass between them. This is entanglement, and it genuinely is strange. But the strangeness is not the kind that lets you send a message.\n\nThe reason comes down to a single stubborn fact: neither experimenter can choose what their own device reports. When the woman in Chile measures her particle, she gets up or down with a 50-50 chance, and nothing she does can bias that outcome. She can't decide to get up today and down tomorrow. She can't nudge it, coax it, or steer it. From her point of view, she is simply watching a perfectly fair coin being flipped, over and over. The same is true for the man in Norway. He sees his own stream of random ups and downs, utterly indistinguishable from noise.\n\nNow ask what a message actually requires. A message requires that the sender do something she controls, and that the receiver notice a difference as a result. But the man in Norway cannot notice any difference, because his results look like a fair coin whether or not she has measured her particle, whether she measured it an hour ago or never, and whether she measured along one direction or another. His local statistics are completely untouched by anything happening in Chile. This is not a practical limitation or an engineering problem to be solved later; it's a theorem of quantum mechanics, sometimes called the no-communication theorem, and it falls out of the mathematics with no wiggle room. Whatever she does on her end, the probabilities describing what he will see are exactly the same.\n\nThe correlation between their results is real, but it is invisible to either of them alone. It only shows up when you lay the two lists of results side by side and compare them line by line — and to do that, somebody has to carry one list to the other, by radio, by fiber optic cable, by courier, by any ordinary means, all of which obey the speed of light. The entanglement guarantees that the lists will match in a particular way once compared. It does not get either list from one place to the other. In that sense, entanglement is like being handed a sealed envelope containing a copy of a random number that your friend across the world also has: you both possess something shared, but neither of you can use it to tell the other anything new.\n\nThat analogy is where I should be honest about a subtlety, because the \"sealed envelope\" picture is not quite right either. If the particles simply carried pre-written answers from the moment they were created — like a pair of gloves, one left and one right, sealed in boxes before shipping — then the correlations would obey certain mathematical limits, first worked out by the physicist John Bell in the 1960s. Experiments have shown that nature violates those limits. So the answers really do not seem to exist in any ordinary sense before measurement, and the link between the particles is not reducible to a shared plan made in advance. Entanglement is genuinely more than correlated gloves. Yet even this deeper strangeness is carefully arranged so as never to produce a usable signal. Quantum mechanics permits correlations stronger than any pre-arranged agreement could produce, while still permitting nothing that one party can control and the other can detect.\n\nIt's also worth examining the phrase \"measuring one particle instantly affects the other,\" because that sentence smuggles in more than the physics supports. What changes instantly when she measures is our best description of the pair — the mathematical object physicists use to predict future results. The moment she sees up, she knows that any measurement in Norway along that direction will yield down, so she revises her expectations immediately. But nothing has been pushed, carried, or transmitted to Norway, and no instrument there registers an event. Pointedly, there isn't even a fact of the matter about who measured first: for two measurements far apart and nearly simultaneous, observers moving at different speeds will disagree about the order, and relativity says none of them is wrong. If the measurements genuinely caused each other, this would be a disaster. Because they don't — because the influence, whatever we call it, can never be used to send anything — the ambiguity is harmless.\n\nHere is perhaps the cleanest way to see the whole picture. Entanglement is not a telephone line between two places; it's a shared resource that both parties hold, like two halves of a torn ticket. Holding your half tells you something about the other half, and the halves fit together in ways that no pair of independently manufactured tickets could. But the only way to learn that they fit is to bring them together, and bringing things together takes time. You cannot use your half to write a new message on your friend's half. All the information in an entangled pair was built in when the pair was created, in one place, and then physically carried apart at ordinary speeds.\n\nNone of this makes entanglement useless. Precisely because any eavesdropper's interference would disturb the correlations in a detectable way, entanglement underpins quantum cryptography, which lets two parties establish a secret key with security guaranteed by physics rather than by the difficulty of a math problem. It is also the raw material of quantum computing, and it enables \"quantum teleportation,\" which despite its name moves a quantum state from one place to another only with the help of an ordinary, light-speed-limited message sent alongside. Entanglement is one of the most useful and most counterintuitive features of the physical world. It is just not, and provably cannot be, a way to beat the speed of light.",
+    "ttft_ms": 8197,
+    "type": "result",
+    "duration_ms": 39116,
+    "uuid": "99c7f51e-edc8-4af3-ade4-14c0637ae59a",
+    "ttft_stream_ms": 1183,
+    "time_to_request_ms": 402,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 2,
+      "resume_other": 1,
+      "process_user_input": 22,
+      "input_attachments": 34,
+      "input_hooks": 29,
+      "conversation_append": 3,
+      "tool_pool_refresh": 3,
+      "init_message": 131,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 13,
+      "query_setup": 1,
+      "model_gates": 2,
+      "tool_schema_build": 96,
+      "message_normalization": 5,
+      "client_creation": 12,
+      "request_build": 19
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 284,
+    "time_to_request_cpu_ms": 390,
+    "time_to_request_major_faults": 3531,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 14,
+      "cpu_ms": 31,
+      "major_faults": 85,
+      "setup_ms": 4,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 11,
+      "ambient_wait_ms": 14,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 3,
+      "waits_ms": 91,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 4,
+      "cache_break_record_ms": 2,
+      "plans_ms": 3,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1184,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine a pair of particles created together in such a way that their properties are linked. Send one to a lab in Chile and the other to a lab in Norway. Each experimenter has a device that measures some property — call it \"spin,\" though the specific property doesn't matter much — and the device can only report one of two answers, which we'll call up and down. The remarkable fact, confirmed in thousands of experiments, is that when both experimenters measure along the same direction, their answers are always perfectly related: if she gets up, he gets down, every single time, no matter how far apart they are and with no time for any signal to pass between them. This is entanglement, and it genuinely is strange. But the strangeness is not the kind that lets you send a message.\n\nThe reason comes down to a single stubborn fact: neither experimenter can choose what their own device reports. When the woman in Chile measures her particle, she gets up or down with a 50-50 chance, and nothing she does can bias that outcome. She can't decide to get up today and down tomorrow. She can't nudge it, coax it, or steer it. From her point of view, she is simply watching a perfectly fair coin being flipped, over and over. The same is true for the man in Norway. He sees his own stream of random ups and downs, utterly indistinguishable from noise.\n\nNow ask what a message actually requires. A message requires that the sender do something she controls, and that the receiver notice a difference as a result. But the man in Norway cannot notice any difference, because his results look like a fair coin whether or not she has measured her particle, whether she measured it an hour ago or never, and whether she measured along one direction or another. His local statistics are completely untouched by anything happening in Chile. This is not a practical limitation or an engineering problem to be solved later; it's a theorem of quantum mechanics, sometimes called the no-communication theorem, and it falls out of the mathematics with no wiggle room. Whatever she does on her end, the probabilities describing what he will see are exactly the same.\n\nThe correlation between their results is real, but it is invisible to either of them alone. It only shows up when you lay the two lists of results side by side and compare them line by line — and to do that, somebody has to carry one list to the other, by radio, by fiber optic cable, by courier, by any ordinary means, all of which obey the speed of light. The entanglement guarantees that the lists will match in a particular way once compared. It does not get either list from one place to the other. In that sense, entanglement is like being handed a sealed envelope containing a copy of a random number that your friend across the world also has: you both possess something shared, but neither of you can use it to tell the other anything new.\n\nThat analogy is where I should be honest about a subtlety, because the \"sealed envelope\" picture is not quite right either. If the particles simply carried pre-written answers from the moment they were created — like a pair of gloves, one left and one right, sealed in boxes before shipping — then the correlations would obey certain mathematical limits, first worked out by the physicist John Bell in the 1960s. Experiments have shown that nature violates those limits. So the answers really do not seem to exist in any ordinary sense before measurement, and the link between the particles is not reducible to a shared plan made in advance. Entanglement is genuinely more than correlated gloves. Yet even this deeper strangeness is carefully arranged so as never to produce a usable signal. Quantum mechanics permits correlations stronger than any pre-arranged agreement could produce, while still permitting nothing that one party can control and the other can detect.\n\nIt's also worth examining the phrase \"measuring one particle instantly affects the other,\" because that sentence smuggles in more than the physics supports. What changes instantly when she measures is our best description of the pair — the mathematical object physicists use to predict future results. The moment she sees up, she knows that any measurement in Norway along that direction will yield down, so she revises her expectations immediately. But nothing has been pushed, carried, or transmitted to Norway, and no instrument there registers an event. Pointedly, there isn't even a fact of the matter about who measured first: for two measurements far apart and nearly simultaneous, observers moving at different speeds will disagree about the order, and relativity says none of them is wrong. If the measurements genuinely caused each other, this would be a disaster. Because they don't — because the influence, whatever we call it, can never be used to send anything — the ambiguity is harmless.\n\nHere is perhaps the cleanest way to see the whole picture. Entanglement is not a telephone line between two places; it's a shared resource that both parties hold, like two halves of a torn ticket. Holding your half tells you something about the other half, and the halves fit together in ways that no pair of independently manufactured tickets could. But the only way to learn that they fit is to bring them together, and bringing things together takes time. You cannot use your half to write a new message on your friend's half. All the information in an entangled pair was built in when the pair was created, in one place, and then physically carried apart at ordinary speeds.\n\nNone of this makes entanglement useless. Precisely because any eavesdropper's interference would disturb the correlations in a detectable way, entanglement underpins quantum cryptography, which lets two parties establish a secret key with security guaranteed by physics rather than by the difficulty of a math problem. It is also the raw material of quantum computing, and it enables \"quantum teleportation,\" which despite its name moves a quantum state from one place to another only with the help of an ordinary, light-speed-limited message sent alongside. Entanglement is one of the most useful and most counterintuitive features of the physical world. It is just not, and provably cannot be, a way to beat the speed of light.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2319,
+  "cost_usd": 0.068415,
+  "wall_s": 41.0
+}

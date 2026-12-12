@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__max__s5",
+  "model": "claude-opus-4-7",
+  "effort": "max",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 21053,
+    "stop_reason": "end_turn",
+    "session_id": "398021e0-7bfb-410e-9a3a-9ec28e860f08",
+    "total_cost_usd": 0.034705,
+    "usage": {
+      "input_tokens": 1116,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1165,
+      "output_tokens_details": {
+        "thinking_tokens": 205
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1116,
+          "output_tokens": 1165,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1116,
+        "outputTokens": 1165,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.034705,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 205,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you and a friend each receive a sealed envelope from a mysterious sender. You fly to Mars, your friend stays on Earth, and when you both open your envelopes you discover that whenever one contains a red card, the other always contains a blue card, and vice versa. The correlation is perfect and instantaneous: the moment you see red, you know with certainty that your friend has blue, no matter how far apart you are. Quantum entanglement works a bit like this, except the \"color\" of each card isn't decided until the envelope is opened. Nature somehow guarantees the correlation without deciding the individual outcomes ahead of time, which is what makes it so strange. But notice something crucial about the envelope game: knowing your friend has blue doesn't let you send them a message. You didn't choose your color, you just observed it.\n\nThis is the heart of why entanglement cannot transmit information. When you measure one particle of an entangled pair, you get a seemingly random result, and your partner far away also gets a result that is perfectly correlated with yours. But from your partner's point of view, before they compare notes with you, their measurements look like pure randomness. There is no pattern, no signal, no hint that you did anything on your end at all. Their sequence of outcomes is statistically identical whether you measured your particle a second ago, measured it yesterday, or never measured it at all. The correlation only becomes visible after the two of you meet up, phone each other, or otherwise compare your lists of results, and that comparison happens through ordinary channels that cannot exceed the speed of light.\n\nYou might wonder whether a clever experimenter could cheat by choosing what kind of measurement to perform, hoping that choice would leave a detectable fingerprint on the distant particle. Physicists have thought about this very carefully, and the mathematics of quantum mechanics proves something called the no-communication theorem: no matter what measurement you perform, what basis you choose, or what you do to your particle locally, the statistics observed by your partner remain exactly the same. Any particular outcome they see could have arisen regardless of your choices. It is as though nature carefully arranges every experiment so that the spooky correlation is real but the raw data on each side, taken alone, is indistinguishable from random noise.\n\nA useful way to picture this is to think of entanglement not as a hidden telephone wire between two particles but as a shared source of coordinated randomness. Two dice have been rolled in a strange way that guarantees they will always match, but neither you nor your partner controls what the dice show. You can discover afterward that your rolls agreed, and that discovery can even be used for valuable tasks such as quantum cryptography, where the correlations help two parties build a secret key. What you cannot do is force a particular outcome on your side and have that choice appear on the other side, because the outcome you see is not under your control in the first place. Without control, there is no message; without a message, there is no faster-than-light communication, and Einstein's cosmic speed limit remains perfectly safe.",
+    "ttft_ms": 3849,
+    "type": "result",
+    "duration_ms": 24058,
+    "uuid": "877248b3-4e89-4e66-985b-def4952effa1",
+    "ttft_stream_ms": 1106,
+    "time_to_request_ms": 439,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 63,
+      "input_hooks": 20,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 88,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 19,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 4,
+      "request_announcements": 12,
+      "query_setup": 2,
+      "model_gates": 0,
+      "tool_schema_build": 162,
+      "message_normalization": 5,
+      "client_creation": 11,
+      "request_build": 17
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 301,
+    "time_to_request_cpu_ms": 359,
+    "time_to_request_major_faults": 4780,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 48,
+      "cpu_ms": 47,
+      "major_faults": 892,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 48,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 159,
+      "placement_ms": 1,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 3,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1443,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you and a friend each receive a sealed envelope from a mysterious sender. You fly to Mars, your friend stays on Earth, and when you both open your envelopes you discover that whenever one contains a red card, the other always contains a blue card, and vice versa. The correlation is perfect and instantaneous: the moment you see red, you know with certainty that your friend has blue, no matter how far apart you are. Quantum entanglement works a bit like this, except the \"color\" of each card isn't decided until the envelope is opened. Nature somehow guarantees the correlation without deciding the individual outcomes ahead of time, which is what makes it so strange. But notice something crucial about the envelope game: knowing your friend has blue doesn't let you send them a message. You didn't choose your color, you just observed it.\n\nThis is the heart of why entanglement cannot transmit information. When you measure one particle of an entangled pair, you get a seemingly random result, and your partner far away also gets a result that is perfectly correlated with yours. But from your partner's point of view, before they compare notes with you, their measurements look like pure randomness. There is no pattern, no signal, no hint that you did anything on your end at all. Their sequence of outcomes is statistically identical whether you measured your particle a second ago, measured it yesterday, or never measured it at all. The correlation only becomes visible after the two of you meet up, phone each other, or otherwise compare your lists of results, and that comparison happens through ordinary channels that cannot exceed the speed of light.\n\nYou might wonder whether a clever experimenter could cheat by choosing what kind of measurement to perform, hoping that choice would leave a detectable fingerprint on the distant particle. Physicists have thought about this very carefully, and the mathematics of quantum mechanics proves something called the no-communication theorem: no matter what measurement you perform, what basis you choose, or what you do to your particle locally, the statistics observed by your partner remain exactly the same. Any particular outcome they see could have arisen regardless of your choices. It is as though nature carefully arranges every experiment so that the spooky correlation is real but the raw data on each side, taken alone, is indistinguishable from random noise.\n\nA useful way to picture this is to think of entanglement not as a hidden telephone wire between two particles but as a shared source of coordinated randomness. Two dice have been rolled in a strange way that guarantees they will always match, but neither you nor your partner controls what the dice show. You can discover afterward that your rolls agreed, and that discovery can even be used for valuable tasks such as quantum cryptography, where the correlations help two parties build a secret key. What you cannot do is force a particular outcome on your side and have that choice appear on the other side, because the outcome you see is not under your control in the first place. Without control, there is no message; without a message, there is no faster-than-light communication, and Einstein's cosmic speed limit remains perfectly safe.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1165,
+  "cost_usd": 0.034705,
+  "wall_s": 25.8
+}

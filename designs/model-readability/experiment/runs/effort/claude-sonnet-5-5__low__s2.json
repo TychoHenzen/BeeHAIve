@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__low__s2",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 8595,
+    "stop_reason": "end_turn",
+    "session_id": "17751328-b05e-4553-bcf3-f72391ca9b27",
+    "total_cost_usd": 0.012572,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1032,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 844,
+      "output_tokens_details": {
+        "thinking_tokens": 11
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1032,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 844,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1032,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1032
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 844,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1032,
+        "webSearchRequests": 0,
+        "costUSD": 0.012572,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 11,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1032,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been linked in a special quantum way and then carried far apart, one to London and one to Tokyo. Each coin, when you look at it, lands randomly on heads or tails, with a fifty-fifty chance. The strange part is that whenever both people compare notes afterward, they find their results are perfectly correlated: if London got heads, Tokyo got tails, every single time. Quantum theory says this isn't because the outcomes were secretly decided in advance, the way a pair of gloves split into two boxes already has a left and a right. Experiments have ruled out that simple explanation. So it really does seem as if the act of looking in London instantly settles the outcome in Tokyo.\n\nThe catch is that the person in London cannot choose what they get. They look, and nature hands them heads or tails at random. They cannot force heads in order to make Tokyo see tails. Since a message requires control (you need to decide which signal to send), and the London observer has no control over their result, there is nothing they can encode. All they can do is observe a random outcome, just as their partner does.\n\nNow consider things from Tokyo's side. The person there sees a string of results that looks completely random: heads, tails, tails, heads, and so on. Crucially, it looks exactly the same random string whether or not anyone in London has measured anything, and regardless of how London chose to measure. There is no flicker or change in Tokyo's statistics that would reveal \"London just did something.\" Physicists have proven this as a general rule, sometimes called the no-signaling or no-communication theorem: nothing done to one entangled particle changes the odds of what can be observed at the other.\n\nThe correlation only becomes visible when the two people bring their lists together and compare them line by line. To do that, they need to send their results to each other by some ordinary means, such as a phone call, an email, or a letter, all of which travel at or below the speed of light. Until that comparison happens, each side holds what looks like meaningless noise. The connection is real, but it is hidden inside the pattern between the two lists, not in either list on its own.\n\nA helpful way to think about it is this: entanglement guarantees that two distant random events will agree in a special way, but it does not let anyone steer those events. Agreement without control cannot carry information. That is why entanglement, despite its genuinely puzzling \"instant\" character, coexists peacefully with Einstein's rule that no message can outrun light. It is still useful, though. Once ordinary communication is added, entanglement powers technologies like quantum encryption and quantum teleportation. But in every case, the slower-than-light channel is what actually delivers the message.",
+    "ttft_ms": 1357,
+    "type": "result",
+    "duration_ms": 11430,
+    "uuid": "6ad620b4-e238-44dd-bee0-95dc369dcd83",
+    "ttft_stream_ms": 1083,
+    "time_to_request_ms": 477,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 32,
+      "input_hooks": 5,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 108,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 11,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 4,
+      "request_announcements": 17,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 224,
+      "message_normalization": 5,
+      "client_creation": 13,
+      "request_build": 21
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 353,
+    "time_to_request_cpu_ms": 516,
+    "time_to_request_major_faults": 5426,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 21,
+      "cpu_ms": 31,
+      "major_faults": 418,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 20,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 220,
+      "placement_ms": 3,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 4,
+      "headers_ms": 3,
+      "cache_break_record_ms": 2,
+      "plans_ms": 5,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1084,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been linked in a special quantum way and then carried far apart, one to London and one to Tokyo. Each coin, when you look at it, lands randomly on heads or tails, with a fifty-fifty chance. The strange part is that whenever both people compare notes afterward, they find their results are perfectly correlated: if London got heads, Tokyo got tails, every single time. Quantum theory says this isn't because the outcomes were secretly decided in advance, the way a pair of gloves split into two boxes already has a left and a right. Experiments have ruled out that simple explanation. So it really does seem as if the act of looking in London instantly settles the outcome in Tokyo.\n\nThe catch is that the person in London cannot choose what they get. They look, and nature hands them heads or tails at random. They cannot force heads in order to make Tokyo see tails. Since a message requires control (you need to decide which signal to send), and the London observer has no control over their result, there is nothing they can encode. All they can do is observe a random outcome, just as their partner does.\n\nNow consider things from Tokyo's side. The person there sees a string of results that looks completely random: heads, tails, tails, heads, and so on. Crucially, it looks exactly the same random string whether or not anyone in London has measured anything, and regardless of how London chose to measure. There is no flicker or change in Tokyo's statistics that would reveal \"London just did something.\" Physicists have proven this as a general rule, sometimes called the no-signaling or no-communication theorem: nothing done to one entangled particle changes the odds of what can be observed at the other.\n\nThe correlation only becomes visible when the two people bring their lists together and compare them line by line. To do that, they need to send their results to each other by some ordinary means, such as a phone call, an email, or a letter, all of which travel at or below the speed of light. Until that comparison happens, each side holds what looks like meaningless noise. The connection is real, but it is hidden inside the pattern between the two lists, not in either list on its own.\n\nA helpful way to think about it is this: entanglement guarantees that two distant random events will agree in a special way, but it does not let anyone steer those events. Agreement without control cannot carry information. That is why entanglement, despite its genuinely puzzling \"instant\" character, coexists peacefully with Einstein's rule that no message can outrun light. It is still useful, though. Once ordinary communication is added, entanglement powers technologies like quantum encryption and quantum teleportation. But in every case, the slower-than-light channel is what actually delivers the message.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 844,
+  "cost_usd": 0.012572,
+  "wall_s": 14.1
+}

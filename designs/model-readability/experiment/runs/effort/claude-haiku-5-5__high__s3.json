@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__high__s3",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 14542,
+    "stop_reason": "end_turn",
+    "session_id": "c1d1a7de-cd0c-4e5f-90ef-5201b897e6d6",
+    "total_cost_usd": 0.0014417999999999998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1058,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2460,
+      "output_tokens_details": {
+        "thinking_tokens": 1454
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1058,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2460,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1058,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1058
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 2460,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1058,
+        "webSearchRequests": 0,
+        "costUSD": 0.0014417999999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1454,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1058,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement seems to allow instant communication because of how it looks when you measure one particle of an entangled pair. Suppose the two particles are prepared so that their results will always match, and then you measure one and get \"up.\" The other particle, wherever it is, is now known to be \"up\" too, and that seems to happen instantly. Einstein found this so troubling that he called it \"spooky action at a distance.\" But the trick that would make it useful for messaging does not work, and the reason is that a single measurement never reveals the correlation on its own.\n\nEach measurement result in an entangled pair is genuinely random. When you measure your particle, you get \"up\" or \"down\" with roughly equal odds, and you cannot choose which one you get. The other particle's result is tied to yours, but from the point of view of the person holding that second particle, its result also looks like a fair coin flip. Nothing about their own measurement tells them whether their partner has already been measured, or how.\n\nImagine a sender, Alice, and a receiver, Bob, who share entangled pairs. Alice hopes to send a message by choosing how to measure her particles. Perhaps she measures one way to signal a 1 and another way to signal a 0. Bob, meanwhile, measures his particles in one fixed way and records the results. The problem is that Bob's results look the same no matter what Alice does. If she does nothing, his sequence is a random mix of ups and downs. If she measures, his sequence is still a random mix of ups and downs, with the same overall proportions. Her choice of measurement changes which pairs of results will match, but it does not change the statistics Bob sees on his own side. There is no way for Alice to push his particle toward one outcome rather than another. Physicists have worked out the math behind this, and it is sometimes called the no-signaling theorem.\n\nThe correlation only becomes visible when Bob has both his own list of results and Alice's list, and he can compare them pair by pair. Without her list, his data is just noise that happens to be unusually neat when you line it up against hers. But Alice's list has to reach Bob through an ordinary channel, such as a phone call, a radio signal, or a courier, and all of these travel at or below the speed of light. So the information that makes the correlations meaningful always arrives no faster than the usual limit.\n\nA rough analogy is a pair of matched sealed envelopes, one given to each person, each containing a card that is secretly tied to the other. If each person opens only their own card, they see a random-looking symbol. The link between the two cards is real, but it only becomes apparent when the two people compare what they found. Quantum entanglement is stranger than this, because the correlations it produces cannot be explained by simply agreeing on answers in advance. Physicists have tested this carefully, and the results rule out the idea that the particles were just carrying pre-decided instructions. So the \"spooky\" part is real. Yet the spookiness lives in the joint behavior of the pair, and that behavior can only be seen by bringing the two halves together, which takes ordinary time. Nature can link distant particles in ways that no ordinary messenger could, but it does not let anyone use that link to send a message faster than light.",
+    "ttft_ms": 9252,
+    "type": "result",
+    "duration_ms": 16877,
+    "uuid": "b443d5c1-e275-44e6-87f6-65098d5d3ff5",
+    "ttft_stream_ms": 933,
+    "time_to_request_ms": 234,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 4,
+      "input_attachments": 24,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 60,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 12,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 80,
+      "message_normalization": 4,
+      "client_creation": 6,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 123,
+    "time_to_request_cpu_ms": 484,
+    "time_to_request_major_faults": 7235,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 11,
+      "cpu_ms": 32,
+      "major_faults": 714,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 10,
+      "render_ms": 6,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 78,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 933,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement seems to allow instant communication because of how it looks when you measure one particle of an entangled pair. Suppose the two particles are prepared so that their results will always match, and then you measure one and get \"up.\" The other particle, wherever it is, is now known to be \"up\" too, and that seems to happen instantly. Einstein found this so troubling that he called it \"spooky action at a distance.\" But the trick that would make it useful for messaging does not work, and the reason is that a single measurement never reveals the correlation on its own.\n\nEach measurement result in an entangled pair is genuinely random. When you measure your particle, you get \"up\" or \"down\" with roughly equal odds, and you cannot choose which one you get. The other particle's result is tied to yours, but from the point of view of the person holding that second particle, its result also looks like a fair coin flip. Nothing about their own measurement tells them whether their partner has already been measured, or how.\n\nImagine a sender, Alice, and a receiver, Bob, who share entangled pairs. Alice hopes to send a message by choosing how to measure her particles. Perhaps she measures one way to signal a 1 and another way to signal a 0. Bob, meanwhile, measures his particles in one fixed way and records the results. The problem is that Bob's results look the same no matter what Alice does. If she does nothing, his sequence is a random mix of ups and downs. If she measures, his sequence is still a random mix of ups and downs, with the same overall proportions. Her choice of measurement changes which pairs of results will match, but it does not change the statistics Bob sees on his own side. There is no way for Alice to push his particle toward one outcome rather than another. Physicists have worked out the math behind this, and it is sometimes called the no-signaling theorem.\n\nThe correlation only becomes visible when Bob has both his own list of results and Alice's list, and he can compare them pair by pair. Without her list, his data is just noise that happens to be unusually neat when you line it up against hers. But Alice's list has to reach Bob through an ordinary channel, such as a phone call, a radio signal, or a courier, and all of these travel at or below the speed of light. So the information that makes the correlations meaningful always arrives no faster than the usual limit.\n\nA rough analogy is a pair of matched sealed envelopes, one given to each person, each containing a card that is secretly tied to the other. If each person opens only their own card, they see a random-looking symbol. The link between the two cards is real, but it only becomes apparent when the two people compare what they found. Quantum entanglement is stranger than this, because the correlations it produces cannot be explained by simply agreeing on answers in advance. Physicists have tested this carefully, and the results rule out the idea that the particles were just carrying pre-decided instructions. So the \"spooky\" part is real. Yet the spookiness lives in the joint behavior of the pair, and that behavior can only be seen by bringing the two halves together, which takes ordinary time. Nature can link distant particles in ways that no ordinary messenger could, but it does not let anyone use that link to send a message faster than light.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2460,
+  "cost_usd": 0.0014417999999999998,
+  "wall_s": 18.3
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__medium__s5",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 6011,
+    "stop_reason": "end_turn",
+    "session_id": "c012a23a-963a-438d-8256-714af1abc822",
+    "total_cost_usd": 0.0006558,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1048,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 892,
+      "output_tokens_details": {
+        "thinking_tokens": 267
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1048,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 892,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1048,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1048
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 892,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1048,
+        "webSearchRequests": 0,
+        "costUSD": 0.0006558,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 267,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1048,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement is strange, but it can't carry a message, and the reason comes down to randomness. When two particles are entangled, their measurement results are linked. If you measure one and get \"up,\" the other will show \"down\" when measured in the same way, and this holds no matter how far apart they are. That link is what makes entanglement seem to act instantly. The catch is that the individual result of each measurement is random. Quantum mechanics says that when you measure one particle, its outcome is genuinely unpredictable, with roughly even odds. You cannot choose whether you get up or down.\n\nSuppose Alice and Bob share entangled pairs, and Bob is far away. Alice wants to send a message, so she decides to encode a 1 by measuring her particles one way and a 0 by measuring them another way. Bob, measuring his particles, should see the pattern change. But Bob's results look random no matter what Alice does. Whether she measures her particles or not, Bob's particles give him the same mix of random outcomes. Her choice of measurement has no effect on what he sees on his side. The correlation exists only in the combined data, and it can only be seen after the two of them compare their records.\n\nThat comparison is the key. To notice that their results match in a special way, Alice and Bob have to bring their lists together, and that requires an ordinary message traveling at or below the speed of light. The \"instant\" effect is only visible in the matching, and the matching can't be read until the slower information arrives. Physicists call this the no-signaling principle. It has been checked in many experiments and is built into the mathematics of quantum mechanics, which keeps entanglement from conflicting with Einstein's rule that nothing travels faster than light.\n\nSo the puzzle dissolves once you separate two things: the link between the particles, which is real and instantaneous, and information, which requires a choice that the receiver can read. Entanglement gives you the first but never the second, because the one thing you control is the one thing that can't be seen on the other side.",
+    "ttft_ms": 3731,
+    "type": "result",
+    "duration_ms": 9692,
+    "uuid": "5f2fe765-5d90-4276-889f-6fa72b1c7426",
+    "ttft_stream_ms": 2106,
+    "time_to_request_ms": 1395,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 13,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 38,
+      "init_frame_send": 1,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 1278,
+      "autocompact": 2,
+      "request_announcements": 7,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 6,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 86,
+    "time_to_request_cpu_ms": 984,
+    "time_to_request_major_faults": 8533,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 3,
+      "cpu_ms": 15,
+      "major_faults": 708,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 3,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 3,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 2107,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement is strange, but it can't carry a message, and the reason comes down to randomness. When two particles are entangled, their measurement results are linked. If you measure one and get \"up,\" the other will show \"down\" when measured in the same way, and this holds no matter how far apart they are. That link is what makes entanglement seem to act instantly. The catch is that the individual result of each measurement is random. Quantum mechanics says that when you measure one particle, its outcome is genuinely unpredictable, with roughly even odds. You cannot choose whether you get up or down.\n\nSuppose Alice and Bob share entangled pairs, and Bob is far away. Alice wants to send a message, so she decides to encode a 1 by measuring her particles one way and a 0 by measuring them another way. Bob, measuring his particles, should see the pattern change. But Bob's results look random no matter what Alice does. Whether she measures her particles or not, Bob's particles give him the same mix of random outcomes. Her choice of measurement has no effect on what he sees on his side. The correlation exists only in the combined data, and it can only be seen after the two of them compare their records.\n\nThat comparison is the key. To notice that their results match in a special way, Alice and Bob have to bring their lists together, and that requires an ordinary message traveling at or below the speed of light. The \"instant\" effect is only visible in the matching, and the matching can't be read until the slower information arrives. Physicists call this the no-signaling principle. It has been checked in many experiments and is built into the mathematics of quantum mechanics, which keeps entanglement from conflicting with Einstein's rule that nothing travels faster than light.\n\nSo the puzzle dissolves once you separate two things: the link between the particles, which is real and instantaneous, and information, which requires a choice that the receiver can read. Entanglement gives you the first but never the second, because the one thing you control is the one thing that can't be seen on the other side.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 892,
+  "cost_usd": 0.0006558,
+  "wall_s": 12.1
+}

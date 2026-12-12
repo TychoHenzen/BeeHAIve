@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__xhigh__s2",
+  "model": "claude-opus-5",
+  "effort": "xhigh",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 51431,
+    "stop_reason": "end_turn",
+    "session_id": "851aa84d-ffd1-480d-a348-4ac994d8d4ff",
+    "total_cost_usd": 0.09157499999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1049,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3243,
+      "output_tokens_details": {
+        "thinking_tokens": 1634
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1049,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3243,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1049,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1049
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3243,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1049,
+        "webSearchRequests": 0,
+        "costUSD": 0.09157499999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 1634,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1049,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, something genuinely strange is going on — but the strangeness is carefully arranged by nature so that it can never carry a message. Here's the picture people usually have in mind. A source creates a pair of entangled particles; one goes to Alice on Earth, the other to Bob on Mars. Alice measures hers and gets the answer \"up.\" She now knows, instantly, that Bob's particle will give \"down\" when he measures it. It feels as though her measurement reached across space and flipped a switch inside his particle. If that's true, surely you could wiggle the switch on purpose and spell out a message.\n\nThe first problem is that Alice has no switch. She cannot decide what answer she gets. When she measures, the result is random — \"up\" half the time, \"down\" half the time — and no amount of skill or equipment lets her steer it. To send a message you need to control something at your end that the receiver can notice at theirs. Alice controls nothing. It's a bit like trying to send Morse code with a coin you're allowed to flip but not allowed to place: even if your coin somehow always lands opposite to a coin on Mars, the sequence you produce is gibberish, and so is the one Bob sees.\n\nThe natural next thought is that Alice could signal not with her *results* but with her *choices* — whether she measures at all, or which property she chooses to measure (position versus momentum, or spin along this axis versus that one). This is the real heart of the matter, and the answer is still no. Bob, looking only at his own particles and his own notebook, sees exactly the same thing in every case: an even, featureless, fifty-fifty scatter of random outcomes. It looks identical whether Alice measured an hour ago, measured along a completely different axis, threw her particle into the sun, or never existed at all. This isn't a practical limitation of current technology; it's a mathematical consequence of the theory, sometimes called the no-signalling theorem. Nothing Alice can do to her particle changes a single statistical feature of what Bob can observe at his end.\n\nSo where does the famous correlation live? It lives in the comparison. The spooky agreement between Alice's results and Bob's results is invisible to either of them alone and only appears when you lay the two lists of outcomes side by side. And to lay them side by side, someone has to physically transport one list to the other — by radio, laser, letter, or spacecraft — all of which crawl along at or below the speed of light. The eerie pattern is real, but it only becomes visible after an ordinary, speed-limited message has already arrived. Entanglement never beats the conventional channel; it can only decorate it.\n\nIt's worth resisting one tempting oversimplification here, because it's wrong in an interesting way. You might conclude that the particles were simply \"born\" with their answers already written inside them, like a pair of gloves sealed in separate boxes: opening one box and finding a left glove tells you the far box holds a right one, with no magic involved. That picture is too tame. In the 1960s John Bell showed, and experiments have confirmed many times since, that the pattern of agreement across *different* measurement choices is stronger than any pre-written answers could produce. In that specific sense entanglement really is not just hidden pre-arrangement. But notice where that extra strangeness shows up: again, only in the joint comparison of the two lists. Nature seems to have placed the weirdness precisely in the one location where it cannot be used to transmit anything.\n\nWhat, then, \"changes instantly\" when Alice measures? What changes is the best description anyone can give of the pair — the predictions you'd make about Bob's particle. Alice's knowledge updates immediately, the way learning the result of a coin flip immediately updates what you expect of a bet, and the mathematical state used to describe the pair updates immediately too. But nothing locally detectable happens on Bob's end: no energy arrives, no needle twitches, no property of his particle takes on a value he could read off and compare against a prediction. Physicists still argue about whether anything *physical* travels between the particles — different interpretations of quantum mechanics answer that very differently — but every interpretation agrees on the observable bottom line, because they all predict the same experimental results, and those results contain no usable signal.\n\nThis is why entanglement doesn't actually threaten relativity. Relativity's speed limit applies to influences that can carry information or cause effects you could steer. Entanglement delivers correlation without steerable causation, which turns out to be useless for messaging but quite useful for other things: it lets distant parties generate a shared string of truly random numbers that no eavesdropper can have copied, which is the basis of quantum cryptography, and it enables quantum teleportation — a process that, tellingly, cannot be completed until a few ordinary bits of classical information have travelled over a normal, light-speed channel. The deep moral is that quantum mechanics hands you a perfectly coordinated pair of random noise generators. Noise that matches is a marvel, and a genuinely useful one. It just isn't a telephone.",
+    "ttft_ms": 26400,
+    "type": "result",
+    "duration_ms": 54837,
+    "uuid": "2aa2de7e-40a0-4edd-9a5f-6a0219c7324c",
+    "ttft_stream_ms": 1459,
+    "time_to_request_ms": 624,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 39,
+      "input_attachments": 71,
+      "input_hooks": 6,
+      "conversation_append": 0,
+      "tool_pool_refresh": 4,
+      "init_message": 266,
+      "init_frame_send": 8,
+      "engine_pickup": 4,
+      "loop_entry": 9,
+      "message_prep": 6,
+      "model_config_wait": 2,
+      "autocompact": 8,
+      "request_announcements": 26,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 94,
+      "message_normalization": 4,
+      "client_creation": 45,
+      "request_build": 17
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 307,
+    "time_to_request_cpu_ms": 468,
+    "time_to_request_major_faults": 5213,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 54,
+      "cpu_ms": 47,
+      "major_faults": 1009,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 9,
+      "ambient_wait_ms": 54,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 91,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1459,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, something genuinely strange is going on — but the strangeness is carefully arranged by nature so that it can never carry a message. Here's the picture people usually have in mind. A source creates a pair of entangled particles; one goes to Alice on Earth, the other to Bob on Mars. Alice measures hers and gets the answer \"up.\" She now knows, instantly, that Bob's particle will give \"down\" when he measures it. It feels as though her measurement reached across space and flipped a switch inside his particle. If that's true, surely you could wiggle the switch on purpose and spell out a message.\n\nThe first problem is that Alice has no switch. She cannot decide what answer she gets. When she measures, the result is random — \"up\" half the time, \"down\" half the time — and no amount of skill or equipment lets her steer it. To send a message you need to control something at your end that the receiver can notice at theirs. Alice controls nothing. It's a bit like trying to send Morse code with a coin you're allowed to flip but not allowed to place: even if your coin somehow always lands opposite to a coin on Mars, the sequence you produce is gibberish, and so is the one Bob sees.\n\nThe natural next thought is that Alice could signal not with her *results* but with her *choices* — whether she measures at all, or which property she chooses to measure (position versus momentum, or spin along this axis versus that one). This is the real heart of the matter, and the answer is still no. Bob, looking only at his own particles and his own notebook, sees exactly the same thing in every case: an even, featureless, fifty-fifty scatter of random outcomes. It looks identical whether Alice measured an hour ago, measured along a completely different axis, threw her particle into the sun, or never existed at all. This isn't a practical limitation of current technology; it's a mathematical consequence of the theory, sometimes called the no-signalling theorem. Nothing Alice can do to her particle changes a single statistical feature of what Bob can observe at his end.\n\nSo where does the famous correlation live? It lives in the comparison. The spooky agreement between Alice's results and Bob's results is invisible to either of them alone and only appears when you lay the two lists of outcomes side by side. And to lay them side by side, someone has to physically transport one list to the other — by radio, laser, letter, or spacecraft — all of which crawl along at or below the speed of light. The eerie pattern is real, but it only becomes visible after an ordinary, speed-limited message has already arrived. Entanglement never beats the conventional channel; it can only decorate it.\n\nIt's worth resisting one tempting oversimplification here, because it's wrong in an interesting way. You might conclude that the particles were simply \"born\" with their answers already written inside them, like a pair of gloves sealed in separate boxes: opening one box and finding a left glove tells you the far box holds a right one, with no magic involved. That picture is too tame. In the 1960s John Bell showed, and experiments have confirmed many times since, that the pattern of agreement across *different* measurement choices is stronger than any pre-written answers could produce. In that specific sense entanglement really is not just hidden pre-arrangement. But notice where that extra strangeness shows up: again, only in the joint comparison of the two lists. Nature seems to have placed the weirdness precisely in the one location where it cannot be used to transmit anything.\n\nWhat, then, \"changes instantly\" when Alice measures? What changes is the best description anyone can give of the pair — the predictions you'd make about Bob's particle. Alice's knowledge updates immediately, the way learning the result of a coin flip immediately updates what you expect of a bet, and the mathematical state used to describe the pair updates immediately too. But nothing locally detectable happens on Bob's end: no energy arrives, no needle twitches, no property of his particle takes on a value he could read off and compare against a prediction. Physicists still argue about whether anything *physical* travels between the particles — different interpretations of quantum mechanics answer that very differently — but every interpretation agrees on the observable bottom line, because they all predict the same experimental results, and those results contain no usable signal.\n\nThis is why entanglement doesn't actually threaten relativity. Relativity's speed limit applies to influences that can carry information or cause effects you could steer. Entanglement delivers correlation without steerable causation, which turns out to be useless for messaging but quite useful for other things: it lets distant parties generate a shared string of truly random numbers that no eavesdropper can have copied, which is the basis of quantum cryptography, and it enables quantum teleportation — a process that, tellingly, cannot be completed until a few ordinary bits of classical information have travelled over a normal, light-speed channel. The deep moral is that quantum mechanics hands you a perfectly coordinated pair of random noise generators. Noise that matches is a marvel, and a genuinely useful one. It just isn't a telephone.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3243,
+  "cost_usd": 0.09157499999999999,
+  "wall_s": 59.5
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__high__s2",
+  "model": "claude-opus-4-7",
+  "effort": "high",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 17110,
+    "stop_reason": "end_turn",
+    "session_id": "7606b74b-d95a-4fb7-8450-1ee0f814a675",
+    "total_cost_usd": 0.026985,
+    "usage": {
+      "input_tokens": 1112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 857,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1112,
+          "output_tokens": 857,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1112,
+        "outputTokens": 857,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.026985,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, their properties are linked in a way that sounds almost magical: measure one, and you instantly know something about the other, no matter how far apart they are. It's tempting to imagine using this to send a message instantaneously across the galaxy. But nature has a subtle rule that closes this loophole, and understanding it comes down to appreciating what \"information\" really means.\n\nImagine you and a friend each receive a sealed envelope from a machine that always prints two cards: one red, one blue, randomly distributed between the envelopes. You fly to Mars; your friend stays on Earth. When you open your envelope and see red, you know instantly that your friend has blue. But nothing has traveled between you. You haven't sent your friend a message, because you had no control over which card you'd see. The correlation was baked in from the start. Quantum entanglement is stranger than this classical analogy in deep ways, but it shares this crucial feature: the person doing the measuring cannot choose what result they get. The outcome is genuinely random.\n\nThis is the heart of why no message can be sent. To transmit information, a sender needs to encode a choice: press this button for \"yes,\" that button for \"no.\" But when you measure your entangled particle, you don't get to pick the outcome. You just see whatever the universe hands you, which looks like random noise. Your friend, looking at their particle, also sees random noise. Only later, when the two of you compare notes through ordinary communication (a phone call, a radio signal, all limited by the speed of light), do you discover that your random results were perfectly correlated in surprising ways. The magic lives in the correlation, not in either individual's data.\n\nYou might wonder whether a clever experimenter could tell, just by looking at their own particle's behavior, whether their distant partner had already measured theirs. If they could, that itself would be a signal. But the mathematics of quantum mechanics, confirmed in countless experiments, shows that the statistics on each side look identical regardless of what the other side does. A measurement on Earth leaves no detectable fingerprint on the Mars particle's local behavior. The correlations only reveal themselves after the two records are brought back together and compared side by side.\n\nSo entanglement produces something genuinely new and philosophically startling, a kind of nonlocal connection that Einstein famously called \"spooky action at a distance.\" But it is a very disciplined spookiness. Nature allows these hidden correlations to exist while forbidding them from carrying any usable signal. The speed of light remains the cosmic speed limit for information, not because quantum mechanics ignores it, but because quantum mechanics is carefully constructed, through the randomness of individual outcomes, to respect it.",
+    "ttft_ms": 17287,
+    "type": "result",
+    "duration_ms": 19460,
+    "uuid": "2827cf27-9279-4b7b-9dc6-9229ddd24ffa",
+    "ttft_stream_ms": 885,
+    "time_to_request_ms": 205,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 24,
+      "input_hooks": 3,
+      "conversation_append": 0,
+      "tool_pool_refresh": 1,
+      "init_message": 53,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 7,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 72,
+      "message_normalization": 2,
+      "client_creation": 6,
+      "request_build": 11
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 91,
+    "time_to_request_cpu_ms": 328,
+    "time_to_request_major_faults": 6402,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 31,
+      "major_faults": 625,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 9,
+      "render_ms": 7,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 69,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 885,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, their properties are linked in a way that sounds almost magical: measure one, and you instantly know something about the other, no matter how far apart they are. It's tempting to imagine using this to send a message instantaneously across the galaxy. But nature has a subtle rule that closes this loophole, and understanding it comes down to appreciating what \"information\" really means.\n\nImagine you and a friend each receive a sealed envelope from a machine that always prints two cards: one red, one blue, randomly distributed between the envelopes. You fly to Mars; your friend stays on Earth. When you open your envelope and see red, you know instantly that your friend has blue. But nothing has traveled between you. You haven't sent your friend a message, because you had no control over which card you'd see. The correlation was baked in from the start. Quantum entanglement is stranger than this classical analogy in deep ways, but it shares this crucial feature: the person doing the measuring cannot choose what result they get. The outcome is genuinely random.\n\nThis is the heart of why no message can be sent. To transmit information, a sender needs to encode a choice: press this button for \"yes,\" that button for \"no.\" But when you measure your entangled particle, you don't get to pick the outcome. You just see whatever the universe hands you, which looks like random noise. Your friend, looking at their particle, also sees random noise. Only later, when the two of you compare notes through ordinary communication (a phone call, a radio signal, all limited by the speed of light), do you discover that your random results were perfectly correlated in surprising ways. The magic lives in the correlation, not in either individual's data.\n\nYou might wonder whether a clever experimenter could tell, just by looking at their own particle's behavior, whether their distant partner had already measured theirs. If they could, that itself would be a signal. But the mathematics of quantum mechanics, confirmed in countless experiments, shows that the statistics on each side look identical regardless of what the other side does. A measurement on Earth leaves no detectable fingerprint on the Mars particle's local behavior. The correlations only reveal themselves after the two records are brought back together and compared side by side.\n\nSo entanglement produces something genuinely new and philosophically startling, a kind of nonlocal connection that Einstein famously called \"spooky action at a distance.\" But it is a very disciplined spookiness. Nature allows these hidden correlations to exist while forbidding them from carrying any usable signal. The speed of light remains the cosmic speed limit for information, not because quantum mechanics ignores it, but because quantum mechanics is carefully constructed, through the randomness of individual outcomes, to respect it.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 857,
+  "cost_usd": 0.026985,
+  "wall_s": 20.8
+}

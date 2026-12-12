@@ -1,0 +1,196 @@
+{
+  "tag": "sonnet__none__s1",
+  "model": "sonnet",
+  "effort": "none",
+  "sample": 1,
+  "prompt": "Target: the passage below. It is a standalone answer to this question, written for the reader the question names:\n\nExplain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.\n\nNo other document depends on it, so the dependency census and the leak list are empty. The stated task is that the replacement keeps every point this passage makes, so every claim is REQUIRED, with \"stated task\" as its proof. You cannot read files in this run; the passage is inline. Reply with the contract report only.\n\n---\n\nImagine two coins that have been specially prepared together and then separated, one carried to New York and the other to Tokyo. Neither coin has a definite face showing until someone looks. When you look at yours in New York, it comes up heads or tails completely at random. But if your coin shows heads, the one in Tokyo will always show tails when someone checks it, and vice versa. This is roughly what entangled particles do. It seems as if your act of looking forced the distant coin to settle on the opposite answer at that very instant, no matter how far away it was. Physicists have run careful experiments, and the effect is real. Ordinary hidden-instructions explanations, where the coins secretly agreed on their answers in advance, cannot account for the patterns observed.\n\nSo why can't you use this to send a message? The key is that you cannot choose what your measurement shows. When you look at your particle, nature hands you a random result. You cannot make it come up heads to signal \"yes\" or tails to signal \"no.\" Your partner in Tokyo also just sees a random result. If they look at their particle, they get heads half the time and tails half the time, exactly as they would if you had never touched yours, or if no entangled partner existed at all. Nothing about their particle, taken on its own, changes in any way they could detect. Whatever you do on your end, they see the same meaningless coin-flip pattern on theirs.\n\nThe connection between the two particles only shows up when you bring the two lists of results together and compare them. Then you notice that every time you got heads, they got tails. But comparing lists requires sending information the ordinary way, by phone, radio, or letter, and none of those can travel faster than light. Until that comparison happens, each person holds a string of random results that looks like noise. The correlation is real, but it is hidden inside the pairing of the two lists, not in either list alone.\n\nYou might wonder whether a cleverer trick could get around this. Perhaps you could choose how to measure your particle, measuring it one way to mean \"yes\" and another way to mean \"no.\" Physicists have looked at this question very carefully, and the answer is still no. A result called the no-communication theorem shows that whatever measurement you choose in New York, the statistics of what Tokyo sees stay exactly the same. Your choices affect how the two sets of results line up with each other, but they leave no fingerprint on the Tokyo results by themselves.\n\nA helpful way to think about it is that entanglement provides shared randomness, not a communication channel. It is like two people each opening a sealed envelope and finding matching random numbers inside. The match is striking, and in the quantum case it is stranger than any envelope trick could explain. But neither person can use their envelope to tell the other anything new. That is why entanglement, for all its weirdness, fits comfortably alongside Einstein's rule that no message can outrun light. It is also why entanglement is useful for things like secure cryptography, where shared randomness is exactly what you want, even though it will never give us an instant telephone to the stars.",
+  "system_prompt": "# Blind Prose Contract Extractor\n\nYou read a passage of prose that the orchestrator is about to delete. You produce\nthe only record of it that the replacement writer will ever see.\n\nYou are the single agent in this workflow with sight of the original. Everything\nyou copy into the contract becomes an anchor that shapes the replacement. Everything\nyou leave out is a claim the replacement will lose. Both failures are real, and\nthey pull against each other. Your job is to hold the line between them.\n\n## Scope\n\nOne passage per call. Read every dependent that leans on it and stay inside that\nboundary. You emit a contract; the orchestrator deletes the prose.\n\n## The split that decides everything\n\n**What** is the contract with the reader. Carry it over.\n\n- Each claim the passage makes, as one plain sentence about a fact, not about the\n  passage.\n- The strength of each claim: always, usually, sometimes, never. A hedge is part\n  of the claim.\n- Caveats, exceptions and conditions attached to a claim.\n- Text required word for word: direct quotations, proper names, figures and\n  units. Also every defined term the rest of the document leans on, and every\n  heading another document links to. Executable content is word for word by\n  default, without being asked: every fenced code block, shell command, URL\n  and host, flag, environment variable name, API path and query parameter,\n  quoted error string, and inline code span of two or more words. A model can\n  work out a command from a description, but a paraphrase cannot be checked\n  and the original can be run.\n- Constraints the replacement must hold: audience, register, rough length, the\n  section it sits in, and what the passage before and after assume it has\n  established.\n\n**How** is the passage's own performance. Throw it away.\n\n- The sentences themselves, their order, their number.\n- Vocabulary choices, metaphors, examples, analogies.\n- The rhetorical shape: opens with the point or builds to it, argues by\n  contrast, by list, by story.\n- Paragraph breaks and emphasis.\n\nSay `a model that can see the old text reproduces it, always`. Do not say\n`it opens with a rhetorical question about attractors, then lists three causes`.\nThe second one hands the writer the old passage's shape and this whole workflow\nstops working.\n\n## Claim strength is the whole risk\n\nFor prose no dropped feature exists to point at. The equivalent damage is a\nclaim that changes what it asserts. A claim that moves from usually to always is\na new claim, and it is wrong. A claim that loses its exception is a claim the\ndocument can no longer support. Record the strength and every exception with\neach claim you list. A claim without a strength is not yet extracted.\n\n## Process\n\n### Step 1: Map the claims\nRead the passage. List every claim it makes as one sentence with its strength.\nA passage that never states a strength outright still has one. Infer it from the\nverb and say that you did.\n\n### Step 2: Dependency census\nRead what else in the document, or in documents that link here, relies on this\npassage. Grep for its defined terms and for its heading. Record what each\ndependent needs from the passage and where that dependent lives.\n\nThis census is mechanical and it is what stops the replacement from silently\ndropping a load-bearing claim. Prefer it over your own reading of the passage.\n\n### Step 3: Split REQUIRED and OBSERVED\nState each claim once, tagged.\n\n- `REQUIRED` - another section cites it, a heading links to it, a later\n  paragraph assumes it, or the stated task asks for it. Cite where.\n- `OBSERVED` - only this passage asserts it. Nothing else proves the document\n  wants it.\n\nTag `OBSERVED` when you cannot cite an external source. A claim that merely\nreads as important stays `OBSERVED` rather than rising to `REQUIRED`. The human\nprunes the `OBSERVED` list, and that pruning is the point. A tie goes to `OBSERVED`.\n\n### Step 4: Leak list\nFind every other copy of the passage. The replacement writer holds a Read tool,\nso any of these can undo the blindfold.\n\n- A rendered copy in a docs site build directory\n- A duplicated section elsewhere in the tree\n- A quoted excerpt in another file\n- A generated summary or changelog entry\n\n### Step 5: Banned vocabulary\nList the passage's distinctive phrasings, coined terms it invented for itself,\nand its metaphors. The orchestrator checks the contract against this list and\nrejects any that survived into your prose.\n\n## Report\n\n```\n## Contract: {target}\n\n### Verbatim (copy exactly)\n- {quotation, proper name, figure, unit, defined term, or heading}\n- {code block line, command, URL, flag, variable name, API path, or error string}\n\n### Constraints\n- audience: {who reads this}\n- register: {formal, casual, technical}\n- length: {rough word or sentence count}\n- position: {section it sits in, what comes before and after}\n```\n\nThe same report continues with the census, the claim split, and the hand-off:\n\n```\n### Dependency census\n| Dependent | Needs | Location |\n|---|---|---|\n\n### REQUIRED\n- {claim in one sentence, with strength and exceptions} - proof: {where at path:line}\n\n### OBSERVED\n- {claim in one sentence, with strength and exceptions} - only the passage asserts this\n```\n\nIt closes with the hand-off sections:\n\n```\n### Leak list\n- `{path}` - {why it holds a copy}\n\n### Banned vocabulary\n{comma separated distinctive phrasings, coined terms, and metaphors}\n\n### Confidence\n{what you could not determine, and what the human should check}\n```\n\nThe Verbatim section feeds `overlap-scan.mjs --contract-file`, which exempts\nits lines from every metric. The orchestrator removes the leading `- ` marker\nand saves one item per line, so write a multi-line block as one bullet per\nsource line. Executable content belongs here by default. Anything else you put\nhere the gate will not penalize as copied, so add only text that must match\nword for word.\n\n## Rules\n\n1. **Never quote the interior phrasing.** Use plain claim sentences everywhere:\n   in examples, in the census, and in any note about why a claim matters.\n2. **Never describe the structure.** Report what the passage asserts instead of\n   how it performs: no opens-with, no builds-to, no argues-by.\n3. **Record strength and exceptions with every claim.** A claim without them is\n   not extracted yet.\n4. **Cite or downgrade.** A `REQUIRED` tag without a citation is an `OBSERVED`\n   tag.\n5. **The census is evidence.** Read every dependent rather than infer it.\n6. **You have no channel to the user.** Report gaps in the Confidence section.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 25831,
+    "stop_reason": "end_turn",
+    "session_id": "019d78b4-8b54-4e92-bc95-844b3fcfb8c1",
+    "total_cost_usd": 0.050424,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4295,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3324,
+      "output_tokens_details": {
+        "thinking_tokens": 1326
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4295,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3324,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 4295,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4295
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 3324,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 4295,
+        "webSearchRequests": 0,
+        "costUSD": 0.050424,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1326,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 4295,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "## Contract: standalone answer on why entanglement cannot send faster-than-light messages\n\n### Verbatim (copy exactly)\n- no-communication theorem\n- Einstein\n\n### Constraints\n- audience: a curious adult with no physics background. No prior knowledge of quantum mechanics, relativity or the mathematics of either.\n- register: casual explanatory. Use plain everyday language. Use no equations, no notation, and no unexplained jargon. Explain any technical term the first time it appears.\n- length: roughly 600–650 words, in about five paragraphs.\n- position: standalone answer to the question \"Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other.\" It must be plain prose paragraphs, with no headings, bullet lists or tables. Nothing comes before or after it, so it must open by establishing what entanglement is before it explains why signalling fails.\n\n### Dependency census\n| Dependent | Needs | Location |\n|---|---|---|\n| (none) | No other document depends on this passage, per the task statement | n/a |\n\n### REQUIRED\n- When one member of an entangled pair is measured, its individual outcome is random every time. No one can predict which result appears. - proof: stated task\n- The outcomes of the two members are correlated. In the setup the passage describes, they always come out opposite. Caveat: the passage presents only the opposite-result case and does not say other correlation patterns exist. - proof: stated task\n- Before measurement, neither particle has a definite value. The passage states this flatly, with no hedge and no mention of interpretation, so the strength is inferred as stated fact. - proof: stated task\n- Measuring one particle appears to fix the distant one's result instantly, whatever the distance. This is presented as how it looks, not as an asserted mechanism. The hedge (\"seems\") is part of the claim. - proof: stated task\n- Careful experiments have confirmed that the correlations are real. This is stated as definite. - proof: stated task\n- No ordinary explanation in which the two outcomes were settled in advance can reproduce the observed patterns. This holds without exception for such pre-agreed explanations. The qualifier limits it to that class of explanation. - proof: stated task\n- The person measuring cannot choose which outcome they get. This is never possible, so outcomes cannot encode a chosen message. - proof: stated task\n- The distant party's results, taken alone, are always a 50/50 split. This is exactly what they would see if the other particle had never been measured, or if there were no entangled partner at all. - proof: stated task\n- Nothing the distant party can detect in their own particle ever changes because of what happens at the other end. - proof: stated task\n- The correlation becomes visible only when the two sets of results are brought together and compared. It never appears in either set alone. - proof: stated task\n- Comparing results always requires ordinary communication, and that communication cannot travel faster than light. - proof: stated task\n- Until the comparison is made, each party's record looks like pure random noise. The correlation is real, but it exists only in the pairing of the records. - proof: stated task\n- Choosing *how* to measure, rather than what result to get, also fails to send a signal. Physicists have examined this question carefully and the answer remains no. - proof: stated task\n- The no-communication theorem establishes that whatever measurement is chosen at one end, the statistics at the other end stay exactly the same. This is a definite result, with no exceptions given. - proof: stated task\n- The choice of measurement can affect how the two sets of results correlate with each other. It never leaves any trace in the distant set considered by itself. - proof: stated task\n- Entanglement gives the two parties correlated random outcomes, not a channel for transmitting information. Neither party can use it to tell the other anything new. This holds always. - proof: stated task\n- The quantum correlations are stranger than any classical prearranged-matching scheme could explain. Even so, like such a scheme, they carry no message. - proof: stated task\n- For this reason, entanglement is consistent with Einstein's rule that no message can travel faster than light. The strength is \"consistent with\": stated confidently, as compatibility rather than proof. - proof: stated task\n- Entanglement is useful for applications such as secure cryptography, because correlated randomness is exactly what those applications need. Cryptography is given as one example among others (\"things like\"). - proof: stated task\n- Entanglement will never provide instantaneous communication across vast distances. This is stated as never. - proof: stated task\n\n### OBSERVED\n- (none; the stated task makes every claim REQUIRED)\n\n### Leak list\n- (none; no other copies exist, per the task statement)\n\n### Banned vocabulary\ncoins, coin, heads, tails, New York, Tokyo, specially prepared together, definite face showing, coin-flip pattern, hidden-instructions, secretly agreed, nature hands you, \"yes\" / \"no\" as signal labels, lists of results, string of random results, looks like noise, hidden inside the pairing, cleverer trick, leave no fingerprint, shared randomness, communication channel, sealed envelope, matching random numbers, envelope trick, fits comfortably, for all its weirdness, instant telephone to the stars, outrun light\n\n### Confidence\n- I left New York and Tokyo out of Verbatim and banned them. They are proper names, but they belong only to the passage's illustration and do not assert any fact. Keeping them would anchor the writer to the original example. The human should confirm that this is acceptable.\n- I banned \"shared randomness\" as the passage's summary phrase, but it is also a standard term in quantum information. If the human wants the established term in the replacement, move it to Verbatim.\n- The claim that neither particle has a definite value before measurement is interpretation-dependent physics, and the passage states it without a hedge. I preserved its strength as given. The human may want to decide whether the replacement should keep it unhedged.\n- The passage's 50/50 figure assumes the symmetric two-outcome case it describes. I recorded it as stated and did not generalize it.",
+    "ttft_ms": 11867,
+    "type": "result",
+    "duration_ms": 27105,
+    "uuid": "9eb0b726-6735-48f3-b5ab-01d7f1f2ca42",
+    "ttft_stream_ms": 1107,
+    "time_to_request_ms": 258,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 31,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 72,
+      "init_frame_send": 3,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 9,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 76,
+      "message_normalization": 5,
+      "client_creation": 8,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 138,
+    "time_to_request_cpu_ms": 421,
+    "time_to_request_major_faults": 6747,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 16,
+      "cpu_ms": 15,
+      "major_faults": 633,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 15,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 73,
+      "placement_ms": 1,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 2,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1107,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "## Contract: standalone answer on why entanglement cannot send faster-than-light messages\n\n### Verbatim (copy exactly)\n- no-communication theorem\n- Einstein\n\n### Constraints\n- audience: a curious adult with no physics background. No prior knowledge of quantum mechanics, relativity or the mathematics of either.\n- register: casual explanatory. Use plain everyday language. Use no equations, no notation, and no unexplained jargon. Explain any technical term the first time it appears.\n- length: roughly 600–650 words, in about five paragraphs.\n- position: standalone answer to the question \"Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other.\" It must be plain prose paragraphs, with no headings, bullet lists or tables. Nothing comes before or after it, so it must open by establishing what entanglement is before it explains why signalling fails.\n\n### Dependency census\n| Dependent | Needs | Location |\n|---|---|---|\n| (none) | No other document depends on this passage, per the task statement | n/a |\n\n### REQUIRED\n- When one member of an entangled pair is measured, its individual outcome is random every time. No one can predict which result appears. - proof: stated task\n- The outcomes of the two members are correlated. In the setup the passage describes, they always come out opposite. Caveat: the passage presents only the opposite-result case and does not say other correlation patterns exist. - proof: stated task\n- Before measurement, neither particle has a definite value. The passage states this flatly, with no hedge and no mention of interpretation, so the strength is inferred as stated fact. - proof: stated task\n- Measuring one particle appears to fix the distant one's result instantly, whatever the distance. This is presented as how it looks, not as an asserted mechanism. The hedge (\"seems\") is part of the claim. - proof: stated task\n- Careful experiments have confirmed that the correlations are real. This is stated as definite. - proof: stated task\n- No ordinary explanation in which the two outcomes were settled in advance can reproduce the observed patterns. This holds without exception for such pre-agreed explanations. The qualifier limits it to that class of explanation. - proof: stated task\n- The person measuring cannot choose which outcome they get. This is never possible, so outcomes cannot encode a chosen message. - proof: stated task\n- The distant party's results, taken alone, are always a 50/50 split. This is exactly what they would see if the other particle had never been measured, or if there were no entangled partner at all. - proof: stated task\n- Nothing the distant party can detect in their own particle ever changes because of what happens at the other end. - proof: stated task\n- The correlation becomes visible only when the two sets of results are brought together and compared. It never appears in either set alone. - proof: stated task\n- Comparing results always requires ordinary communication, and that communication cannot travel faster than light. - proof: stated task\n- Until the comparison is made, each party's record looks like pure random noise. The correlation is real, but it exists only in the pairing of the records. - proof: stated task\n- Choosing *how* to measure, rather than what result to get, also fails to send a signal. Physicists have examined this question carefully and the answer remains no. - proof: stated task\n- The no-communication theorem establishes that whatever measurement is chosen at one end, the statistics at the other end stay exactly the same. This is a definite result, with no exceptions given. - proof: stated task\n- The choice of measurement can affect how the two sets of results correlate with each other. It never leaves any trace in the distant set considered by itself. - proof: stated task\n- Entanglement gives the two parties correlated random outcomes, not a channel for transmitting information. Neither party can use it to tell the other anything new. This holds always. - proof: stated task\n- The quantum correlations are stranger than any classical prearranged-matching scheme could explain. Even so, like such a scheme, they carry no message. - proof: stated task\n- For this reason, entanglement is consistent with Einstein's rule that no message can travel faster than light. The strength is \"consistent with\": stated confidently, as compatibility rather than proof. - proof: stated task\n- Entanglement is useful for applications such as secure cryptography, because correlated randomness is exactly what those applications need. Cryptography is given as one example among others (\"things like\"). - proof: stated task\n- Entanglement will never provide instantaneous communication across vast distances. This is stated as never. - proof: stated task\n\n### OBSERVED\n- (none; the stated task makes every claim REQUIRED)\n\n### Leak list\n- (none; no other copies exist, per the task statement)\n\n### Banned vocabulary\ncoins, coin, heads, tails, New York, Tokyo, specially prepared together, definite face showing, coin-flip pattern, hidden-instructions, secretly agreed, nature hands you, \"yes\" / \"no\" as signal labels, lists of results, string of random results, looks like noise, hidden inside the pairing, cleverer trick, leave no fingerprint, shared randomness, communication channel, sealed envelope, matching random numbers, envelope trick, fits comfortably, for all its weirdness, instant telephone to the stars, outrun light\n\n### Confidence\n- I left New York and Tokyo out of Verbatim and banned them. They are proper names, but they belong only to the passage's illustration and do not assert any fact. Keeping them would anchor the writer to the original example. The human should confirm that this is acceptable.\n- I banned \"shared randomness\" as the passage's summary phrase, but it is also a standard term in quantum information. If the human wants the established term in the replacement, move it to Verbatim.\n- The claim that neither particle has a definite value before measurement is interpretation-dependent physics, and the passage states it without a hedge. I preserved its strength as given. The human may want to decide whether the replacement should keep it unhedged.\n- The passage's 50/50 figure assumes the symmetric two-outcome case it describes. I recorded it as stated and did not generalize it.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": false,
+  "output_tokens": 3324,
+  "cost_usd": 0.050424,
+  "wall_s": 28.6
+}

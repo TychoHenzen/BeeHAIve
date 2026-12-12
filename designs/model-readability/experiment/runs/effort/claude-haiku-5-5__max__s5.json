@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__max__s5",
+  "model": "claude-haiku-5-5",
+  "effort": "max",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 92570,
+    "stop_reason": "end_turn",
+    "session_id": "1bdca57b-b205-460d-9106-0fd18a994400",
+    "total_cost_usd": 0.0103583,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1053,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 20295,
+      "output_tokens_details": {
+        "thinking_tokens": 19229
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1053,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 20295,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1053,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1053
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 20295,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1053,
+        "webSearchRequests": 0,
+        "costUSD": 0.0103583,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 19229,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1053,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Two particles can be entangled, which means their measurement results are tied together even when the particles are far apart. A standard example is a pair prepared so that if both are measured (checked) in the same way, one always comes out \"up\" and the other \"down.\" Which one is which is random, and each particle on its own looks like a coin flip. The puzzle is that when Alice measures her particle and gets \"up,\" Bob's particle, even on the other side of the planet, is instantly set to give \"down\" if he checks it the same way. That seems like a ready-made messaging system. If they agreed in advance that \"up\" means 1 and \"down\" means 0, it would seem Alice could send Bob messages faster than light.\n\nThe catch is that Alice cannot choose her result. Each measurement produces a random answer, and no amount of care lets her make her particle show \"up\" when she wants it to. Bob, looking only at his own particles, sees a list of ups and downs that looks random whatever Alice does, and her choices leave no trace in his list. The link between the particles shows up only when Alice and Bob bring their two lists together and compare them. That comparison has to travel through an ordinary channel, such as a phone call, a radio signal, or the internet, and all of these move at or below the speed of light. So the instant correlation is real, but it only reveals itself after the slower comparison. A correlation you can recognize only with both records in hand is not a message. A signal is something one side can send and the other side can read on its own.\n\nA rough analogy may help. Imagine two friends each holding a sealed box, where a machine has put one ball in each box, either red in both or blue in both, with the color chosen at random before the boxes were separated. If one friend opens her box and finds red, she knows her friend's box also holds red. But she had no say in the color, and she cannot make a blue ball appear when she would prefer one, so she has no way to encode a message in what she finds. Her friend sees a random color either way. Quantum entanglement is stranger than this picture, because experiments testing a result known as Bell's theorem have ruled out the idea that the particles carry a complete set of answers decided in advance. But the reason it cannot carry messages is the same: each person's results are random, and any pattern appears only when the two sets are compared.\n\nPhysicists have a precise name for this principle: the no-signaling theorem. It follows directly from the mathematics of quantum mechanics. It says that the probability of any particular result on Alice's side is exactly the same no matter which measurement Bob chooses to make on his side, and vice versa. In practical terms, nothing Alice does changes any statistic Bob can observe on his own. Any message would have to live in a pattern that appears only when both records are compared, and that comparison is always limited by ordinary communication.\n\nThis is why entanglement fits comfortably with Einstein's theory of relativity, which holds that no information can travel faster than light. Einstein himself found the link unsettling and called it \"spooky action at a distance,\" but the spookiness turns out to be something that cannot be used for communication. Entanglement is still genuinely useful. It makes possible tricks like quantum teleportation, which moves the quantum information in a particle rather than the particle itself, and some forms of quantum cryptography. Both still depend on ordinary, light-speed-limited messages to work, so they don't get around the cosmic speed limit either.",
+    "ttft_ms": 89844,
+    "type": "result",
+    "duration_ms": 95431,
+    "uuid": "72c3647a-129c-47e0-9446-f767f7d755d7",
+    "ttft_stream_ms": 831,
+    "time_to_request_ms": 175,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 38,
+      "input_hooks": 3,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 38,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 1,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 9,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 42,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 93,
+    "time_to_request_cpu_ms": 281,
+    "time_to_request_major_faults": 6206,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 29,
+      "cpu_ms": 47,
+      "major_faults": 1337,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 29,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 40,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 831,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Two particles can be entangled, which means their measurement results are tied together even when the particles are far apart. A standard example is a pair prepared so that if both are measured (checked) in the same way, one always comes out \"up\" and the other \"down.\" Which one is which is random, and each particle on its own looks like a coin flip. The puzzle is that when Alice measures her particle and gets \"up,\" Bob's particle, even on the other side of the planet, is instantly set to give \"down\" if he checks it the same way. That seems like a ready-made messaging system. If they agreed in advance that \"up\" means 1 and \"down\" means 0, it would seem Alice could send Bob messages faster than light.\n\nThe catch is that Alice cannot choose her result. Each measurement produces a random answer, and no amount of care lets her make her particle show \"up\" when she wants it to. Bob, looking only at his own particles, sees a list of ups and downs that looks random whatever Alice does, and her choices leave no trace in his list. The link between the particles shows up only when Alice and Bob bring their two lists together and compare them. That comparison has to travel through an ordinary channel, such as a phone call, a radio signal, or the internet, and all of these move at or below the speed of light. So the instant correlation is real, but it only reveals itself after the slower comparison. A correlation you can recognize only with both records in hand is not a message. A signal is something one side can send and the other side can read on its own.\n\nA rough analogy may help. Imagine two friends each holding a sealed box, where a machine has put one ball in each box, either red in both or blue in both, with the color chosen at random before the boxes were separated. If one friend opens her box and finds red, she knows her friend's box also holds red. But she had no say in the color, and she cannot make a blue ball appear when she would prefer one, so she has no way to encode a message in what she finds. Her friend sees a random color either way. Quantum entanglement is stranger than this picture, because experiments testing a result known as Bell's theorem have ruled out the idea that the particles carry a complete set of answers decided in advance. But the reason it cannot carry messages is the same: each person's results are random, and any pattern appears only when the two sets are compared.\n\nPhysicists have a precise name for this principle: the no-signaling theorem. It follows directly from the mathematics of quantum mechanics. It says that the probability of any particular result on Alice's side is exactly the same no matter which measurement Bob chooses to make on his side, and vice versa. In practical terms, nothing Alice does changes any statistic Bob can observe on his own. Any message would have to live in a pattern that appears only when both records are compared, and that comparison is always limited by ordinary communication.\n\nThis is why entanglement fits comfortably with Einstein's theory of relativity, which holds that no information can travel faster than light. Einstein himself found the link unsettling and called it \"spooky action at a distance,\" but the spookiness turns out to be something that cannot be used for communication. Entanglement is still genuinely useful. It makes possible tricks like quantum teleportation, which moves the quantum information in a particle rather than the particle itself, and some forms of quantum cryptography. Both still depend on ordinary, light-speed-limited messages to work, so they don't get around the cosmic speed limit either.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 20295,
+  "cost_usd": 0.0103583,
+  "wall_s": 96.8
+}

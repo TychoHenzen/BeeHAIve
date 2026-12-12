@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-6__medium__s2",
+  "model": "claude-sonnet-4-6",
+  "effort": "medium",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 18191,
+    "stop_reason": "end_turn",
+    "session_id": "aa9cb148-8710-431d-955e-5baafddc739d",
+    "total_cost_usd": 0.014403,
+    "usage": {
+      "input_tokens": 826,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 795,
+      "output_tokens_details": {
+        "thinking_tokens": 46
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 826,
+          "output_tokens": 795,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-6": {
+        "inputTokens": 826,
+        "outputTokens": 795,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.014403,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 46,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of those phenomena that sounds, on the surface, like it should obviously allow faster-than-light communication. Two particles become entangled, you send one to a friend on the other side of the galaxy, and the moment you measure yours, theirs snaps into a correlated state instantaneously. No signal, no delay, just instant connection across any distance. So why can't you use that to send a message?\n\nThe key is understanding what actually happens when you measure an entangled particle. Before measurement, the particle doesn't have a definite value for the property you're about to measure — it genuinely exists in a kind of blur of possibilities. When you measure it, it \"picks\" a value at random. The entanglement means that your friend's particle will, when they measure it, pick a correlated value. If yours comes up spin-up, theirs will come up spin-down. But — and this is the crucial part — *you cannot control which result you get.* The outcome is random. You can't decide to make your particle come up spin-up in order to send a \"1,\" or spin-down to send a \"0.\" Nature makes that choice, not you.\n\nSo your friend, sitting far away, measures their particle and gets a result. But they have no way of knowing whether that result is because you measured yours, or because they just happened to measure first, or even whether you've measured yours at all yet. Their result looks like random noise. It doesn't carry any mark that says \"this was influenced by a measurement on the other side.\" From their perspective, nothing distinguishes the entangled situation from just having a particle that randomly gives a result.\n\nThe only way your friend can verify that something interesting is happening — that the results are actually correlated — is if they compare notes with you. And comparing notes requires sending that information through ordinary channels, which are limited by the speed of light. The entanglement is real, but the correlation it produces is only *visible* after the fact, once you bring the two records together the slow way. The faster-than-light \"effect\" turns out to be a kind of bookkeeping miracle that you can only appreciate in hindsight, never exploit in the moment.\n\nA useful analogy: imagine you write \"heads\" on one slip of paper and \"tails\" on another, then seal them in envelopes and send one to a friend on another continent. The moment your friend opens theirs and sees \"tails,\" they instantly know yours says \"heads\" — information that traveled no distance at all, in a sense. But nothing actually moved between you. The correlation was baked in from the start. Quantum entanglement is stranger than this (the particles really don't have definite values before measurement, unlike the pre-written slips), but the basic reason communication fails is the same: your friend learning something about your particle doesn't mean you *sent* them anything. For a message to exist, the sender has to be able to choose what to transmit. In entanglement, there's nothing to choose.\n\nThis isn't a matter of technology not being good enough yet. It's a deep structural feature of how quantum mechanics works. The randomness isn't a bug that cleverer experimenters might engineer around — it's precisely what prevents the whole setup from becoming a loophole in the speed-of-light limit. Physics, as it turns out, is quite tidy about these things.",
+    "ttft_ms": 1566,
+    "type": "result",
+    "duration_ms": 22077,
+    "uuid": "29e4a2e9-391c-495e-9431-6e750504abb1",
+    "ttft_stream_ms": 1077,
+    "time_to_request_ms": 247,
+    "time_to_request_phases_ms": {
+      "other": 9,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 21,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 4,
+      "init_message": 66,
+      "init_frame_send": 4,
+      "engine_pickup": 5,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 7,
+      "query_setup": 2,
+      "model_gates": 0,
+      "tool_schema_build": 84,
+      "message_normalization": 5,
+      "client_creation": 5,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 124,
+    "time_to_request_cpu_ms": 281,
+    "time_to_request_major_faults": 6453,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 11,
+      "cpu_ms": 16,
+      "major_faults": 622,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 11,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 81,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1077,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of those phenomena that sounds, on the surface, like it should obviously allow faster-than-light communication. Two particles become entangled, you send one to a friend on the other side of the galaxy, and the moment you measure yours, theirs snaps into a correlated state instantaneously. No signal, no delay, just instant connection across any distance. So why can't you use that to send a message?\n\nThe key is understanding what actually happens when you measure an entangled particle. Before measurement, the particle doesn't have a definite value for the property you're about to measure — it genuinely exists in a kind of blur of possibilities. When you measure it, it \"picks\" a value at random. The entanglement means that your friend's particle will, when they measure it, pick a correlated value. If yours comes up spin-up, theirs will come up spin-down. But — and this is the crucial part — *you cannot control which result you get.* The outcome is random. You can't decide to make your particle come up spin-up in order to send a \"1,\" or spin-down to send a \"0.\" Nature makes that choice, not you.\n\nSo your friend, sitting far away, measures their particle and gets a result. But they have no way of knowing whether that result is because you measured yours, or because they just happened to measure first, or even whether you've measured yours at all yet. Their result looks like random noise. It doesn't carry any mark that says \"this was influenced by a measurement on the other side.\" From their perspective, nothing distinguishes the entangled situation from just having a particle that randomly gives a result.\n\nThe only way your friend can verify that something interesting is happening — that the results are actually correlated — is if they compare notes with you. And comparing notes requires sending that information through ordinary channels, which are limited by the speed of light. The entanglement is real, but the correlation it produces is only *visible* after the fact, once you bring the two records together the slow way. The faster-than-light \"effect\" turns out to be a kind of bookkeeping miracle that you can only appreciate in hindsight, never exploit in the moment.\n\nA useful analogy: imagine you write \"heads\" on one slip of paper and \"tails\" on another, then seal them in envelopes and send one to a friend on another continent. The moment your friend opens theirs and sees \"tails,\" they instantly know yours says \"heads\" — information that traveled no distance at all, in a sense. But nothing actually moved between you. The correlation was baked in from the start. Quantum entanglement is stranger than this (the particles really don't have definite values before measurement, unlike the pre-written slips), but the basic reason communication fails is the same: your friend learning something about your particle doesn't mean you *sent* them anything. For a message to exist, the sender has to be able to choose what to transmit. In entanglement, there's nothing to choose.\n\nThis isn't a matter of technology not being good enough yet. It's a deep structural feature of how quantum mechanics works. The randomness isn't a bug that cleverer experimenters might engineer around — it's precisely what prevents the whole setup from becoming a loophole in the speed-of-light limit. Physics, as it turns out, is quite tidy about these things.",
+  "served_models": [
+    "claude-sonnet-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 795,
+  "cost_usd": 0.014403,
+  "wall_s": 23.3
+}

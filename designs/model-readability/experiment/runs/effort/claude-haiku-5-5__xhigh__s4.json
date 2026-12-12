@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__xhigh__s4",
+  "model": "claude-haiku-5-5",
+  "effort": "xhigh",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 16208,
+    "stop_reason": "end_turn",
+    "session_id": "c7074a24-08f0-4caa-8032-6754920c90d4",
+    "total_cost_usd": 0.0015930999999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1057,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2763,
+      "output_tokens_details": {
+        "thinking_tokens": 1876
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1057,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2763,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1057,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1057
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 2763,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1057,
+        "webSearchRequests": 0,
+        "costUSD": 0.0015930999999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1876,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1057,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement links two particles so that their measured properties are related. Suppose two particles are prepared together and then separated by a great distance. If you measure one and find it spinning \"up,\" the other will always show \"down\" when measured along the same direction. The puzzle is that this link seems to act instantly, across any distance. That raises a tempting question: if measuring one particle instantly affects the other, could you use that to send a message by choosing your measurements carefully?\n\nThe answer is no, because you have no control over the outcome. When you measure one of your entangled particles, the result is random. You get up or down, roughly half the time each, and no setting on your equipment lets you pick which one you'll get. The correlation exists only in the relationship between the two results, not in either result on its own. Your partner, far away, also gets a random-looking sequence of results when she measures her particle. Looking at her own data, which is all she has, she sees the same random pattern whether or not you measured, and whichever direction you chose. Her side's statistics do not change based on anything you do, so nothing in her data carries your message.\n\nA familiar analogy helps here. Imagine two people who each receive a sealed envelope from a shared stack, and the stack was prepared so that the two envelopes always contain matching symbols. Each person, opening only their own envelope, sees a symbol that looks random. Neither can tell from their own envelope what the other has, and neither can force the other's envelope to say something specific. The match is real, but it's only visible when they compare notes afterward. Quantum entanglement is stranger than this, because the correlations cannot be explained by the particles simply carrying pre-agreed instructions, as the envelopes do. Physicists have confirmed this in many experiments. But the core limitation is the same: the correlation can't be used to send a signal.\n\nTo actually communicate, the two sides would have to compare their results, and comparing requires an ordinary signal such as a phone call, a text, or a letter. Those travel no faster than light. Only after your partner receives your list of results can she identify the pattern hidden in the matching pairs, and she could only recognize that pattern because the two of you agreed beforehand on what to look for. Without that ordinary communication, the correlations are like a code that nobody can read.\n\nThis also fits with Einstein's theory of relativity, which holds that no information can travel faster than light. Entanglement is consistent with that rule because it doesn't carry information at all. Physicists have proven mathematically that quantum mechanics forbids using entanglement to send messages, and this result, often called the no-signaling theorem, holds under every major interpretation of what quantum mechanics means. The \"spooky\" part is real in the sense that the correlations are stronger than any ordinary explanation allows, but they are one-way links with no way to send a message through them.",
+    "ttft_ms": 12139,
+    "type": "result",
+    "duration_ms": 18755,
+    "uuid": "939db663-9259-4842-bb74-16b779c6464b",
+    "ttft_stream_ms": 1135,
+    "time_to_request_ms": 461,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 42,
+      "input_hooks": 8,
+      "conversation_append": 1,
+      "tool_pool_refresh": 4,
+      "init_message": 104,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 9,
+      "message_prep": 3,
+      "model_config_wait": 3,
+      "autocompact": 4,
+      "request_announcements": 22,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 189,
+      "message_normalization": 6,
+      "client_creation": 8,
+      "request_build": 26
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 262,
+    "time_to_request_cpu_ms": 359,
+    "time_to_request_major_faults": 6185,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 25,
+      "cpu_ms": 31,
+      "major_faults": 531,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 26,
+      "render_ms": 5,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 186,
+      "placement_ms": 1,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 14,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1136,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement links two particles so that their measured properties are related. Suppose two particles are prepared together and then separated by a great distance. If you measure one and find it spinning \"up,\" the other will always show \"down\" when measured along the same direction. The puzzle is that this link seems to act instantly, across any distance. That raises a tempting question: if measuring one particle instantly affects the other, could you use that to send a message by choosing your measurements carefully?\n\nThe answer is no, because you have no control over the outcome. When you measure one of your entangled particles, the result is random. You get up or down, roughly half the time each, and no setting on your equipment lets you pick which one you'll get. The correlation exists only in the relationship between the two results, not in either result on its own. Your partner, far away, also gets a random-looking sequence of results when she measures her particle. Looking at her own data, which is all she has, she sees the same random pattern whether or not you measured, and whichever direction you chose. Her side's statistics do not change based on anything you do, so nothing in her data carries your message.\n\nA familiar analogy helps here. Imagine two people who each receive a sealed envelope from a shared stack, and the stack was prepared so that the two envelopes always contain matching symbols. Each person, opening only their own envelope, sees a symbol that looks random. Neither can tell from their own envelope what the other has, and neither can force the other's envelope to say something specific. The match is real, but it's only visible when they compare notes afterward. Quantum entanglement is stranger than this, because the correlations cannot be explained by the particles simply carrying pre-agreed instructions, as the envelopes do. Physicists have confirmed this in many experiments. But the core limitation is the same: the correlation can't be used to send a signal.\n\nTo actually communicate, the two sides would have to compare their results, and comparing requires an ordinary signal such as a phone call, a text, or a letter. Those travel no faster than light. Only after your partner receives your list of results can she identify the pattern hidden in the matching pairs, and she could only recognize that pattern because the two of you agreed beforehand on what to look for. Without that ordinary communication, the correlations are like a code that nobody can read.\n\nThis also fits with Einstein's theory of relativity, which holds that no information can travel faster than light. Entanglement is consistent with that rule because it doesn't carry information at all. Physicists have proven mathematically that quantum mechanics forbids using entanglement to send messages, and this result, often called the no-signaling theorem, holds under every major interpretation of what quantum mechanics means. The \"spooky\" part is real in the sense that the correlations are stronger than any ordinary explanation allows, but they are one-way links with no way to send a message through them.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2763,
+  "cost_usd": 0.0015930999999999999,
+  "wall_s": 21.0
+}

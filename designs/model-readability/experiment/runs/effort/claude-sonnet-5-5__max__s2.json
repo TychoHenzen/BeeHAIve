@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__max__s2",
+  "model": "claude-sonnet-5-5",
+  "effort": "max",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 128036,
+    "stop_reason": "end_turn",
+    "session_id": "c266350e-48b2-4b3b-b0d5-71469e733f45",
+    "total_cost_usd": 0.181886,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1033,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 17775,
+      "output_tokens_details": {
+        "thinking_tokens": 16492
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1033,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 17775,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1033,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1033
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 17775,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1033,
+        "webSearchRequests": 0,
+        "costUSD": 0.181886,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 16492,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1033,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two particles created together in a special way and then carried far apart, one to Alice in New York and the other to Bob in Tokyo. Each particle can be measured, and the measurement gives one of two answers, which we'll call \"up\" and \"down.\" On its own, each result is completely random, like a fair coin toss. Yet whenever Alice and Bob measure their particles in the same way, their answers match. If Alice gets up, so does Bob, and if she gets down, so does he. That combination, individually random but always in agreement no matter the distance, is the heart of entanglement.\n\nWhat makes this unsettling is that the particles don't seem to have decided their answers in advance. You might suspect they work like a pair of gloves mailed in separate boxes. Open yours, find a left glove, and you instantly know the other box holds a right one. Nothing mysterious is going on, because each glove was left or right all along. But careful experiments, including work honored with the 2022 Nobel Prize in Physics, have shown that pre-arranged answers like that can't explain entangled particles. So it really does look as though Alice's measurement instantly fixes Bob's result on the other side of the planet.\n\nHere is the catch. To send a message, you need to control something on your end that the other person can detect on theirs. Alice can't control the one thing that matters: her result. When she measures, nature hands her up or down at random, so she can't choose up to mean \"yes\" and down to mean \"no.\" Bob gets the matching answer, but since neither of them chose it, no message has been sent. It's like owning one of a pair of magic coins that always land the same way. That sounds like a perfect telegraph until you realize you can't make your coin come up heads. You flip it and see what you get, and so does your friend.\n\nFrom Bob's side, things look even less promising. If he measures particle after particle and writes down the results, he sees a random jumble of ups and downs, about half of each. His list looks just as random, with exactly the same odds, whether Alice is measuring her particles or leaving them alone. Nothing in his data reveals anything about what she's doing. The agreement only shows up when the two of them lay their lists side by side. To do that, one of them has to send the other their results by phone, email or some other ordinary means, and none of those can outrun light. The connection is real, but it can only be seen in hindsight, after a slower message has arrived.\n\nPeople have naturally hunted for loopholes. Alice can't choose her results, but she can choose how to measure, roughly like choosing which direction to point her instrument. Couldn't that choice leave a detectable trace in Tokyo? No. A general result called the no-communication theorem shows that nothing done to one particle changes the odds of what is seen at the other. Could Bob examine his particle closely enough to tell whether its partner has already been measured? Also no. A single measurement gives only a single random answer, and quantum mechanics forbids making perfect copies of a particle's state that he could study over and over. Every clever route runs into the same wall.\n\nPhysicists still debate what is really happening, including whether one particle truly influences the other or whether \"influence\" is the wrong way to think about it. But every interpretation agrees on the practical bottom line: entanglement gives two distant people matching randomness, never a lever to pull. That shared randomness is useful, because it can serve as a secret key for encrypting messages. The encrypted messages themselves, however, still have to travel the ordinary way.\n\nThis fits neatly with Einstein's relativity. Suppose two measurements are made so close together in time that not even light could cross the distance between them. Then observers moving at different speeds can disagree about which measurement happened first. If one measurement were sending a signal to the other, that disagreement would open the door to paradoxes, such as messages arriving before they were sent. Because nothing usable passes between the particles, no paradox arises, and the predictions come out the same whichever measurement you treat as first. Nature lets entangled particles stay in step across any distance, but it never lets anyone use that to talk.",
+    "ttft_ms": 122663,
+    "type": "result",
+    "duration_ms": 131574,
+    "uuid": "4b6374ea-fdf2-49d3-be9f-e233117c2d1d",
+    "ttft_stream_ms": 1669,
+    "time_to_request_ms": 1161,
+    "time_to_request_phases_ms": {
+      "other": 20,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 13,
+      "input_attachments": 83,
+      "input_hooks": 11,
+      "conversation_append": 3,
+      "tool_pool_refresh": 4,
+      "init_message": 363,
+      "init_frame_send": 3,
+      "engine_pickup": 3,
+      "loop_entry": 12,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 8,
+      "request_announcements": 53,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 479,
+      "message_normalization": 5,
+      "client_creation": 39,
+      "request_build": 52
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 648,
+    "time_to_request_cpu_ms": 327,
+    "time_to_request_major_faults": 6077,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 67,
+      "cpu_ms": 62,
+      "major_faults": 1409,
+      "setup_ms": 4,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 66,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 2,
+      "waits_ms": 475,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 17,
+      "retry_setup_ms": 15,
+      "sent_build_ms": 12,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1669,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two particles created together in a special way and then carried far apart, one to Alice in New York and the other to Bob in Tokyo. Each particle can be measured, and the measurement gives one of two answers, which we'll call \"up\" and \"down.\" On its own, each result is completely random, like a fair coin toss. Yet whenever Alice and Bob measure their particles in the same way, their answers match. If Alice gets up, so does Bob, and if she gets down, so does he. That combination, individually random but always in agreement no matter the distance, is the heart of entanglement.\n\nWhat makes this unsettling is that the particles don't seem to have decided their answers in advance. You might suspect they work like a pair of gloves mailed in separate boxes. Open yours, find a left glove, and you instantly know the other box holds a right one. Nothing mysterious is going on, because each glove was left or right all along. But careful experiments, including work honored with the 2022 Nobel Prize in Physics, have shown that pre-arranged answers like that can't explain entangled particles. So it really does look as though Alice's measurement instantly fixes Bob's result on the other side of the planet.\n\nHere is the catch. To send a message, you need to control something on your end that the other person can detect on theirs. Alice can't control the one thing that matters: her result. When she measures, nature hands her up or down at random, so she can't choose up to mean \"yes\" and down to mean \"no.\" Bob gets the matching answer, but since neither of them chose it, no message has been sent. It's like owning one of a pair of magic coins that always land the same way. That sounds like a perfect telegraph until you realize you can't make your coin come up heads. You flip it and see what you get, and so does your friend.\n\nFrom Bob's side, things look even less promising. If he measures particle after particle and writes down the results, he sees a random jumble of ups and downs, about half of each. His list looks just as random, with exactly the same odds, whether Alice is measuring her particles or leaving them alone. Nothing in his data reveals anything about what she's doing. The agreement only shows up when the two of them lay their lists side by side. To do that, one of them has to send the other their results by phone, email or some other ordinary means, and none of those can outrun light. The connection is real, but it can only be seen in hindsight, after a slower message has arrived.\n\nPeople have naturally hunted for loopholes. Alice can't choose her results, but she can choose how to measure, roughly like choosing which direction to point her instrument. Couldn't that choice leave a detectable trace in Tokyo? No. A general result called the no-communication theorem shows that nothing done to one particle changes the odds of what is seen at the other. Could Bob examine his particle closely enough to tell whether its partner has already been measured? Also no. A single measurement gives only a single random answer, and quantum mechanics forbids making perfect copies of a particle's state that he could study over and over. Every clever route runs into the same wall.\n\nPhysicists still debate what is really happening, including whether one particle truly influences the other or whether \"influence\" is the wrong way to think about it. But every interpretation agrees on the practical bottom line: entanglement gives two distant people matching randomness, never a lever to pull. That shared randomness is useful, because it can serve as a secret key for encrypting messages. The encrypted messages themselves, however, still have to travel the ordinary way.\n\nThis fits neatly with Einstein's relativity. Suppose two measurements are made so close together in time that not even light could cross the distance between them. Then observers moving at different speeds can disagree about which measurement happened first. If one measurement were sending a signal to the other, that disagreement would open the door to paradoxes, such as messages arriving before they were sent. Because nothing usable passes between the particles, no paradox arises, and the predictions come out the same whichever measurement you treat as first. Nature lets entangled particles stay in step across any distance, but it never lets anyone use that to talk.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 17775,
+  "cost_usd": 0.181886,
+  "wall_s": 136.4
+}

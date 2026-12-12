@@ -1,0 +1,47 @@
+# SkillOpt run: optimize the blind-rewrite skill on real development messages
+# the readability gate rejected, scored by the replayed gate plus owner points.
+# Paths are absolute because SkillOpt's repository lives in the scratchpad.
+_base_: C:/Users/siriu/AppData/Local/Temp/claude/798d703c53bc9a73/6c80f832-6a36-4ddc-ac51-0e1bb51397c2/scratchpad/skillopt-repo/configs/_base_/default.yaml
+
+model:
+  optimizer: claude-opus-5-5
+  target: claude-sonnet-5-5      # informational: rollouts run the agents' `sonnet` alias
+  optimizer_backend: claude_chat
+  target_backend: claude_chat
+  reasoning_effort: medium
+
+train:
+  num_epochs: 2
+  batch_size: 6                  # 12 train drafts -> 2 steps per epoch, 4 steps
+  accumulation: 1
+  seed: 42
+
+gradient:
+  minibatch_size: 3
+  merge_batch_size: 8
+  analyst_workers: 2
+  failure_only: false
+
+optimizer:
+  learning_rate: 4
+  min_learning_rate: 2
+  lr_scheduler: cosine
+  # ASSUMPTION: slow updates and the meta-skill memory add rollouts the
+  # budget does not cover; they stay off as in the first run.
+  use_slow_update: false
+  use_meta_skill: false
+
+evaluation:
+  use_gate: true
+  gate_metric: soft
+  sel_env_num: 0
+  test_env_num: 0
+  eval_test: false               # the 12 picked drafts are tested separately
+
+env:
+  name: devrewrite
+  skill_init: C:/Users/siriu/PycharmProjects/BeeHAIve/designs/model-readability/experiment/skillopt/seed_skill.md
+  split_mode: split_dir
+  split_dir: C:/Users/siriu/PycharmProjects/BeeHAIve/designs/model-readability/experiment/devwork/data_split
+  workers: 10
+  limit: 0

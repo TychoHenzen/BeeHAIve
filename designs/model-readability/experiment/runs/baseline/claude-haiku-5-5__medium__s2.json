@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__medium__s2",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 5479,
+    "stop_reason": "end_turn",
+    "session_id": "33f77f3a-d098-466a-a5c5-f57b324d7c3f",
+    "total_cost_usd": 0.0006155,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1054,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 809,
+      "output_tokens_details": {
+        "thinking_tokens": 204
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1054,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 809,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1054,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1054
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 809,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1054,
+        "webSearchRequests": 0,
+        "costUSD": 0.0006155,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 204,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1054,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement links two particles so that their measurement results are correlated: when you measure one, you learn something about the other, no matter how far apart they are. But the link can't carry a message, because the outcome of any single measurement is random. Suppose two people, Alice and Bob, share entangled pairs of particles. When Alice measures one of her particles, she gets a result like \"up\" or \"down,\" and each result comes out with roughly equal odds. She cannot choose which one she gets. Bob, measuring his particles, sees the same kind of random results. Looking only at his own side, he sees nothing but noise, with no sign that Alice did anything.\n\nThe correlation only becomes visible when the two sets of results are compared. If Alice and Bob both record their outcomes and later line them up, they find the patterns match in ways that ordinary random coincidence could not produce. But to compare them, they must exchange their records through a normal channel like a phone call or a data link, and those travel no faster than light. The \"instant\" effect exists only in the joint pattern, and that pattern can't be seen until the slower information arrives. So Alice's choice of what to measure can't be read by Bob in advance.\n\nA natural question is whether Alice could rig her results to send a signal, perhaps by measuring in a way that makes Bob's results come out a certain way. Physicists have shown this is impossible. Any attempt to change Bob's view of his own results would change the odds in a way that his own measurements would reveal, and the rules of quantum mechanics forbid this. A related rule, the \"no-cloning theorem,\" says you can't make an identical copy of an unknown quantum state, which removes another route for cheating by copying particles to check their state before measuring.\n\nSo entanglement is real and strange, but it is a shared resource for producing matching random numbers, not a telegraph. Any information it provides depends on ordinary communication that obeys the speed limit of light.",
+    "ttft_ms": 2181,
+    "type": "result",
+    "duration_ms": 8619,
+    "uuid": "b64fa9c7-770f-4bba-8401-25ac108752b3",
+    "ttft_stream_ms": 1109,
+    "time_to_request_ms": 390,
+    "time_to_request_phases_ms": {
+      "other": 14,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 60,
+      "input_hooks": 6,
+      "conversation_append": 0,
+      "tool_pool_refresh": 4,
+      "init_message": 91,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 8,
+      "model_config_wait": 4,
+      "autocompact": 4,
+      "request_announcements": 17,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 130,
+      "message_normalization": 4,
+      "client_creation": 9,
+      "request_build": 16
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 250,
+    "time_to_request_cpu_ms": 453,
+    "time_to_request_major_faults": 4452,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 46,
+      "cpu_ms": 94,
+      "major_faults": 750,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 46,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 127,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 7,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 2,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1109,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement links two particles so that their measurement results are correlated: when you measure one, you learn something about the other, no matter how far apart they are. But the link can't carry a message, because the outcome of any single measurement is random. Suppose two people, Alice and Bob, share entangled pairs of particles. When Alice measures one of her particles, she gets a result like \"up\" or \"down,\" and each result comes out with roughly equal odds. She cannot choose which one she gets. Bob, measuring his particles, sees the same kind of random results. Looking only at his own side, he sees nothing but noise, with no sign that Alice did anything.\n\nThe correlation only becomes visible when the two sets of results are compared. If Alice and Bob both record their outcomes and later line them up, they find the patterns match in ways that ordinary random coincidence could not produce. But to compare them, they must exchange their records through a normal channel like a phone call or a data link, and those travel no faster than light. The \"instant\" effect exists only in the joint pattern, and that pattern can't be seen until the slower information arrives. So Alice's choice of what to measure can't be read by Bob in advance.\n\nA natural question is whether Alice could rig her results to send a signal, perhaps by measuring in a way that makes Bob's results come out a certain way. Physicists have shown this is impossible. Any attempt to change Bob's view of his own results would change the odds in a way that his own measurements would reveal, and the rules of quantum mechanics forbid this. A related rule, the \"no-cloning theorem,\" says you can't make an identical copy of an unknown quantum state, which removes another route for cheating by copying particles to check their state before measuring.\n\nSo entanglement is real and strange, but it is a shared resource for producing matching random numbers, not a telegraph. Any information it provides depends on ordinary communication that obeys the speed limit of light.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 809,
+  "cost_usd": 0.0006155,
+  "wall_s": 10.8
+}

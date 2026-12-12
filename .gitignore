@@ -41,3 +41,21 @@ dist/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Section SVGs written by designs/*/draw/build.mjs; page.svg is composed from them
+designs/*/sections/
+
+# SkillOpt trainer state and rollouts written by designs/model-readability/experiment/skillopt/run_skillopt.py
+designs/model-readability/experiment/skillopt/out/
+# Writer-model check rollouts written by skillopt/writer_check.py
+designs/model-readability/experiment/skillopt/out_checks/
+# Source, gold-claim and reference call records written by skillopt/make_data.py and judge_check.py
+designs/model-readability/experiment/skillopt/data_runs/
+# Excerpts of private transcripts and rewrite runs written by designs/model-readability/experiment/devwork/*.py
+designs/model-readability/experiment/devwork/data/
+designs/model-readability/experiment/devwork/runs/
+designs/model-readability/experiment/devwork/data_split/
+designs/model-readability/experiment/devwork/out/
+
+# Detector cache and ignore list written by the impeccable design hook
+.impeccable/

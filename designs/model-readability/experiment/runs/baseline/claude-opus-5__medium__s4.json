@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__medium__s4",
+  "model": "claude-opus-5",
+  "effort": "medium",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 20734,
+    "stop_reason": "end_turn",
+    "session_id": "ae12d380-274f-4f92-8b81-cc11666c7203",
+    "total_cost_usd": 0.04142,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1046,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1238,
+      "output_tokens_details": {
+        "thinking_tokens": 21
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1046,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1238,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1046,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1046
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1238,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1046,
+        "webSearchRequests": 0,
+        "costUSD": 0.04142,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 21,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1046,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine a factory that makes pairs of gloves, one left and one right, seals each glove in an identical box, and mails one box to you in Tokyo and the other to a friend in Oslo. Neither of you knows which glove you have until you open your box. The moment you open yours and see a left glove, you know instantly — faster than any signal could travel — that your friend has the right one. Nothing traveled between the boxes. The correlation was baked in at the factory, and your sudden knowledge about Oslo is just inference, not influence.\n\nQuantum entanglement is stranger than the glove story in an important way, but it shares the crucial feature that makes faster-than-light messaging impossible. When two particles are entangled, they genuinely don't have definite properties until measured — experiments have ruled out the idea that the answers were simply written down in advance, hidden inside the boxes. And yet when you measure one particle and your distant partner measures the other, your results match up in ways that are too tightly coordinated to be explained by any pre-arranged plan. This is what makes physicists uneasy, and it's why Einstein called it \"spooky action at a distance.\"\n\nSo why can't you exploit it? Because of what your own measurement actually looks like to you. When you measure your particle, the outcome you get is completely random. If you're measuring something like a particle's spin along a chosen axis, you get \"up\" half the time and \"down\" half the time, in an unpredictable sequence, and there is nothing you can do to bias it. You cannot choose to get \"up.\" You cannot nudge the odds. Your results are an unbroken stream of coin flips. Your partner in Oslo sees exactly the same thing: her own private stream of coin flips, statistically indistinguishable from noise, no matter what you do on your end — whether you measure, don't measure, or smash your particle with a hammer.\n\nThe magic only appears when the two lists of coin flips are compared side by side. Then you discover the flips weren't independent: they line up in patterns no classical factory could have produced. But comparing the lists requires sending them to one place, and that has to happen by phone, email, radio, or courier — all limited by the speed of light. The entanglement provides the correlation; it does not provide a channel. It's as if you and your partner were each handed a sealed page of random letters, and only by bringing the pages together could you see they formed matching text. The information was never transmitted at the moment of measurement, because at that moment neither party could tell anything had happened at all.\n\nThis isn't a practical engineering limitation that better equipment might overcome. It's a theorem, usually called the no-communication theorem, and it falls directly out of the mathematics of quantum mechanics: whatever operations you perform on your particle, the statistics your distant partner observes are provably unchanged. That's the precise sense in which \"measuring one particle instantly affects the other\" is misleading. Something about the joint description of the pair updates instantly, but nothing locally observable at the far end changes. The only way to notice the effect is to already have the far end's data in hand, by which point a light-speed message has already arrived.\n\nIt helps to be a little suspicious of the word \"instantly\" here too. Whether your measurement happened \"before\" or \"after\" your partner's isn't even a well-defined question when the two events are far apart and nearly simultaneous — relativity says different observers moving at different speeds will disagree about the order. Both of you can consistently regard yourself as having gone first and \"collapsed\" the other's particle. That the two stories never conflict, and that no one can ever use either story to get a message across, is quantum mechanics and relativity fitting together far more gracefully than the spooky language suggests. Entanglement is a genuinely new kind of shared randomness — immensely useful for cryptography and quantum computing — but it is a correlation, not a telephone.",
+    "ttft_ms": 1477,
+    "type": "result",
+    "duration_ms": 23381,
+    "uuid": "12f7d85b-84ee-4927-9e42-5ffd90663ba5",
+    "ttft_stream_ms": 1203,
+    "time_to_request_ms": 444,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 10,
+      "input_hooks": 2,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 48,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 314,
+      "autocompact": 2,
+      "request_announcements": 6,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 11,
+      "message_normalization": 4,
+      "client_creation": 8,
+      "request_build": 11
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 18,
+    "time_to_request_cpu_ms": 704,
+    "time_to_request_major_faults": 7101,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 3,
+      "cpu_ms": 16,
+      "major_faults": 28,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 3,
+      "ambient_wait_ms": 2,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 11,
+      "placement_ms": 0,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 1,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1204,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine a factory that makes pairs of gloves, one left and one right, seals each glove in an identical box, and mails one box to you in Tokyo and the other to a friend in Oslo. Neither of you knows which glove you have until you open your box. The moment you open yours and see a left glove, you know instantly — faster than any signal could travel — that your friend has the right one. Nothing traveled between the boxes. The correlation was baked in at the factory, and your sudden knowledge about Oslo is just inference, not influence.\n\nQuantum entanglement is stranger than the glove story in an important way, but it shares the crucial feature that makes faster-than-light messaging impossible. When two particles are entangled, they genuinely don't have definite properties until measured — experiments have ruled out the idea that the answers were simply written down in advance, hidden inside the boxes. And yet when you measure one particle and your distant partner measures the other, your results match up in ways that are too tightly coordinated to be explained by any pre-arranged plan. This is what makes physicists uneasy, and it's why Einstein called it \"spooky action at a distance.\"\n\nSo why can't you exploit it? Because of what your own measurement actually looks like to you. When you measure your particle, the outcome you get is completely random. If you're measuring something like a particle's spin along a chosen axis, you get \"up\" half the time and \"down\" half the time, in an unpredictable sequence, and there is nothing you can do to bias it. You cannot choose to get \"up.\" You cannot nudge the odds. Your results are an unbroken stream of coin flips. Your partner in Oslo sees exactly the same thing: her own private stream of coin flips, statistically indistinguishable from noise, no matter what you do on your end — whether you measure, don't measure, or smash your particle with a hammer.\n\nThe magic only appears when the two lists of coin flips are compared side by side. Then you discover the flips weren't independent: they line up in patterns no classical factory could have produced. But comparing the lists requires sending them to one place, and that has to happen by phone, email, radio, or courier — all limited by the speed of light. The entanglement provides the correlation; it does not provide a channel. It's as if you and your partner were each handed a sealed page of random letters, and only by bringing the pages together could you see they formed matching text. The information was never transmitted at the moment of measurement, because at that moment neither party could tell anything had happened at all.\n\nThis isn't a practical engineering limitation that better equipment might overcome. It's a theorem, usually called the no-communication theorem, and it falls directly out of the mathematics of quantum mechanics: whatever operations you perform on your particle, the statistics your distant partner observes are provably unchanged. That's the precise sense in which \"measuring one particle instantly affects the other\" is misleading. Something about the joint description of the pair updates instantly, but nothing locally observable at the far end changes. The only way to notice the effect is to already have the far end's data in hand, by which point a light-speed message has already arrived.\n\nIt helps to be a little suspicious of the word \"instantly\" here too. Whether your measurement happened \"before\" or \"after\" your partner's isn't even a well-defined question when the two events are far apart and nearly simultaneous — relativity says different observers moving at different speeds will disagree about the order. Both of you can consistently regard yourself as having gone first and \"collapsed\" the other's particle. That the two stories never conflict, and that no one can ever use either story to get a message across, is quantum mechanics and relativity fitting together far more gracefully than the spooky language suggests. Entanglement is a genuinely new kind of shared randomness — immensely useful for cryptography and quantum computing — but it is a correlation, not a telephone.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1238,
+  "cost_usd": 0.04142,
+  "wall_s": 24.8
+}

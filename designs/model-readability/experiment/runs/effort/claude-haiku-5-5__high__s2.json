@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__high__s2",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 6672,
+    "stop_reason": "end_turn",
+    "session_id": "e0aee096-4112-42d2-8373-6c59328fe847",
+    "total_cost_usd": 0.0007286,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1052,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1036,
+      "output_tokens_details": {
+        "thinking_tokens": 336
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1052,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1036,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1052,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1052
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1036,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1052,
+        "webSearchRequests": 0,
+        "costUSD": 0.0007286,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 336,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1052,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement links two particles so that their measurement results are correlated, even when they are far apart. Suppose two particles are prepared together and then separated. Measuring one gives a random-looking result, and measuring the other gives a result that matches it in a specific way. The puzzle is that this looks like a way to send information instantly. If Alice could choose what to do to her particle and Bob could see the effect on his, she could send a message in a flash.\n\nThe reason this fails is that Alice's measurement results are random, and she cannot control them. When she measures her particle, the outcome is equally likely to be one value or the other, and nothing she does changes those odds. Bob, measuring his own particle, sees his own results, and if you look only at his side, those results also look like pure chance. Whether Alice measures her particle or not, Bob's list of results has exactly the same statistical pattern. Because his side looks the same no matter what Alice does, he has no way to tell that she did anything.\n\nThe correlation only becomes visible when the two of them compare their lists, and that comparison has to happen through an ordinary channel, such as a phone call or a message carried by a person or a radio signal. Those channels travel no faster than light. So the matching pattern appears only after the slower message arrives, and at that point nothing new has been transmitted faster than light. Physicists call this the no-signaling principle, and it is built into the mathematics of quantum mechanics. It has been tested in many experiments.\n\nA common way to picture this is to imagine two sealed envelopes, each containing a card that is either red or blue, with the cards always matching. If you open one envelope and see red, you instantly know the other is red, but that knowledge came from the prior agreement about how the cards were prepared, not from anything you did. Entanglement is stranger than this, because the particles do not seem to have settled their values in advance in the way the cards do. Still, the crucial point survives: the outcome you see on your side is random, and you cannot force it to say anything. Without control over the outcome, there is no message to send.\n\nSo entanglement produces a real and puzzling connection between distant results, but that connection can only be recognized by comparing results the ordinary way, and the speed limit on information stays intact.",
+    "ttft_ms": 2726,
+    "type": "result",
+    "duration_ms": 9039,
+    "uuid": "efbf5594-4762-461b-bbb5-d47f5fa016f7",
+    "ttft_stream_ms": 904,
+    "time_to_request_ms": 235,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 26,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 61,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 11,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 71,
+      "message_normalization": 3,
+      "client_creation": 9,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 115,
+    "time_to_request_cpu_ms": 359,
+    "time_to_request_major_faults": 6846,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 46,
+      "major_faults": 678,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 8,
+      "render_ms": 8,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 68,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 1,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 3,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 904,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement links two particles so that their measurement results are correlated, even when they are far apart. Suppose two particles are prepared together and then separated. Measuring one gives a random-looking result, and measuring the other gives a result that matches it in a specific way. The puzzle is that this looks like a way to send information instantly. If Alice could choose what to do to her particle and Bob could see the effect on his, she could send a message in a flash.\n\nThe reason this fails is that Alice's measurement results are random, and she cannot control them. When she measures her particle, the outcome is equally likely to be one value or the other, and nothing she does changes those odds. Bob, measuring his own particle, sees his own results, and if you look only at his side, those results also look like pure chance. Whether Alice measures her particle or not, Bob's list of results has exactly the same statistical pattern. Because his side looks the same no matter what Alice does, he has no way to tell that she did anything.\n\nThe correlation only becomes visible when the two of them compare their lists, and that comparison has to happen through an ordinary channel, such as a phone call or a message carried by a person or a radio signal. Those channels travel no faster than light. So the matching pattern appears only after the slower message arrives, and at that point nothing new has been transmitted faster than light. Physicists call this the no-signaling principle, and it is built into the mathematics of quantum mechanics. It has been tested in many experiments.\n\nA common way to picture this is to imagine two sealed envelopes, each containing a card that is either red or blue, with the cards always matching. If you open one envelope and see red, you instantly know the other is red, but that knowledge came from the prior agreement about how the cards were prepared, not from anything you did. Entanglement is stranger than this, because the particles do not seem to have settled their values in advance in the way the cards do. Still, the crucial point survives: the outcome you see on your side is random, and you cannot force it to say anything. Without control over the outcome, there is no message to send.\n\nSo entanglement produces a real and puzzling connection between distant results, but that connection can only be recognized by comparing results the ordinary way, and the speed limit on information stays intact.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1036,
+  "cost_usd": 0.0007286,
+  "wall_s": 10.5
+}

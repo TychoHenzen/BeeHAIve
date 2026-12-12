@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__medium__s2",
+  "model": "claude-opus-5",
+  "effort": "medium",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 20778,
+    "stop_reason": "end_turn",
+    "session_id": "778ad793-7dcb-4815-b3ff-d176ff67fcbb",
+    "total_cost_usd": 0.03966,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1045,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1168,
+      "output_tokens_details": {
+        "thinking_tokens": 21
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1045,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1168,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1045,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1045
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1168,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1045,
+        "webSearchRequests": 0,
+        "costUSD": 0.03966,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 21,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1045,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of those ideas that sounds like it should break the universe's speed limit, and the reason it doesn't comes down to a subtle but decisive point: the thing that travels instantly carries no choices in it.\n\nStart with what entanglement actually gives you. Imagine a machine that produces pairs of coins, and sends one coin to you and one to a friend far away. The coins are prepared so that whenever you both flip them, you always get opposite results — if yours lands heads, theirs lands tails, guaranteed, every time. Now, crucially, your own coin is perfectly random. You flip it and get heads about half the time and tails about half the time, in no pattern whatsoever. Nothing you do to your coin changes that. You can't make it come up heads; you can only flip it and see what happens.\n\nThat is the heart of the matter. When you measure your particle, you do learn something instantly about the distant one — but what you learn is the outcome of a coin flip you had no control over. To send a message, you need to impose your will on something: you need to be able to choose to send a 1 rather than a 0. Entanglement gives you correlation, not control. The randomness is genuine and it comes first; the correlation is only visible afterward, when the two results are compared.\n\nAnd comparing is where the light-speed limit reasserts itself. Your friend, looking only at their own particle, sees nothing but random noise — a string of heads and tails with no structure. It looks exactly the same whether you measured your particle yesterday, measured it a nanosecond ago, or never measured it at all. There is no signal in their data, no flicker they could detect, no statistical fingerprint of your actions. The spooky correlation only emerges when the two lists of results are placed side by side — and getting your list to your friend requires a phone call, a radio signal, a letter, something ordinary that crawls along at or below the speed of light.\n\nIt's worth noticing how tightly this constraint fits. Physicists have proven a general result, sometimes called the no-communication theorem, showing that no clever measurement scheme, no exotic choice of what to measure, and no amount of prior entanglement can ever make one party's local observations depend on the other party's actions. You can measure your particle in different ways, and you can refuse to measure it, and in every case the statistics your friend sees are identical. The theory is built so that the spookiness is always exactly hidden behind randomness — never a little less, never a little more.\n\nSo what is actually going on when you measure? That depends on which interpretation of quantum mechanics you favor, and physicists genuinely disagree. Some say the distant particle's state really does change the moment you measure; others say nothing changes at all and the appearance of a change is an artifact of how we're bookkeeping our knowledge; others say the universe branches. What everyone agrees on is the observable prediction, and the observable prediction contains no usable signal. Whatever the deep story is, it has been arranged — or happens to be arranged — so that the instantaneous part is informationally empty.\n\nA useful way to hold the whole picture: entanglement is less like a telephone line between two particles and more like a pair of sealed envelopes prepared long ago by a shared process, except stranger, because the contents genuinely aren't decided until one is opened. The strangeness is real, and experiments have confirmed it beyond reasonable doubt — correlations stronger than any pre-written-down answers could produce. But strangeness and speed are different things. Entanglement lets distant events be coordinated more tightly than classical physics permits; it never lets you tell someone far away what you decided to do.",
+    "ttft_ms": 1214,
+    "type": "result",
+    "duration_ms": 23705,
+    "uuid": "1012fba1-982b-4af0-8d43-850447125a1a",
+    "ttft_stream_ms": 947,
+    "time_to_request_ms": 199,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 16,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 57,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 64,
+      "message_normalization": 4,
+      "client_creation": 5,
+      "request_build": 11
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 91,
+    "time_to_request_cpu_ms": 390,
+    "time_to_request_major_faults": 6556,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 7,
+      "cpu_ms": 15,
+      "major_faults": 603,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 7,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 61,
+      "placement_ms": 1,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 947,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of those ideas that sounds like it should break the universe's speed limit, and the reason it doesn't comes down to a subtle but decisive point: the thing that travels instantly carries no choices in it.\n\nStart with what entanglement actually gives you. Imagine a machine that produces pairs of coins, and sends one coin to you and one to a friend far away. The coins are prepared so that whenever you both flip them, you always get opposite results — if yours lands heads, theirs lands tails, guaranteed, every time. Now, crucially, your own coin is perfectly random. You flip it and get heads about half the time and tails about half the time, in no pattern whatsoever. Nothing you do to your coin changes that. You can't make it come up heads; you can only flip it and see what happens.\n\nThat is the heart of the matter. When you measure your particle, you do learn something instantly about the distant one — but what you learn is the outcome of a coin flip you had no control over. To send a message, you need to impose your will on something: you need to be able to choose to send a 1 rather than a 0. Entanglement gives you correlation, not control. The randomness is genuine and it comes first; the correlation is only visible afterward, when the two results are compared.\n\nAnd comparing is where the light-speed limit reasserts itself. Your friend, looking only at their own particle, sees nothing but random noise — a string of heads and tails with no structure. It looks exactly the same whether you measured your particle yesterday, measured it a nanosecond ago, or never measured it at all. There is no signal in their data, no flicker they could detect, no statistical fingerprint of your actions. The spooky correlation only emerges when the two lists of results are placed side by side — and getting your list to your friend requires a phone call, a radio signal, a letter, something ordinary that crawls along at or below the speed of light.\n\nIt's worth noticing how tightly this constraint fits. Physicists have proven a general result, sometimes called the no-communication theorem, showing that no clever measurement scheme, no exotic choice of what to measure, and no amount of prior entanglement can ever make one party's local observations depend on the other party's actions. You can measure your particle in different ways, and you can refuse to measure it, and in every case the statistics your friend sees are identical. The theory is built so that the spookiness is always exactly hidden behind randomness — never a little less, never a little more.\n\nSo what is actually going on when you measure? That depends on which interpretation of quantum mechanics you favor, and physicists genuinely disagree. Some say the distant particle's state really does change the moment you measure; others say nothing changes at all and the appearance of a change is an artifact of how we're bookkeeping our knowledge; others say the universe branches. What everyone agrees on is the observable prediction, and the observable prediction contains no usable signal. Whatever the deep story is, it has been arranged — or happens to be arranged — so that the instantaneous part is informationally empty.\n\nA useful way to hold the whole picture: entanglement is less like a telephone line between two particles and more like a pair of sealed envelopes prepared long ago by a shared process, except stranger, because the contents genuinely aren't decided until one is opened. The strangeness is real, and experiments have confirmed it beyond reasonable doubt — correlations stronger than any pre-written-down answers could produce. But strangeness and speed are different things. Entanglement lets distant events be coordinated more tightly than classical physics permits; it never lets you tell someone far away what you decided to do.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1168,
+  "cost_usd": 0.03966,
+  "wall_s": 25.0
+}

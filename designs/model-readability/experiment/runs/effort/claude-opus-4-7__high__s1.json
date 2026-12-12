@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__high__s1",
+  "model": "claude-opus-4-7",
+  "effort": "high",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 20260,
+    "stop_reason": "end_turn",
+    "session_id": "24f257f0-32ef-4a98-b6d3-9454c4f15109",
+    "total_cost_usd": 0.03237,
+    "usage": {
+      "input_tokens": 1114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1072,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1114,
+          "output_tokens": 1072,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1114,
+        "outputTokens": 1072,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.03237,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, their properties are linked in a way that sounds like magic: measure one, and the other seems to \"know\" the result instantly, no matter how far apart they are. Einstein famously called this \"spooky action at a distance.\" It is tempting to imagine using this spookiness as a kind of cosmic telegraph, where a scientist on Earth wiggles her particle and a colleague near Alpha Centauri reads the message four years before any light signal could arrive. But nature, frustratingly and beautifully, closes that door. The reason comes down to a single stubborn fact: the person receiving the particle cannot tell, just by looking at their own measurements, whether anyone has tampered with the other one.\n\nTo see why, picture entanglement as a pair of magic coins that always land on opposite faces. If Alice flips hers and gets heads, Bob's will land tails, and vice versa. This is startling, but notice what Bob actually sees. He flips his coin and gets a result. It looks completely random to him: about half heads, half tails, with no discernible pattern. Whether Alice flipped her coin an hour ago, a second ago, or not at all, Bob's stream of outcomes looks exactly the same. The correlation between their results only becomes visible later, when they get together, compare notes, and realize that every one of Alice's heads lined up with one of Bob's tails. The spookiness lives in the comparison, not in either person's isolated experience.\n\nThis is the crux of the no-communication theorem. For Alice to send Bob a message, she would need to do something on her end that changes what Bob sees on his end. But the mathematics of quantum mechanics guarantees that no matter what Alice does to her particle, which direction she measures it in, whether she measures it at all, Bob's local statistics remain identical. His results are random with or without her involvement. She cannot encode a \"yes\" or a \"no\" into a pattern he can detect, because there is no pattern until the two datasets are compared side by side. And comparing them requires sending the results through ordinary channels: a phone call, a radio wave, a letter. Those channels are stuck at the speed of light like everything else.\n\nThere is another subtle point worth appreciating. Alice cannot choose what result she gets when she measures her particle. If she could force her coin to come up heads on demand, she could use entanglement to control what Bob sees, and faster-than-light messaging would be possible. But quantum measurement is intrinsically random. Alice gets whatever outcome the universe hands her. She is a passenger, not a driver. So even though her measurement instantly fixes what Bob's particle will do, she has no steering wheel to turn that instant correlation into a signal.\n\nWhat entanglement really provides, then, is not a channel for sending information but a kind of shared, pre-coordinated randomness, a pair of dice that always agree in curious ways when you later compare their rolls. This is enormously useful: it underlies quantum cryptography, quantum teleportation (which, despite its name, still requires a classical message to complete), and much of quantum computing. But it is not a loophole in relativity. The universe seems to have arranged things so that the deepest nonlocal connections it allows are precisely the ones that cannot be used to say anything. Correlation, yes; communication, no. The spookiness is real, but it is also perfectly discreet.",
+    "ttft_ms": 20513,
+    "type": "result",
+    "duration_ms": 22854,
+    "uuid": "b08bcc3f-c654-4352-91fa-386a67c8cde3",
+    "ttft_stream_ms": 943,
+    "time_to_request_ms": 280,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 52,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 41,
+      "init_frame_send": 3,
+      "engine_pickup": 1,
+      "loop_entry": 6,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 112,
+      "message_normalization": 7,
+      "client_creation": 6,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 126,
+    "time_to_request_cpu_ms": 453,
+    "time_to_request_major_faults": 6194,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 42,
+      "cpu_ms": 79,
+      "major_faults": 1334,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 41,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 109,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 5,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 3,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 944,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, their properties are linked in a way that sounds like magic: measure one, and the other seems to \"know\" the result instantly, no matter how far apart they are. Einstein famously called this \"spooky action at a distance.\" It is tempting to imagine using this spookiness as a kind of cosmic telegraph, where a scientist on Earth wiggles her particle and a colleague near Alpha Centauri reads the message four years before any light signal could arrive. But nature, frustratingly and beautifully, closes that door. The reason comes down to a single stubborn fact: the person receiving the particle cannot tell, just by looking at their own measurements, whether anyone has tampered with the other one.\n\nTo see why, picture entanglement as a pair of magic coins that always land on opposite faces. If Alice flips hers and gets heads, Bob's will land tails, and vice versa. This is startling, but notice what Bob actually sees. He flips his coin and gets a result. It looks completely random to him: about half heads, half tails, with no discernible pattern. Whether Alice flipped her coin an hour ago, a second ago, or not at all, Bob's stream of outcomes looks exactly the same. The correlation between their results only becomes visible later, when they get together, compare notes, and realize that every one of Alice's heads lined up with one of Bob's tails. The spookiness lives in the comparison, not in either person's isolated experience.\n\nThis is the crux of the no-communication theorem. For Alice to send Bob a message, she would need to do something on her end that changes what Bob sees on his end. But the mathematics of quantum mechanics guarantees that no matter what Alice does to her particle, which direction she measures it in, whether she measures it at all, Bob's local statistics remain identical. His results are random with or without her involvement. She cannot encode a \"yes\" or a \"no\" into a pattern he can detect, because there is no pattern until the two datasets are compared side by side. And comparing them requires sending the results through ordinary channels: a phone call, a radio wave, a letter. Those channels are stuck at the speed of light like everything else.\n\nThere is another subtle point worth appreciating. Alice cannot choose what result she gets when she measures her particle. If she could force her coin to come up heads on demand, she could use entanglement to control what Bob sees, and faster-than-light messaging would be possible. But quantum measurement is intrinsically random. Alice gets whatever outcome the universe hands her. She is a passenger, not a driver. So even though her measurement instantly fixes what Bob's particle will do, she has no steering wheel to turn that instant correlation into a signal.\n\nWhat entanglement really provides, then, is not a channel for sending information but a kind of shared, pre-coordinated randomness, a pair of dice that always agree in curious ways when you later compare their rolls. This is enormously useful: it underlies quantum cryptography, quantum teleportation (which, despite its name, still requires a classical message to complete), and much of quantum computing. But it is not a loophole in relativity. The universe seems to have arranged things so that the deepest nonlocal connections it allows are precisely the ones that cannot be used to say anything. Correlation, yes; communication, no. The spookiness is real, but it is also perfectly discreet.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1072,
+  "cost_usd": 0.03237,
+  "wall_s": 24.2
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-5__none__s1",
+  "model": "claude-sonnet-4-5",
+  "effort": "none",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 17033,
+    "stop_reason": "end_turn",
+    "session_id": "e88ef4a7-777e-4036-ad40-71336d055ae8",
+    "total_cost_usd": 0.011754,
+    "usage": {
+      "input_tokens": 853,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 613,
+      "output_tokens_details": {
+        "thinking_tokens": 169
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 853,
+          "output_tokens": 613,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-5": {
+        "inputTokens": 853,
+        "outputTokens": 613,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.011754,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 169,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you have two coins that are quantum entangled. You take one coin to Earth, and your friend takes the other to Mars. When you flip your coin and it lands on heads, your friend's coin will instantly land on tails (or whatever the correlation is). This happens faster than light could travel between Earth and Mars. So why can't you use this to send a message?\n\nThe crucial problem is that you have no control over what result you get when you measure your particle. When you flip your entangled coin, it lands on heads or tails completely randomly - it's genuinely random, not just unpredictable. You can't force it to be heads. You can't encode \"send help\" by making it heads-heads-tails-heads in some pattern. The result is simply out of your hands.\n\nFrom your friend's perspective on Mars, their situation is exactly the same. They flip their coin, and it also comes up randomly - sometimes heads, sometimes tails. Yes, their results are correlated with yours (when you get heads, they get tails), but they don't know that in the moment. To them, it just looks like a random sequence: heads, tails, heads, tails, heads... There's no message visible in this randomness.\n\nThe only way to discover that the coins were correlated is for you and your friend to later compare your lists of results. You'd need to call them on the phone, or send a radio signal, or physically meet up - all of which happen at or below the speed of light. Only then would you both say \"Aha! Every time I got heads, you got tails!\" But by that point, you've used normal, slower-than-light communication.\n\nSo quantum entanglement does create an instant connection between distant particles, but it's a connection you can only see in hindsight, after conventional communication. The universe, it turns out, has a clever protection built in: the randomness of quantum measurements prevents entanglement from becoming a faster-than-light telephone.",
+    "ttft_ms": 5528,
+    "type": "result",
+    "duration_ms": 19884,
+    "uuid": "850b9bf2-ceee-41da-832b-da3512f0dd2b",
+    "ttft_stream_ms": 1437,
+    "time_to_request_ms": 395,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 74,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 4,
+      "init_message": 87,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 10,
+      "query_setup": 2,
+      "model_gates": 0,
+      "tool_schema_build": 141,
+      "message_normalization": 5,
+      "client_creation": 12,
+      "request_build": 18
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 248,
+    "time_to_request_cpu_ms": 453,
+    "time_to_request_major_faults": 4333,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 61,
+      "cpu_ms": 63,
+      "major_faults": 753,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 60,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 138,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 4,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1437,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you have two coins that are quantum entangled. You take one coin to Earth, and your friend takes the other to Mars. When you flip your coin and it lands on heads, your friend's coin will instantly land on tails (or whatever the correlation is). This happens faster than light could travel between Earth and Mars. So why can't you use this to send a message?\n\nThe crucial problem is that you have no control over what result you get when you measure your particle. When you flip your entangled coin, it lands on heads or tails completely randomly - it's genuinely random, not just unpredictable. You can't force it to be heads. You can't encode \"send help\" by making it heads-heads-tails-heads in some pattern. The result is simply out of your hands.\n\nFrom your friend's perspective on Mars, their situation is exactly the same. They flip their coin, and it also comes up randomly - sometimes heads, sometimes tails. Yes, their results are correlated with yours (when you get heads, they get tails), but they don't know that in the moment. To them, it just looks like a random sequence: heads, tails, heads, tails, heads... There's no message visible in this randomness.\n\nThe only way to discover that the coins were correlated is for you and your friend to later compare your lists of results. You'd need to call them on the phone, or send a radio signal, or physically meet up - all of which happen at or below the speed of light. Only then would you both say \"Aha! Every time I got heads, you got tails!\" But by that point, you've used normal, slower-than-light communication.\n\nSo quantum entanglement does create an instant connection between distant particles, but it's a connection you can only see in hindsight, after conventional communication. The universe, it turns out, has a clever protection built in: the randomness of quantum measurements prevents entanglement from becoming a faster-than-light telephone.",
+  "served_models": [
+    "claude-sonnet-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 613,
+  "cost_usd": 0.011754,
+  "wall_s": 21.9
+}

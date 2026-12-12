@@ -1,0 +1,2214 @@
+[
+ {
+  "id": "q21~s1",
+  "qid": "q21",
+  "sample": 1,
+  "task_type": "computer science",
+  "question": "Explain how a neural network learns from examples by adjusting its internal numbers to make fewer mistakes. Write for a curious adult with no computer science background. Answer in plain prose paragraphs.",
+  "source": "Imagine you want to teach someone to recognize photos of cats, but you can't explain in words what makes a cat a cat. Instead you show them thousands of pictures, each labeled \"cat\" or \"not cat,\" and let them work it out. A neural network learns in much the same way. It starts out knowing nothing, makes guesses, is told how wrong each guess was, and gradually adjusts itself until its guesses are mostly right.\n\nInside, a neural network is a large collection of simple calculating units arranged in layers. Each unit takes in some numbers, combines them, and passes a result to the next layer. The key detail is that each connection between units has a \"weight,\" a number that sets how much influence one unit has on the next. A large weight means \"pay close attention to this signal,\" a weight near zero means \"mostly ignore it,\" and a negative weight means \"this signal argues against the conclusion.\" A modern network can have millions or billions of these weights. Together they are the network's knowledge. Everything it \"knows\" is stored in the particular values of those numbers.\n\nAt the start, the weights are set to random values, so the network's answers are essentially noise. When you feed it a photo, which to a computer is a big grid of numbers describing the color of each pixel, those numbers flow through the layers. Each layer mixes and transforms them according to its weights, and the last layer produces an answer, such as \"72% confident this is a cat.\" Because the weights are random, this first answer is no better than a coin toss.\n\nThen comes the step that makes learning possible: measuring the mistake. Since we know the correct label for each training example, we can compute a single number that captures how wrong the network was. This is often called the \"loss\" or \"error.\" If the photo really was a cat and the network said 72%, the error is modest. If it said 5%, the error is large. The whole goal of training is to make this error number as small as possible across all the examples.\n\nThe question then becomes which of the millions of weights to change, and in which direction. The clever part is that, for each weight, the network can work out how the error would shift if that weight were nudged slightly up or down. Picture standing on a hilly landscape in thick fog, trying to reach the lowest valley. You can't see the whole terrain, but you can feel the slope under your feet, and stepping downhill is a sensible plan. Each weight is like one direction you could step in, and the slope tells you which way lowers the error. This strategy is called \"gradient descent,\" where \"gradient\" simply means slope.\n\nWorking out those slopes for every weight at once uses a technique called \"backpropagation.\" After the network makes a guess and the error is measured, the blame for that error is passed backward through the network, layer by layer. The final layer asks how much each of its incoming connections contributed to the mistake. That information is passed to the layer before, which asks the same question of its own connections, and so on back to the start. By the end, every weight has received a small, specific instruction, like \"increase slightly\" or \"decrease a little more,\" based on its share of responsibility for the error.\n\nEach weight is then adjusted by a small amount in the helpful direction. The changes are deliberately small, because a big jump based on one example might fix that case while breaking many others, much as a student who overhauls their whole understanding after one wrong answer can end up more confused. Small, repeated corrections let the network settle on weights that work well across all the examples rather than just the most recent one.\n\nThis cycle of guessing, measuring the error, assigning blame, and nudging the weights is repeated an enormous number of times, often over millions of examples, with the full training set passed through many times. No single adjustment accomplishes much, but together they add up. Gradually the network's weights arrange themselves so that useful patterns get amplified and irrelevant ones get dampened. Interestingly, nobody tells the network what to look for. In image networks, the early layers often end up detecting simple features like edges and patches of color, middle layers combine those into shapes like eyes or ears, and later layers combine those into whole concepts like \"cat.\" This structure emerges purely from the pressure to reduce mistakes.\n\nThe real test is whether the network can handle examples it has never seen. A network that merely memorizes its training photos is like a student who memorizes the answer key without understanding the material, and it will fail on new questions. To check, researchers hold back some labeled examples during training and test the network on them afterward. If it performs well on these fresh cases, it has learned something general about cats rather than just remembering particular pictures.\n\nSo, at its heart, a neural network learns by trial and correction on a massive scale. It starts with random numbers, makes predictions, measures how wrong they are, figures out which numbers deserve the blame, and nudges each one slightly in a better direction. Repeated millions of times, this simple process can produce systems that recognize faces, translate languages, or hold a conversation, all without anyone ever writing down the rules explicitly.",
+  "source_words": 921,
+  "claims": [
+   {
+    "claim": "A neural network learns from many labeled examples instead of from rules explained in words.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neural network starts out knowing nothing, makes guesses, is told how wrong they were, and adjusts itself until its guesses are mostly right.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neural network is made of many simple calculating units arranged in layers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each unit takes in numbers, combines them, and passes a result to the next layer.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each connection between units has a weight that sets how much one unit influences the next.",
+    "strength": "always"
+   },
+   {
+    "claim": "A large weight means a signal gets close attention.",
+    "strength": "always"
+   },
+   {
+    "claim": "A weight near zero means a signal is mostly ignored.",
+    "strength": "always"
+   },
+   {
+    "claim": "A negative weight means a signal argues against the conclusion.",
+    "strength": "always"
+   },
+   {
+    "claim": "Modern networks can have millions or billions of weights.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "All of a network's knowledge is stored in the values of its weights.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weights start at random values, so the network's first answers are essentially noise.",
+    "strength": "always"
+   },
+   {
+    "claim": "To a computer, a photo is a grid of numbers describing each pixel's color.",
+    "strength": "always"
+   },
+   {
+    "claim": "Input numbers flow through the layers, each transforming them by its weights, and the last layer produces an answer.",
+    "strength": "always"
+   },
+   {
+    "claim": "A network's answer can take the form of a confidence level, such as a percentage that a photo shows a cat.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Because each training example has a known correct label, the network's mistake can be measured as a single number.",
+    "strength": "always"
+   },
+   {
+    "claim": "This mistake number is often called the loss or error.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The further the network's answer is from the correct label, the larger the error.",
+    "strength": "always"
+   },
+   {
+    "claim": "The goal of training is to make the error as small as possible across all the examples.",
+    "strength": "always"
+   },
+   {
+    "claim": "For each weight, the network can work out how the error would change if that weight were nudged up or down.",
+    "strength": "always"
+   },
+   {
+    "claim": "Changing weights in the direction that lowers the error is called gradient descent.",
+    "strength": "always"
+   },
+   {
+    "claim": "Gradient means slope.",
+    "strength": "always"
+   },
+   {
+    "claim": "The slopes for all weights are computed with a technique called backpropagation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Backpropagation passes blame for the error backward through the network one layer at a time, from the last layer to the first.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each layer works out how much its incoming connections contributed to the mistake and passes that to the layer before it.",
+    "strength": "always"
+   },
+   {
+    "claim": "Every weight ends up with a specific instruction to increase or decrease based on its share of the blame.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each weight is then adjusted by a small amount in the direction that helps.",
+    "strength": "always"
+   },
+   {
+    "claim": "Changes are kept small because a big change based on one example could fix that case but break many others.",
+    "strength": "always"
+   },
+   {
+    "claim": "Small repeated corrections let the network find weights that work across all examples, not just the latest one.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cycle of guessing, measuring error, assigning blame, and adjusting weights is repeated a huge number of times.",
+    "strength": "always"
+   },
+   {
+    "claim": "Training often uses millions of examples, and the whole training set is passed through many times.",
+    "strength": "usually"
+   },
+   {
+    "claim": "No single adjustment does much, but together the adjustments add up.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over training, the weights come to amplify useful patterns and dampen irrelevant ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nobody tells the network what features to look for.",
+    "strength": "always"
+   },
+   {
+    "claim": "In image networks, early layers often learn to detect simple features such as edges and patches of color.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In image networks, middle layers often combine simple features into shapes such as eyes or ears.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In image networks, later layers often combine shapes into whole concepts such as a cat.",
+    "strength": "usually"
+   },
+   {
+    "claim": "This layered structure emerges solely from the pressure to reduce mistakes.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real test of a network is whether it handles examples it has never seen.",
+    "strength": "always"
+   },
+   {
+    "claim": "A network that only memorizes its training examples will fail on new ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Researchers hold back some labeled examples during training and test the network on them afterward.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Doing well on held-back examples shows the network learned something general rather than memorizing specific examples.",
+    "strength": "always"
+   },
+   {
+    "claim": "This learning process can produce systems that recognize faces, translate languages, or hold conversations.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "These systems work without anyone writing down the rules explicitly.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q21~s2",
+  "qid": "q21",
+  "sample": 2,
+  "task_type": "computer science",
+  "question": "Explain how a neural network learns from examples by adjusting its internal numbers to make fewer mistakes. Write for a curious adult with no computer science background. Answer in plain prose paragraphs.",
+  "source": "Imagine you want to teach someone to recognize photos of cats, but you can't explain in words what makes a cat a cat. Instead you show them thousands of pictures, each labeled \"cat\" or \"not cat,\" and let them work it out. A neural network learns in much the same way. It starts out knowing nothing, makes guesses, is told how wrong each guess was, and gradually adjusts itself until its guesses are mostly right.\n\nInside, a neural network is a large collection of simple calculating units arranged in layers. Each unit takes in some numbers, combines them, and passes a result to the next layer. The key detail is that each connection between units has a \"weight,\" a number that sets how much influence one unit has on the next. A large weight means \"pay close attention to this signal,\" a weight near zero means \"mostly ignore it,\" and a negative weight means \"this signal argues against the conclusion.\" A modern network can have millions or billions of these weights. Together they are the network's knowledge. Everything it \"knows\" is stored in the particular values of those numbers.\n\nAt the start, the weights are set to random values, so the network's answers are essentially noise. When you feed it a photo, which to a computer is a big grid of numbers describing the color of each pixel, those numbers flow through the layers. Each layer mixes and transforms them according to its weights, and the last layer produces an answer, such as \"72% confident this is a cat.\" Because the weights are random, this first answer is no better than a coin toss.\n\nThen comes the step that makes learning possible: measuring the mistake. Since we know the correct label for each training example, we can compute a single number that captures how wrong the network was. This is often called the \"loss\" or \"error.\" If the photo really was a cat and the network said 72%, the error is modest. If it said 5%, the error is large. The whole goal of training is to make this error number as small as possible across all the examples.\n\nThe question then becomes which of the millions of weights to change, and in which direction. The clever part is that, for each weight, the network can work out how the error would shift if that weight were nudged slightly up or down. Picture standing on a hilly landscape in thick fog, trying to reach the lowest valley. You can't see the whole terrain, but you can feel the slope under your feet, and stepping downhill is a sensible plan. Each weight is like one direction you could step in, and the slope tells you which way lowers the error. This strategy is called \"gradient descent,\" where \"gradient\" simply means slope.\n\nWorking out those slopes for every weight at once uses a technique called \"backpropagation.\" After the network makes a guess and the error is measured, the blame for that error is passed backward through the network, layer by layer. The final layer asks how much each of its incoming connections contributed to the mistake. That information is passed to the layer before, which asks the same question of its own connections, and so on back to the start. By the end, every weight has received a small, specific instruction, like \"increase slightly\" or \"decrease a little more,\" based on its share of responsibility for the error.\n\nEach weight is then adjusted by a small amount in the helpful direction. The changes are deliberately small, because a big jump based on one example might fix that case while breaking many others, much as a student who overhauls their whole understanding after one wrong answer can end up more confused. Small, repeated corrections let the network settle on weights that work well across all the examples rather than just the most recent one.\n\nThis cycle of guessing, measuring the error, assigning blame, and nudging the weights is repeated an enormous number of times, often over millions of examples, with the full training set passed through many times. No single adjustment accomplishes much, but together they add up. Gradually the network's weights arrange themselves so that useful patterns get amplified and irrelevant ones get dampened. Interestingly, nobody tells the network what to look for. In image networks, the early layers often end up detecting simple features like edges and patches of color, middle layers combine those into shapes like eyes or ears, and later layers combine those into whole concepts like \"cat.\" This structure emerges purely from the pressure to reduce mistakes.\n\nThe real test is whether the network can handle examples it has never seen. A network that merely memorizes its training photos is like a student who memorizes the answer key without understanding the material, and it will fail on new questions. To check, researchers hold back some labeled examples during training and test the network on them afterward. If it performs well on these fresh cases, it has learned something general about cats rather than just remembering particular pictures.\n\nSo, at its heart, a neural network learns by trial and correction on a massive scale. It starts with random numbers, makes predictions, measures how wrong they are, figures out which numbers deserve the blame, and nudges each one slightly in a better direction. Repeated millions of times, this simple process can produce systems that recognize faces, translate languages, or hold a conversation, all without anyone ever writing down the rules explicitly.",
+  "source_words": 921,
+  "claims": [
+   {
+    "claim": "A neural network learns from many labeled examples instead of from rules explained in words.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neural network starts out knowing nothing, makes guesses, is told how wrong they were, and adjusts itself until its guesses are mostly right.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neural network is made of many simple calculating units arranged in layers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each unit takes in numbers, combines them, and passes a result to the next layer.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each connection between units has a weight that sets how much one unit influences the next.",
+    "strength": "always"
+   },
+   {
+    "claim": "A large weight means a signal gets close attention.",
+    "strength": "always"
+   },
+   {
+    "claim": "A weight near zero means a signal is mostly ignored.",
+    "strength": "always"
+   },
+   {
+    "claim": "A negative weight means a signal argues against the conclusion.",
+    "strength": "always"
+   },
+   {
+    "claim": "Modern networks can have millions or billions of weights.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "All of a network's knowledge is stored in the values of its weights.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weights start at random values, so the network's first answers are essentially noise.",
+    "strength": "always"
+   },
+   {
+    "claim": "To a computer, a photo is a grid of numbers describing each pixel's color.",
+    "strength": "always"
+   },
+   {
+    "claim": "Input numbers flow through the layers, each transforming them by its weights, and the last layer produces an answer.",
+    "strength": "always"
+   },
+   {
+    "claim": "A network's answer can take the form of a confidence level, such as a percentage that a photo shows a cat.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Because each training example has a known correct label, the network's mistake can be measured as a single number.",
+    "strength": "always"
+   },
+   {
+    "claim": "This mistake number is often called the loss or error.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The further the network's answer is from the correct label, the larger the error.",
+    "strength": "always"
+   },
+   {
+    "claim": "The goal of training is to make the error as small as possible across all the examples.",
+    "strength": "always"
+   },
+   {
+    "claim": "For each weight, the network can work out how the error would change if that weight were nudged up or down.",
+    "strength": "always"
+   },
+   {
+    "claim": "Changing weights in the direction that lowers the error is called gradient descent.",
+    "strength": "always"
+   },
+   {
+    "claim": "Gradient means slope.",
+    "strength": "always"
+   },
+   {
+    "claim": "The slopes for all weights are computed with a technique called backpropagation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Backpropagation passes blame for the error backward through the network one layer at a time, from the last layer to the first.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each layer works out how much its incoming connections contributed to the mistake and passes that to the layer before it.",
+    "strength": "always"
+   },
+   {
+    "claim": "Every weight ends up with a specific instruction to increase or decrease based on its share of the blame.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each weight is then adjusted by a small amount in the direction that helps.",
+    "strength": "always"
+   },
+   {
+    "claim": "Changes are kept small because a big change based on one example could fix that case but break many others.",
+    "strength": "always"
+   },
+   {
+    "claim": "Small repeated corrections let the network find weights that work across all examples, not just the latest one.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cycle of guessing, measuring error, assigning blame, and adjusting weights is repeated a huge number of times.",
+    "strength": "always"
+   },
+   {
+    "claim": "Training often uses millions of examples, and the whole training set is passed through many times.",
+    "strength": "usually"
+   },
+   {
+    "claim": "No single adjustment does much, but together the adjustments add up.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over training, the weights come to amplify useful patterns and dampen irrelevant ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nobody tells the network what features to look for.",
+    "strength": "always"
+   },
+   {
+    "claim": "In image networks, early layers often learn to detect simple features such as edges and patches of color.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In image networks, middle layers often combine simple features into shapes such as eyes or ears.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In image networks, later layers often combine shapes into whole concepts such as a cat.",
+    "strength": "usually"
+   },
+   {
+    "claim": "This layered structure emerges solely from the pressure to reduce mistakes.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real test of a network is whether it handles examples it has never seen.",
+    "strength": "always"
+   },
+   {
+    "claim": "A network that only memorizes its training examples will fail on new ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Researchers hold back some labeled examples during training and test the network on them afterward.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Doing well on held-back examples shows the network learned something general rather than memorizing specific examples.",
+    "strength": "always"
+   },
+   {
+    "claim": "This learning process can produce systems that recognize faces, translate languages, or hold conversations.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "These systems work without anyone writing down the rules explicitly.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q20~s1",
+  "qid": "q20",
+  "sample": 1,
+  "task_type": "biology",
+  "question": "Explain how the four letters of DNA can spell out the instructions for a protein, and why changing a single letter can cause a disease. Write for a curious adult with no biology background. Answer in plain prose paragraphs.",
+  "source": "DNA is a long molecule that works much like a written message, except its alphabet has only four letters: A, T, G, and C. Each letter stands for a small chemical unit called a base. A single human cell holds about three billion of these letters, strung together in a specific order. Most of the letters aren't instructions for anything in particular, but scattered throughout are stretches called genes, and each gene is essentially a recipe for building one protein. Proteins do most of the work in your body. They digest your food, carry oxygen in your blood, form your hair and muscles, fight infections, and carry signals between cells.\n\nThe obvious puzzle is how four letters can describe something as varied as a protein. The answer is that the cell doesn't read the letters one at a time. It reads them in groups of three, called codons. With four possible letters in each of three positions, there are 64 possible three-letter words, which is plenty. Proteins are built from a set of twenty smaller building blocks called amino acids, which you can think of as differently shaped beads on a string. Each three-letter word in DNA corresponds to one of those amino acids. For example, the sequence GGC means \"add the amino acid glycine,\" and TGG means \"add tryptophan.\" A few words act as punctuation. One means \"start here,\" and three others mean \"stop, the protein is finished.\" Because there are more words than amino acids, several different words often mean the same thing, a bit like synonyms.\n\nThe cell doesn't build proteins directly from the DNA, which stays safely stored in the cell's nucleus, rather like a master reference book that never leaves the library. Instead, the cell makes a working copy of a single gene, using a closely related molecule called RNA. That copy travels out to the cell's protein-making machinery, a structure called the ribosome. The ribosome moves along the copy three letters at a time, and for each word it attaches the matching amino acid to a growing chain. When it reaches a stop word, the chain is released. That chain, often hundreds of amino acids long, then folds itself into a precise three-dimensional shape, and that shape determines what the protein can do. One enzyme might have a pocket that grips one specific molecule, while a structural protein might form a long, sturdy fiber. Shape is everything.\n\nThis is why a single wrong letter can matter so much. If one letter in a gene changes, the three-letter word containing it may now spell a different amino acid. Sometimes the change lands on a synonym and nothing happens at all. Sometimes the new amino acid is similar enough to the original that the protein still works fine. But sometimes the swap puts a bead with very different chemical properties in a critical spot, and the protein folds wrongly, sticks to things it shouldn't, or can't do its job. A single change can also accidentally create a stop word in the middle of a gene, so the ribosome quits early and produces a useless fragment. And if a letter is added or deleted, rather than swapped, everything after that point is read in the wrong groups of three, much like reading \"THE CAT ATE THE RAT\" with the spacing shifted by one letter so that it becomes nonsense.\n\nSickle cell disease is the classic example. Hemoglobin is the protein in red blood cells that carries oxygen. In people with sickle cell disease, one letter in the hemoglobin gene has changed from A to T. That turns the word GAG, which means glutamic acid, into GTG, which means valine. Glutamic acid is a bead that likes water, while valine is one that avoids it. That one difference, in a protein chain of nearly 150 amino acids, creates a sticky patch on the outside of hemoglobin. When oxygen levels drop, the hemoglobin molecules clump together into long, stiff rods that bend the normally round, flexible red blood cells into rigid crescent or \"sickle\" shapes. Those cells jam in small blood vessels, causing severe pain and organ damage, and they break down quickly, causing anemia. A whole disease traces back to one letter out of billions.\n\nThe broader lesson is that DNA is a code where precision matters, but not every position matters equally. Your genome is full of harmless spelling variations, which are part of why people differ from one another. Disease tends to arise when a change hits a spot that is essential to a protein's shape or function, or when it breaks the reading of the recipe entirely. It's a bit like a typo in a legal contract: most go unnoticed, but one in exactly the wrong place can change the meaning of everything.",
+  "source_words": 798,
+  "claims": [
+   {
+    "claim": "DNA uses an alphabet of four letters: A, T, G and C.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each DNA letter stands for a small chemical unit called a base.",
+    "strength": "always"
+   },
+   {
+    "claim": "A single human cell holds about three billion DNA letters in a specific order.",
+    "strength": "always"
+   },
+   {
+    "claim": "Most DNA letters are not instructions for anything in particular.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Genes are stretches of DNA scattered through the genome.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each gene is essentially a recipe for building one protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "Proteins do most of the work in the body.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Proteins digest food, carry oxygen in the blood, form hair and muscle, fight infections and carry signals between cells.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cell reads DNA letters in groups of three called codons rather than one at a time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Four letters in three positions give 64 possible three-letter words.",
+    "strength": "always"
+   },
+   {
+    "claim": "Proteins are built from a set of twenty amino acids.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each three-letter word corresponds to one amino acid.",
+    "strength": "always"
+   },
+   {
+    "claim": "The DNA word GGC codes for glycine.",
+    "strength": "always"
+   },
+   {
+    "claim": "The DNA word TGG codes for tryptophan.",
+    "strength": "always"
+   },
+   {
+    "claim": "One three-letter word signals where to start building a protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "Three three-letter words signal that the protein is finished.",
+    "strength": "always"
+   },
+   {
+    "claim": "Several different words often code for the same amino acid because there are more words than amino acids.",
+    "strength": "usually"
+   },
+   {
+    "claim": "DNA stays stored in the cell's nucleus and is not used directly to build proteins.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cell makes a working copy of a single gene using a related molecule called RNA.",
+    "strength": "always"
+   },
+   {
+    "claim": "The RNA copy travels to the ribosome, the cell's protein-making machinery.",
+    "strength": "always"
+   },
+   {
+    "claim": "The ribosome moves along the copy three letters at a time and adds the matching amino acid for each word to a growing chain.",
+    "strength": "always"
+   },
+   {
+    "claim": "When the ribosome reaches a stop word, the amino acid chain is released.",
+    "strength": "always"
+   },
+   {
+    "claim": "Protein chains are often hundreds of amino acids long.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The amino acid chain folds itself into a precise three-dimensional shape.",
+    "strength": "always"
+   },
+   {
+    "claim": "A protein's shape determines what it can do.",
+    "strength": "always"
+   },
+   {
+    "claim": "A single changed letter may make its three-letter word code for a different amino acid.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A single letter change that produces a synonym word has no effect.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A letter change can swap in an amino acid similar enough that the protein still works.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A letter change can place a chemically very different amino acid in a critical spot, so the protein misfolds, sticks to the wrong things or fails to work.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A single letter change can create a stop word mid-gene, so the ribosome stops early and makes a useless fragment.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Adding or deleting a letter causes everything after that point to be read in the wrong groups of three.",
+    "strength": "always"
+   },
+   {
+    "claim": "Hemoglobin is the protein in red blood cells that carries oxygen.",
+    "strength": "always"
+   },
+   {
+    "claim": "In sickle cell disease, one letter in the hemoglobin gene has changed from A to T.",
+    "strength": "always"
+   },
+   {
+    "claim": "The sickle cell change turns the word GAG, coding for glutamic acid, into GTG, coding for valine.",
+    "strength": "always"
+   },
+   {
+    "claim": "Glutamic acid is attracted to water while valine avoids water.",
+    "strength": "always"
+   },
+   {
+    "claim": "The hemoglobin chain is nearly 150 amino acids long.",
+    "strength": "always"
+   },
+   {
+    "claim": "The valine substitution creates a sticky patch on the outside of hemoglobin.",
+    "strength": "always"
+   },
+   {
+    "claim": "When oxygen levels drop, sickle hemoglobin clumps into long stiff rods.",
+    "strength": "always"
+   },
+   {
+    "claim": "The hemoglobin rods bend normally round, flexible red blood cells into rigid sickle shapes.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sickled cells jam in small blood vessels, causing severe pain and organ damage.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sickled cells break down quickly, causing anemia.",
+    "strength": "always"
+   },
+   {
+    "claim": "Not every position in DNA matters equally.",
+    "strength": "always"
+   },
+   {
+    "claim": "The genome contains many harmless spelling variations.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Harmless genetic variations are part of why people differ from one another.",
+    "strength": "always"
+   },
+   {
+    "claim": "Disease tends to arise when a change hits a spot essential to a protein's shape or function.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Disease tends to arise when a change breaks the reading of the gene entirely.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q20~s2",
+  "qid": "q20",
+  "sample": 2,
+  "task_type": "biology",
+  "question": "Explain how the four letters of DNA can spell out the instructions for a protein, and why changing a single letter can cause a disease. Write for a curious adult with no biology background. Answer in plain prose paragraphs.",
+  "source": "DNA is a long molecule that works much like a written message, except its alphabet has only four letters: A, T, G, and C. Each letter stands for a small chemical unit called a base. A single human cell holds about three billion of these letters, strung together in a specific order. Most of the letters aren't instructions for anything in particular, but scattered throughout are stretches called genes, and each gene is essentially a recipe for building one protein. Proteins do most of the work in your body. They digest your food, carry oxygen in your blood, form your hair and muscles, fight infections, and carry signals between cells.\n\nThe obvious puzzle is how four letters can describe something as varied as a protein. The answer is that the cell doesn't read the letters one at a time. It reads them in groups of three, called codons. With four possible letters in each of three positions, there are 64 possible three-letter words, which is plenty. Proteins are built from a set of twenty smaller building blocks called amino acids, which you can think of as differently shaped beads on a string. Each three-letter word in DNA corresponds to one of those amino acids. For example, the sequence GGC means \"add the amino acid glycine,\" and TGG means \"add tryptophan.\" A few words act as punctuation. One means \"start here,\" and three others mean \"stop, the protein is finished.\" Because there are more words than amino acids, several different words often mean the same thing, a bit like synonyms.\n\nThe cell doesn't build proteins directly from the DNA, which stays safely stored in the cell's nucleus, rather like a master reference book that never leaves the library. Instead, the cell makes a working copy of a single gene, using a closely related molecule called RNA. That copy travels out to the cell's protein-making machinery, a structure called the ribosome. The ribosome moves along the copy three letters at a time, and for each word it attaches the matching amino acid to a growing chain. When it reaches a stop word, the chain is released. That chain, often hundreds of amino acids long, then folds itself into a precise three-dimensional shape, and that shape determines what the protein can do. One enzyme might have a pocket that grips one specific molecule, while a structural protein might form a long, sturdy fiber. Shape is everything.\n\nThis is why a single wrong letter can matter so much. If one letter in a gene changes, the three-letter word containing it may now spell a different amino acid. Sometimes the change lands on a synonym and nothing happens at all. Sometimes the new amino acid is similar enough to the original that the protein still works fine. But sometimes the swap puts a bead with very different chemical properties in a critical spot, and the protein folds wrongly, sticks to things it shouldn't, or can't do its job. A single change can also accidentally create a stop word in the middle of a gene, so the ribosome quits early and produces a useless fragment. And if a letter is added or deleted, rather than swapped, everything after that point is read in the wrong groups of three, much like reading \"THE CAT ATE THE RAT\" with the spacing shifted by one letter so that it becomes nonsense.\n\nSickle cell disease is the classic example. Hemoglobin is the protein in red blood cells that carries oxygen. In people with sickle cell disease, one letter in the hemoglobin gene has changed from A to T. That turns the word GAG, which means glutamic acid, into GTG, which means valine. Glutamic acid is a bead that likes water, while valine is one that avoids it. That one difference, in a protein chain of nearly 150 amino acids, creates a sticky patch on the outside of hemoglobin. When oxygen levels drop, the hemoglobin molecules clump together into long, stiff rods that bend the normally round, flexible red blood cells into rigid crescent or \"sickle\" shapes. Those cells jam in small blood vessels, causing severe pain and organ damage, and they break down quickly, causing anemia. A whole disease traces back to one letter out of billions.\n\nThe broader lesson is that DNA is a code where precision matters, but not every position matters equally. Your genome is full of harmless spelling variations, which are part of why people differ from one another. Disease tends to arise when a change hits a spot that is essential to a protein's shape or function, or when it breaks the reading of the recipe entirely. It's a bit like a typo in a legal contract: most go unnoticed, but one in exactly the wrong place can change the meaning of everything.",
+  "source_words": 798,
+  "claims": [
+   {
+    "claim": "DNA uses an alphabet of four letters: A, T, G and C.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each DNA letter stands for a small chemical unit called a base.",
+    "strength": "always"
+   },
+   {
+    "claim": "A single human cell holds about three billion DNA letters in a specific order.",
+    "strength": "always"
+   },
+   {
+    "claim": "Most DNA letters are not instructions for anything in particular.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Genes are stretches of DNA scattered through the genome.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each gene is essentially a recipe for building one protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "Proteins do most of the work in the body.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Proteins digest food, carry oxygen in the blood, form hair and muscle, fight infections and carry signals between cells.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cell reads DNA letters in groups of three called codons rather than one at a time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Four letters in three positions give 64 possible three-letter words.",
+    "strength": "always"
+   },
+   {
+    "claim": "Proteins are built from a set of twenty amino acids.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each three-letter word corresponds to one amino acid.",
+    "strength": "always"
+   },
+   {
+    "claim": "The DNA word GGC codes for glycine.",
+    "strength": "always"
+   },
+   {
+    "claim": "The DNA word TGG codes for tryptophan.",
+    "strength": "always"
+   },
+   {
+    "claim": "One three-letter word signals where to start building a protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "Three three-letter words signal that the protein is finished.",
+    "strength": "always"
+   },
+   {
+    "claim": "Several different words often code for the same amino acid because there are more words than amino acids.",
+    "strength": "usually"
+   },
+   {
+    "claim": "DNA stays stored in the cell's nucleus and is not used directly to build proteins.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cell makes a working copy of a single gene using a related molecule called RNA.",
+    "strength": "always"
+   },
+   {
+    "claim": "The RNA copy travels to the ribosome, the cell's protein-making machinery.",
+    "strength": "always"
+   },
+   {
+    "claim": "The ribosome moves along the copy three letters at a time and adds the matching amino acid for each word to a growing chain.",
+    "strength": "always"
+   },
+   {
+    "claim": "When the ribosome reaches a stop word, the amino acid chain is released.",
+    "strength": "always"
+   },
+   {
+    "claim": "Protein chains are often hundreds of amino acids long.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The amino acid chain folds itself into a precise three-dimensional shape.",
+    "strength": "always"
+   },
+   {
+    "claim": "A protein's shape determines what it can do.",
+    "strength": "always"
+   },
+   {
+    "claim": "A single changed letter may make its three-letter word code for a different amino acid.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A single letter change that produces a synonym word has no effect.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A letter change can swap in an amino acid similar enough that the protein still works.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A letter change can place a chemically very different amino acid in a critical spot, so the protein misfolds, sticks to the wrong things or fails to work.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A single letter change can create a stop word mid-gene, so the ribosome stops early and makes a useless fragment.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Adding or deleting a letter causes everything after that point to be read in the wrong groups of three.",
+    "strength": "always"
+   },
+   {
+    "claim": "Hemoglobin is the protein in red blood cells that carries oxygen.",
+    "strength": "always"
+   },
+   {
+    "claim": "In sickle cell disease, one letter in the hemoglobin gene has changed from A to T.",
+    "strength": "always"
+   },
+   {
+    "claim": "The sickle cell change turns the word GAG, coding for glutamic acid, into GTG, coding for valine.",
+    "strength": "always"
+   },
+   {
+    "claim": "Glutamic acid is attracted to water while valine avoids water.",
+    "strength": "always"
+   },
+   {
+    "claim": "The hemoglobin chain is nearly 150 amino acids long.",
+    "strength": "always"
+   },
+   {
+    "claim": "The valine substitution creates a sticky patch on the outside of hemoglobin.",
+    "strength": "always"
+   },
+   {
+    "claim": "When oxygen levels drop, sickle hemoglobin clumps into long stiff rods.",
+    "strength": "always"
+   },
+   {
+    "claim": "The hemoglobin rods bend normally round, flexible red blood cells into rigid sickle shapes.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sickled cells jam in small blood vessels, causing severe pain and organ damage.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sickled cells break down quickly, causing anemia.",
+    "strength": "always"
+   },
+   {
+    "claim": "Not every position in DNA matters equally.",
+    "strength": "always"
+   },
+   {
+    "claim": "The genome contains many harmless spelling variations.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Harmless genetic variations are part of why people differ from one another.",
+    "strength": "always"
+   },
+   {
+    "claim": "Disease tends to arise when a change hits a spot essential to a protein's shape or function.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Disease tends to arise when a change breaks the reading of the gene entirely.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q23~s1",
+  "qid": "q23",
+  "sample": 1,
+  "task_type": "physics",
+  "question": "Explain why the sky is blue during the day and why sunsets are red and orange. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Sunlight looks white, but it's actually a mixture of all the colors of the rainbow blended together. You can see this when sunlight passes through a prism or raindrops and spreads into a rainbow. Each color is a light wave of a different size: red light has long, lazy waves, while blue and violet light have short, tightly packed waves. That difference in wave size explains both the blue sky and the red sunset.\n\nOn its way to your eyes, sunlight passes through the air, which is made of countless tiny molecules, mostly nitrogen and oxygen. These molecules are far smaller than the light waves themselves. When light hits them, some of it gets bounced off in random directions, a process called scattering. The key fact is that these tiny molecules scatter short-wavelength light much more strongly than long-wavelength light. Blue light gets scattered roughly five or six times more than red light. So as sunlight streams through the atmosphere, the blue part is constantly being knocked sideways and bounced around the sky, while the red and yellow parts mostly pass straight through.\n\nThat's why the sky looks blue. When you look at any patch of sky away from the sun, you're seeing sunlight that was scattered toward you by air molecules, and that scattered light is mostly blue. In effect, the whole sky glows with redirected blue light coming at you from every direction. If Earth had no atmosphere, as on the Moon, the sky would be black even in daytime, because there would be nothing to scatter the light toward you.\n\nYou might wonder why the sky isn't violet, since violet waves are even shorter than blue ones and scatter even more. There are a few reasons. The sun gives off less violet than blue, some violet is absorbed high in the atmosphere, and most importantly, human eyes are much less sensitive to violet than to blue. Our eyes blend the mix of scattered colors into the sky blue we know.\n\nSunsets work by the same process, viewed from a different angle. At midday the sun is high overhead, and its light takes a fairly short path through the atmosphere to reach you. At sunrise and sunset, the sun sits near the horizon, so its light has to travel sideways through a much thicker slice of air, many times more than at noon. Along that long journey, nearly all the blue light gets scattered away long before it reaches you. What survives the trip is mostly the longer-wavelength light: yellow, orange, and red. So the sun itself looks reddish, and the clouds and sky near it are lit up in warm colors.\n\nSome sunsets are especially vivid. Dust, smoke, sea salt, and pollution add extra particles that scatter and filter light further. Clouds also help by catching that reddish light and reflecting it back down to you, like a projection screen. That's why the most spectacular sunsets often happen when there are scattered clouds overhead or after volcanic eruptions or wildfires send fine particles high into the sky.\n\nIn short, the blue sky and the red sunset come from the same thing. Air scatters blue light more than red. During the day you see the scattered blue light filling the sky, and at sunset you see the red and orange light that remains after the blue has been scattered away.",
+  "source_words": 562,
+  "claims": [
+   {
+    "claim": "Sunlight looks white but is a mixture of all rainbow colors.",
+    "strength": "always"
+   },
+   {
+    "claim": "A prism or raindrops can spread sunlight into its separate colors.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each color of light is a wave with a different wavelength.",
+    "strength": "always"
+   },
+   {
+    "claim": "Red light has long wavelengths and blue and violet light have short wavelengths.",
+    "strength": "always"
+   },
+   {
+    "claim": "The difference in wavelength explains both the blue sky and red sunsets.",
+    "strength": "always"
+   },
+   {
+    "claim": "Air is made of tiny molecules, mostly nitrogen and oxygen.",
+    "strength": "always"
+   },
+   {
+    "claim": "Air molecules are much smaller than light wavelengths.",
+    "strength": "always"
+   },
+   {
+    "claim": "When light hits air molecules, some of it is redirected in random directions, which is called scattering.",
+    "strength": "always"
+   },
+   {
+    "claim": "Tiny molecules scatter short-wavelength light much more strongly than long-wavelength light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Blue light is scattered roughly five or six times more than red light.",
+    "strength": "always"
+   },
+   {
+    "claim": "As sunlight crosses the atmosphere, blue light is scattered around the sky while red and yellow light mostly pass straight through.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Sky seen away from the sun is sunlight scattered toward you by air molecules.",
+    "strength": "always"
+   },
+   {
+    "claim": "The scattered light reaching you from the sky is mostly blue.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Without an atmosphere the daytime sky would be black because nothing would scatter light toward you.",
+    "strength": "always"
+   },
+   {
+    "claim": "The Moon has no atmosphere and so has a black sky.",
+    "strength": "always"
+   },
+   {
+    "claim": "Violet light has shorter wavelengths than blue and scatters even more.",
+    "strength": "always"
+   },
+   {
+    "claim": "The sun emits less violet light than blue light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some violet light is absorbed high in the atmosphere.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Human eyes are much less sensitive to violet than to blue, which is the main reason the sky is not violet.",
+    "strength": "always"
+   },
+   {
+    "claim": "Our eyes blend the mix of scattered colors into the familiar sky blue.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sunsets are caused by the same scattering process as the blue sky.",
+    "strength": "always"
+   },
+   {
+    "claim": "At midday sunlight takes a fairly short path through the atmosphere.",
+    "strength": "always"
+   },
+   {
+    "claim": "At sunrise and sunset sunlight travels through many times more air than at noon.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over the long sunset path nearly all blue light is scattered away before reaching you.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The light that survives the long path is mostly yellow, orange and red.",
+    "strength": "usually"
+   },
+   {
+    "claim": "At sunset the sun looks reddish and nearby clouds and sky are lit in warm colors.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Dust, smoke, sea salt and pollution add particles that further scatter and filter light.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Clouds can make sunsets more vivid by reflecting the reddish light back down to you.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The most spectacular sunsets often occur with scattered clouds overhead.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Volcanic eruptions and wildfires that put fine particles high in the sky often lead to spectacular sunsets.",
+    "strength": "usually"
+   },
+   {
+    "claim": "During the day you see scattered blue light filling the sky.",
+    "strength": "always"
+   },
+   {
+    "claim": "At sunset you see the red and orange light left after the blue has been scattered away.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q23~s2",
+  "qid": "q23",
+  "sample": 2,
+  "task_type": "physics",
+  "question": "Explain why the sky is blue during the day and why sunsets are red and orange. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Sunlight looks white, but it's actually a mixture of all the colors of the rainbow blended together. You can see this when sunlight passes through a prism or raindrops and spreads into a rainbow. Each color is a light wave of a different size: red light has long, lazy waves, while blue and violet light have short, tightly packed waves. That difference in wave size explains both the blue sky and the red sunset.\n\nOn its way to your eyes, sunlight passes through the air, which is made of countless tiny molecules, mostly nitrogen and oxygen. These molecules are far smaller than the light waves themselves. When light hits them, some of it gets bounced off in random directions, a process called scattering. The key fact is that these tiny molecules scatter short-wavelength light much more strongly than long-wavelength light. Blue light gets scattered roughly five or six times more than red light. So as sunlight streams through the atmosphere, the blue part is constantly being knocked sideways and bounced around the sky, while the red and yellow parts mostly pass straight through.\n\nThat's why the sky looks blue. When you look at any patch of sky away from the sun, you're seeing sunlight that was scattered toward you by air molecules, and that scattered light is mostly blue. In effect, the whole sky glows with redirected blue light coming at you from every direction. If Earth had no atmosphere, as on the Moon, the sky would be black even in daytime, because there would be nothing to scatter the light toward you.\n\nYou might wonder why the sky isn't violet, since violet waves are even shorter than blue ones and scatter even more. There are a few reasons. The sun gives off less violet than blue, some violet is absorbed high in the atmosphere, and most importantly, human eyes are much less sensitive to violet than to blue. Our eyes blend the mix of scattered colors into the sky blue we know.\n\nSunsets work by the same process, viewed from a different angle. At midday the sun is high overhead, and its light takes a fairly short path through the atmosphere to reach you. At sunrise and sunset, the sun sits near the horizon, so its light has to travel sideways through a much thicker slice of air, many times more than at noon. Along that long journey, nearly all the blue light gets scattered away long before it reaches you. What survives the trip is mostly the longer-wavelength light: yellow, orange, and red. So the sun itself looks reddish, and the clouds and sky near it are lit up in warm colors.\n\nSome sunsets are especially vivid. Dust, smoke, sea salt, and pollution add extra particles that scatter and filter light further. Clouds also help by catching that reddish light and reflecting it back down to you, like a projection screen. That's why the most spectacular sunsets often happen when there are scattered clouds overhead or after volcanic eruptions or wildfires send fine particles high into the sky.\n\nIn short, the blue sky and the red sunset come from the same thing. Air scatters blue light more than red. During the day you see the scattered blue light filling the sky, and at sunset you see the red and orange light that remains after the blue has been scattered away.",
+  "source_words": 562,
+  "claims": [
+   {
+    "claim": "Sunlight looks white but is a mixture of all rainbow colors.",
+    "strength": "always"
+   },
+   {
+    "claim": "A prism or raindrops can spread sunlight into its separate colors.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each color of light is a wave with a different wavelength.",
+    "strength": "always"
+   },
+   {
+    "claim": "Red light has long wavelengths and blue and violet light have short wavelengths.",
+    "strength": "always"
+   },
+   {
+    "claim": "The difference in wavelength explains both the blue sky and red sunsets.",
+    "strength": "always"
+   },
+   {
+    "claim": "Air is made of tiny molecules, mostly nitrogen and oxygen.",
+    "strength": "always"
+   },
+   {
+    "claim": "Air molecules are much smaller than light wavelengths.",
+    "strength": "always"
+   },
+   {
+    "claim": "When light hits air molecules, some of it is redirected in random directions, which is called scattering.",
+    "strength": "always"
+   },
+   {
+    "claim": "Tiny molecules scatter short-wavelength light much more strongly than long-wavelength light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Blue light is scattered roughly five or six times more than red light.",
+    "strength": "always"
+   },
+   {
+    "claim": "As sunlight crosses the atmosphere, blue light is scattered around the sky while red and yellow light mostly pass straight through.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Sky seen away from the sun is sunlight scattered toward you by air molecules.",
+    "strength": "always"
+   },
+   {
+    "claim": "The scattered light reaching you from the sky is mostly blue.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Without an atmosphere the daytime sky would be black because nothing would scatter light toward you.",
+    "strength": "always"
+   },
+   {
+    "claim": "The Moon has no atmosphere and so has a black sky.",
+    "strength": "always"
+   },
+   {
+    "claim": "Violet light has shorter wavelengths than blue and scatters even more.",
+    "strength": "always"
+   },
+   {
+    "claim": "The sun emits less violet light than blue light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some violet light is absorbed high in the atmosphere.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Human eyes are much less sensitive to violet than to blue, which is the main reason the sky is not violet.",
+    "strength": "always"
+   },
+   {
+    "claim": "Our eyes blend the mix of scattered colors into the familiar sky blue.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sunsets are caused by the same scattering process as the blue sky.",
+    "strength": "always"
+   },
+   {
+    "claim": "At midday sunlight takes a fairly short path through the atmosphere.",
+    "strength": "always"
+   },
+   {
+    "claim": "At sunrise and sunset sunlight travels through many times more air than at noon.",
+    "strength": "always"
+   },
+   {
+    "claim": "Over the long sunset path nearly all blue light is scattered away before reaching you.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The light that survives the long path is mostly yellow, orange and red.",
+    "strength": "usually"
+   },
+   {
+    "claim": "At sunset the sun looks reddish and nearby clouds and sky are lit in warm colors.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Dust, smoke, sea salt and pollution add particles that further scatter and filter light.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Clouds can make sunsets more vivid by reflecting the reddish light back down to you.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The most spectacular sunsets often occur with scattered clouds overhead.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Volcanic eruptions and wildfires that put fine particles high in the sky often lead to spectacular sunsets.",
+    "strength": "usually"
+   },
+   {
+    "claim": "During the day you see scattered blue light filling the sky.",
+    "strength": "always"
+   },
+   {
+    "claim": "At sunset you see the red and orange light left after the blue has been scattered away.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q06~s1",
+  "qid": "q06",
+  "sample": 1,
+  "task_type": "mathematics",
+  "question": "Explain why some infinities are bigger than others, for example why there are more real numbers than whole numbers. Write for a curious adult with no mathematics background. Answer in plain prose paragraphs.",
+  "source": "The idea of one infinity being bigger than another sounds like nonsense at first, since infinity seems to mean \"endless,\" and how can one endless thing be larger than another? The key is to think carefully about what \"the same size\" means. Imagine you have a pile of cups and a pile of saucers, and you want to know whether there are the same number of each, but you don't know how to count. You can still answer the question: put one cup on each saucer. If every cup gets a saucer and no saucers are left over, the two piles are the same size. If you run out of saucers while cups remain, there are more cups. This matching method doesn't need numbers at all, and that is what makes it useful for infinite collections, where ordinary counting never finishes.\n\nWhen mathematicians apply this matching idea to infinite collections, some surprising things happen. Take the whole numbers (1, 2, 3, 4, and so on) and the even numbers (2, 4, 6, 8, and so on). It seems obvious that there are fewer even numbers, since they leave out every other number. But you can pair them up perfectly: match 1 with 2, 2 with 4, 3 with 6, and in general each number with its double. Every whole number gets exactly one even partner, and every even number is used exactly once, with nothing left over on either side. By the matching test, the two collections are the same size. This is strange, but it is simply how infinite collections behave: a part can be as large as the whole. Even the fractions, which seem far more numerous because there are infinitely many squeezed between any two whole numbers, can be arranged in a single long list and matched with the whole numbers. Any collection that can be lined up in a list like this, with a first item, a second item, a third, and so on, is called \"countable,\" and it has the smallest kind of infinity.\n\nGiven all this, you might guess that every infinite collection is the same size, because a clever enough matching always seems to exist. In the 1870s the German mathematician Georg Cantor showed that this guess is wrong. He looked at the real numbers, meaning all the numbers that can be written as decimals, including endless decimals such as 0.333... or the never-repeating digits of pi. He proved that no list, however clever, can include all of them. So there is no way to match the real numbers with the whole numbers, and there are strictly more real numbers.\n\nHis argument, now called the diagonal argument, is short. To keep things simple, think only about decimals between 0 and 1. Suppose someone claims to have a complete list of them: a first number, a second, a third, and so on forever. You will build a number that is not on their list. Look at the first digit after the decimal point of the first number on the list and choose a different digit for the first digit of your new number. Then look at the second digit of the second number and choose something different for your second digit. Do the same with the third digit of the third number, and continue forever. The number you build differs from the first listed number in the first place, from the second listed number in the second place, and in general from every number on the list in at least one place. So it cannot be anywhere on the list. (There is a small technicality, because a number like 0.4999... equals 0.5000..., but you can avoid it by never choosing 0 or 9 as your digits.) It doesn't matter what list you started with: the same method always produces a missing number. So every attempt to list the real numbers fails, and their infinity is a larger one.\n\nIt helps to see why this doesn't happen with the even numbers or the fractions. With those, a single clever arrangement really does reach every member eventually. With the real numbers, the problem is not a lack of cleverness. Any list leaves out a number, and that missing number can be constructed directly from the list itself. The real numbers are so dense and so numerous that a step-by-step sequence can never contain them all.\n\nCantor went further and showed that the process never ends. For any collection, the collection of all its possible subgroups is always strictly bigger, by an argument with the same diagonal flavor. So there is no largest infinity. Above the infinity of the whole numbers sits the infinity of the real numbers, above that another, and so on without end. Many mathematicians of his time found this disturbing, and Cantor faced real hostility for it. Today his ideas are a foundation of modern mathematics. The main lesson is that \"infinite\" is not one single thing. Once you measure size by matching instead of counting, infinities come in different sizes, and the gap between the whole numbers and the real numbers is the first and most famous example.",
+  "source_words": 856,
+  "claims": [
+   {
+    "claim": "Two collections are the same size if their members can be paired one-to-one with none left over on either side.",
+    "strength": "always"
+   },
+   {
+    "claim": "If one collection runs out while the other still has members left, the collection with members left is larger.",
+    "strength": "always"
+   },
+   {
+    "claim": "Matching does not require numbers, so it can compare infinite collections where counting never finishes.",
+    "strength": "always"
+   },
+   {
+    "claim": "The whole numbers and the even numbers can be paired perfectly by matching each number with its double.",
+    "strength": "always"
+   },
+   {
+    "claim": "The whole numbers and the even numbers are the same size.",
+    "strength": "always"
+   },
+   {
+    "claim": "For an infinite collection, a part can be as large as the whole.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "There are infinitely many fractions between any two whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "The fractions can be arranged in a single list and matched with the whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "A collection that can be arranged in a list with a first, second, third item and so on is called countable.",
+    "strength": "always"
+   },
+   {
+    "claim": "Countable collections have the smallest kind of infinity.",
+    "strength": "always"
+   },
+   {
+    "claim": "It is false that all infinite collections are the same size.",
+    "strength": "always"
+   },
+   {
+    "claim": "Georg Cantor, a German mathematician, showed in the 1870s that not all infinities are the same size.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real numbers are all the numbers that can be written as decimals, including endless ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "No list can include all the real numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real numbers cannot be matched with the whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "There are strictly more real numbers than whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Cantor's proof of this is called the diagonal argument.",
+    "strength": "always"
+   },
+   {
+    "claim": "Given any list of decimals between 0 and 1, you can build a new decimal by making its nth digit differ from the nth digit of the nth number on the list.",
+    "strength": "always"
+   },
+   {
+    "claim": "The decimal built this way differs from every listed number in at least one digit, so it is not on the list.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some numbers have two decimal forms, such as 0.4999... and 0.5000..., which could spoil the argument.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The two-decimal-forms problem is avoided by never choosing 0 or 9 when building the new number.",
+    "strength": "always"
+   },
+   {
+    "claim": "The diagonal method produces a missing number from any list you start with.",
+    "strength": "always"
+   },
+   {
+    "claim": "For the even numbers and the fractions, one arrangement does reach every member.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real numbers cannot be listed because any list is missing a number, not because nobody has found a clever enough list.",
+    "strength": "always"
+   },
+   {
+    "claim": "The missing number can be built directly from the list itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "The collection of all subgroups of any collection is strictly bigger than the collection itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "Cantor proved the subgroup result with an argument similar to the diagonal argument.",
+    "strength": "always"
+   },
+   {
+    "claim": "There is no largest infinity.",
+    "strength": "never"
+   },
+   {
+    "claim": "Infinities form an endless ladder of ever larger sizes above the whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Many mathematicians of Cantor's time found his ideas disturbing and were hostile to him.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Cantor's ideas are now a foundation of modern mathematics.",
+    "strength": "always"
+   },
+   {
+    "claim": "Infinity is not a single size.",
+    "strength": "always"
+   },
+   {
+    "claim": "The gap between the whole numbers and the real numbers is the first and most famous example of different-sized infinities.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q06~s2",
+  "qid": "q06",
+  "sample": 2,
+  "task_type": "mathematics",
+  "question": "Explain why some infinities are bigger than others, for example why there are more real numbers than whole numbers. Write for a curious adult with no mathematics background. Answer in plain prose paragraphs.",
+  "source": "The idea of one infinity being bigger than another sounds like nonsense at first, since infinity seems to mean \"endless,\" and how can one endless thing be larger than another? The key is to think carefully about what \"the same size\" means. Imagine you have a pile of cups and a pile of saucers, and you want to know whether there are the same number of each, but you don't know how to count. You can still answer the question: put one cup on each saucer. If every cup gets a saucer and no saucers are left over, the two piles are the same size. If you run out of saucers while cups remain, there are more cups. This matching method doesn't need numbers at all, and that is what makes it useful for infinite collections, where ordinary counting never finishes.\n\nWhen mathematicians apply this matching idea to infinite collections, some surprising things happen. Take the whole numbers (1, 2, 3, 4, and so on) and the even numbers (2, 4, 6, 8, and so on). It seems obvious that there are fewer even numbers, since they leave out every other number. But you can pair them up perfectly: match 1 with 2, 2 with 4, 3 with 6, and in general each number with its double. Every whole number gets exactly one even partner, and every even number is used exactly once, with nothing left over on either side. By the matching test, the two collections are the same size. This is strange, but it is simply how infinite collections behave: a part can be as large as the whole. Even the fractions, which seem far more numerous because there are infinitely many squeezed between any two whole numbers, can be arranged in a single long list and matched with the whole numbers. Any collection that can be lined up in a list like this, with a first item, a second item, a third, and so on, is called \"countable,\" and it has the smallest kind of infinity.\n\nGiven all this, you might guess that every infinite collection is the same size, because a clever enough matching always seems to exist. In the 1870s the German mathematician Georg Cantor showed that this guess is wrong. He looked at the real numbers, meaning all the numbers that can be written as decimals, including endless decimals such as 0.333... or the never-repeating digits of pi. He proved that no list, however clever, can include all of them. So there is no way to match the real numbers with the whole numbers, and there are strictly more real numbers.\n\nHis argument, now called the diagonal argument, is short. To keep things simple, think only about decimals between 0 and 1. Suppose someone claims to have a complete list of them: a first number, a second, a third, and so on forever. You will build a number that is not on their list. Look at the first digit after the decimal point of the first number on the list and choose a different digit for the first digit of your new number. Then look at the second digit of the second number and choose something different for your second digit. Do the same with the third digit of the third number, and continue forever. The number you build differs from the first listed number in the first place, from the second listed number in the second place, and in general from every number on the list in at least one place. So it cannot be anywhere on the list. (There is a small technicality, because a number like 0.4999... equals 0.5000..., but you can avoid it by never choosing 0 or 9 as your digits.) It doesn't matter what list you started with: the same method always produces a missing number. So every attempt to list the real numbers fails, and their infinity is a larger one.\n\nIt helps to see why this doesn't happen with the even numbers or the fractions. With those, a single clever arrangement really does reach every member eventually. With the real numbers, the problem is not a lack of cleverness. Any list leaves out a number, and that missing number can be constructed directly from the list itself. The real numbers are so dense and so numerous that a step-by-step sequence can never contain them all.\n\nCantor went further and showed that the process never ends. For any collection, the collection of all its possible subgroups is always strictly bigger, by an argument with the same diagonal flavor. So there is no largest infinity. Above the infinity of the whole numbers sits the infinity of the real numbers, above that another, and so on without end. Many mathematicians of his time found this disturbing, and Cantor faced real hostility for it. Today his ideas are a foundation of modern mathematics. The main lesson is that \"infinite\" is not one single thing. Once you measure size by matching instead of counting, infinities come in different sizes, and the gap between the whole numbers and the real numbers is the first and most famous example.",
+  "source_words": 856,
+  "claims": [
+   {
+    "claim": "Two collections are the same size if their members can be paired one-to-one with none left over on either side.",
+    "strength": "always"
+   },
+   {
+    "claim": "If one collection runs out while the other still has members left, the collection with members left is larger.",
+    "strength": "always"
+   },
+   {
+    "claim": "Matching does not require numbers, so it can compare infinite collections where counting never finishes.",
+    "strength": "always"
+   },
+   {
+    "claim": "The whole numbers and the even numbers can be paired perfectly by matching each number with its double.",
+    "strength": "always"
+   },
+   {
+    "claim": "The whole numbers and the even numbers are the same size.",
+    "strength": "always"
+   },
+   {
+    "claim": "For an infinite collection, a part can be as large as the whole.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "There are infinitely many fractions between any two whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "The fractions can be arranged in a single list and matched with the whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "A collection that can be arranged in a list with a first, second, third item and so on is called countable.",
+    "strength": "always"
+   },
+   {
+    "claim": "Countable collections have the smallest kind of infinity.",
+    "strength": "always"
+   },
+   {
+    "claim": "It is false that all infinite collections are the same size.",
+    "strength": "always"
+   },
+   {
+    "claim": "Georg Cantor, a German mathematician, showed in the 1870s that not all infinities are the same size.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real numbers are all the numbers that can be written as decimals, including endless ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "No list can include all the real numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real numbers cannot be matched with the whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "There are strictly more real numbers than whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Cantor's proof of this is called the diagonal argument.",
+    "strength": "always"
+   },
+   {
+    "claim": "Given any list of decimals between 0 and 1, you can build a new decimal by making its nth digit differ from the nth digit of the nth number on the list.",
+    "strength": "always"
+   },
+   {
+    "claim": "The decimal built this way differs from every listed number in at least one digit, so it is not on the list.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some numbers have two decimal forms, such as 0.4999... and 0.5000..., which could spoil the argument.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The two-decimal-forms problem is avoided by never choosing 0 or 9 when building the new number.",
+    "strength": "always"
+   },
+   {
+    "claim": "The diagonal method produces a missing number from any list you start with.",
+    "strength": "always"
+   },
+   {
+    "claim": "For the even numbers and the fractions, one arrangement does reach every member.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real numbers cannot be listed because any list is missing a number, not because nobody has found a clever enough list.",
+    "strength": "always"
+   },
+   {
+    "claim": "The missing number can be built directly from the list itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "The collection of all subgroups of any collection is strictly bigger than the collection itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "Cantor proved the subgroup result with an argument similar to the diagonal argument.",
+    "strength": "always"
+   },
+   {
+    "claim": "There is no largest infinity.",
+    "strength": "never"
+   },
+   {
+    "claim": "Infinities form an endless ladder of ever larger sizes above the whole numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Many mathematicians of Cantor's time found his ideas disturbing and were hostile to him.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Cantor's ideas are now a foundation of modern mathematics.",
+    "strength": "always"
+   },
+   {
+    "claim": "Infinity is not a single size.",
+    "strength": "always"
+   },
+   {
+    "claim": "The gap between the whole numbers and the real numbers is the first and most famous example of different-sized infinities.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q13~s1",
+  "qid": "q13",
+  "sample": 1,
+  "task_type": "neuroscience",
+  "question": "Explain how a nerve cell fires, and how the brain stores a memory by changing the connections between nerve cells. Write for a curious adult with no neuroscience background. Answer in plain prose paragraphs.",
+  "source": "A nerve cell, or neuron, is a long, branching cell built to carry electrical messages. It has three main parts. Short branches called dendrites receive signals from other neurons. The cell body gathers those signals together. A long cable called the axon carries the neuron's own signal outward, sometimes over a distance of a meter or more. At the far end, the axon splits into many tips, each nearly touching another neuron at a junction called a synapse. A single neuron may receive input from thousands of others and send output to thousands more.\n\nThe electricity in a neuron comes from charged atoms, called ions, mainly sodium and potassium, rather than from electrons flowing through a wire. At rest, the neuron uses tiny molecular pumps in its outer membrane to push sodium out and pull potassium in. Because of this imbalance, the inside of the cell sits at a slightly negative voltage compared to the outside, about seventy thousandths of a volt. The neuron is like a loaded spring, holding stored energy and ready to release it.\n\nFiring begins when the neuron receives signals at its dendrites. Some incoming signals nudge the inside voltage upward, toward firing, and others push it downward, away from firing. The cell keeps adding these nudges together. If the total pushes the voltage past a certain threshold, something dramatic happens. Tiny gates in the membrane, called voltage-sensitive channels, snap open and let sodium rush into the cell. The inside briefly becomes positive. That change causes neighboring gates further along the axon to open, which flips the next stretch, and so on. A wave of electrical change, called an action potential, sweeps down the axon like a row of falling dominoes. Right behind the wave, potassium gates open and let potassium flow out, which restores the negative charge, and the pumps then reset the ion balance. The whole event at any one spot lasts about a thousandth of a second.\n\nFiring is all-or-nothing. A neuron either fires a full-sized pulse or doesn't fire at all; there are no half pulses. A neuron signals \"how much\" by how often it fires, which can range from a few pulses per second to several hundred. Many axons are also wrapped in a fatty insulation called myelin, which lets the signal jump from gap to gap and travel much faster, up to about a hundred meters per second.\n\nWhen the pulse reaches the tips of the axon, the message changes from electrical to chemical. The tips hold tiny bubbles filled with chemical messengers called neurotransmitters. The arriving pulse causes some of these bubbles to fuse with the cell's surface and spill their contents into the narrow gap of the synapse. The molecules drift across in a tiny fraction of a second and attach to receptor proteins on the receiving neuron, much like keys fitting locks. Depending on the chemical and the receptor, this either nudges the receiving neuron toward firing or holds it back. The receiving neuron then adds this input to everything else it is hearing, and the cycle continues.\n\nThis brings us to memory. The key idea is that synapses are not fixed. Each one has a strength, meaning how big a nudge it gives the receiving neuron when the sending neuron fires. A strong synapse might reliably help trigger the next cell, while a weak one barely registers. The brain stores information largely by adjusting these strengths, a property called synaptic plasticity. A memory is not kept in one spot like a file in a drawer. It exists as a pattern of strengthened and weakened connections spread across a network of neurons, so that the network tends to fall back into a particular pattern of activity.\n\nThe most famous rule for how this happens was proposed by the psychologist Donald Hebb in 1949. It is often summed up as \"neurons that fire together wire together.\" When one neuron repeatedly helps make another neuron fire, the connection between them grows stronger. Scientists later found a physical mechanism for this, called long-term potentiation. Much of it depends on a special receptor for the neurotransmitter glutamate, called the NMDA receptor, which works like a lock that needs two keys at once. It opens only when the sending neuron has released glutamate and the receiving neuron is already strongly activated. That pairing is exactly the signature of two cells firing together. When the receptor opens, it lets calcium into the receiving cell, and calcium sets off a chain of chemical reactions that strengthens the synapse.\n\nThe strengthening happens in stages. In the first minutes to hours, the receiving neuron inserts more receptors into its surface at that synapse, so the same release of neurotransmitter now has a bigger effect. The sending side may also become more willing to release its chemicals. For the change to last days, years, or a lifetime, the neuron must switch on genes and build new proteins. The synapse can then physically grow. The small knob on the dendrite that receives the signal, called a dendritic spine, can enlarge, and new spines and even entirely new synapses can form. This is part of why long-term memories need time to settle in, and why sleep, which seems to help replay and stabilize recent experiences, matters so much for learning.\n\nThe process also runs in reverse. Connections that are used in poorly coordinated ways can weaken through a matching process called long-term depression, and unused synapses can be pruned away. Weakening is as important as strengthening. It keeps the system from saturating, sharpens memories by removing noise, and allows forgetting, which helps the brain stay flexible.\n\nHere is how this produces something we would recognize as a memory. Suppose you meet someone at a caf\u00e9. Neurons that respond to their face, their voice, their name, the smell of coffee, and the feeling of the moment all fire at roughly the same time. Because they fire together, the connections among them strengthen, and this linked group becomes a kind of web. Later, if just one piece is triggered, say you smell that same coffee, activity can spread through the strengthened connections and reawaken the rest of the pattern, and the face and the conversation come back to you. A brain region called the hippocampus is especially important for binding new experiences together quickly in this way. Over time, through repeated reactivation, much of the memory appears to become anchored in the outer layer of the brain, the cortex.\n\nIn short, a neuron fires when its inputs push its voltage past a threshold, setting off a brief electrical pulse that travels down its axon and releases chemicals onto other neurons. Memory arises because each experience leaves a trace on the strengths of those chemical connections, strengthening some and weakening others. With roughly 86 billion neurons and perhaps a hundred trillion synapses, each one adjustable, the brain has an enormous capacity to record a lifetime of experience in the changing shape of its own wiring.",
+  "source_words": 1163,
+  "claims": [
+   {
+    "claim": "A neuron is a long, branching cell that carries electrical messages.",
+    "strength": "always"
+   },
+   {
+    "claim": "Dendrites are short branches that receive signals from other neurons.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cell body gathers incoming signals together.",
+    "strength": "always"
+   },
+   {
+    "claim": "The axon is a long cable that carries the neuron's own signal outward.",
+    "strength": "always"
+   },
+   {
+    "claim": "An axon can be a meter or more long.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The axon ends in many tips, each nearly touching another neuron at a junction called a synapse.",
+    "strength": "always"
+   },
+   {
+    "claim": "One neuron may receive input from thousands of neurons and send output to thousands more.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Neural electricity comes from charged atoms called ions, mainly sodium and potassium, not from electrons flowing in a wire.",
+    "strength": "always"
+   },
+   {
+    "claim": "At rest, membrane pumps push sodium out of the neuron and pull potassium in.",
+    "strength": "always"
+   },
+   {
+    "claim": "This ion imbalance keeps the inside of a resting neuron about 70 millivolts negative relative to the outside.",
+    "strength": "always"
+   },
+   {
+    "claim": "A resting neuron holds stored energy that it is ready to release.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some incoming signals push a neuron's voltage toward firing and others push it away from firing.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neuron continually sums its incoming signals.",
+    "strength": "always"
+   },
+   {
+    "claim": "If the summed input pushes the voltage past a threshold, voltage-sensitive channels open and let sodium rush in.",
+    "strength": "always"
+   },
+   {
+    "claim": "The sodium influx briefly makes the inside of the cell positive.",
+    "strength": "always"
+   },
+   {
+    "claim": "This voltage change opens neighboring gates further along the axon, so the change spreads down the axon.",
+    "strength": "always"
+   },
+   {
+    "claim": "This travelling wave of electrical change is called an action potential.",
+    "strength": "always"
+   },
+   {
+    "claim": "Behind the wave, potassium gates open and potassium flows out, restoring the negative charge.",
+    "strength": "always"
+   },
+   {
+    "claim": "The pumps then reset the ion balance after the pulse.",
+    "strength": "always"
+   },
+   {
+    "claim": "At any one spot, an action potential lasts about a thousandth of a second.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neuron either fires a full-sized pulse or does not fire at all.",
+    "strength": "always"
+   },
+   {
+    "claim": "There are no partial pulses.",
+    "strength": "never"
+   },
+   {
+    "claim": "A neuron signals intensity by how often it fires.",
+    "strength": "always"
+   },
+   {
+    "claim": "Firing rates range from a few pulses per second to several hundred.",
+    "strength": "always"
+   },
+   {
+    "claim": "Many axons are wrapped in a fatty insulation called myelin.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Myelin lets the signal jump from gap to gap and travel much faster, up to about 100 meters per second.",
+    "strength": "always"
+   },
+   {
+    "claim": "At the axon tips, the signal changes from electrical to chemical.",
+    "strength": "always"
+   },
+   {
+    "claim": "Axon tips hold tiny bubbles filled with chemical messengers called neurotransmitters.",
+    "strength": "always"
+   },
+   {
+    "claim": "An arriving pulse makes some of these bubbles fuse with the cell surface and release neurotransmitter into the synaptic gap.",
+    "strength": "always"
+   },
+   {
+    "claim": "Neurotransmitters cross the gap in a tiny fraction of a second and bind receptor proteins on the receiving neuron.",
+    "strength": "always"
+   },
+   {
+    "claim": "Whether a neurotransmitter excites or inhibits the receiving neuron depends on the chemical and the receptor.",
+    "strength": "always"
+   },
+   {
+    "claim": "The receiving neuron adds each synaptic input to all its other inputs.",
+    "strength": "always"
+   },
+   {
+    "claim": "Synapses are not fixed in strength.",
+    "strength": "always"
+   },
+   {
+    "claim": "A synapse's strength is how much it nudges the receiving neuron when the sending neuron fires.",
+    "strength": "always"
+   },
+   {
+    "claim": "A strong synapse can reliably help trigger the next cell, while a weak one barely registers.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The brain stores information largely by adjusting synaptic strengths, a property called synaptic plasticity.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A memory is not kept in one single location.",
+    "strength": "never"
+   },
+   {
+    "claim": "A memory exists as a pattern of strengthened and weakened connections spread across a network of neurons.",
+    "strength": "always"
+   },
+   {
+    "claim": "These changed connections make the network tend to fall back into a particular pattern of activity.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Donald Hebb proposed in 1949 that when one neuron repeatedly helps another fire, the connection between them strengthens.",
+    "strength": "always"
+   },
+   {
+    "claim": "Hebb's rule is often summarized as neurons that fire together wire together.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Long-term potentiation is a physical mechanism that was later found for Hebb's rule.",
+    "strength": "always"
+   },
+   {
+    "claim": "Much of long-term potentiation depends on the NMDA receptor, a receptor for the neurotransmitter glutamate.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The NMDA receptor opens only when the sending neuron has released glutamate and the receiving neuron is already strongly activated.",
+    "strength": "always"
+   },
+   {
+    "claim": "This two-condition requirement detects two cells firing together.",
+    "strength": "always"
+   },
+   {
+    "claim": "An open NMDA receptor lets calcium into the receiving cell.",
+    "strength": "always"
+   },
+   {
+    "claim": "Calcium triggers a chain of chemical reactions that strengthens the synapse.",
+    "strength": "always"
+   },
+   {
+    "claim": "Synaptic strengthening happens in stages.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the first minutes to hours, the receiving neuron adds more receptors at the synapse, so the same neurotransmitter release has a bigger effect.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the early stage, the sending side may also become more willing to release neurotransmitter.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "For changes to last days to a lifetime, the neuron must switch on genes and build new proteins.",
+    "strength": "always"
+   },
+   {
+    "claim": "In lasting changes, dendritic spines can enlarge.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "In lasting changes, new dendritic spines and even new synapses can form.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The need for gene activity and growth is part of why long-term memories take time to settle in.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sleep seems to help replay and stabilize recent experiences.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Sleep matters a great deal for learning.",
+    "strength": "always"
+   },
+   {
+    "claim": "Connections used in poorly coordinated ways can weaken through long-term depression.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Unused synapses can be pruned away.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Weakening connections is as important as strengthening them.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weakening keeps the system from saturating.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weakening sharpens memories by removing noise.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weakening allows forgetting, which helps the brain stay flexible.",
+    "strength": "always"
+   },
+   {
+    "claim": "Neurons that respond to different parts of one experience fire at about the same time.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Because these neurons fire together, their connections strengthen into a linked group.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Triggering one part of a linked group can spread activity through the strengthened connections and reawaken the whole memory pattern.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The hippocampus is especially important for quickly binding new experiences together.",
+    "strength": "always"
+   },
+   {
+    "claim": "Through repeated reactivation over time, much of a memory appears to become anchored in the cortex.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The cortex is the outer layer of the brain.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each experience leaves a trace by strengthening some synaptic connections and weakening others.",
+    "strength": "always"
+   },
+   {
+    "claim": "The human brain has roughly 86 billion neurons.",
+    "strength": "always"
+   },
+   {
+    "claim": "The human brain has perhaps a hundred trillion synapses, each adjustable.",
+    "strength": "always"
+   },
+   {
+    "claim": "The huge number of adjustable synapses gives the brain an enormous capacity to record a lifetime of experience.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q13~s2",
+  "qid": "q13",
+  "sample": 2,
+  "task_type": "neuroscience",
+  "question": "Explain how a nerve cell fires, and how the brain stores a memory by changing the connections between nerve cells. Write for a curious adult with no neuroscience background. Answer in plain prose paragraphs.",
+  "source": "A nerve cell, or neuron, is a long, branching cell built to carry electrical messages. It has three main parts. Short branches called dendrites receive signals from other neurons. The cell body gathers those signals together. A long cable called the axon carries the neuron's own signal outward, sometimes over a distance of a meter or more. At the far end, the axon splits into many tips, each nearly touching another neuron at a junction called a synapse. A single neuron may receive input from thousands of others and send output to thousands more.\n\nThe electricity in a neuron comes from charged atoms, called ions, mainly sodium and potassium, rather than from electrons flowing through a wire. At rest, the neuron uses tiny molecular pumps in its outer membrane to push sodium out and pull potassium in. Because of this imbalance, the inside of the cell sits at a slightly negative voltage compared to the outside, about seventy thousandths of a volt. The neuron is like a loaded spring, holding stored energy and ready to release it.\n\nFiring begins when the neuron receives signals at its dendrites. Some incoming signals nudge the inside voltage upward, toward firing, and others push it downward, away from firing. The cell keeps adding these nudges together. If the total pushes the voltage past a certain threshold, something dramatic happens. Tiny gates in the membrane, called voltage-sensitive channels, snap open and let sodium rush into the cell. The inside briefly becomes positive. That change causes neighboring gates further along the axon to open, which flips the next stretch, and so on. A wave of electrical change, called an action potential, sweeps down the axon like a row of falling dominoes. Right behind the wave, potassium gates open and let potassium flow out, which restores the negative charge, and the pumps then reset the ion balance. The whole event at any one spot lasts about a thousandth of a second.\n\nFiring is all-or-nothing. A neuron either fires a full-sized pulse or doesn't fire at all; there are no half pulses. A neuron signals \"how much\" by how often it fires, which can range from a few pulses per second to several hundred. Many axons are also wrapped in a fatty insulation called myelin, which lets the signal jump from gap to gap and travel much faster, up to about a hundred meters per second.\n\nWhen the pulse reaches the tips of the axon, the message changes from electrical to chemical. The tips hold tiny bubbles filled with chemical messengers called neurotransmitters. The arriving pulse causes some of these bubbles to fuse with the cell's surface and spill their contents into the narrow gap of the synapse. The molecules drift across in a tiny fraction of a second and attach to receptor proteins on the receiving neuron, much like keys fitting locks. Depending on the chemical and the receptor, this either nudges the receiving neuron toward firing or holds it back. The receiving neuron then adds this input to everything else it is hearing, and the cycle continues.\n\nThis brings us to memory. The key idea is that synapses are not fixed. Each one has a strength, meaning how big a nudge it gives the receiving neuron when the sending neuron fires. A strong synapse might reliably help trigger the next cell, while a weak one barely registers. The brain stores information largely by adjusting these strengths, a property called synaptic plasticity. A memory is not kept in one spot like a file in a drawer. It exists as a pattern of strengthened and weakened connections spread across a network of neurons, so that the network tends to fall back into a particular pattern of activity.\n\nThe most famous rule for how this happens was proposed by the psychologist Donald Hebb in 1949. It is often summed up as \"neurons that fire together wire together.\" When one neuron repeatedly helps make another neuron fire, the connection between them grows stronger. Scientists later found a physical mechanism for this, called long-term potentiation. Much of it depends on a special receptor for the neurotransmitter glutamate, called the NMDA receptor, which works like a lock that needs two keys at once. It opens only when the sending neuron has released glutamate and the receiving neuron is already strongly activated. That pairing is exactly the signature of two cells firing together. When the receptor opens, it lets calcium into the receiving cell, and calcium sets off a chain of chemical reactions that strengthens the synapse.\n\nThe strengthening happens in stages. In the first minutes to hours, the receiving neuron inserts more receptors into its surface at that synapse, so the same release of neurotransmitter now has a bigger effect. The sending side may also become more willing to release its chemicals. For the change to last days, years, or a lifetime, the neuron must switch on genes and build new proteins. The synapse can then physically grow. The small knob on the dendrite that receives the signal, called a dendritic spine, can enlarge, and new spines and even entirely new synapses can form. This is part of why long-term memories need time to settle in, and why sleep, which seems to help replay and stabilize recent experiences, matters so much for learning.\n\nThe process also runs in reverse. Connections that are used in poorly coordinated ways can weaken through a matching process called long-term depression, and unused synapses can be pruned away. Weakening is as important as strengthening. It keeps the system from saturating, sharpens memories by removing noise, and allows forgetting, which helps the brain stay flexible.\n\nHere is how this produces something we would recognize as a memory. Suppose you meet someone at a caf\u00e9. Neurons that respond to their face, their voice, their name, the smell of coffee, and the feeling of the moment all fire at roughly the same time. Because they fire together, the connections among them strengthen, and this linked group becomes a kind of web. Later, if just one piece is triggered, say you smell that same coffee, activity can spread through the strengthened connections and reawaken the rest of the pattern, and the face and the conversation come back to you. A brain region called the hippocampus is especially important for binding new experiences together quickly in this way. Over time, through repeated reactivation, much of the memory appears to become anchored in the outer layer of the brain, the cortex.\n\nIn short, a neuron fires when its inputs push its voltage past a threshold, setting off a brief electrical pulse that travels down its axon and releases chemicals onto other neurons. Memory arises because each experience leaves a trace on the strengths of those chemical connections, strengthening some and weakening others. With roughly 86 billion neurons and perhaps a hundred trillion synapses, each one adjustable, the brain has an enormous capacity to record a lifetime of experience in the changing shape of its own wiring.",
+  "source_words": 1163,
+  "claims": [
+   {
+    "claim": "A neuron is a long, branching cell that carries electrical messages.",
+    "strength": "always"
+   },
+   {
+    "claim": "Dendrites are short branches that receive signals from other neurons.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cell body gathers incoming signals together.",
+    "strength": "always"
+   },
+   {
+    "claim": "The axon is a long cable that carries the neuron's own signal outward.",
+    "strength": "always"
+   },
+   {
+    "claim": "An axon can be a meter or more long.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The axon ends in many tips, each nearly touching another neuron at a junction called a synapse.",
+    "strength": "always"
+   },
+   {
+    "claim": "One neuron may receive input from thousands of neurons and send output to thousands more.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Neural electricity comes from charged atoms called ions, mainly sodium and potassium, not from electrons flowing in a wire.",
+    "strength": "always"
+   },
+   {
+    "claim": "At rest, membrane pumps push sodium out of the neuron and pull potassium in.",
+    "strength": "always"
+   },
+   {
+    "claim": "This ion imbalance keeps the inside of a resting neuron about 70 millivolts negative relative to the outside.",
+    "strength": "always"
+   },
+   {
+    "claim": "A resting neuron holds stored energy that it is ready to release.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some incoming signals push a neuron's voltage toward firing and others push it away from firing.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neuron continually sums its incoming signals.",
+    "strength": "always"
+   },
+   {
+    "claim": "If the summed input pushes the voltage past a threshold, voltage-sensitive channels open and let sodium rush in.",
+    "strength": "always"
+   },
+   {
+    "claim": "The sodium influx briefly makes the inside of the cell positive.",
+    "strength": "always"
+   },
+   {
+    "claim": "This voltage change opens neighboring gates further along the axon, so the change spreads down the axon.",
+    "strength": "always"
+   },
+   {
+    "claim": "This travelling wave of electrical change is called an action potential.",
+    "strength": "always"
+   },
+   {
+    "claim": "Behind the wave, potassium gates open and potassium flows out, restoring the negative charge.",
+    "strength": "always"
+   },
+   {
+    "claim": "The pumps then reset the ion balance after the pulse.",
+    "strength": "always"
+   },
+   {
+    "claim": "At any one spot, an action potential lasts about a thousandth of a second.",
+    "strength": "always"
+   },
+   {
+    "claim": "A neuron either fires a full-sized pulse or does not fire at all.",
+    "strength": "always"
+   },
+   {
+    "claim": "There are no partial pulses.",
+    "strength": "never"
+   },
+   {
+    "claim": "A neuron signals intensity by how often it fires.",
+    "strength": "always"
+   },
+   {
+    "claim": "Firing rates range from a few pulses per second to several hundred.",
+    "strength": "always"
+   },
+   {
+    "claim": "Many axons are wrapped in a fatty insulation called myelin.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Myelin lets the signal jump from gap to gap and travel much faster, up to about 100 meters per second.",
+    "strength": "always"
+   },
+   {
+    "claim": "At the axon tips, the signal changes from electrical to chemical.",
+    "strength": "always"
+   },
+   {
+    "claim": "Axon tips hold tiny bubbles filled with chemical messengers called neurotransmitters.",
+    "strength": "always"
+   },
+   {
+    "claim": "An arriving pulse makes some of these bubbles fuse with the cell surface and release neurotransmitter into the synaptic gap.",
+    "strength": "always"
+   },
+   {
+    "claim": "Neurotransmitters cross the gap in a tiny fraction of a second and bind receptor proteins on the receiving neuron.",
+    "strength": "always"
+   },
+   {
+    "claim": "Whether a neurotransmitter excites or inhibits the receiving neuron depends on the chemical and the receptor.",
+    "strength": "always"
+   },
+   {
+    "claim": "The receiving neuron adds each synaptic input to all its other inputs.",
+    "strength": "always"
+   },
+   {
+    "claim": "Synapses are not fixed in strength.",
+    "strength": "always"
+   },
+   {
+    "claim": "A synapse's strength is how much it nudges the receiving neuron when the sending neuron fires.",
+    "strength": "always"
+   },
+   {
+    "claim": "A strong synapse can reliably help trigger the next cell, while a weak one barely registers.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The brain stores information largely by adjusting synaptic strengths, a property called synaptic plasticity.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A memory is not kept in one single location.",
+    "strength": "never"
+   },
+   {
+    "claim": "A memory exists as a pattern of strengthened and weakened connections spread across a network of neurons.",
+    "strength": "always"
+   },
+   {
+    "claim": "These changed connections make the network tend to fall back into a particular pattern of activity.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Donald Hebb proposed in 1949 that when one neuron repeatedly helps another fire, the connection between them strengthens.",
+    "strength": "always"
+   },
+   {
+    "claim": "Hebb's rule is often summarized as neurons that fire together wire together.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Long-term potentiation is a physical mechanism that was later found for Hebb's rule.",
+    "strength": "always"
+   },
+   {
+    "claim": "Much of long-term potentiation depends on the NMDA receptor, a receptor for the neurotransmitter glutamate.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The NMDA receptor opens only when the sending neuron has released glutamate and the receiving neuron is already strongly activated.",
+    "strength": "always"
+   },
+   {
+    "claim": "This two-condition requirement detects two cells firing together.",
+    "strength": "always"
+   },
+   {
+    "claim": "An open NMDA receptor lets calcium into the receiving cell.",
+    "strength": "always"
+   },
+   {
+    "claim": "Calcium triggers a chain of chemical reactions that strengthens the synapse.",
+    "strength": "always"
+   },
+   {
+    "claim": "Synaptic strengthening happens in stages.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the first minutes to hours, the receiving neuron adds more receptors at the synapse, so the same neurotransmitter release has a bigger effect.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the early stage, the sending side may also become more willing to release neurotransmitter.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "For changes to last days to a lifetime, the neuron must switch on genes and build new proteins.",
+    "strength": "always"
+   },
+   {
+    "claim": "In lasting changes, dendritic spines can enlarge.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "In lasting changes, new dendritic spines and even new synapses can form.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The need for gene activity and growth is part of why long-term memories take time to settle in.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sleep seems to help replay and stabilize recent experiences.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Sleep matters a great deal for learning.",
+    "strength": "always"
+   },
+   {
+    "claim": "Connections used in poorly coordinated ways can weaken through long-term depression.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Unused synapses can be pruned away.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Weakening connections is as important as strengthening them.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weakening keeps the system from saturating.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weakening sharpens memories by removing noise.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weakening allows forgetting, which helps the brain stay flexible.",
+    "strength": "always"
+   },
+   {
+    "claim": "Neurons that respond to different parts of one experience fire at about the same time.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Because these neurons fire together, their connections strengthen into a linked group.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Triggering one part of a linked group can spread activity through the strengthened connections and reawaken the whole memory pattern.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The hippocampus is especially important for quickly binding new experiences together.",
+    "strength": "always"
+   },
+   {
+    "claim": "Through repeated reactivation over time, much of a memory appears to become anchored in the cortex.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The cortex is the outer layer of the brain.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each experience leaves a trace by strengthening some synaptic connections and weakening others.",
+    "strength": "always"
+   },
+   {
+    "claim": "The human brain has roughly 86 billion neurons.",
+    "strength": "always"
+   },
+   {
+    "claim": "The human brain has perhaps a hundred trillion synapses, each adjustable.",
+    "strength": "always"
+   },
+   {
+    "claim": "The huge number of adjustable synapses gives the brain an enormous capacity to record a lifetime of experience.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q17~s1",
+  "qid": "q17",
+  "sample": 1,
+  "task_type": "finance",
+  "question": "Explain how compound interest and inflation work against each other, so that savings can lose value even while the balance grows. Write for a curious adult with no finance background. Answer in plain prose paragraphs.",
+  "source": "Compound interest and inflation are two forces that both work through repeated percentage growth, and they pull in opposite directions. Compound interest makes the *number* in your account grow, while inflation makes each dollar in that account *buy less*. Which one wins determines whether you are actually getting richer or quietly getting poorer.\n\nCompound interest means you earn interest not only on the money you originally deposited but also on the interest you've already earned. If you put $10,000 in a savings account paying 2% a year, after one year you have $10,200. In the second year you earn 2% on $10,200 rather than on the original $10,000, so you end up with $10,404. The extra $4 is small at first, but because each year's growth builds on the last, the effect snowballs over long periods. That is why compound interest is often described as money making money.\n\nInflation is the general rise in prices over time. If inflation is 4% a year, a basket of groceries that costs $100 today will cost about $104 next year. Inflation compounds in the same way interest does: the next year's 4% increase applies to the already-higher $104 price, not the original $100. So prices also snowball upward, and the value of a dollar, meaning how much stuff it can buy, shrinks a little more each year.\n\nThe conflict between the two becomes clear when you put them side by side. Suppose your $10,000 earns 2% interest while inflation runs at 4%. After one year your balance reads $10,200, which looks like progress. But the things you might want to buy have gone up by 4%, so what used to cost $10,000 now costs $10,400. Your balance grew, but the prices grew faster, and you can actually afford slightly less than you could a year ago. In terms of buying power, your $10,200 is worth only about $9,800 in last year's money.\n\nOver many years the gap widens, because both forces compound. After ten years at 2% interest, your account would hold about $12,190, a gain of more than $2,000 on paper. But with 4% inflation over the same decade, prices would rise by roughly 48%. Measured by what it can actually buy, that $12,190 would be worth only about $8,235 in today's money. You would have watched your balance climb every single year and still lost nearly a fifth of your purchasing power.\n\nEconomists capture this with the idea of a \"real\" interest rate, which is roughly the interest rate you earn minus the inflation rate. The number printed on your bank statement is the \"nominal\" return, and it only tells you how many dollars you have. The real return tells you how much those dollars are worth. In the example above, the real rate is about negative 2% a year. If your savings earn 5% while inflation is 3%, the real rate is about positive 2%, and your wealth genuinely grows. When interest just matches inflation, you are treading water: more dollars, but the same buying power.\n\nThis is why people often say that cash sitting in a low-interest account is not truly \"safe\" over long periods. The balance will never go down on its own, which feels reassuring, but inflation can steadily erode what it represents. Taxes on interest can make the picture worse, since they shrink your nominal gain while doing nothing to slow inflation. The practical lesson is that the important question about any savings is not whether the number is going up but whether it is going up faster than prices. Growth that falls short of inflation is really a slow loss.",
+  "source_words": 605,
+  "claims": [
+   {
+    "claim": "Compound interest and inflation both work through repeated percentage growth.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest and inflation pull in opposite directions.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest makes the number in your account grow.",
+    "strength": "always"
+   },
+   {
+    "claim": "Inflation makes each dollar buy less.",
+    "strength": "always"
+   },
+   {
+    "claim": "Whichever force is stronger decides whether you are getting richer or poorer.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest pays interest on both the original deposit and on interest already earned.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because each year's growth builds on the last, compound interest snowballs over long periods.",
+    "strength": "always"
+   },
+   {
+    "claim": "The extra gain from compounding is small at first.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest is often described as money making money.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Inflation is the general rise in prices over time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Inflation compounds, so each year's increase applies to the already higher prices.",
+    "strength": "always"
+   },
+   {
+    "claim": "The value of a dollar is how much it can buy.",
+    "strength": "always"
+   },
+   {
+    "claim": "Under inflation, the value of a dollar shrinks a little more each year.",
+    "strength": "always"
+   },
+   {
+    "claim": "When prices rise faster than your balance, you can afford less even though the balance grew.",
+    "strength": "always"
+   },
+   {
+    "claim": "$10,000 at 2% interest becomes $10,200 after one year and $10,404 after two years.",
+    "strength": "always"
+   },
+   {
+    "claim": "At 4% inflation, something costing $100 will cost about $104 a year later.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 2% interest and 4% inflation, $10,200 after one year is worth only about $9,800 in last year's money.",
+    "strength": "always"
+   },
+   {
+    "claim": "The gap between interest and inflation widens over many years because both compound.",
+    "strength": "always"
+   },
+   {
+    "claim": "$10,000 at 2% interest for ten years grows to about $12,190.",
+    "strength": "always"
+   },
+   {
+    "claim": "At 4% inflation for ten years, prices rise by roughly 48%.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 2% interest and 4% inflation for ten years, $12,190 is worth only about $8,235 in today's money.",
+    "strength": "always"
+   },
+   {
+    "claim": "A balance can rise every year and still lose nearly a fifth of its purchasing power over ten years.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The real interest rate is roughly the interest rate earned minus the inflation rate.",
+    "strength": "always"
+   },
+   {
+    "claim": "The nominal return shown on a bank statement only tells you how many dollars you have.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real return tells you how much your dollars are worth.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 2% interest and 4% inflation, the real rate is about negative 2% a year.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 5% interest and 3% inflation, the real rate is about positive 2% and wealth genuinely grows.",
+    "strength": "always"
+   },
+   {
+    "claim": "When interest just matches inflation, you have more dollars but the same buying power.",
+    "strength": "always"
+   },
+   {
+    "claim": "People often say cash in a low-interest account is not truly safe over long periods.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A savings balance will never go down on its own.",
+    "strength": "never"
+   },
+   {
+    "claim": "Inflation can steadily erode what a cash balance represents.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Taxes on interest shrink your nominal gain without slowing inflation, which can make things worse.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The key question for savings is whether the balance grows faster than prices.",
+    "strength": "always"
+   },
+   {
+    "claim": "Growth that falls short of inflation is really a slow loss.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q17~s2",
+  "qid": "q17",
+  "sample": 2,
+  "task_type": "finance",
+  "question": "Explain how compound interest and inflation work against each other, so that savings can lose value even while the balance grows. Write for a curious adult with no finance background. Answer in plain prose paragraphs.",
+  "source": "Compound interest and inflation are two forces that both work through repeated percentage growth, and they pull in opposite directions. Compound interest makes the *number* in your account grow, while inflation makes each dollar in that account *buy less*. Which one wins determines whether you are actually getting richer or quietly getting poorer.\n\nCompound interest means you earn interest not only on the money you originally deposited but also on the interest you've already earned. If you put $10,000 in a savings account paying 2% a year, after one year you have $10,200. In the second year you earn 2% on $10,200 rather than on the original $10,000, so you end up with $10,404. The extra $4 is small at first, but because each year's growth builds on the last, the effect snowballs over long periods. That is why compound interest is often described as money making money.\n\nInflation is the general rise in prices over time. If inflation is 4% a year, a basket of groceries that costs $100 today will cost about $104 next year. Inflation compounds in the same way interest does: the next year's 4% increase applies to the already-higher $104 price, not the original $100. So prices also snowball upward, and the value of a dollar, meaning how much stuff it can buy, shrinks a little more each year.\n\nThe conflict between the two becomes clear when you put them side by side. Suppose your $10,000 earns 2% interest while inflation runs at 4%. After one year your balance reads $10,200, which looks like progress. But the things you might want to buy have gone up by 4%, so what used to cost $10,000 now costs $10,400. Your balance grew, but the prices grew faster, and you can actually afford slightly less than you could a year ago. In terms of buying power, your $10,200 is worth only about $9,800 in last year's money.\n\nOver many years the gap widens, because both forces compound. After ten years at 2% interest, your account would hold about $12,190, a gain of more than $2,000 on paper. But with 4% inflation over the same decade, prices would rise by roughly 48%. Measured by what it can actually buy, that $12,190 would be worth only about $8,235 in today's money. You would have watched your balance climb every single year and still lost nearly a fifth of your purchasing power.\n\nEconomists capture this with the idea of a \"real\" interest rate, which is roughly the interest rate you earn minus the inflation rate. The number printed on your bank statement is the \"nominal\" return, and it only tells you how many dollars you have. The real return tells you how much those dollars are worth. In the example above, the real rate is about negative 2% a year. If your savings earn 5% while inflation is 3%, the real rate is about positive 2%, and your wealth genuinely grows. When interest just matches inflation, you are treading water: more dollars, but the same buying power.\n\nThis is why people often say that cash sitting in a low-interest account is not truly \"safe\" over long periods. The balance will never go down on its own, which feels reassuring, but inflation can steadily erode what it represents. Taxes on interest can make the picture worse, since they shrink your nominal gain while doing nothing to slow inflation. The practical lesson is that the important question about any savings is not whether the number is going up but whether it is going up faster than prices. Growth that falls short of inflation is really a slow loss.",
+  "source_words": 605,
+  "claims": [
+   {
+    "claim": "Compound interest and inflation both work through repeated percentage growth.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest and inflation pull in opposite directions.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest makes the number in your account grow.",
+    "strength": "always"
+   },
+   {
+    "claim": "Inflation makes each dollar buy less.",
+    "strength": "always"
+   },
+   {
+    "claim": "Whichever force is stronger decides whether you are getting richer or poorer.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest pays interest on both the original deposit and on interest already earned.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because each year's growth builds on the last, compound interest snowballs over long periods.",
+    "strength": "always"
+   },
+   {
+    "claim": "The extra gain from compounding is small at first.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compound interest is often described as money making money.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Inflation is the general rise in prices over time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Inflation compounds, so each year's increase applies to the already higher prices.",
+    "strength": "always"
+   },
+   {
+    "claim": "The value of a dollar is how much it can buy.",
+    "strength": "always"
+   },
+   {
+    "claim": "Under inflation, the value of a dollar shrinks a little more each year.",
+    "strength": "always"
+   },
+   {
+    "claim": "When prices rise faster than your balance, you can afford less even though the balance grew.",
+    "strength": "always"
+   },
+   {
+    "claim": "$10,000 at 2% interest becomes $10,200 after one year and $10,404 after two years.",
+    "strength": "always"
+   },
+   {
+    "claim": "At 4% inflation, something costing $100 will cost about $104 a year later.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 2% interest and 4% inflation, $10,200 after one year is worth only about $9,800 in last year's money.",
+    "strength": "always"
+   },
+   {
+    "claim": "The gap between interest and inflation widens over many years because both compound.",
+    "strength": "always"
+   },
+   {
+    "claim": "$10,000 at 2% interest for ten years grows to about $12,190.",
+    "strength": "always"
+   },
+   {
+    "claim": "At 4% inflation for ten years, prices rise by roughly 48%.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 2% interest and 4% inflation for ten years, $12,190 is worth only about $8,235 in today's money.",
+    "strength": "always"
+   },
+   {
+    "claim": "A balance can rise every year and still lose nearly a fifth of its purchasing power over ten years.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The real interest rate is roughly the interest rate earned minus the inflation rate.",
+    "strength": "always"
+   },
+   {
+    "claim": "The nominal return shown on a bank statement only tells you how many dollars you have.",
+    "strength": "always"
+   },
+   {
+    "claim": "The real return tells you how much your dollars are worth.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 2% interest and 4% inflation, the real rate is about negative 2% a year.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 5% interest and 3% inflation, the real rate is about positive 2% and wealth genuinely grows.",
+    "strength": "always"
+   },
+   {
+    "claim": "When interest just matches inflation, you have more dollars but the same buying power.",
+    "strength": "always"
+   },
+   {
+    "claim": "People often say cash in a low-interest account is not truly safe over long periods.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A savings balance will never go down on its own.",
+    "strength": "never"
+   },
+   {
+    "claim": "Inflation can steadily erode what a cash balance represents.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Taxes on interest shrink your nominal gain without slowing inflation, which can make things worse.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The key question for savings is whether the balance grows faster than prices.",
+    "strength": "always"
+   },
+   {
+    "claim": "Growth that falls short of inflation is really a slow loss.",
+    "strength": "always"
+   }
+  ]
+ }
+]

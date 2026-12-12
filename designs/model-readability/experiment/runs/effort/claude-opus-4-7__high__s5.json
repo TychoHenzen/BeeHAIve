@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__high__s5",
+  "model": "claude-opus-4-7",
+  "effort": "high",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 20836,
+    "stop_reason": "end_turn",
+    "session_id": "7ab86702-5f2e-499b-a015-42dd0947bcb2",
+    "total_cost_usd": 0.030415000000000005,
+    "usage": {
+      "input_tokens": 1113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 994,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1113,
+          "output_tokens": 994,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1113,
+        "outputTokens": 994,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.030415000000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, their properties are linked in a way that classical physics cannot explain. If you measure one particle and find it \"spin up,\" the other particle, no matter how far away, will reliably be found \"spin down\" the moment someone measures it. This correlation is real, experimentally verified, and genuinely strange. It looks, at first glance, like the first measurement instantly reaches across space to set the state of the second particle. So why can't we exploit this to send instant messages across the galaxy?\n\nThe key lies in what the person receiving the second particle actually sees. Before they compare notes with anyone else, their measurement results look completely random. If you measured a thousand entangled particles on your end, you would get a random-looking string of ups and downs. Your partner, light-years away, would also get a random-looking string. Only when the two of you later brought your lists together and compared them, line by line, would the eerie correlation reveal itself: every one of your \"ups\" matched with one of their \"downs,\" and vice versa. Neither list, taken alone, contains any pattern, signal, or information. It is only in the comparison that the magic appears, and that comparison requires you to communicate your results through ordinary channels like radio or email, which cannot exceed the speed of light.\n\nThis is the crucial point that trips up most intuitions. For a message to be sent, the sender has to be able to choose something, some pattern or symbol, and have the receiver detect that choice. But in quantum entanglement, the sender has no control over what their measurement will yield. You cannot force your particle to come out \"up\" rather than \"down.\" The outcome is genuinely random from your side. Since you cannot choose the result, you cannot encode a message in it. The receiver sees randomness regardless of whether you measured your particle, when you measured it, or whether you did anything at all. From their point of view, nothing has changed.\n\nThink of it a bit like this analogy, imperfect but useful. Imagine a cosmic glove factory that puts one glove of a pair into a box and ships them to opposite ends of the universe without telling anyone which is which. When you open your box and find a left glove, you instantly \"know\" the other box contains a right glove. No information traveled faster than light; the correlation was built in when the gloves were separated. Quantum entanglement is stranger than this, because the particles do not seem to carry hidden labels before measurement, as experiments testing Bell's inequalities have shown. But the lesson about communication still holds: knowing something about a distant object is not the same as sending a signal to it, and only signals, things a sender can shape and a receiver can decode without outside help, count as faster-than-light communication.\n\nSo entanglement produces a kind of shared fate between distant particles, but it does not provide a channel. The universe appears to allow this spooky correlation while carefully preventing it from being used to carry any usable message, preserving the cosmic speed limit set by relativity. Physicists sometimes describe this as nature's elegant compromise: the correlations are real, but the no-signaling theorem ensures that causality, our ordinary sense that causes come before effects and travel no faster than light, remains intact.",
+    "ttft_ms": 21050,
+    "type": "result",
+    "duration_ms": 23833,
+    "uuid": "4d936fa8-2db1-4214-ba8c-f276e784d63d",
+    "ttft_stream_ms": 975,
+    "time_to_request_ms": 266,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 55,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 40,
+      "init_frame_send": 3,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 90,
+      "message_normalization": 4,
+      "client_creation": 9,
+      "request_build": 18
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 125,
+    "time_to_request_cpu_ms": 343,
+    "time_to_request_major_faults": 6312,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 46,
+      "cpu_ms": 63,
+      "major_faults": 1277,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 45,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 86,
+      "placement_ms": 3,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 3,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 7,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 3,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 975,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, their properties are linked in a way that classical physics cannot explain. If you measure one particle and find it \"spin up,\" the other particle, no matter how far away, will reliably be found \"spin down\" the moment someone measures it. This correlation is real, experimentally verified, and genuinely strange. It looks, at first glance, like the first measurement instantly reaches across space to set the state of the second particle. So why can't we exploit this to send instant messages across the galaxy?\n\nThe key lies in what the person receiving the second particle actually sees. Before they compare notes with anyone else, their measurement results look completely random. If you measured a thousand entangled particles on your end, you would get a random-looking string of ups and downs. Your partner, light-years away, would also get a random-looking string. Only when the two of you later brought your lists together and compared them, line by line, would the eerie correlation reveal itself: every one of your \"ups\" matched with one of their \"downs,\" and vice versa. Neither list, taken alone, contains any pattern, signal, or information. It is only in the comparison that the magic appears, and that comparison requires you to communicate your results through ordinary channels like radio or email, which cannot exceed the speed of light.\n\nThis is the crucial point that trips up most intuitions. For a message to be sent, the sender has to be able to choose something, some pattern or symbol, and have the receiver detect that choice. But in quantum entanglement, the sender has no control over what their measurement will yield. You cannot force your particle to come out \"up\" rather than \"down.\" The outcome is genuinely random from your side. Since you cannot choose the result, you cannot encode a message in it. The receiver sees randomness regardless of whether you measured your particle, when you measured it, or whether you did anything at all. From their point of view, nothing has changed.\n\nThink of it a bit like this analogy, imperfect but useful. Imagine a cosmic glove factory that puts one glove of a pair into a box and ships them to opposite ends of the universe without telling anyone which is which. When you open your box and find a left glove, you instantly \"know\" the other box contains a right glove. No information traveled faster than light; the correlation was built in when the gloves were separated. Quantum entanglement is stranger than this, because the particles do not seem to carry hidden labels before measurement, as experiments testing Bell's inequalities have shown. But the lesson about communication still holds: knowing something about a distant object is not the same as sending a signal to it, and only signals, things a sender can shape and a receiver can decode without outside help, count as faster-than-light communication.\n\nSo entanglement produces a kind of shared fate between distant particles, but it does not provide a channel. The universe appears to allow this spooky correlation while carefully preventing it from being used to carry any usable message, preserving the cosmic speed limit set by relativity. Physicists sometimes describe this as nature's elegant compromise: the correlations are real, but the no-signaling theorem ensures that causality, our ordinary sense that causes come before effects and travel no faster than light, remains intact.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 994,
+  "cost_usd": 0.030415000000000005,
+  "wall_s": 26.2
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-5__none__s1",
+  "model": "claude-sonnet-4-5",
+  "effort": "none",
+  "sample": 1,
+  "prompt": "Rephrase the following explanation for the same reader: a curious adult with no physics background. Keep every point it makes. Answer in plain prose paragraphs.\n\n---\n\nImagine two coins that have been specially prepared together and then separated, one carried to New York and the other to Tokyo. Neither coin has a definite face showing until someone looks. When you look at yours in New York, it comes up heads or tails completely at random. But if your coin shows heads, the one in Tokyo will always show tails when someone checks it, and vice versa. This is roughly what entangled particles do. It seems as if your act of looking forced the distant coin to settle on the opposite answer at that very instant, no matter how far away it was. Physicists have run careful experiments, and the effect is real. Ordinary hidden-instructions explanations, where the coins secretly agreed on their answers in advance, cannot account for the patterns observed.\n\nSo why can't you use this to send a message? The key is that you cannot choose what your measurement shows. When you look at your particle, nature hands you a random result. You cannot make it come up heads to signal \"yes\" or tails to signal \"no.\" Your partner in Tokyo also just sees a random result. If they look at their particle, they get heads half the time and tails half the time, exactly as they would if you had never touched yours, or if no entangled partner existed at all. Nothing about their particle, taken on its own, changes in any way they could detect. Whatever you do on your end, they see the same meaningless coin-flip pattern on theirs.\n\nThe connection between the two particles only shows up when you bring the two lists of results together and compare them. Then you notice that every time you got heads, they got tails. But comparing lists requires sending information the ordinary way, by phone, radio, or letter, and none of those can travel faster than light. Until that comparison happens, each person holds a string of random results that looks like noise. The correlation is real, but it is hidden inside the pairing of the two lists, not in either list alone.\n\nYou might wonder whether a cleverer trick could get around this. Perhaps you could choose how to measure your particle, measuring it one way to mean \"yes\" and another way to mean \"no.\" Physicists have looked at this question very carefully, and the answer is still no. A result called the no-communication theorem shows that whatever measurement you choose in New York, the statistics of what Tokyo sees stay exactly the same. Your choices affect how the two sets of results line up with each other, but they leave no fingerprint on the Tokyo results by themselves.\n\nA helpful way to think about it is that entanglement provides shared randomness, not a communication channel. It is like two people each opening a sealed envelope and finding matching random numbers inside. The match is striking, and in the quantum case it is stranger than any envelope trick could explain. But neither person can use their envelope to tell the other anything new. That is why entanglement, for all its weirdness, fits comfortably alongside Einstein's rule that no message can outrun light. It is also why entanglement is useful for things like secure cryptography, where shared randomness is exactly what you want, even though it will never give us an instant telephone to the stars.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 30089,
+    "stop_reason": "end_turn",
+    "session_id": "7245b369-da3a-4ad1-b2ee-3c1679ad20d3",
+    "total_cost_usd": 0.028829999999999998,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 1520,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1312,
+      "output_tokens_details": {
+        "thinking_tokens": 516
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1520,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 10,
+          "output_tokens": 1312,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1520,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1520
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-5": {
+        "inputTokens": 10,
+        "outputTokens": 1312,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1520,
+        "webSearchRequests": 0,
+        "costUSD": 0.028829999999999998,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 516,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1520,
+        "canonicalModel": "claude-sonnet-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Picture a pair of special coins created together in a laboratory, then carried to opposite sides of the world—one to New York, one to Tokyo. Until someone actually observes a coin, it doesn't show either heads or tails. The moment you check yours in New York, you get a completely random outcome. Yet here's the strange part: whatever you see, the person in Tokyo will always see the opposite when they look at theirs. If you got heads, they'll get tails, and the reverse is also true. This mirrors the behavior of what physicists call entangled particles. At first glance, it appears that your observation somehow instantly determines what happens to the distant coin, regardless of the distance separating them. Researchers have tested this phenomenon rigorously, and it genuinely occurs. What's more, simple explanations based on the coins carrying secret predetermined answers from the start fail to match what experiments actually show.\n\nGiven this strange connection, why couldn't you exploit it to communicate instantly? The problem is that you have no control over your measurement outcome. Each time you observe your particle, you're handed a result chosen by chance. There's no way to force it to land on heads when you want to say \"yes\" or on tails when you want to say \"no.\" Meanwhile, your counterpart in Tokyo faces the same situation—they simply receive random outcomes. When they examine their particle, they see heads about half the time and tails about half the time, which is precisely what they'd see if you had never measured yours at all, or if the particles weren't even entangled in the first place. From their perspective alone, nothing observable about their particle changes based on what you do. No matter what actions you take in New York, the person in Tokyo encounters the same meaningless sequence of random flips.\n\nThe mysterious link between the particles only becomes visible after you combine both sets of measurements and examine them side by side. That's when you discover the remarkable pattern: whenever your result was heads, theirs was tails. However, bringing two lists together for comparison requires conventional communication methods—a phone call, radio transmission, or physical message—and all of these are limited by the speed of light. Before you can make that comparison, each person simply possesses a sequence of random outcomes that appears completely meaningless. The correlation genuinely exists, but it remains concealed within how the two sequences correspond to each other, rather than being visible in either sequence by itself.\n\nYou might suspect there's some more sophisticated approach that could bypass this limitation. Perhaps you could vary the type of measurement you perform, using one measurement style to mean \"yes\" and a different style to mean \"no.\" Scientists have examined this possibility extensively, and it still doesn't work. A mathematical result known as the no-communication theorem proves that regardless of which measurement you select in New York, the statistical distribution of Tokyo's outcomes remains identical. Your measurement choices do influence how the two data sets correlate when compared, but they leave no detectable mark on Tokyo's data when examined in isolation.\n\nA useful perspective is that entanglement gives you shared randomness rather than a communication line. Think of two people simultaneously opening sealed envelopes and discovering identical random numbers inside. The matching is remarkable, and in the quantum scenario it's even stranger than any envelope-based trick could reproduce. Nevertheless, neither person can employ their envelope to convey anything to the other. This is why entanglement, despite its deeply counterintuitive nature, coexists peacefully with Einstein's principle that information cannot travel faster than light. It also explains why entanglement proves valuable for applications like quantum cryptography, where shared randomness is precisely what's needed, even though it will never provide us with instantaneous communication across interstellar distances.",
+    "ttft_ms": 13020,
+    "type": "result",
+    "duration_ms": 33006,
+    "uuid": "b9e6547d-423b-4117-acf0-3095b43b923a",
+    "ttft_stream_ms": 1323,
+    "time_to_request_ms": 406,
+    "time_to_request_phases_ms": {
+      "other": 6,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 14,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 41,
+      "init_frame_send": 1,
+      "engine_pickup": 5,
+      "loop_entry": 16,
+      "message_prep": 2,
+      "model_config_wait": 271,
+      "autocompact": 1,
+      "request_announcements": 6,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 13,
+      "message_normalization": 2,
+      "client_creation": 6,
+      "request_build": 8
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 20,
+    "time_to_request_cpu_ms": 641,
+    "time_to_request_major_faults": 10237,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 3,
+      "cpu_ms": 47,
+      "major_faults": 516,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 3,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 12,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1324,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Picture a pair of special coins created together in a laboratory, then carried to opposite sides of the world—one to New York, one to Tokyo. Until someone actually observes a coin, it doesn't show either heads or tails. The moment you check yours in New York, you get a completely random outcome. Yet here's the strange part: whatever you see, the person in Tokyo will always see the opposite when they look at theirs. If you got heads, they'll get tails, and the reverse is also true. This mirrors the behavior of what physicists call entangled particles. At first glance, it appears that your observation somehow instantly determines what happens to the distant coin, regardless of the distance separating them. Researchers have tested this phenomenon rigorously, and it genuinely occurs. What's more, simple explanations based on the coins carrying secret predetermined answers from the start fail to match what experiments actually show.\n\nGiven this strange connection, why couldn't you exploit it to communicate instantly? The problem is that you have no control over your measurement outcome. Each time you observe your particle, you're handed a result chosen by chance. There's no way to force it to land on heads when you want to say \"yes\" or on tails when you want to say \"no.\" Meanwhile, your counterpart in Tokyo faces the same situation—they simply receive random outcomes. When they examine their particle, they see heads about half the time and tails about half the time, which is precisely what they'd see if you had never measured yours at all, or if the particles weren't even entangled in the first place. From their perspective alone, nothing observable about their particle changes based on what you do. No matter what actions you take in New York, the person in Tokyo encounters the same meaningless sequence of random flips.\n\nThe mysterious link between the particles only becomes visible after you combine both sets of measurements and examine them side by side. That's when you discover the remarkable pattern: whenever your result was heads, theirs was tails. However, bringing two lists together for comparison requires conventional communication methods—a phone call, radio transmission, or physical message—and all of these are limited by the speed of light. Before you can make that comparison, each person simply possesses a sequence of random outcomes that appears completely meaningless. The correlation genuinely exists, but it remains concealed within how the two sequences correspond to each other, rather than being visible in either sequence by itself.\n\nYou might suspect there's some more sophisticated approach that could bypass this limitation. Perhaps you could vary the type of measurement you perform, using one measurement style to mean \"yes\" and a different style to mean \"no.\" Scientists have examined this possibility extensively, and it still doesn't work. A mathematical result known as the no-communication theorem proves that regardless of which measurement you select in New York, the statistical distribution of Tokyo's outcomes remains identical. Your measurement choices do influence how the two data sets correlate when compared, but they leave no detectable mark on Tokyo's data when examined in isolation.\n\nA useful perspective is that entanglement gives you shared randomness rather than a communication line. Think of two people simultaneously opening sealed envelopes and discovering identical random numbers inside. The matching is remarkable, and in the quantum scenario it's even stranger than any envelope-based trick could reproduce. Nevertheless, neither person can employ their envelope to convey anything to the other. This is why entanglement, despite its deeply counterintuitive nature, coexists peacefully with Einstein's principle that information cannot travel faster than light. It also explains why entanglement proves valuable for applications like quantum cryptography, where shared randomness is precisely what's needed, even though it will never provide us with instantaneous communication across interstellar distances.",
+  "served_models": [
+    "claude-sonnet-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1312,
+  "cost_usd": 0.028829999999999998,
+  "wall_s": 34.1
+}

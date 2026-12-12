@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5__medium__s1",
+  "model": "claude-sonnet-5",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 11433,
+    "stop_reason": "end_turn",
+    "session_id": "eddd3768-3fe4-45f0-be8a-7588a8842671",
+    "total_cost_usd": 0.012695999999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1113,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 824,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1113,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 824,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1113,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1113
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5": {
+        "inputTokens": 2,
+        "outputTokens": 824,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1113,
+        "webSearchRequests": 0,
+        "costUSD": 0.012695999999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1113,
+        "canonicalModel": "claude-sonnet-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you have two coins that are magically linked, and whenever you flip one and it lands heads, the other one—no matter how far away—will land tails, and vice versa. If you flip your coin and see heads, you instantly \"know\" the other coin landed tails. That's a decent everyday analogy for quantum entanglement: two particles get prepared together so that their properties are correlated, and when you measure one, you learn something about the other right away, even if it's on the other side of the galaxy. This correlation really is instantaneous in a meaningful sense, and it's one of the strangest, most verified facts in physics.\n\nBut here's the catch: knowing that the other coin landed tails doesn't let you send your friend a message. You didn't choose for your coin to land heads—it was random. You can't control the outcome, so you can't encode information in it. The same is true with entangled particles. When you measure one, the result you get is random (say, \"spin up\" or \"spin down\"), and you have no way to control which outcome occurs. Your partner, far away, measuring their particle, will get a result that's correlated with yours, but from their side, their measurement also looks random until they compare notes with you later. Neither of you can use this randomness to transmit a chosen message, like \"meet me at noon,\" because neither of you controls what the particles do.\n\nThe only way to actually use the correlation—to confirm that entanglement happened, or to do anything useful with it like certain quantum computing tricks—is for the two people to get back together (or send each other their results through some ordinary means, like a phone call or email) and compare their lists of random outcomes. That comparison step is limited by the speed of light or slower, just like any normal communication. So entanglement gives you a spooky, instant correlation between two random outcomes, but turning that correlation into a usable, faster-than-light message would require controlling an inherently uncontrollable, random result—and that's something no one has found a way to do, and good theoretical reasons suggest never will.\n\nThere's also a deeper, formal reason physicists trust this: a result called the \"no-communication theorem\" shows mathematically that no action you perform on your particle—no matter how clever—can change the statistical outcomes your partner sees on their particle. Your choices affect only your own particle's measurement statistics, not theirs. This means the entangled particles can't be used as a channel for sending any signal, encoded or not, faster than light. Einstein found this \"spooky action at a distance\" deeply unsettling, but a century of experiments has confirmed the correlations are real while also confirming that they stubbornly refuse to carry any usable message between the two ends.",
+    "ttft_ms": 11843,
+    "type": "result",
+    "duration_ms": 14900,
+    "uuid": "281f5314-9503-4133-8d16-e9e9fd7e863b",
+    "ttft_stream_ms": 1281,
+    "time_to_request_ms": 433,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 14,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 38,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 289,
+      "autocompact": 3,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 26,
+      "message_normalization": 5,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 82,
+    "time_to_request_cpu_ms": 781,
+    "time_to_request_major_faults": 6327,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 4,
+      "cpu_ms": 16,
+      "major_faults": 63,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 3,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 24,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1282,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you have two coins that are magically linked, and whenever you flip one and it lands heads, the other one—no matter how far away—will land tails, and vice versa. If you flip your coin and see heads, you instantly \"know\" the other coin landed tails. That's a decent everyday analogy for quantum entanglement: two particles get prepared together so that their properties are correlated, and when you measure one, you learn something about the other right away, even if it's on the other side of the galaxy. This correlation really is instantaneous in a meaningful sense, and it's one of the strangest, most verified facts in physics.\n\nBut here's the catch: knowing that the other coin landed tails doesn't let you send your friend a message. You didn't choose for your coin to land heads—it was random. You can't control the outcome, so you can't encode information in it. The same is true with entangled particles. When you measure one, the result you get is random (say, \"spin up\" or \"spin down\"), and you have no way to control which outcome occurs. Your partner, far away, measuring their particle, will get a result that's correlated with yours, but from their side, their measurement also looks random until they compare notes with you later. Neither of you can use this randomness to transmit a chosen message, like \"meet me at noon,\" because neither of you controls what the particles do.\n\nThe only way to actually use the correlation—to confirm that entanglement happened, or to do anything useful with it like certain quantum computing tricks—is for the two people to get back together (or send each other their results through some ordinary means, like a phone call or email) and compare their lists of random outcomes. That comparison step is limited by the speed of light or slower, just like any normal communication. So entanglement gives you a spooky, instant correlation between two random outcomes, but turning that correlation into a usable, faster-than-light message would require controlling an inherently uncontrollable, random result—and that's something no one has found a way to do, and good theoretical reasons suggest never will.\n\nThere's also a deeper, formal reason physicists trust this: a result called the \"no-communication theorem\" shows mathematically that no action you perform on your particle—no matter how clever—can change the statistical outcomes your partner sees on their particle. Your choices affect only your own particle's measurement statistics, not theirs. This means the entangled particles can't be used as a channel for sending any signal, encoded or not, faster than light. Einstein found this \"spooky action at a distance\" deeply unsettling, but a century of experiments has confirmed the correlations are real while also confirming that they stubbornly refuse to carry any usable message between the two ends.",
+  "served_models": [
+    "claude-sonnet-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 824,
+  "cost_usd": 0.012695999999999999,
+  "wall_s": 16.4
+}

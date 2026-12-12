@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__high__s5",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 12140,
+    "stop_reason": "end_turn",
+    "session_id": "526e0ff5-9bd5-4d1e-aa5d-1ee116f3cf8b",
+    "total_cost_usd": 0.001267,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1059,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2110,
+      "output_tokens_details": {
+        "thinking_tokens": 1343
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1059,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2110,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1059,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1059
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 2110,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1059,
+        "webSearchRequests": 0,
+        "costUSD": 0.001267,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1343,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1059,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entangled particles are pairs whose measurements are linked in a strange way. Suppose two particles are prepared together, then sent to Alice and Bob, who may be far apart. If both measure along the same direction, their results always match, or always oppose each other, depending on the setup. That seems to suggest Alice could influence Bob's result instantly, and that she could send a message by choosing what to measure.\n\nThe catch is that Alice cannot control her own results. Each individual measurement comes out at random, with equal odds of each outcome, no matter what she does. She can choose which question to ask her particle, but not which answer she gets. Her choice affects only the pattern that appears when the two sets of results are compared, not the odds on Bob's side. From Bob's point of view, his results look exactly the same whether Alice measured nothing, measured one way, or measured another. Each of his results is a random coin flip, and nothing Alice does changes those flips.\n\nThe link between the two sides only becomes visible when the results are gathered together and compared. That requires Alice and Bob to exchange their lists, or at least to know which of Bob's results correspond to which of Alice's. The exchange must travel by ordinary means, such as a phone call, an internet connection, or a courier, and none of these can exceed the speed of light. So the correlation is real, but it reveals itself only after a slower-than-light message has arrived. Until then, Bob's data is just random noise, and nothing Alice did can be read from it.\n\nA rough analogy helps, though it has limits. Imagine two people each holding a sheet of random coin flips, with a secret agreement that the sheets match in some hidden way. Holding your sheet tells you nothing about your partner's sheet until you compare them, and you cannot force your coins to spell out a message. This captures why the correlations cannot carry information by themselves. It does not capture the deeper oddity of entanglement, which is that the correlations cannot be explained by any pre-agreed list of answers in the way the coin analogy suggests.\n\nPhysicists call this the no-signaling principle. It is built into the mathematics of quantum mechanics and has been confirmed in many experiments. It matters because faster-than-light messaging would allow cause and effect to be reversed for observers moving at different speeds, producing logical contradictions. Entanglement is strange, but it is strange in a way that leaves ordinary communication limits intact.",
+    "ttft_ms": 8782,
+    "type": "result",
+    "duration_ms": 14762,
+    "uuid": "884cfa4d-4583-444a-97bc-efd68b96ff35",
+    "ttft_stream_ms": 1000,
+    "time_to_request_ms": 350,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 15,
+      "input_attachments": 84,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 64,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 12,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 102,
+      "message_normalization": 5,
+      "client_creation": 7,
+      "request_build": 17
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 212,
+    "time_to_request_cpu_ms": 485,
+    "time_to_request_major_faults": 7787,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 58,
+      "cpu_ms": 63,
+      "major_faults": 1534,
+      "setup_ms": 0,
+      "prompt_producers_ms": 3,
+      "ambient_start_ms": 16,
+      "ambient_wait_ms": 57,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 100,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 2,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1000,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entangled particles are pairs whose measurements are linked in a strange way. Suppose two particles are prepared together, then sent to Alice and Bob, who may be far apart. If both measure along the same direction, their results always match, or always oppose each other, depending on the setup. That seems to suggest Alice could influence Bob's result instantly, and that she could send a message by choosing what to measure.\n\nThe catch is that Alice cannot control her own results. Each individual measurement comes out at random, with equal odds of each outcome, no matter what she does. She can choose which question to ask her particle, but not which answer she gets. Her choice affects only the pattern that appears when the two sets of results are compared, not the odds on Bob's side. From Bob's point of view, his results look exactly the same whether Alice measured nothing, measured one way, or measured another. Each of his results is a random coin flip, and nothing Alice does changes those flips.\n\nThe link between the two sides only becomes visible when the results are gathered together and compared. That requires Alice and Bob to exchange their lists, or at least to know which of Bob's results correspond to which of Alice's. The exchange must travel by ordinary means, such as a phone call, an internet connection, or a courier, and none of these can exceed the speed of light. So the correlation is real, but it reveals itself only after a slower-than-light message has arrived. Until then, Bob's data is just random noise, and nothing Alice did can be read from it.\n\nA rough analogy helps, though it has limits. Imagine two people each holding a sheet of random coin flips, with a secret agreement that the sheets match in some hidden way. Holding your sheet tells you nothing about your partner's sheet until you compare them, and you cannot force your coins to spell out a message. This captures why the correlations cannot carry information by themselves. It does not capture the deeper oddity of entanglement, which is that the correlations cannot be explained by any pre-agreed list of answers in the way the coin analogy suggests.\n\nPhysicists call this the no-signaling principle. It is built into the mathematics of quantum mechanics and has been confirmed in many experiments. It matters because faster-than-light messaging would allow cause and effect to be reversed for observers moving at different speeds, producing logical contradictions. Entanglement is strange, but it is strange in a way that leaves ordinary communication limits intact.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2110,
+  "cost_usd": 0.001267,
+  "wall_s": 16.0
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__max__s4",
+  "model": "claude-opus-5",
+  "effort": "max",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 62612,
+    "stop_reason": "end_turn",
+    "session_id": "7c6780ab-0275-433a-b457-51729bad4b33",
+    "total_cost_usd": 0.10783999999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1043,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3896,
+      "output_tokens_details": {
+        "thinking_tokens": 2009
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1043,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3896,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1043,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1043
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3896,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1043,
+        "webSearchRequests": 0,
+        "costUSD": 0.10783999999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 2009,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1043,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Start with the picture that makes entanglement sound like a telephone. You prepare two particles together so that their properties are linked, then send one to Mars and keep the other on Earth. You measure yours and get, say, \"up.\" Instantly, you know the one on Mars is \"down.\" Measure again with a fresh pair and you might get \"down,\" and the Mars particle is now \"up.\" The link holds no matter how far apart the particles are and with no apparent delay. It certainly *feels* like something leapt across the gap. So why can't you ride that link to send a message?\n\nThe answer turns on what a message actually requires. Communication isn't just a connection between two places; it's a connection you can *modulate*. The sender has to make a choice — press this key or that one — and that choice has to change something the receiver can detect on their end, by themselves, without extra help. A phone line that carried a loud, fixed hiss no matter what you said into it wouldn't be a phone line, however physically real the connection was. Entanglement is exactly that kind of connection: intimate, verified, and completely unmodulatable.\n\nThe reason you can't modulate it is that you don't get to choose your own result. When you measure your particle, the outcome is random. You can't nudge it, bias it, or decide in advance that this one will come out \"up.\" So you can't encode anything in the sequence you produce. If you want to send the Mars station a one, there's no action available to you that makes their particle come out any particular way — you can only roll your own die and let the universe pick. Your string of results is random noise, and so is theirs. The two noises happen to match, but neither of you authored your own copy.\n\nYou might think the receiver could at least detect *whether* you measured at all — perhaps \"I measured\" means one and \"I didn't\" means zero. This is the crucial point, and it's where quantum mechanics is sharpest: they can't. The person on Mars sees a 50-50 random spread of outcomes if you measured your particle, a 50-50 random spread if you didn't, and a 50-50 random spread if you measured it in some completely different way. Their local data looks statistically identical in every case. This isn't a practical limitation or a matter of insufficiently sensitive detectors; it's a theorem, often called the no-communication theorem, that falls directly out of the mathematics of the theory. Anything you do to your particle leaves the statistics of their particle exactly as they were. There is no knob on your end that moves any needle on theirs.\n\nWhere, then, does the famous correlation actually show up? Only when the two sets of results are laid side by side. You have your list of ups and downs; Mars has theirs. Separately, each is meaningless static. Put them next to each other and the pattern is unmistakable: every entry is the mirror image of its partner. But notice what putting them side by side requires. Someone has to carry one list to the other — by radio, by laser, by courier — and that transmission is an ordinary signal, bound by the ordinary speed limit. The correlation is real, but it only becomes *visible* at a place where both halves of the data have arrived, and getting them to the same place takes light-speed-or-slower effort. The spooky part of entanglement lives in the relationship between the two datasets, and a relationship isn't something either party can see from where they're standing.\n\nAt this point a skeptic usually says: isn't this trivially unmysterious? If I split a pair of shoes into two boxes and mail one to Mars, opening mine and finding the left shoe tells me instantly that the far box holds the right one. Nothing traveled; the answer was fixed when I packed the boxes. Half of that reply is right and half is wrong, and the wrong half is what makes entanglement genuinely strange. In the 1960s John Bell showed that if the particles were merely carrying pre-assigned answers like shoes in boxes, there's a hard mathematical ceiling on how strongly the results can be correlated across different kinds of measurements. Real experiments — many of them, increasingly airtight — blow past that ceiling. So the outcomes really weren't sitting there waiting to be read; the world is doing something subtler than packing boxes. But — and this is the beautiful part — all of that extra strangeness is confined to the correlations. The excess, unclassical agreement between the two lists cannot be detected from either list alone. Nature appears to have arranged things so that the weirdness is exactly as large as it can be without ever letting a signal through.\n\nThere's a reason that arrangement matters, beyond mere tidiness. In relativity, \"at the same time\" isn't universal: for two events far apart, observers moving differently genuinely disagree about which happened first. So if your measurement really did send an instantaneous influence to Mars, there would be no fact of the matter about whether yours or theirs came first — and if that influence could carry information, you could chain a couple of such links together and deliver a message into your own past, with all the contradictions that invites. The fact that entanglement carries correlation but never a signal is precisely what lets quantum mechanics and relativity coexist without paradox. The instantaneity, such as it is, is confined to the one domain where it can't cause trouble.\n\nNone of which makes entanglement useless. Shared randomness that cannot be eavesdropped on without detection is the basis of quantum key distribution, a real and deployed technology. \"Quantum teleportation\" moves a quantum state from one place to another using entanglement — but it only works if the sender also transmits a couple of ordinary bits by ordinary means, and until those bits arrive the receiver has nothing but noise, which is the no-signalling rule showing up as an engineering constraint. Entanglement also underpins the advantages of quantum computers. The slogan to carry away is that entanglement is a source of correlation, not a channel of communication. It can make two distant random sequences agree more deeply than any pre-arranged plan could manage, and it still cannot deliver a single bit of news.",
+    "ttft_ms": 31377,
+    "type": "result",
+    "duration_ms": 65237,
+    "uuid": "7d6c797f-e8d9-4e29-891a-aecb87617969",
+    "ttft_stream_ms": 1001,
+    "time_to_request_ms": 240,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 6,
+      "input_attachments": 23,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 66,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 3,
+      "request_announcements": 10,
+      "query_setup": 2,
+      "model_gates": 0,
+      "tool_schema_build": 74,
+      "message_normalization": 4,
+      "client_creation": 6,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 126,
+    "time_to_request_cpu_ms": 485,
+    "time_to_request_major_faults": 6547,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 11,
+      "cpu_ms": 46,
+      "major_faults": 640,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 11,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 72,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1001,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Start with the picture that makes entanglement sound like a telephone. You prepare two particles together so that their properties are linked, then send one to Mars and keep the other on Earth. You measure yours and get, say, \"up.\" Instantly, you know the one on Mars is \"down.\" Measure again with a fresh pair and you might get \"down,\" and the Mars particle is now \"up.\" The link holds no matter how far apart the particles are and with no apparent delay. It certainly *feels* like something leapt across the gap. So why can't you ride that link to send a message?\n\nThe answer turns on what a message actually requires. Communication isn't just a connection between two places; it's a connection you can *modulate*. The sender has to make a choice — press this key or that one — and that choice has to change something the receiver can detect on their end, by themselves, without extra help. A phone line that carried a loud, fixed hiss no matter what you said into it wouldn't be a phone line, however physically real the connection was. Entanglement is exactly that kind of connection: intimate, verified, and completely unmodulatable.\n\nThe reason you can't modulate it is that you don't get to choose your own result. When you measure your particle, the outcome is random. You can't nudge it, bias it, or decide in advance that this one will come out \"up.\" So you can't encode anything in the sequence you produce. If you want to send the Mars station a one, there's no action available to you that makes their particle come out any particular way — you can only roll your own die and let the universe pick. Your string of results is random noise, and so is theirs. The two noises happen to match, but neither of you authored your own copy.\n\nYou might think the receiver could at least detect *whether* you measured at all — perhaps \"I measured\" means one and \"I didn't\" means zero. This is the crucial point, and it's where quantum mechanics is sharpest: they can't. The person on Mars sees a 50-50 random spread of outcomes if you measured your particle, a 50-50 random spread if you didn't, and a 50-50 random spread if you measured it in some completely different way. Their local data looks statistically identical in every case. This isn't a practical limitation or a matter of insufficiently sensitive detectors; it's a theorem, often called the no-communication theorem, that falls directly out of the mathematics of the theory. Anything you do to your particle leaves the statistics of their particle exactly as they were. There is no knob on your end that moves any needle on theirs.\n\nWhere, then, does the famous correlation actually show up? Only when the two sets of results are laid side by side. You have your list of ups and downs; Mars has theirs. Separately, each is meaningless static. Put them next to each other and the pattern is unmistakable: every entry is the mirror image of its partner. But notice what putting them side by side requires. Someone has to carry one list to the other — by radio, by laser, by courier — and that transmission is an ordinary signal, bound by the ordinary speed limit. The correlation is real, but it only becomes *visible* at a place where both halves of the data have arrived, and getting them to the same place takes light-speed-or-slower effort. The spooky part of entanglement lives in the relationship between the two datasets, and a relationship isn't something either party can see from where they're standing.\n\nAt this point a skeptic usually says: isn't this trivially unmysterious? If I split a pair of shoes into two boxes and mail one to Mars, opening mine and finding the left shoe tells me instantly that the far box holds the right one. Nothing traveled; the answer was fixed when I packed the boxes. Half of that reply is right and half is wrong, and the wrong half is what makes entanglement genuinely strange. In the 1960s John Bell showed that if the particles were merely carrying pre-assigned answers like shoes in boxes, there's a hard mathematical ceiling on how strongly the results can be correlated across different kinds of measurements. Real experiments — many of them, increasingly airtight — blow past that ceiling. So the outcomes really weren't sitting there waiting to be read; the world is doing something subtler than packing boxes. But — and this is the beautiful part — all of that extra strangeness is confined to the correlations. The excess, unclassical agreement between the two lists cannot be detected from either list alone. Nature appears to have arranged things so that the weirdness is exactly as large as it can be without ever letting a signal through.\n\nThere's a reason that arrangement matters, beyond mere tidiness. In relativity, \"at the same time\" isn't universal: for two events far apart, observers moving differently genuinely disagree about which happened first. So if your measurement really did send an instantaneous influence to Mars, there would be no fact of the matter about whether yours or theirs came first — and if that influence could carry information, you could chain a couple of such links together and deliver a message into your own past, with all the contradictions that invites. The fact that entanglement carries correlation but never a signal is precisely what lets quantum mechanics and relativity coexist without paradox. The instantaneity, such as it is, is confined to the one domain where it can't cause trouble.\n\nNone of which makes entanglement useless. Shared randomness that cannot be eavesdropped on without detection is the basis of quantum key distribution, a real and deployed technology. \"Quantum teleportation\" moves a quantum state from one place to another using entanglement — but it only works if the sender also transmits a couple of ordinary bits by ordinary means, and until those bits arrive the receiver has nothing but noise, which is the no-signalling rule showing up as an engineering constraint. Entanglement also underpins the advantages of quantum computers. The slogan to carry away is that entanglement is a source of correlation, not a channel of communication. It can make two distant random sequences agree more deeply than any pre-arranged plan could manage, and it still cannot deliver a single bit of news.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3896,
+  "cost_usd": 0.10783999999999999,
+  "wall_s": 66.6
+}

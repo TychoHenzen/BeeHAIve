@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-4-5__none__s4",
+  "model": "claude-haiku-4-5",
+  "effort": "none",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 13259,
+    "stop_reason": "end_turn",
+    "session_id": "a3a1ff90-1ec6-45f9-89f3-9117173a5d9f",
+    "total_cost_usd": 0.007278000000000001,
+    "usage": {
+      "input_tokens": 858,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1284,
+      "output_tokens_details": {
+        "thinking_tokens": 208
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 858,
+          "output_tokens": 1284,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-4-5": {
+        "inputTokens": 858,
+        "outputTokens": 1284,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.007278000000000001,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 208,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Why Quantum Entanglement Can't Send Messages Faster Than Light\n\nQuantum entanglement is genuinely strange—it's one of those rare cases where our intuitions completely fail us. So your confusion is totally reasonable. Let me walk you through why this apparent \"instant connection\" can't actually be used to transmit information.\n\n## What Makes Entanglement Seem Like Magic\n\nWhen two particles become entangled, they form a connected pair with a remarkable property: their properties are linked together in a way that has no classical equivalent. If you measure one particle and find it spinning clockwise, the other will instantly \"be\" spinning counterclockwise—no matter how far apart they are. That \"instantly\" part is what makes people's eyebrows shoot up. Einstein famously hated this, calling it \"spooky action at a distance.\" But here's the crucial part that breaks the faster-than-light dream: **you don't get to choose what result you get when you measure your particle**.\n\n## The Hidden Randomness Problem\n\nImagine you and a friend each have one particle from an entangled pair. You're separated by a mile—you're on opposite sides of the city. You want to send her a message using quantum entanglement. When you measure your particle, you're hoping to send information through the entanglement. But here's what actually happens: you measure your particle, and you get a random result. It might be spin-up. It might be spin-down. You have no control over it; it's completely random from your perspective.\n\nYour friend, meanwhile, measures her particle and also gets a random result. But here's the thing—her result is *perfectly correlated* with yours. If you got spin-up, she'll get spin-down. If you got spin-down, she'll get spin-up. The correlation is real and instantaneous.\n\nThe problem? Both of you are just seeing random results when you look at your individual particles. Your friend has no way to tell whether you're trying to send her a \"1\" or a \"0\" because she can't distinguish your intentional choices from pure randomness. If you measure your particle trying to send a 1, you get (say) spin-up. If you measure it trying to send a 0, you get spin-down. But from her perspective, she's just getting random spins. She can't tell the difference between \"you measured intentionally\" and \"you just got lucky with random quantum noise.\"\n\n## Why Correlation Isn't Communication\n\nHere's the key insight: correlation between two random events isn't the same as information transfer. Imagine I flip a coin that lands heads and you flip a coin that lands tails, and they're somehow correlated so that whenever mine is heads, yours is always tails. That's interesting, but I haven't sent you any information. When I flip my coin, I don't know if I'll get heads or tails, so I can't use it to encode a message. You see your result (tails), but you can't tell whether I flipped intentionally or just got lucky.\n\nThe same thing happens with entangled particles. The correlations are real and instantaneous, but they're not under anyone's control. The correlations only become visible when you *compare* your results with the other person. And that comparison? It has to happen through normal communication channels—phone calls, text messages, radio signals—which are all limited by the speed of light.\n\n## The Final Piece: Seeing the Correlation\n\nAfter you and your friend finish your experiment, you'll both have a list of random-looking results. Neither of you will notice anything special. But when you get together later and compare your lists, you'll see the perfect correlation. You'll see that every time you got spin-up, she got spin-down. That's the magic moment—but it happens *after* you compare notes through ordinary communication. No message was sent faster than light because no message was sent in real time at all.\n\n## Why This Isn't a Loophole\n\nPhysicists proved mathematically that you can't escape this problem. No matter how clever you are, no matter what quantum tricks you try, you can't use entanglement alone to send a signal faster than light. This is called the \"no-communication theorem,\" and it's as ironclad as physical laws get. The randomness in quantum measurement is a fundamental feature, not a limitation of our technique or knowledge. You simply cannot control what result you'll get when you measure a quantum particle, and you can't use uncontrollable randomness to encode a message.\n\nEntanglement is profound and deeply counterintuitive, and that's why it's so exciting to physicists. But what makes it strange—the instant correlations—is precisely what prevents it from being useful for communication. The universe, it seems, has a built-in speed limit that even its weirdest phenomena can't exceed.",
+    "ttft_ms": 2975,
+    "type": "result",
+    "duration_ms": 15873,
+    "uuid": "3fe8ad70-773c-4b97-8daf-4326f4d44547",
+    "ttft_stream_ms": 917,
+    "time_to_request_ms": 405,
+    "time_to_request_phases_ms": {
+      "other": 18,
+      "system_prompt": 4,
+      "resume_other": 1,
+      "process_user_input": 6,
+      "input_attachments": 33,
+      "input_hooks": 9,
+      "conversation_append": 1,
+      "tool_pool_refresh": 5,
+      "init_message": 115,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 10,
+      "message_prep": 4,
+      "model_config_wait": 3,
+      "autocompact": 3,
+      "request_announcements": 12,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 141,
+      "message_normalization": 5,
+      "client_creation": 10,
+      "request_build": 18
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 301,
+    "time_to_request_cpu_ms": 328,
+    "time_to_request_major_faults": 5082,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 17,
+      "cpu_ms": 15,
+      "major_faults": 444,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 10,
+      "ambient_wait_ms": 16,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 138,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 4,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 918,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "# Why Quantum Entanglement Can't Send Messages Faster Than Light\n\nQuantum entanglement is genuinely strange—it's one of those rare cases where our intuitions completely fail us. So your confusion is totally reasonable. Let me walk you through why this apparent \"instant connection\" can't actually be used to transmit information.\n\n## What Makes Entanglement Seem Like Magic\n\nWhen two particles become entangled, they form a connected pair with a remarkable property: their properties are linked together in a way that has no classical equivalent. If you measure one particle and find it spinning clockwise, the other will instantly \"be\" spinning counterclockwise—no matter how far apart they are. That \"instantly\" part is what makes people's eyebrows shoot up. Einstein famously hated this, calling it \"spooky action at a distance.\" But here's the crucial part that breaks the faster-than-light dream: **you don't get to choose what result you get when you measure your particle**.\n\n## The Hidden Randomness Problem\n\nImagine you and a friend each have one particle from an entangled pair. You're separated by a mile—you're on opposite sides of the city. You want to send her a message using quantum entanglement. When you measure your particle, you're hoping to send information through the entanglement. But here's what actually happens: you measure your particle, and you get a random result. It might be spin-up. It might be spin-down. You have no control over it; it's completely random from your perspective.\n\nYour friend, meanwhile, measures her particle and also gets a random result. But here's the thing—her result is *perfectly correlated* with yours. If you got spin-up, she'll get spin-down. If you got spin-down, she'll get spin-up. The correlation is real and instantaneous.\n\nThe problem? Both of you are just seeing random results when you look at your individual particles. Your friend has no way to tell whether you're trying to send her a \"1\" or a \"0\" because she can't distinguish your intentional choices from pure randomness. If you measure your particle trying to send a 1, you get (say) spin-up. If you measure it trying to send a 0, you get spin-down. But from her perspective, she's just getting random spins. She can't tell the difference between \"you measured intentionally\" and \"you just got lucky with random quantum noise.\"\n\n## Why Correlation Isn't Communication\n\nHere's the key insight: correlation between two random events isn't the same as information transfer. Imagine I flip a coin that lands heads and you flip a coin that lands tails, and they're somehow correlated so that whenever mine is heads, yours is always tails. That's interesting, but I haven't sent you any information. When I flip my coin, I don't know if I'll get heads or tails, so I can't use it to encode a message. You see your result (tails), but you can't tell whether I flipped intentionally or just got lucky.\n\nThe same thing happens with entangled particles. The correlations are real and instantaneous, but they're not under anyone's control. The correlations only become visible when you *compare* your results with the other person. And that comparison? It has to happen through normal communication channels—phone calls, text messages, radio signals—which are all limited by the speed of light.\n\n## The Final Piece: Seeing the Correlation\n\nAfter you and your friend finish your experiment, you'll both have a list of random-looking results. Neither of you will notice anything special. But when you get together later and compare your lists, you'll see the perfect correlation. You'll see that every time you got spin-up, she got spin-down. That's the magic moment—but it happens *after* you compare notes through ordinary communication. No message was sent faster than light because no message was sent in real time at all.\n\n## Why This Isn't a Loophole\n\nPhysicists proved mathematically that you can't escape this problem. No matter how clever you are, no matter what quantum tricks you try, you can't use entanglement alone to send a signal faster than light. This is called the \"no-communication theorem,\" and it's as ironclad as physical laws get. The randomness in quantum measurement is a fundamental feature, not a limitation of our technique or knowledge. You simply cannot control what result you'll get when you measure a quantum particle, and you can't use uncontrollable randomness to encode a message.\n\nEntanglement is profound and deeply counterintuitive, and that's why it's so exciting to physicists. But what makes it strange—the instant correlations—is precisely what prevents it from being useful for communication. The universe, it seems, has a built-in speed limit that even its weirdest phenomena can't exceed.",
+  "served_models": [
+    "claude-haiku-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1284,
+  "cost_usd": 0.007278000000000001,
+  "wall_s": 18.0
+}

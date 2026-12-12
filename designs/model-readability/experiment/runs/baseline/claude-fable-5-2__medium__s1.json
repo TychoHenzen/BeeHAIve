@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5-2__medium__s1",
+  "model": "claude-fable-5-2",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 8511,
+    "stop_reason": "end_turn",
+    "session_id": "1e666953-9952-40a0-9bf4-7726520b75e4",
+    "total_cost_usd": 0.040704,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1028,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 606,
+      "output_tokens_details": {
+        "thinking_tokens": 27
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1028,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 606,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1028,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1028
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 2,
+        "outputTokens": 606,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1028,
+        "webSearchRequests": 0,
+        "costUSD": 0.040704,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 27,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1028,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement links two particles so that their measurement results are correlated, but each result on its own is completely random, and randomness can't carry a message. The \"instant effect\" is real in the sense that the correlations show up no matter how far apart the particles are, but nothing you do to your particle lets you control what the other person sees.\n\nSuppose Alice and Bob each hold one particle from an entangled pair, and they are light-years apart. When Alice measures hers, she gets, say, \"up\" or \"down\" with 50/50 odds. She cannot choose which one she gets. If she gets \"up,\" she knows Bob will get \"down\" when he measures his. But from Bob's side, his result looks like a fair coin flip, exactly as it would if Alice had never measured at all.\n\nTo send a message, Alice would need to change something Bob can detect. She can't force her result, so she can't force his. She can choose whether to measure, or which kind of measurement to make, but the mathematics of quantum theory guarantees that none of those choices alters the statistics on Bob's end. Whatever Alice does, Bob sees the same random stream of ups and downs.\n\nThe link only becomes visible when Alice and Bob compare notes. If they put their lists of results side by side, they see the striking pattern: every time she got \"up,\" he got \"down.\" But comparing notes requires an ordinary message, such as a phone call or radio signal, which travels at the speed of light or slower.\n\nA rough analogy is a pair of sealed envelopes, each containing one half of a torn card. Opening yours instantly tells you what's in the other, yet no information has travelled anywhere. Entanglement is stranger than this, because experiments show the results aren't fixed in advance the way the cards are. But the lesson about communication carries over: learning something about a distant object is not the same as sending a signal to it.",
+    "ttft_ms": 2214,
+    "type": "result",
+    "duration_ms": 11545,
+    "uuid": "a091f922-3287-42f4-a189-e8e169d8c13e",
+    "ttft_stream_ms": 1897,
+    "time_to_request_ms": 253,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 21,
+      "input_hooks": 3,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 73,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 10,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 94,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 140,
+    "time_to_request_cpu_ms": 407,
+    "time_to_request_major_faults": 6301,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 8,
+      "cpu_ms": 16,
+      "major_faults": 539,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 7,
+      "render_ms": 5,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 91,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1898,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement links two particles so that their measurement results are correlated, but each result on its own is completely random, and randomness can't carry a message. The \"instant effect\" is real in the sense that the correlations show up no matter how far apart the particles are, but nothing you do to your particle lets you control what the other person sees.\n\nSuppose Alice and Bob each hold one particle from an entangled pair, and they are light-years apart. When Alice measures hers, she gets, say, \"up\" or \"down\" with 50/50 odds. She cannot choose which one she gets. If she gets \"up,\" she knows Bob will get \"down\" when he measures his. But from Bob's side, his result looks like a fair coin flip, exactly as it would if Alice had never measured at all.\n\nTo send a message, Alice would need to change something Bob can detect. She can't force her result, so she can't force his. She can choose whether to measure, or which kind of measurement to make, but the mathematics of quantum theory guarantees that none of those choices alters the statistics on Bob's end. Whatever Alice does, Bob sees the same random stream of ups and downs.\n\nThe link only becomes visible when Alice and Bob compare notes. If they put their lists of results side by side, they see the striking pattern: every time she got \"up,\" he got \"down.\" But comparing notes requires an ordinary message, such as a phone call or radio signal, which travels at the speed of light or slower.\n\nA rough analogy is a pair of sealed envelopes, each containing one half of a torn card. Opening yours instantly tells you what's in the other, yet no information has travelled anywhere. Entanglement is stranger than this, because experiments show the results aren't fixed in advance the way the cards are. But the lesson about communication carries over: learning something about a distant object is not the same as sending a signal to it.",
+  "served_models": [
+    "claude-fable-5-2"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 606,
+  "cost_usd": 0.040704,
+  "wall_s": 13.0
+}
