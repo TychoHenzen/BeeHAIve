@@ -39,7 +39,33 @@ export function itemRefusal(queue, item) {
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
-// One sentence for an item that is not a question.
+// A start that never became a run: what was being started, that nothing runs
+// from it, and the command that clears it. The card used to read "A start of
+// pbi-build-queue for an item was lost while it was being prepared", which
+// named no project and no way out (owner, 2026-12-12). The card shows the
+// paragraphs as they are, the command on a line of its own.
+// ASSUMPTION: `archon trigger recover-preparation <receipt> <binding> --owner
+// <owner-id> --yes` is how Archon 0.18 resets such a start (its own help).
+function lostStartText(item) {
+  const start = item.start ?? {};
+  const what = start.workflow ?? "a run";
+  const about = start.itemKey ? ` for ${start.itemKey}` : "";
+  const where = item.project?.key ? ` in ${item.project.key}` : "";
+  const trigger = start.bindingId ? ` (trigger ${start.bindingId})` : "";
+  const headline =
+    `Archon began starting ${what}${about}${where}${trigger}, and the process doing that ` +
+    `went away before a run existed. Nothing is running from that start.`;
+  if (!start.receiptId || !start.bindingId || !start.ownerId) return headline;
+  return [
+    headline,
+    "Archon still counts the start as under way until someone resets it, and the trigger's later starts " +
+      "may be refused meanwhile. To reset it, make sure no Archon process is still working on it, then run:",
+    `archon trigger recover-preparation ${start.receiptId} ${start.bindingId} --owner ${start.ownerId} --yes`,
+  ].join("\n\n");
+}
+
+// What an item says: a question's own message, or a sentence or two for an
+// item that is not a question.
 export function itemText(item) {
   switch (item?.kind) {
     case "attention":
@@ -61,8 +87,7 @@ export function itemText(item) {
       return `Archon refused to start ${item.start?.workflow ?? "a run"} for ` +
         `${item.start?.itemKey ?? "an item"}: ${item.start?.reason ?? "no reason given"}`;
     case "preparation_lost":
-      return `A start of ${item.start?.workflow ?? "a run"} for ${item.start?.itemKey ?? "an item"} ` +
-        `was lost while it was being prepared.`;
+      return lostStartText(item);
     case "unreadable_start":
       return `Archon could not read a start request for ${item.start?.resource} ` +
         `(${plural(item.start?.behind ?? 0, "request")} behind it).`;
