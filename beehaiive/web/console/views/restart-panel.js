@@ -6,6 +6,7 @@
 // Pause records which tasks it turned off, and Resume turns on only those.
 import { actionButton, ago, el, link, notice, replace, short } from "../dom.js";
 import { pauseState, restartRuns, restartVerdict } from "../restart-model.js";
+import { LIVE_REFRESH_MS, throttled } from "../throttle.js";
 
 // Archon's process check reads the real processes, so it runs on a timer as
 // well as on the live feed, which only says when a run's status changes.
@@ -220,9 +221,12 @@ export function restartPanel(ctx, { onChange }) {
     );
   }
 
-  const unsubscribe = ctx.live.subscribe(loadRuns);
-  const timer = setInterval(loadRuns, POLL_MS);
-  loadRuns();
+  // Live events and the timer share one gate: each read is three run
+  // lists and a process list, too much to start again on every event.
+  const reader = throttled(loadRuns, LIVE_REFRESH_MS);
+  const unsubscribe = ctx.live.subscribe(reader.soon);
+  const timer = setInterval(reader.soon, POLL_MS);
+  reader.soon();
   return {
     root,
     // tasks: the Archon- tasks, or null with tasksError when Task Scheduler
@@ -232,6 +236,7 @@ export function restartPanel(ctx, { onChange }) {
       render();
     },
     stop() {
+      reader.stop();
       unsubscribe();
       clearInterval(timer);
     },

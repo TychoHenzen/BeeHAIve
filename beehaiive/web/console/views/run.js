@@ -9,6 +9,7 @@ import { actionButton, ago, el, notice, replace, runDuration, section } from "..
 import { answerBody, eventLine, isLive, pauseKey, runActions, toIso } from "../model.js";
 import { outcomeOf } from "../run-outcomes.js";
 import { collapsible, outcomePanel, runHead } from "../run-summary.js";
+import { LIVE_REFRESH_MS, throttled } from "../throttle.js";
 
 const ACTION_LABELS = { cancel: "Cancel", resume: "Resume", abandon: "Abandon" };
 const ACTION_QUESTIONS = {
@@ -243,10 +244,13 @@ export default {
     }
 
     load();
+    // A working run reports events all the time; its page reads once per wait.
+    const reader = throttled(() => load(), LIVE_REFRESH_MS);
     const unsubscribe = ctx.live.subscribe((runIds) => {
-      if (!runIds.length || runIds.includes(id)) load();
+      if (!runIds.length || runIds.includes(id)) reader.soon();
     });
     return () => {
+      reader.stop();
       unsubscribe();
       activity.stop();
       flow.stop();

@@ -15,6 +15,7 @@ import {
   repositoryUrl,
 } from "../run-outcomes.js";
 import { runIcon } from "../run-summary.js";
+import { LIVE_REFRESH_MS, throttled } from "../throttle.js";
 
 const PAGE = 100;
 const POLL_MS = 15000;
@@ -270,9 +271,11 @@ export default {
       .catch(() => renderProjects());
     renderChips({});
     load();
-    const unsubscribe = ctx.live.subscribe(load);
-    const timer = setInterval(load, POLL_MS);
+    const reader = throttled(() => load(), LIVE_REFRESH_MS);
+    const unsubscribe = ctx.live.subscribe(reader.soon);
+    const timer = setInterval(reader.soon, POLL_MS);
     return () => {
+      reader.stop();
       unsubscribe();
       clearInterval(timer);
     };
