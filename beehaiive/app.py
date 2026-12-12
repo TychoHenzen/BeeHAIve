@@ -17,6 +17,7 @@ from .archon.pipeline import PipelineReader
 from .archon.receipts import ReceiptReader
 from .archon.scheduler import Scheduler
 from .archon.triggers import TriggerStore
+from .burnup import BurnupReader
 from .config import CoreConfig
 from .configfiles.workspace import ConfigFiles
 from .guard import LocalRequestGuard
@@ -48,6 +49,7 @@ def create_app(
     pause_record: PauseRecord | None = None,
     pace: PaceMonitor | None = None,
     proposer: Proposer | None = None,
+    burnup: BurnupReader | None = None,
 ) -> FastAPI:
     config = config or CoreConfig.from_environment()
     session_index = index or SessionIndex(
@@ -82,6 +84,7 @@ def create_app(
     app.state.proposer = proposer or Proposer(
         default_folder(), config.claude.home / "settings.json"
     )
+    app.state.burnup = burnup or BurnupReader(app.state.archon_cli)
     app.add_middleware(LocalRequestGuard)
     for router in ROUTERS:
         app.include_router(router)

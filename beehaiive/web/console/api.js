@@ -167,6 +167,9 @@ export const api = {
   // { gate, recent }: what pace_gate.py --status --json says now, and how much
   // its holds of the last half hour slowed the work between them.
   pace: () => request("/api/pace"),
+
+  // When each Archon repository project's issues were opened and closed.
+  burnup: () => request("/api/burnup"),
 };
 
 // One shared EventSource on Archon's dashboard stream. Its frames only say that a

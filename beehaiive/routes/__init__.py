@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from . import archon_proxy, archon_tools, configfiles, pace, sessions, system
+from . import archon_proxy, archon_tools, burnup, configfiles, pace, sessions, system
 
 ROUTERS: tuple[APIRouter, ...] = (
     system.router,
@@ -11,5 +11,6 @@ ROUTERS: tuple[APIRouter, ...] = (
     archon_tools.router,
     configfiles.router,
     pace.router,
+    burnup.router,
     archon_proxy.router,
 )

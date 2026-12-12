@@ -10,6 +10,7 @@ import { api, liveFeed } from "./api.js";
 import { el, link, replace } from "./dom.js";
 import { startPaceMonitor } from "./pace-panel.js";
 import attention from "./views/attention.js";
+import burnup from "./views/burnup.js";
 import config from "./views/config.js";
 import launch from "./views/launch.js";
 import overview from "./views/overview.js";
@@ -21,7 +22,7 @@ import session from "./views/session.js";
 import triggers from "./views/triggers.js";
 import workflows from "./views/workflows.js";
 
-const VIEWS = [overview, runs, attention, pipeline, workflows, launch, projects, triggers, config, run, session];
+const VIEWS = [overview, runs, attention, pipeline, burnup, workflows, launch, projects, triggers, config, run, session];
 // Pages with no side bar link of their own light up the one they belong to.
 const NAV_PARENT = { run: "runs", session: "runs" };
 // ASSUMPTION: the Overview answers "what happened today" for every project at
