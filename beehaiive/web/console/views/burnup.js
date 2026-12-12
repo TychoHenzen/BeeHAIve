@@ -87,12 +87,14 @@ export default {
         replace(body, repositories.length ? null : notice("Archon has no GitHub repository projects yet."));
         return;
       }
-      const names = data.series.map((one) => one.name);
+      // By place among all repositories, so one that cannot be read does not
+      // shift the others' colors.
+      const names = repositories.map((repo) => repo.name);
       const color = (name) => `var(--series-${(names.indexOf(name) % SERIES_COLORS) + 1})`;
       const chosen = data.series.filter((one) => !hidden.has(one.name));
       const readout = el("p", { class: "burnup-readout small" });
-      const toggles = names.map((name) => {
-        const box = el("input", { type: "checkbox", checked: !hidden.has(name) });
+      const toggles = data.series.map(({ name }) => {
+        const box = el("input", { type: "checkbox", checked: !hidden.has(name), "data-repo": name });
         box.addEventListener("change", () => {
           if (box.checked) hidden.delete(name);
           else hidden.add(name);
@@ -100,6 +102,8 @@ export default {
         });
         return el("label", {}, box, el("span", { class: "burnup-swatch", style: `background: ${color(name)}` }), short(name));
       });
+      // Redrawing replaces the checkboxes, so focus goes back to the same one.
+      const focused = body.contains(document.activeElement) ? document.activeElement.dataset.repo : null;
       replace(
         body,
         el(
@@ -125,6 +129,7 @@ export default {
           ),
         ),
       );
+      if (focused) body.querySelector(`input[data-repo="${focused}"]`)?.focus();
     }
 
     async function read() {
