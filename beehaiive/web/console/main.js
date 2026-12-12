@@ -9,6 +9,7 @@
 import { api, liveFeed } from "./api.js";
 import { el, link, replace } from "./dom.js";
 import { startPaceMonitor } from "./pace-panel.js";
+import { LIVE_REFRESH_MS, throttled } from "./throttle.js";
 import attention from "./views/attention.js";
 import config from "./views/config.js";
 import launch from "./views/launch.js";
@@ -62,7 +63,7 @@ nav.append(
   el("a", { href: "/sessions", "data-icon": "sessions" }, "Sessions"),
 );
 
-async function refreshAttention() {
+async function readAttention() {
   try {
     const queue = await api.attention();
     const count = (queue.items ?? []).length;
@@ -72,6 +73,11 @@ async function refreshAttention() {
     attentionCount.hidden = true;
   }
 }
+
+// The count is read again on live events, on a timer and after an answer.
+// All three go through one gate, so they never ask Archon twice at once.
+const attentionReader = throttled(readAttention, LIVE_REFRESH_MS);
+const refreshAttention = attentionReader.soon;
 
 // Triggers paused for a restart stay paused until someone resumes them, also
 // across the restart, so every page says so. Only a pause shows: a binding
@@ -136,7 +142,7 @@ function route() {
 }
 
 window.addEventListener("hashchange", route);
-live.subscribe(() => refreshAttention());
+live.subscribe(refreshAttention);
 setInterval(refreshAttention, 30000);
 api
   .settings()
