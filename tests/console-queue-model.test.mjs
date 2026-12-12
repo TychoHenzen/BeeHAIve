@@ -115,7 +115,22 @@ test("every kind of item has a sentence", () => {
     /undefined/,
   );
   assert.doesNotMatch(itemText({ kind: "overdue_wait" }), /undefined/);
-  assert.match(itemText({ kind: "preparation_lost", start: { workflow: null, itemKey: null } }), /a run for an item/);
+  assert.equal(
+    itemText({ kind: "preparation_lost", start: { workflow: null, itemKey: null } }),
+    "Archon began starting a run, and the process doing that went away before a run existed. " +
+      "Nothing is running from that start.",
+  );
+  const lost = itemText({
+    kind: "preparation_lost",
+    project: { key: "o/r" },
+    start: { workflow: "pbi-build-queue", itemKey: null, receiptId: "rcpt", bindingId: "r-build", ownerId: "own" },
+  }).split("\n\n");
+  assert.equal(
+    lost[0],
+    "Archon began starting pbi-build-queue in o/r (trigger r-build), and the process doing that went away " +
+      "before a run existed. Nothing is running from that start.",
+  );
+  assert.equal(lost[2], "archon trigger recover-preparation rcpt r-build --owner own --yes");
   assert.match(itemText({ kind: "unreadable_start", start: { resource: "r", behind: 1 } }), /1 request behind/);
   assert.equal(itemText({ kind: "new_kind" }), "");
 });
