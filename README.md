@@ -97,6 +97,10 @@ on the command line:
   also lists pull requests that no issue owns. It runs `ledger.mjs` from
   archon-home's pbi workflows, which reads GitHub and takes about a minute, so
   the page keeps a reading for five minutes and reads again on Read again.
+- **Burn-up**: issues closed over time against issues opened, for every
+  GitHub repository Archon has as a project, combined and one by one. BeeHAIve
+  reads them from GitHub with `gh` when you open the page, keeps the answer
+  for five minutes, and the open page reads again that often.
 - **Workflows**: every workflow in Archon's home, and every one Archon bundles,
   drawn as a map of its nodes. Each node's card says what the node does: the
   function a script node runs, with the comment above that function, the

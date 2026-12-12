@@ -1,0 +1,72 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from beehaiive.archon.cli import ArchonCli, CliResult
+from beehaiive.burnup import REFRESH_SECONDS, BurnupReader
+from tests.archon_fakes import FakeRunner, archon_harness, printed
+
+PROJECTS = printed(
+    {
+        "projects": [
+            {"repository_url": "https://github.com/o/b.git"},
+            {"repository_url": "https://github.com/o/a"},
+            {"repository_url": None, "kind": "folder"},
+        ]
+    }
+)
+ISSUES = CliResult(
+    0, "2026-01-01T10:00:00Z 2026-01-02T10:00:00Z\n2026-01-03T10:00:00Z null\n", ""
+)
+
+
+def reader(gh: FakeRunner, now: list[float]) -> BurnupReader:
+    archon = FakeRunner({"project list": PROJECTS})
+    return BurnupReader(
+        ArchonCli(Path("archon"), runner=archon), gh, clock=lambda: now[0]
+    )
+
+
+def test_reads_each_repository_project_and_waits_before_asking_again() -> None:
+    gh = FakeRunner({"repos/o/": ISSUES})
+    now = [0.0]
+    burnup = reader(gh, now)
+    first = burnup.read()
+    assert first["repositories"] == [
+        {
+            "name": f"o/{name}",
+            "url": f"https://github.com/o/{name}",
+            "opened": ["2026-01-01", "2026-01-03"],
+            "closed": ["2026-01-02"],
+            "error": None,
+        }
+        for name in ("a", "b")
+    ]
+    burnup.read()
+    assert len(gh.calls) == 2
+    now[0] = REFRESH_SECONDS
+    burnup.read()
+    assert len(gh.calls) == 4
+
+
+def test_a_failed_read_keeps_the_last_answer_and_says_why() -> None:
+    gh = FakeRunner({"repos/o/": ISSUES})
+    now = [0.0]
+    burnup = reader(gh, now)
+    burnup.read()
+    gh.answers["repos/o/"] = CliResult(1, "", "gh: API rate limit exceeded\nmore")
+    now[0] = REFRESH_SECONDS
+    rows = burnup.read()["repositories"]
+    assert isinstance(rows, list)
+    assert rows[0]["opened"] == ["2026-01-01", "2026-01-03"]
+    assert rows[0]["error"] == "gh: API rate limit exceeded"
+
+
+def test_the_route_answers_and_reports_a_broken_archon(tmp_path: Path) -> None:
+    harness = archon_harness(tmp_path)
+    harness.runner.answers["project list"] = printed({"projects": []})
+    assert harness.client.get("/api/burnup").json() == {"repositories": []}
+    harness.runner.answers["project list"] = CliResult(1, "", "no database")
+    failed = harness.client.get("/api/burnup")
+    assert failed.status_code == 502
+    assert failed.json()["error"] == "no database"

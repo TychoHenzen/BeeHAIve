@@ -1,0 +1,42 @@
+/* The Burn-up page. The series colors are the dataviz skill's categorical
+   palette, which keeps neighbors apart for color-blind readers; the legend and
+   the per-project charts name each one in words. */
+:root {
+  --series-1: #2a78d6;
+  --series-2: #008300;
+  --series-3: #e87ba4;
+  --series-4: #eda100;
+  --series-5: #1baf7a;
+  --series-6: #eb6834;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --series-1: #3987e5;
+    --series-2: #008300;
+    --series-3: #d55181;
+    --series-4: #c98500;
+    --series-5: #199e70;
+    --series-6: #d95926;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+  }
+}
+.burnup-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-bottom: 0.6rem; }
+.burnup-legend label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+.burnup-swatch { width: 0.75rem; height: 0.75rem; border-radius: 3px; }
+.burnup-chart { display: block; width: 100%; height: auto; }
+.burnup-chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.burnup-grid { stroke: var(--line); }
+.burnup-band { stroke: var(--surface); stroke-width: 1; }
+.burnup-scope { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 3; }
+.burnup-cursor { stroke: var(--muted); }
+.burnup-readout { margin: 0.4rem 0 0; font-variant-numeric: tabular-nums; }
+.burnup-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.burnup-grid-cards .panel { margin: 0; }
