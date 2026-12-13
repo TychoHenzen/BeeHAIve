@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__high__s4",
+  "model": "claude-opus-5",
+  "effort": "high",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 31480,
+    "stop_reason": "end_turn",
+    "session_id": "a41baa2f-bba6-439b-b1fe-9779be092cd4",
+    "total_cost_usd": 0.055805,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1047,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1813,
+      "output_tokens_details": {
+        "thinking_tokens": 435
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1047,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1813,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1047,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1047
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1813,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1047,
+        "webSearchRequests": 0,
+        "costUSD": 0.055805,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 435,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1047,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine a factory that makes pairs of magic coins. Each pair is sealed in two envelopes, one mailed to you in Tokyo and one to a friend in Lima. When you open your envelope and flip your coin, you get heads or tails at random, fifty-fifty, with no pattern you can detect no matter how many pairs you go through. Your friend sees the same featureless randomness. But when the two of you later compare your notebooks line by line, you discover something astonishing: every single flip matched. Heads with heads, tails with tails, every time, instantly, regardless of the distance between you.\n\nThat is roughly the situation with entangled particles, and it already contains the answer to the puzzle. The correlation is perfect and it is established with no delay, but neither person can *do* anything with it alone. To send a message, you need to control what the other person receives. You need to be able to make their coin come up heads when you want to say \"yes\" and tails when you want to say \"no.\" And you can't. Your own outcome is random — not random in the sense of \"determined by something I haven't measured yet,\" but random in the sense that nothing you do, no knob you turn, no choice you make, biases it even slightly. You are not a transmitter. You are a second receiver of the same unpredictable noise.\n\nThis is the crux. Your friend in Lima, looking only at their own particles, sees a perfectly ordinary stream of random results. That stream looks exactly the same whether you measured your particles an hour ago, measured them differently, or never measured them at all. There is no statistical fingerprint of your activity anywhere in their data. Physicists have proved this rigorously — it's called the no-communication theorem — and it holds for every possible measurement, every possible entangled state, every clever scheme anyone has proposed. The distant correlations are real, but they are invisible from either end in isolation. They only materialize in the comparison, and comparing notes means sending your notebook to Lima by email, phone, or courier: an ordinary signal, crawling along at or below the speed of light. The faster-than-light part of the story and the information-carrying part of the story never overlap.\n\nIt helps to be careful about what \"instantly affects the other particle\" actually means. When you measure your particle, what updates immediately is the *description* — the mathematical object that captures what is knowable about the pair. Before your measurement you'd have said your friend's particle was equally likely to give either answer; after it, you know what their answer will be. Something changed, but it changed in the same sense that if I shuffle a deck, cut it, and mail you the top card unseen, my later peek at the rest of the deck instantly \"tells me\" what you're holding. Nothing traveled to your card.\n\nNow, that card analogy is not the whole truth, and it's worth saying why, because it's the part that makes entanglement genuinely strange rather than merely cute. With the mailed card, the answer was sitting there all along, written into the world before either of us looked. In the 1960s John Bell showed, and experiments since have confirmed, that entangled particles cannot be working that way. The pattern of correlations they produce — especially when the two parties measure along different, freely chosen directions — is stronger and more intricate than any pre-written set of answers could reproduce. So the shared randomness really is not a pair of sealed instructions. Something about the pair resists being carved into two independent local pieces. That is a deep and unresolved-feeling fact about nature, and it is why entanglement is interesting. But stronger-than-classical correlation is still correlation, and correlation without control is still not a channel.\n\nOne last hint that this cannot be a signal: relativity says that for two events far apart and close in time, different observers moving at different speeds will genuinely disagree about which came first. In one frame you measured first and \"caused\" your friend's outcome; in another frame they measured first and caused yours. If an actual influence were passing between them, nature would have to pick a direction, and it doesn't. The symmetry is a clue that there is no sender and no receiver here at all — just two views of a single indivisible thing that happens to be spread across a large distance. Relativity's prohibition survives intact: you can share a secret random number with someone across the galaxy in no time flat, which turns out to be marvelously useful for encryption, but if you want to tell them what to *do* with it, you still have to wait.",
+    "ttft_ms": 8366,
+    "type": "result",
+    "duration_ms": 34048,
+    "uuid": "6f66bf11-70f9-42c6-a260-e10cd0aa3420",
+    "ttft_stream_ms": 1112,
+    "time_to_request_ms": 305,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 2,
+      "resume_other": 1,
+      "process_user_input": 5,
+      "input_attachments": 34,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 78,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 4,
+      "request_announcements": 14,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 103,
+      "message_normalization": 5,
+      "client_creation": 6,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 174,
+    "time_to_request_cpu_ms": 438,
+    "time_to_request_major_faults": 7278,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 14,
+      "cpu_ms": 47,
+      "major_faults": 583,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 14,
+      "render_ms": 7,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 100,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1113,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine a factory that makes pairs of magic coins. Each pair is sealed in two envelopes, one mailed to you in Tokyo and one to a friend in Lima. When you open your envelope and flip your coin, you get heads or tails at random, fifty-fifty, with no pattern you can detect no matter how many pairs you go through. Your friend sees the same featureless randomness. But when the two of you later compare your notebooks line by line, you discover something astonishing: every single flip matched. Heads with heads, tails with tails, every time, instantly, regardless of the distance between you.\n\nThat is roughly the situation with entangled particles, and it already contains the answer to the puzzle. The correlation is perfect and it is established with no delay, but neither person can *do* anything with it alone. To send a message, you need to control what the other person receives. You need to be able to make their coin come up heads when you want to say \"yes\" and tails when you want to say \"no.\" And you can't. Your own outcome is random — not random in the sense of \"determined by something I haven't measured yet,\" but random in the sense that nothing you do, no knob you turn, no choice you make, biases it even slightly. You are not a transmitter. You are a second receiver of the same unpredictable noise.\n\nThis is the crux. Your friend in Lima, looking only at their own particles, sees a perfectly ordinary stream of random results. That stream looks exactly the same whether you measured your particles an hour ago, measured them differently, or never measured them at all. There is no statistical fingerprint of your activity anywhere in their data. Physicists have proved this rigorously — it's called the no-communication theorem — and it holds for every possible measurement, every possible entangled state, every clever scheme anyone has proposed. The distant correlations are real, but they are invisible from either end in isolation. They only materialize in the comparison, and comparing notes means sending your notebook to Lima by email, phone, or courier: an ordinary signal, crawling along at or below the speed of light. The faster-than-light part of the story and the information-carrying part of the story never overlap.\n\nIt helps to be careful about what \"instantly affects the other particle\" actually means. When you measure your particle, what updates immediately is the *description* — the mathematical object that captures what is knowable about the pair. Before your measurement you'd have said your friend's particle was equally likely to give either answer; after it, you know what their answer will be. Something changed, but it changed in the same sense that if I shuffle a deck, cut it, and mail you the top card unseen, my later peek at the rest of the deck instantly \"tells me\" what you're holding. Nothing traveled to your card.\n\nNow, that card analogy is not the whole truth, and it's worth saying why, because it's the part that makes entanglement genuinely strange rather than merely cute. With the mailed card, the answer was sitting there all along, written into the world before either of us looked. In the 1960s John Bell showed, and experiments since have confirmed, that entangled particles cannot be working that way. The pattern of correlations they produce — especially when the two parties measure along different, freely chosen directions — is stronger and more intricate than any pre-written set of answers could reproduce. So the shared randomness really is not a pair of sealed instructions. Something about the pair resists being carved into two independent local pieces. That is a deep and unresolved-feeling fact about nature, and it is why entanglement is interesting. But stronger-than-classical correlation is still correlation, and correlation without control is still not a channel.\n\nOne last hint that this cannot be a signal: relativity says that for two events far apart and close in time, different observers moving at different speeds will genuinely disagree about which came first. In one frame you measured first and \"caused\" your friend's outcome; in another frame they measured first and caused yours. If an actual influence were passing between them, nature would have to pick a direction, and it doesn't. The symmetry is a clue that there is no sender and no receiver here at all — just two views of a single indivisible thing that happens to be spread across a large distance. Relativity's prohibition survives intact: you can share a secret random number with someone across the galaxy in no time flat, which turns out to be marvelously useful for encryption, but if you want to tell them what to *do* with it, you still have to wait.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1813,
+  "cost_usd": 0.055805,
+  "wall_s": 35.7
+}

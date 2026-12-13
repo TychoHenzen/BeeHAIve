@@ -1,0 +1,33 @@
+- The remote statistics remain constant regardless of local measurement decisions.
+- Laboratory tests have confirmed these correlations occur.
+- The relationship is encoded in how the two lists match up, not within either list.
+- Your measurement choices produce no detectable change in what the distant observer sees.
+- Your measurement strategy selection influences how the two datasets align with each other.
+- An observer has no control over which outcome their measurement will produce.
+- Neither observer can use their particle to transmit information to the other.
+- A mathematical proof called the no-communication theorem establishes this impossibility.
+- Before observation, neither particle has a determined state.
+- Each observer sees what appears to be unpatterned randomness.
+- Examining one particle alone reveals no sign that the other particle was measured.
+- One particle's statistical behavior looks identical whether entanglement exists or not.
+- When corresponding measurements are made, the results always show a specific relationship.
+- Entanglement provides correlated randomness rather than a communication mechanism.
+- Entanglement will not enable instantaneous communication across large distances.
+- The phenomenon is consistent with the prohibition on exceeding light speed for information transfer.
+- Cryptographic systems benefit from having access to shared random values.
+- The quantum correlations are stronger than any achievable with classical systems.
+- The effect has practical uses in quantum cryptography applications.
+- One might imagine that selecting different measurement approaches could transmit signals.
+- Each particle's measurement results form a random sequence.
+- Observing one particle yields an unpredictable result.
+- Bringing the lists together for comparison requires ordinary information transmission.
+- Such schemes also fail to permit faster-than-light signaling.
+- The relationship appears to establish itself instantly.
+- Nothing in the local measurements changes based on what happens remotely.
+- Standard communication methods cannot exceed light speed.
+- The correlation persists regardless of separation distance.
+- Theories proposing predetermined outcomes cannot match experimental observations.
+- Until comparison occurs, each list resembles meaningless noise.
+- The special relationship only becomes visible when both result lists are examined together.
+- Researchers have thoroughly investigated whether measurement strategy choices could enable messaging.
+- Quantum entanglement produces correlated outcomes between spatially separated particles.

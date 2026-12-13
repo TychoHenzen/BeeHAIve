@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__xhigh__s3",
+  "model": "claude-opus-4-7",
+  "effort": "xhigh",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 20568,
+    "stop_reason": "end_turn",
+    "session_id": "97201601-43ab-4c10-bffd-a71af69c1303",
+    "total_cost_usd": 0.031895,
+    "usage": {
+      "input_tokens": 1114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1053,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1114,
+          "output_tokens": 1053,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1114,
+        "outputTokens": 1053,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.031895,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, their properties are linked in a way that sounds almost magical. If you measure one particle and find it spinning \"up,\" you instantly know its partner is spinning \"down,\" no matter how far apart they are. This correlation holds even if the particles are separated by galaxies. It's natural to imagine that you could exploit this to send a signal: flick one particle and watch the other respond across the universe. But nature has a subtle trick up its sleeve that closes this loophole, and understanding it reveals something deep about how information actually works.\n\nThe key insight is that when you measure your particle, you don't get to choose what you find. The outcome is genuinely random. You might get \"up,\" or you might get \"down,\" with no way to influence which it will be. Your distant partner, measuring their particle, also sees a random result, but one that happens to be perfectly correlated with yours. From their point of view, they are just seeing a string of random outcomes. There is no pattern, no code, no message, nothing that distinguishes \"my friend is trying to tell me something\" from \"the universe is flipping coins.\" Without the ability to steer your result, you can't embed any meaning in the correlations, and meaning is what a message requires.\n\nTo see the correlations at all, the two observers have to get together afterward and compare notes, and that comparison requires a conventional signal, a phone call, an email, a radio wave, something that travels no faster than light. Only when they lay their lists side by side does the spooky pattern emerge: every time Alice got \"up,\" Bob got \"down.\" Until that comparison happens, each of them is sitting alone with what looks like meaningless noise. The entanglement is real, and the correlation is genuinely instantaneous, but the knowledge that the correlation exists travels at ordinary speeds, bound by the same cosmic speed limit as everything else.\n\nThere's a useful analogy that captures the flavor of this, even if it isn't perfect. Imagine a pair of gloves placed into two boxes, one left-handed and one right-handed, shuffled so nobody knows which is where. Ship one box to Mars and keep the other on Earth. The moment the Martian astronaut opens their box and sees a left glove, they know instantly that Earth has the right. No signal was sent; the correlation was baked in from the start. Quantum entanglement is stranger than this because the \"handedness\" isn't decided until the measurement happens, and the choice of what to measure can be made at the last second. Yet the practical upshot is the same: learning about the far particle teaches you nothing you could not have waited to learn, and gives you no lever to push on the distant world.\n\nPhysicists have formalized this intuition into what's called the no-communication theorem, which proves rigorously that no manipulation of one half of an entangled pair can change the statistics of what the other half sees. Whatever Alice does on her end, Bob's measurements look exactly the same: random, featureless, uninformative. Entanglement is a resource for other remarkable things, such as quantum cryptography and quantum teleportation, but in every case where it transfers useful information, an ordinary slower-than-light channel has to tag along. The universe seems to have arranged matters so that its deepest correlations are real but mute, whispering patterns that only become audible when the participants meet, at a pace the speed of light allows.",
+    "ttft_ms": 21693,
+    "type": "result",
+    "duration_ms": 23429,
+    "uuid": "eb484931-43a1-4343-ba88-540664b2fd85",
+    "ttft_stream_ms": 1944,
+    "time_to_request_ms": 1174,
+    "time_to_request_phases_ms": {
+      "other": 14,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 18,
+      "input_attachments": 70,
+      "input_hooks": 13,
+      "conversation_append": 2,
+      "tool_pool_refresh": 11,
+      "init_message": 398,
+      "init_frame_send": 3,
+      "engine_pickup": 6,
+      "loop_entry": 11,
+      "message_prep": 4,
+      "model_config_wait": 5,
+      "autocompact": 4,
+      "request_announcements": 9,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 496,
+      "message_normalization": 5,
+      "client_creation": 25,
+      "request_build": 75
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 908,
+    "time_to_request_cpu_ms": 406,
+    "time_to_request_major_faults": 6584,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 26,
+      "cpu_ms": 31,
+      "major_faults": 891,
+      "setup_ms": 2,
+      "prompt_producers_ms": 2,
+      "ambient_start_ms": 35,
+      "ambient_wait_ms": 25,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 493,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 1,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 59,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 8,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 0,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1945,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, their properties are linked in a way that sounds almost magical. If you measure one particle and find it spinning \"up,\" you instantly know its partner is spinning \"down,\" no matter how far apart they are. This correlation holds even if the particles are separated by galaxies. It's natural to imagine that you could exploit this to send a signal: flick one particle and watch the other respond across the universe. But nature has a subtle trick up its sleeve that closes this loophole, and understanding it reveals something deep about how information actually works.\n\nThe key insight is that when you measure your particle, you don't get to choose what you find. The outcome is genuinely random. You might get \"up,\" or you might get \"down,\" with no way to influence which it will be. Your distant partner, measuring their particle, also sees a random result, but one that happens to be perfectly correlated with yours. From their point of view, they are just seeing a string of random outcomes. There is no pattern, no code, no message, nothing that distinguishes \"my friend is trying to tell me something\" from \"the universe is flipping coins.\" Without the ability to steer your result, you can't embed any meaning in the correlations, and meaning is what a message requires.\n\nTo see the correlations at all, the two observers have to get together afterward and compare notes, and that comparison requires a conventional signal, a phone call, an email, a radio wave, something that travels no faster than light. Only when they lay their lists side by side does the spooky pattern emerge: every time Alice got \"up,\" Bob got \"down.\" Until that comparison happens, each of them is sitting alone with what looks like meaningless noise. The entanglement is real, and the correlation is genuinely instantaneous, but the knowledge that the correlation exists travels at ordinary speeds, bound by the same cosmic speed limit as everything else.\n\nThere's a useful analogy that captures the flavor of this, even if it isn't perfect. Imagine a pair of gloves placed into two boxes, one left-handed and one right-handed, shuffled so nobody knows which is where. Ship one box to Mars and keep the other on Earth. The moment the Martian astronaut opens their box and sees a left glove, they know instantly that Earth has the right. No signal was sent; the correlation was baked in from the start. Quantum entanglement is stranger than this because the \"handedness\" isn't decided until the measurement happens, and the choice of what to measure can be made at the last second. Yet the practical upshot is the same: learning about the far particle teaches you nothing you could not have waited to learn, and gives you no lever to push on the distant world.\n\nPhysicists have formalized this intuition into what's called the no-communication theorem, which proves rigorously that no manipulation of one half of an entangled pair can change the statistics of what the other half sees. Whatever Alice does on her end, Bob's measurements look exactly the same: random, featureless, uninformative. Entanglement is a resource for other remarkable things, such as quantum cryptography and quantum teleportation, but in every case where it transfers useful information, an ordinary slower-than-light channel has to tag along. The universe seems to have arranged matters so that its deepest correlations are real but mute, whispering patterns that only become audible when the participants meet, at a pace the speed of light allows.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1053,
+  "cost_usd": 0.031895,
+  "wall_s": 28.8
+}

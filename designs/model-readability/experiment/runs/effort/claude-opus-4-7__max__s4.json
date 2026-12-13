@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__max__s4",
+  "model": "claude-opus-4-7",
+  "effort": "max",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 23455,
+    "stop_reason": "end_turn",
+    "session_id": "3ec6517c-9d2c-4ceb-984e-900fccb62f91",
+    "total_cost_usd": 0.036645,
+    "usage": {
+      "input_tokens": 1114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1243,
+      "output_tokens_details": {
+        "thinking_tokens": 233
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1114,
+          "output_tokens": 1243,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1114,
+        "outputTokens": 1243,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.036645,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 233,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been linked in a strange way: no matter how far apart they travel, whenever you flip one and it comes up heads, the other instantly \"decides\" to be tails, and vice versa. This is roughly what quantum entanglement looks like. Two particles are prepared together in a shared state, then sent off in opposite directions. When you measure a property of one—say, its spin pointing up or down—the partner particle, which might be on the other side of the galaxy, is found to have the exact opposite property the moment anyone checks. This sounds like it should let you send a message faster than light. If you can affect something far away just by measuring your particle here, surely you can wiggle that effect into a signal. But nature has a quiet, clever safeguard against this, and understanding it is the whole trick.\n\nThe safeguard is that you have no control over what your own measurement reveals. When you look at your particle, the result is completely random: fifty-fifty, like a fair coin flip. You cannot force it to come up \"up\" rather than \"down\" any more than you can force a fair coin to land on heads. All you learn is that whatever you got, the partner particle got the opposite. But your partner, looking at their particle on the far side of the galaxy, also just sees a random sequence of ups and downs—indistinguishable from the random pattern they would see if the particles were not entangled at all. There is no pattern, no deviation, no signature in their stream of results that could tell them you had done anything. Their data looks like noise. It only becomes meaningful after the two of you compare notes and discover that your random strings are perfectly anti-correlated.\n\nThat comparing-notes step is the crucial piece, and it is where any would-be faster-than-light message quietly dies. To see the correlation, the two of you have to put your lists side by side, and getting those lists together requires sending information in the ordinary way—by radio, phone, or letter—which is bound by the speed of light. Before that mundane message arrives, your partner has nothing but random-looking static. The \"spooky\" connection between the particles is real, but it lives entirely in the correlation between the two sets of results, and correlations are only visible once both sets exist in the same place. The ghostly coordination never shows up on one side alone, where it would have to in order to be a signal.\n\nAnother way to see it: a signal requires the sender to make a choice and the receiver to detect that choice. In entanglement, the sender gets no choice—measurement outcomes are dictated by chance—and the receiver detects no change—their statistics are the same whether the sender measured or not, measured early or late, or never measured at all. The \"effect\" that seems to leap across space is not something the sender imposes on the receiver; it is a shared randomness that was already baked in when the particles were prepared together, and it only reveals itself when both halves of the record are reunited. So entanglement is strange, genuinely so, and it has even been harnessed for tricks like quantum cryptography and teleportation of quantum states. But every one of those tricks still relies on ordinary, light-speed-limited communication to complete the job. The universe lets us peek at its weirdness, but it does not let us use that weirdness to outrun light.",
+    "ttft_ms": 4059,
+    "type": "result",
+    "duration_ms": 25231,
+    "uuid": "c263e5db-dd9e-4b85-b16d-b4840d0ebdf2",
+    "ttft_stream_ms": 860,
+    "time_to_request_ms": 166,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 18,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 52,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 5,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 37,
+      "message_normalization": 3,
+      "client_creation": 4,
+      "request_build": 9
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 86,
+    "time_to_request_cpu_ms": 281,
+    "time_to_request_major_faults": 6031,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 10,
+      "cpu_ms": 47,
+      "major_faults": 604,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 9,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 34,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1205,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been linked in a strange way: no matter how far apart they travel, whenever you flip one and it comes up heads, the other instantly \"decides\" to be tails, and vice versa. This is roughly what quantum entanglement looks like. Two particles are prepared together in a shared state, then sent off in opposite directions. When you measure a property of one—say, its spin pointing up or down—the partner particle, which might be on the other side of the galaxy, is found to have the exact opposite property the moment anyone checks. This sounds like it should let you send a message faster than light. If you can affect something far away just by measuring your particle here, surely you can wiggle that effect into a signal. But nature has a quiet, clever safeguard against this, and understanding it is the whole trick.\n\nThe safeguard is that you have no control over what your own measurement reveals. When you look at your particle, the result is completely random: fifty-fifty, like a fair coin flip. You cannot force it to come up \"up\" rather than \"down\" any more than you can force a fair coin to land on heads. All you learn is that whatever you got, the partner particle got the opposite. But your partner, looking at their particle on the far side of the galaxy, also just sees a random sequence of ups and downs—indistinguishable from the random pattern they would see if the particles were not entangled at all. There is no pattern, no deviation, no signature in their stream of results that could tell them you had done anything. Their data looks like noise. It only becomes meaningful after the two of you compare notes and discover that your random strings are perfectly anti-correlated.\n\nThat comparing-notes step is the crucial piece, and it is where any would-be faster-than-light message quietly dies. To see the correlation, the two of you have to put your lists side by side, and getting those lists together requires sending information in the ordinary way—by radio, phone, or letter—which is bound by the speed of light. Before that mundane message arrives, your partner has nothing but random-looking static. The \"spooky\" connection between the particles is real, but it lives entirely in the correlation between the two sets of results, and correlations are only visible once both sets exist in the same place. The ghostly coordination never shows up on one side alone, where it would have to in order to be a signal.\n\nAnother way to see it: a signal requires the sender to make a choice and the receiver to detect that choice. In entanglement, the sender gets no choice—measurement outcomes are dictated by chance—and the receiver detects no change—their statistics are the same whether the sender measured or not, measured early or late, or never measured at all. The \"effect\" that seems to leap across space is not something the sender imposes on the receiver; it is a shared randomness that was already baked in when the particles were prepared together, and it only reveals itself when both halves of the record are reunited. So entanglement is strange, genuinely so, and it has even been harnessed for tricks like quantum cryptography and teleportation of quantum states. But every one of those tricks still relies on ordinary, light-speed-limited communication to complete the job. The universe lets us peek at its weirdness, but it does not let us use that weirdness to outrun light.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1243,
+  "cost_usd": 0.036645,
+  "wall_s": 26.5
+}

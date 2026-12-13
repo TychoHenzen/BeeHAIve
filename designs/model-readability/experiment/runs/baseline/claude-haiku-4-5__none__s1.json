@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-4-5__none__s1",
+  "model": "claude-haiku-4-5",
+  "effort": "none",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 10171,
+    "stop_reason": "end_turn",
+    "session_id": "e8cedfb9-6ef9-49dc-b131-74258d5287fb",
+    "total_cost_usd": 0.005482,
+    "usage": {
+      "input_tokens": 852,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 926,
+      "output_tokens_details": {
+        "thinking_tokens": 192
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 852,
+          "output_tokens": 926,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-4-5": {
+        "inputTokens": 852,
+        "outputTokens": 926,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.005482,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 192,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "# Why Quantum Entanglement Can't Send Messages Faster Than Light\n\nQuantum entanglement is genuinely strange, and it's completely reasonable to wonder whether it could be used to communicate across vast distances instantaneously. But there's a fundamental barrier that prevents this—and it comes down to a subtle but crucial distinction between correlation and control.\n\n## What Entanglement Really Does\n\nFirst, let's clarify what entanglement actually is. Imagine you have two coins that are \"entangled.\" You put one in a box and send it to your friend across the galaxy. Here's the weird part: neither coin has a decided outcome until someone looks at it. But the moment you open your box and find heads, your friend's coin will instantly be guaranteed to show tails (or whatever the opposite result is). This correlation happens instantaneously, faster than light could travel between you—and that's genuinely puzzling.\n\n## The Communication Problem\n\nNow, suppose you try to use this to send a message. You think: \"I'll measure my particle, and my friend will instantly see the result in theirs. I can encode a message!\" But here's where the scheme falls apart.\n\nWhen you measure your particle, you don't get to *choose* what outcome you get. If your entangled pair works like the coins, you have a 50% chance of heads and a 50% chance of tails. That outcome is random from your perspective. You can't control it, and you can't use it to encode information.\n\nYour friend, measuring their particle on the other end, also sees a random result—heads or tails, 50-50. Here's the critical point: they have no way to know whether their result is correlated with yours or just coincidentally random. Without comparing notes with you later, they're just seeing randomness.\n\n## Why You Can't Tell the Difference\n\nImagine you measure and get heads. Your friend gets tails. That looks random to them. If you then send a message via normal methods (radio, light, anything) saying \"I measured heads,\" they can retroactively confirm the correlation. But that message traveled at light speed or slower—so you haven't communicated faster than light. You've just verified what you already suspected.\n\nThe real insight is this: the person receiving the message can't extract information from the entangled particles alone. The entanglement creates a perfect correlation, but neither party can control or see that correlation without the other party's results to compare against. And comparing results requires regular communication at light speed or slower.\n\n## Why Randomness Is the Key\n\nThe fundamental reason this doesn't work is that entangled measurements aren't controllable. If you could measure your particle and get heads whenever you wanted, or tails whenever you wanted, then you could absolutely use it to send a message: \"I'll send heads for 1 and tails for 0.\" But quantum mechanics doesn't work that way. The outcomes are genuinely random on your end, even though they're perfectly correlated to your friend's results.\n\nFaster-than-light communication would require the ability to control the outcomes or to encode information in a way that the receiver can detect without additional information. Entanglement gives you neither of these things. It's genuinely spooky that the correlations are instantaneous, but spookiness alone isn't enough to send a message.",
+    "ttft_ms": 3273,
+    "type": "result",
+    "duration_ms": 13645,
+    "uuid": "1b415fa0-fe4e-4aed-a8ec-09d25a6ade71",
+    "ttft_stream_ms": 1520,
+    "time_to_request_ms": 1010,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 22,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 72,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 17,
+      "message_prep": 7,
+      "model_config_wait": 805,
+      "autocompact": 2,
+      "request_announcements": 16,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 8,
+      "message_normalization": 6,
+      "client_creation": 7,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 99,
+    "time_to_request_cpu_ms": 844,
+    "time_to_request_major_faults": 7763,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 8,
+      "cpu_ms": 16,
+      "major_faults": 284,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 9,
+      "ambient_wait_ms": 8,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 6,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 2,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1520,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "# Why Quantum Entanglement Can't Send Messages Faster Than Light\n\nQuantum entanglement is genuinely strange, and it's completely reasonable to wonder whether it could be used to communicate across vast distances instantaneously. But there's a fundamental barrier that prevents this—and it comes down to a subtle but crucial distinction between correlation and control.\n\n## What Entanglement Really Does\n\nFirst, let's clarify what entanglement actually is. Imagine you have two coins that are \"entangled.\" You put one in a box and send it to your friend across the galaxy. Here's the weird part: neither coin has a decided outcome until someone looks at it. But the moment you open your box and find heads, your friend's coin will instantly be guaranteed to show tails (or whatever the opposite result is). This correlation happens instantaneously, faster than light could travel between you—and that's genuinely puzzling.\n\n## The Communication Problem\n\nNow, suppose you try to use this to send a message. You think: \"I'll measure my particle, and my friend will instantly see the result in theirs. I can encode a message!\" But here's where the scheme falls apart.\n\nWhen you measure your particle, you don't get to *choose* what outcome you get. If your entangled pair works like the coins, you have a 50% chance of heads and a 50% chance of tails. That outcome is random from your perspective. You can't control it, and you can't use it to encode information.\n\nYour friend, measuring their particle on the other end, also sees a random result—heads or tails, 50-50. Here's the critical point: they have no way to know whether their result is correlated with yours or just coincidentally random. Without comparing notes with you later, they're just seeing randomness.\n\n## Why You Can't Tell the Difference\n\nImagine you measure and get heads. Your friend gets tails. That looks random to them. If you then send a message via normal methods (radio, light, anything) saying \"I measured heads,\" they can retroactively confirm the correlation. But that message traveled at light speed or slower—so you haven't communicated faster than light. You've just verified what you already suspected.\n\nThe real insight is this: the person receiving the message can't extract information from the entangled particles alone. The entanglement creates a perfect correlation, but neither party can control or see that correlation without the other party's results to compare against. And comparing results requires regular communication at light speed or slower.\n\n## Why Randomness Is the Key\n\nThe fundamental reason this doesn't work is that entangled measurements aren't controllable. If you could measure your particle and get heads whenever you wanted, or tails whenever you wanted, then you could absolutely use it to send a message: \"I'll send heads for 1 and tails for 0.\" But quantum mechanics doesn't work that way. The outcomes are genuinely random on your end, even though they're perfectly correlated to your friend's results.\n\nFaster-than-light communication would require the ability to control the outcomes or to encode information in a way that the receiver can detect without additional information. Entanglement gives you neither of these things. It's genuinely spooky that the correlations are instantaneous, but spookiness alone isn't enough to send a message.",
+  "served_models": [
+    "claude-haiku-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 926,
+  "cost_usd": 0.005482,
+  "wall_s": 15.8
+}

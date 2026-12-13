@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-8__medium__s5",
+  "model": "claude-opus-4-8",
+  "effort": "medium",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 14208,
+    "stop_reason": "end_turn",
+    "session_id": "ebc339f6-4a83-4e5f-bf4e-0eac205339a8",
+    "total_cost_usd": 0.029630000000000004,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1052,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 764,
+      "output_tokens_details": {
+        "thinking_tokens": 14
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1052,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 764,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1052,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1052
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-8": {
+        "inputTokens": 2,
+        "outputTokens": 764,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1052,
+        "webSearchRequests": 0,
+        "costUSD": 0.029630000000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 14,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1052,
+        "canonicalModel": "claude-opus-4-8",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine you and a friend are each handed a sealed box, and you're told that one box contains a red ball and the other a blue ball, but neither of you knows which is which. You fly to opposite ends of the galaxy. When you open your box and see red, you instantly know your friend has blue. In a loose sense, your knowledge about the distant box \"updated\" the moment you looked. But nothing traveled between the boxes, and you couldn't use this to send your friend a message. Quantum entanglement is a strange and much deeper version of this correlation, but the reason it can't carry a signal has the same flavor.\n\nWhen two particles are entangled, their properties are linked so that measuring one tells you something about the other, no matter how far apart they are. The spooky part, which goes beyond the ball analogy, is that the particles genuinely don't have definite values until measured—the correlation is baked into the pair itself rather than decided in advance. So when you measure your particle, the outcome you get is completely random. You have no control over whether you'll see, say, \"up\" or \"down.\" And because the result is random, your friend looking at their particle just sees their own random result. They have no way of knowing whether you've measured yet, what you got, or even whether you did anything at all. Their particle behaves like pure noise.\n\nThis is the crucial point: to send a message, you need to be able to control something that the other person can detect. But you cannot force your particle to give a particular outcome, so you cannot encode any information into it. On your friend's end, the stream of results looks random whether or not you're doing anything. The correlation only becomes visible after the fact, when the two of you get back together (or communicate by ordinary means, like a phone call or radio) and compare your lists of results. Only then do you notice that your random outcomes were perfectly matched. That comparison requires a normal, slower-than-light channel.\n\nSo the \"instant effect\" is real in the sense that the two measurement results are coordinated across any distance, but it is useless as a telephone, because neither party can steer the outcomes and neither can tell locally that anything happened. The universe, in effect, lets entanglement produce these eerie matched results precisely because they carry no usable information on their own—which keeps Einstein's cosmic speed limit perfectly intact. Nothing you do here can change what your friend observes there; it can only, later, explain a pattern you both discover was there all along.",
+    "ttft_ms": 1748,
+    "type": "result",
+    "duration_ms": 16777,
+    "uuid": "35c3297e-c388-49ee-8928-315af636ad5c",
+    "ttft_stream_ms": 1599,
+    "time_to_request_ms": 843,
+    "time_to_request_phases_ms": {
+      "other": 9,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 10,
+      "input_hooks": 3,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 35,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 735,
+      "autocompact": 1,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 8,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 8
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 47,
+    "time_to_request_cpu_ms": 797,
+    "time_to_request_major_faults": 6866,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 2,
+      "cpu_ms": 15,
+      "major_faults": 169,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 2,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 5,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1599,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine you and a friend are each handed a sealed box, and you're told that one box contains a red ball and the other a blue ball, but neither of you knows which is which. You fly to opposite ends of the galaxy. When you open your box and see red, you instantly know your friend has blue. In a loose sense, your knowledge about the distant box \"updated\" the moment you looked. But nothing traveled between the boxes, and you couldn't use this to send your friend a message. Quantum entanglement is a strange and much deeper version of this correlation, but the reason it can't carry a signal has the same flavor.\n\nWhen two particles are entangled, their properties are linked so that measuring one tells you something about the other, no matter how far apart they are. The spooky part, which goes beyond the ball analogy, is that the particles genuinely don't have definite values until measured—the correlation is baked into the pair itself rather than decided in advance. So when you measure your particle, the outcome you get is completely random. You have no control over whether you'll see, say, \"up\" or \"down.\" And because the result is random, your friend looking at their particle just sees their own random result. They have no way of knowing whether you've measured yet, what you got, or even whether you did anything at all. Their particle behaves like pure noise.\n\nThis is the crucial point: to send a message, you need to be able to control something that the other person can detect. But you cannot force your particle to give a particular outcome, so you cannot encode any information into it. On your friend's end, the stream of results looks random whether or not you're doing anything. The correlation only becomes visible after the fact, when the two of you get back together (or communicate by ordinary means, like a phone call or radio) and compare your lists of results. Only then do you notice that your random outcomes were perfectly matched. That comparison requires a normal, slower-than-light channel.\n\nSo the \"instant effect\" is real in the sense that the two measurement results are coordinated across any distance, but it is useless as a telephone, because neither party can steer the outcomes and neither can tell locally that anything happened. The universe, in effect, lets entanglement produce these eerie matched results precisely because they carry no usable information on their own—which keeps Einstein's cosmic speed limit perfectly intact. Nothing you do here can change what your friend observes there; it can only, later, explain a pattern you both discover was there all along.",
+  "served_models": [
+    "claude-opus-4-8"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 764,
+  "cost_usd": 0.029630000000000004,
+  "wall_s": 18.2
+}

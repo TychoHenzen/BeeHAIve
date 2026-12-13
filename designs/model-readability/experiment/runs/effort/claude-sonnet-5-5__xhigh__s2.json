@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__xhigh__s2",
+  "model": "claude-sonnet-5-5",
+  "effort": "xhigh",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 21077,
+    "stop_reason": "end_turn",
+    "session_id": "d5de63f1-cb6f-4148-acf7-5010ee7d44e6",
+    "total_cost_usd": 0.027934000000000004,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1040,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2377,
+      "output_tokens_details": {
+        "thinking_tokens": 1303
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1040,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2377,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1040,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1040
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 2377,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1040,
+        "webSearchRequests": 0,
+        "costUSD": 0.027934000000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1303,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1040,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, measurements on them give results that are linked, no matter how far apart the particles are. Imagine a pair of particles where each measurement gives one of two answers, call them \"up\" or \"down.\" If Alice measures her particle on Earth and Bob measures his on Mars, they always get opposite answers: when Alice gets \"up,\" Bob gets \"down,\" and vice versa. Neither particle carried a predetermined answer before it was measured. Experiments have confirmed this so thoroughly that they earned the 2022 Nobel Prize in Physics. So it really does look as if Alice's measurement reaches across space and settles Bob's result on the spot.\n\nThe catch is that Alice cannot choose her result. When she measures, she gets \"up\" or \"down\" at random, like flipping a fair coin. She can't decide to get \"up\" so that Bob gets \"down\" and reads it as \"yes.\" All she can do is measure and see what nature hands her. Whatever link exists between the particles, nobody can push a message into it. It is a shared coin flip, not a steering wheel.\n\nBob's side has the matching problem. Looking only at his own particle, he sees a random series of \"ups\" and \"downs,\" half of each. That stays true whatever Alice does: whether she measures her particle, ignores it, or measures it in some other way, Bob's results look exactly like coin flips. No test on his particle alone can reveal whether Alice has done anything at all. Physicists have proven this as a general rule, called the no-communication theorem. Whatever happens between entangled particles, it leaves no trace one person can detect on their own.\n\nThe connection only shows up when the two compare notes. Suppose both write down their results over a thousand measurements. Each list, taken alone, looks like meaningless noise. Lay the two lists side by side, and every \"up\" on one matches a \"down\" on the other. But to compare the lists, Alice has to send hers to Bob somehow, by radio, by phone, or by carrying it, and all of those travel at the speed of light or slower. The pattern is real, but it can only be seen after an ordinary, slower-than-light message arrives.\n\nYou might wonder whether some cleverness gets around this. Alice can choose how she measures, for instance at an angle, and that does change the pattern between the two lists. But Bob's results still look like 50/50 coin flips no matter which angle she picks, so the change is again invisible until the lists are compared. Bob might hope to make many copies of his particle and study them all to spot some subtle change. Another proven rule, the no-cloning theorem, says an unknown quantum state cannot be copied. Each time someone finds a possible loophole, the math closes it.\n\nA common analogy is a pair of gloves mailed in separate boxes: open yours, find a left glove, and you instantly know the other is a right glove. It captures why no message gets sent, since learning something about a faraway box sends nothing to it. But it undersells the strangeness, because the gloves were left and right all along, while entangled particles are not. Experiments show no hidden \"instruction sheet\" can explain the results. The honest summary is that nature contains genuinely puzzling connections across distance, but they are random in a way that makes them useless for sending messages. Quantum mechanics and Einstein's speed limit coexist peacefully: the universe allows the connection but not communication through it.",
+    "ttft_ms": 13017,
+    "type": "result",
+    "duration_ms": 23973,
+    "uuid": "ba4352c1-9c3f-4d17-baba-b494f51aae5e",
+    "ttft_stream_ms": 794,
+    "time_to_request_ms": 223,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 22,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 63,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 72,
+      "message_normalization": 2,
+      "client_creation": 6,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 115,
+    "time_to_request_cpu_ms": 391,
+    "time_to_request_major_faults": 6537,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 46,
+      "major_faults": 672,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 8,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 70,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 794,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, measurements on them give results that are linked, no matter how far apart the particles are. Imagine a pair of particles where each measurement gives one of two answers, call them \"up\" or \"down.\" If Alice measures her particle on Earth and Bob measures his on Mars, they always get opposite answers: when Alice gets \"up,\" Bob gets \"down,\" and vice versa. Neither particle carried a predetermined answer before it was measured. Experiments have confirmed this so thoroughly that they earned the 2022 Nobel Prize in Physics. So it really does look as if Alice's measurement reaches across space and settles Bob's result on the spot.\n\nThe catch is that Alice cannot choose her result. When she measures, she gets \"up\" or \"down\" at random, like flipping a fair coin. She can't decide to get \"up\" so that Bob gets \"down\" and reads it as \"yes.\" All she can do is measure and see what nature hands her. Whatever link exists between the particles, nobody can push a message into it. It is a shared coin flip, not a steering wheel.\n\nBob's side has the matching problem. Looking only at his own particle, he sees a random series of \"ups\" and \"downs,\" half of each. That stays true whatever Alice does: whether she measures her particle, ignores it, or measures it in some other way, Bob's results look exactly like coin flips. No test on his particle alone can reveal whether Alice has done anything at all. Physicists have proven this as a general rule, called the no-communication theorem. Whatever happens between entangled particles, it leaves no trace one person can detect on their own.\n\nThe connection only shows up when the two compare notes. Suppose both write down their results over a thousand measurements. Each list, taken alone, looks like meaningless noise. Lay the two lists side by side, and every \"up\" on one matches a \"down\" on the other. But to compare the lists, Alice has to send hers to Bob somehow, by radio, by phone, or by carrying it, and all of those travel at the speed of light or slower. The pattern is real, but it can only be seen after an ordinary, slower-than-light message arrives.\n\nYou might wonder whether some cleverness gets around this. Alice can choose how she measures, for instance at an angle, and that does change the pattern between the two lists. But Bob's results still look like 50/50 coin flips no matter which angle she picks, so the change is again invisible until the lists are compared. Bob might hope to make many copies of his particle and study them all to spot some subtle change. Another proven rule, the no-cloning theorem, says an unknown quantum state cannot be copied. Each time someone finds a possible loophole, the math closes it.\n\nA common analogy is a pair of gloves mailed in separate boxes: open yours, find a left glove, and you instantly know the other is a right glove. It captures why no message gets sent, since learning something about a faraway box sends nothing to it. But it undersells the strangeness, because the gloves were left and right all along, while entangled particles are not. Experiments show no hidden \"instruction sheet\" can explain the results. The honest summary is that nature contains genuinely puzzling connections across distance, but they are random in a way that makes them useless for sending messages. Quantum mechanics and Einstein's speed limit coexist peacefully: the universe allows the connection but not communication through it.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2377,
+  "cost_usd": 0.027934000000000004,
+  "wall_s": 25.4
+}

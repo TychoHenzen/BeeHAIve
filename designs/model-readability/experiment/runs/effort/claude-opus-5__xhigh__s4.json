@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__xhigh__s4",
+  "model": "claude-opus-5",
+  "effort": "xhigh",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 36134,
+    "stop_reason": "end_turn",
+    "session_id": "9e4b3a43-935d-4f6a-a606-592db95a86df",
+    "total_cost_usd": 0.06646500000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1048,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2239,
+      "output_tokens_details": {
+        "thinking_tokens": 689
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1048,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2239,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1048,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1048
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 2239,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1048,
+        "webSearchRequests": 0,
+        "costUSD": 0.06646500000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 689,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1048,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Start with what entanglement actually gives you. You can prepare two particles together so that some property of theirs — call it a coin that will come up heads or tails when looked at — is linked. Send one particle to Alice in Tokyo and the other to Bob in Lima. When Alice looks at hers, she gets heads or tails, apparently at random, with no way to predict or choose which. The same is true for Bob. But when the two of them later compare their lists of results, they find the lists match perfectly (or match in some other fixed pattern, depending on how the pair was prepared). That matching is real, and it is strange, and it is the thing that cannot be explained by any ordinary story about the particles secretly carrying instructions with them. That last point is what Bell's theorem established and what experiments have confirmed many times over.\n\nNow here is the heart of the matter. For Alice to send Bob a message, something she does in Tokyo has to change something Bob can observe in Lima. And it can't. Whatever Alice does to her particle — measure it, not measure it, measure it one way rather than another, measure it now rather than tomorrow — Bob's results look exactly the same to him: a featureless string of coin flips, half heads, half tails, in no pattern. The odds on his end never budge. This isn't a practical limitation or an engineering problem; it follows from the mathematical structure of quantum theory itself, and it has a name, the no-communication theorem. Bob, examining his own particles as carefully as he likes, has no way even to tell whether Alice still has her particles or dropped them in the ocean.\n\nThe tempting escape route is to imagine Alice forcing her outcome: if she could make her coin come up heads on purpose, then Bob's would have to be heads too, and heads could mean \"yes.\" But quantum measurement doesn't work that way. Alice can choose what question to ask her particle; she cannot choose the answer. The answer arrives as genuine randomness. And if she instead manipulates her particle — nudging it, rotating it, doing anything that would bias the result toward heads — she has broken the delicate link rather than exploited it, and Bob's statistics remain stubbornly fifty-fifty. Every scheme of this kind, and many ingenious ones have been proposed, fails in some new way for what turns out to be the same underlying reason.\n\nSo what is actually \"transmitted\"? Nothing. The useful analogy, imperfect but clarifying, is a pair of sealed envelopes containing identical random numbers, mailed to opposite ends of the earth. The moment Alice opens hers, she knows what Bob's says. She has learned something about a distant place instantly, and no one finds this spooky, because the information was already fixed when the envelopes were sealed. Her knowledge jumped; nothing physical did. Entanglement is stranger than sealed envelopes — the correlations it produces are too tightly coordinated to have been written down in advance, which is precisely why physicists find it fascinating — but it resembles the envelopes in the one respect that matters here: the correlation itself carries no message, because neither party controls what the correlation says.\n\nWhich is why the correlation only becomes visible when Alice and Bob compare notes, and comparing notes means sending each other ordinary information: a phone call, an email, a letter. That channel runs at or below the speed of light, and it is the bottleneck. Each person's data, taken alone, is indistinguishable from noise. The pattern exists only in the pair, and assembling the pair requires bringing the two halves together the slow way. This is not a loophole in the theory — it's built into how every real application works. Quantum teleportation, despite the name, transfers the state of a particle only if the sender also transmits a couple of ordinary bits over a classical channel; without that phone call the receiver has nothing but noise.\n\nThere's a final subtlety worth knowing, because it undercuts the question's premise. Relativity tells us that for two events far apart with no causal connection between them, there's no universal fact about which happened first; observers moving differently will disagree about the order. So for Alice's measurement and Bob's, \"Alice's measurement collapsed Bob's particle\" and \"Bob's collapsed Alice's\" are both available descriptions, and nothing in nature picks one. If an instantaneous influence really traveled between them, it would have to travel backward in time from some perfectly valid points of view. That the theory is nonetheless perfectly consistent is a strong hint that no influence is traveling at all — that we're misdescribing the situation when we picture a signal leaping across the gap. Different interpretations of quantum mechanics tell different stories about what's happening instead, and physicists genuinely disagree about which story is right. But they agree completely on the prediction, and the prediction is the same in every version: you cannot use entanglement to say anything to anyone.",
+    "ttft_ms": 12097,
+    "type": "result",
+    "duration_ms": 38089,
+    "uuid": "3f08f0f4-fc27-4cc3-bb56-532e42ea1024",
+    "ttft_stream_ms": 1272,
+    "time_to_request_ms": 435,
+    "time_to_request_phases_ms": {
+      "other": 14,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 127,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 86,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 8,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 5,
+      "request_announcements": 15,
+      "query_setup": 1,
+      "model_gates": 2,
+      "tool_schema_build": 73,
+      "message_normalization": 5,
+      "client_creation": 36,
+      "request_build": 36
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 253,
+    "time_to_request_cpu_ms": 468,
+    "time_to_request_major_faults": 5454,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 112,
+      "cpu_ms": 156,
+      "major_faults": 2016,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 9,
+      "ambient_wait_ms": 112,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 2,
+      "waits_ms": 68,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 7,
+      "headers_ms": 4,
+      "cache_break_record_ms": 3,
+      "plans_ms": 14,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 2,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1273,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Start with what entanglement actually gives you. You can prepare two particles together so that some property of theirs — call it a coin that will come up heads or tails when looked at — is linked. Send one particle to Alice in Tokyo and the other to Bob in Lima. When Alice looks at hers, she gets heads or tails, apparently at random, with no way to predict or choose which. The same is true for Bob. But when the two of them later compare their lists of results, they find the lists match perfectly (or match in some other fixed pattern, depending on how the pair was prepared). That matching is real, and it is strange, and it is the thing that cannot be explained by any ordinary story about the particles secretly carrying instructions with them. That last point is what Bell's theorem established and what experiments have confirmed many times over.\n\nNow here is the heart of the matter. For Alice to send Bob a message, something she does in Tokyo has to change something Bob can observe in Lima. And it can't. Whatever Alice does to her particle — measure it, not measure it, measure it one way rather than another, measure it now rather than tomorrow — Bob's results look exactly the same to him: a featureless string of coin flips, half heads, half tails, in no pattern. The odds on his end never budge. This isn't a practical limitation or an engineering problem; it follows from the mathematical structure of quantum theory itself, and it has a name, the no-communication theorem. Bob, examining his own particles as carefully as he likes, has no way even to tell whether Alice still has her particles or dropped them in the ocean.\n\nThe tempting escape route is to imagine Alice forcing her outcome: if she could make her coin come up heads on purpose, then Bob's would have to be heads too, and heads could mean \"yes.\" But quantum measurement doesn't work that way. Alice can choose what question to ask her particle; she cannot choose the answer. The answer arrives as genuine randomness. And if she instead manipulates her particle — nudging it, rotating it, doing anything that would bias the result toward heads — she has broken the delicate link rather than exploited it, and Bob's statistics remain stubbornly fifty-fifty. Every scheme of this kind, and many ingenious ones have been proposed, fails in some new way for what turns out to be the same underlying reason.\n\nSo what is actually \"transmitted\"? Nothing. The useful analogy, imperfect but clarifying, is a pair of sealed envelopes containing identical random numbers, mailed to opposite ends of the earth. The moment Alice opens hers, she knows what Bob's says. She has learned something about a distant place instantly, and no one finds this spooky, because the information was already fixed when the envelopes were sealed. Her knowledge jumped; nothing physical did. Entanglement is stranger than sealed envelopes — the correlations it produces are too tightly coordinated to have been written down in advance, which is precisely why physicists find it fascinating — but it resembles the envelopes in the one respect that matters here: the correlation itself carries no message, because neither party controls what the correlation says.\n\nWhich is why the correlation only becomes visible when Alice and Bob compare notes, and comparing notes means sending each other ordinary information: a phone call, an email, a letter. That channel runs at or below the speed of light, and it is the bottleneck. Each person's data, taken alone, is indistinguishable from noise. The pattern exists only in the pair, and assembling the pair requires bringing the two halves together the slow way. This is not a loophole in the theory — it's built into how every real application works. Quantum teleportation, despite the name, transfers the state of a particle only if the sender also transmits a couple of ordinary bits over a classical channel; without that phone call the receiver has nothing but noise.\n\nThere's a final subtlety worth knowing, because it undercuts the question's premise. Relativity tells us that for two events far apart with no causal connection between them, there's no universal fact about which happened first; observers moving differently will disagree about the order. So for Alice's measurement and Bob's, \"Alice's measurement collapsed Bob's particle\" and \"Bob's collapsed Alice's\" are both available descriptions, and nothing in nature picks one. If an instantaneous influence really traveled between them, it would have to travel backward in time from some perfectly valid points of view. That the theory is nonetheless perfectly consistent is a strong hint that no influence is traveling at all — that we're misdescribing the situation when we picture a signal leaping across the gap. Different interpretations of quantum mechanics tell different stories about what's happening instead, and physicists genuinely disagree about which story is right. But they agree completely on the prediction, and the prediction is the same in every version: you cannot use entanglement to say anything to anyone.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2239,
+  "cost_usd": 0.06646500000000001,
+  "wall_s": 41.8
+}

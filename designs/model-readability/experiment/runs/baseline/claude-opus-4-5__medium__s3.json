@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-5__medium__s3",
+  "model": "claude-opus-4-5",
+  "effort": "medium",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 13932,
+    "stop_reason": "end_turn",
+    "session_id": "2dd14f18-577e-4b2b-bd5c-4449b4fbe9f5",
+    "total_cost_usd": 0.018860000000000002,
+    "usage": {
+      "input_tokens": 957,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 563,
+      "output_tokens_details": {
+        "thinking_tokens": 54
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 957,
+          "output_tokens": 563,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-5": {
+        "inputTokens": 957,
+        "outputTokens": 563,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.018860000000000002,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 54,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of the strangest phenomena in physics, and it's easy to see why people wonder if it could be used to send messages instantly across vast distances. But despite its apparent \"spookiness,\" it can't actually transmit information faster than light. Here's why.\n\nWhen two particles are entangled, measuring one instantly determines what you'll find when you measure the other, no matter how far apart they are. If you measure one particle and find it spinning \"up,\" you immediately know the other is spinning \"down.\" This correlation is real and has been confirmed in countless experiments. Einstein famously called it \"spooky action at a distance\" because it bothered him deeply.\n\nThe catch is that you can't control what result you get. When you measure your particle, it randomly gives you \"up\" or \"down\"—you have no way to choose the outcome. So while the correlation exists, you can't encode a message into it. You can't decide to make your particle show \"up\" to signal a 1, or \"down\" to signal a 0. The result is genuinely random.\n\nNow imagine your friend is on the other side of the galaxy with the partner particle. When they measure theirs, they also get a random result. They have no way of knowing whether you've measured yours yet, or what you intended to communicate. All they see is a random outcome. Only later, when you compare notes through ordinary communication (like radio waves, which travel at light speed), can you both confirm that your results were correlated.\n\nThink of it like this: imagine you and a friend each take one glove from a pair, put them in separate boxes, and travel to opposite ends of the world. When you open your box and see a left glove, you instantly know your friend has the right glove. But you haven't sent any information—you've just learned something about a pre-existing correlation. Quantum entanglement is stranger than this (the \"glove\" doesn't decide which hand it fits until you look), but the communication limitation is similar: the randomness blocks any message.\n\nSo entanglement creates correlations that seem to transcend space, but those correlations only become meaningful when you bring the measurements together through conventional means. Nature seems to have built in this limit quite precisely, preserving the cosmic speed limit even in the quantum realm.",
+    "ttft_ms": 2131,
+    "type": "result",
+    "duration_ms": 16485,
+    "uuid": "e715c641-a65d-4ec1-80d3-f3ddb2a5a636",
+    "ttft_stream_ms": 1040,
+    "time_to_request_ms": 189,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 20,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 57,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 6,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 6,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 49,
+      "message_normalization": 4,
+      "client_creation": 5,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 102,
+    "time_to_request_cpu_ms": 281,
+    "time_to_request_major_faults": 6854,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 30,
+      "major_faults": 588,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 8,
+      "render_ms": 5,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 46,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1041,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of the strangest phenomena in physics, and it's easy to see why people wonder if it could be used to send messages instantly across vast distances. But despite its apparent \"spookiness,\" it can't actually transmit information faster than light. Here's why.\n\nWhen two particles are entangled, measuring one instantly determines what you'll find when you measure the other, no matter how far apart they are. If you measure one particle and find it spinning \"up,\" you immediately know the other is spinning \"down.\" This correlation is real and has been confirmed in countless experiments. Einstein famously called it \"spooky action at a distance\" because it bothered him deeply.\n\nThe catch is that you can't control what result you get. When you measure your particle, it randomly gives you \"up\" or \"down\"—you have no way to choose the outcome. So while the correlation exists, you can't encode a message into it. You can't decide to make your particle show \"up\" to signal a 1, or \"down\" to signal a 0. The result is genuinely random.\n\nNow imagine your friend is on the other side of the galaxy with the partner particle. When they measure theirs, they also get a random result. They have no way of knowing whether you've measured yours yet, or what you intended to communicate. All they see is a random outcome. Only later, when you compare notes through ordinary communication (like radio waves, which travel at light speed), can you both confirm that your results were correlated.\n\nThink of it like this: imagine you and a friend each take one glove from a pair, put them in separate boxes, and travel to opposite ends of the world. When you open your box and see a left glove, you instantly know your friend has the right glove. But you haven't sent any information—you've just learned something about a pre-existing correlation. Quantum entanglement is stranger than this (the \"glove\" doesn't decide which hand it fits until you look), but the communication limitation is similar: the randomness blocks any message.\n\nSo entanglement creates correlations that seem to transcend space, but those correlations only become meaningful when you bring the measurements together through conventional means. Nature seems to have built in this limit quite precisely, preserving the cosmic speed limit even in the quantum realm.",
+  "served_models": [
+    "claude-opus-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 563,
+  "cost_usd": 0.018860000000000002,
+  "wall_s": 17.7
+}

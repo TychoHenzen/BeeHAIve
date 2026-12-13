@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__xhigh__s4",
+  "model": "claude-sonnet-5-5",
+  "effort": "xhigh",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 10493,
+    "stop_reason": "end_turn",
+    "session_id": "19424462-4d32-4455-bc03-c83f856ae3e4",
+    "total_cost_usd": 0.01548,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1034,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1134,
+      "output_tokens_details": {
+        "thinking_tokens": 232
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1034,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1134,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1034,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1034
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1134,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1034,
+        "webSearchRequests": 0,
+        "costUSD": 0.01548,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 232,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1034,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that are linked in a special way. You give one to a friend who flies to the other side of the galaxy, and you keep the other. Whenever you flip yours, it lands heads or tails completely at random, but whenever you later compare notes, you find that your friend's coin always landed the opposite way. That is roughly what quantum entanglement looks like. Two particles share a connection such that measuring them produces results that match up in a reliable pattern, no matter how far apart they are. And according to quantum mechanics, the outcome is not secretly decided ahead of time, like a pair of gloves where one is left-handed and one is right-handed from the start. Experiments have ruled out that kind of simple explanation. So it really does seem as though measuring one particle settles the outcome of the other instantly.\n\nThe catch is that you cannot choose what your own result will be. When you measure your particle, nature hands you a random answer, like a fair coin flip. You can't force your coin to land heads in order to make your friend's land tails. If you could, you'd have a perfect faster-than-light telegraph: heads means \"yes,\" tails means \"no.\" But the randomness is unavoidable. You get whatever you get, and so does your friend.\n\nNow look at things from your friend's side. Far away, they measure their particle and see a random string of results: heads, tails, tails, heads, and so on. Crucially, that string looks exactly the same whether you measured your particle a moment ago, measured it in a different way, or never touched it at all. Nothing you do on your end changes the odds your friend experiences on theirs. Each of you, looking only at your own results, sees pure noise. There is no pattern in your friend's data that could carry a message from you, because nothing you can control shows up in it.\n\nThe connection between the particles only becomes visible when the two of you bring your records together and compare them line by line. Only then do you notice that every one of your heads lined up with one of their tails. But to compare records, you have to send information the ordinary way, by radio, by light, by mail, all of which travel no faster than light. So the remarkable correlation is real, but it is hidden inside two piles of random-looking results, and you can only uncover it after a normal, slower-than-light message has passed between you.\n\nA helpful way to think about it is that entanglement creates agreement, not communication. It guarantees that two distant events will match in a certain way, but it gives neither person a lever to pull. Since sending a message requires one person to control something that the other person can then detect, and entanglement allows neither the control nor the detection, no message can be sent. Physicists have proven this as a general rule, sometimes called the \"no-signaling\" principle, and it means quantum mechanics and Einstein's speed limit coexist peacefully. The universe can be deeply, strangely connected without ever letting anyone use that connection to outrun light.",
+    "ttft_ms": 3201,
+    "type": "result",
+    "duration_ms": 13765,
+    "uuid": "483a9158-2a8e-41ad-992c-91c567885109",
+    "ttft_stream_ms": 1237,
+    "time_to_request_ms": 675,
+    "time_to_request_phases_ms": {
+      "other": 16,
+      "system_prompt": 5,
+      "resume_other": 1,
+      "process_user_input": 15,
+      "input_attachments": 135,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 195,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 4,
+      "autocompact": 3,
+      "request_announcements": 14,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 194,
+      "message_normalization": 24,
+      "client_creation": 12,
+      "request_build": 34
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 438,
+    "time_to_request_cpu_ms": 593,
+    "time_to_request_major_faults": 5726,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 111,
+      "cpu_ms": 110,
+      "major_faults": 1188,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 17,
+      "ambient_wait_ms": 110,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 191,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 7,
+      "images_ms": 1,
+      "post_process_ms": 15,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 4,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 22,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 3,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1239,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that are linked in a special way. You give one to a friend who flies to the other side of the galaxy, and you keep the other. Whenever you flip yours, it lands heads or tails completely at random, but whenever you later compare notes, you find that your friend's coin always landed the opposite way. That is roughly what quantum entanglement looks like. Two particles share a connection such that measuring them produces results that match up in a reliable pattern, no matter how far apart they are. And according to quantum mechanics, the outcome is not secretly decided ahead of time, like a pair of gloves where one is left-handed and one is right-handed from the start. Experiments have ruled out that kind of simple explanation. So it really does seem as though measuring one particle settles the outcome of the other instantly.\n\nThe catch is that you cannot choose what your own result will be. When you measure your particle, nature hands you a random answer, like a fair coin flip. You can't force your coin to land heads in order to make your friend's land tails. If you could, you'd have a perfect faster-than-light telegraph: heads means \"yes,\" tails means \"no.\" But the randomness is unavoidable. You get whatever you get, and so does your friend.\n\nNow look at things from your friend's side. Far away, they measure their particle and see a random string of results: heads, tails, tails, heads, and so on. Crucially, that string looks exactly the same whether you measured your particle a moment ago, measured it in a different way, or never touched it at all. Nothing you do on your end changes the odds your friend experiences on theirs. Each of you, looking only at your own results, sees pure noise. There is no pattern in your friend's data that could carry a message from you, because nothing you can control shows up in it.\n\nThe connection between the particles only becomes visible when the two of you bring your records together and compare them line by line. Only then do you notice that every one of your heads lined up with one of their tails. But to compare records, you have to send information the ordinary way, by radio, by light, by mail, all of which travel no faster than light. So the remarkable correlation is real, but it is hidden inside two piles of random-looking results, and you can only uncover it after a normal, slower-than-light message has passed between you.\n\nA helpful way to think about it is that entanglement creates agreement, not communication. It guarantees that two distant events will match in a certain way, but it gives neither person a lever to pull. Since sending a message requires one person to control something that the other person can then detect, and entanglement allows neither the control nor the detection, no message can be sent. Physicists have proven this as a general rule, sometimes called the \"no-signaling\" principle, and it means quantum mechanics and Einstein's speed limit coexist peacefully. The universe can be deeply, strangely connected without ever letting anyone use that connection to outrun light.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1134,
+  "cost_usd": 0.01548,
+  "wall_s": 16.7
+}

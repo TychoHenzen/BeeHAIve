@@ -1,0 +1,19 @@
+{
+  "title": "Same question, fifteen sealed desks",
+  "date": "2026-11-25",
+  "version": "v1",
+  "source": "BeeHAIve designs/model-readability (uncommitted, master @ f34bcd2) | claude CLI 2.1.331 | parser en_core_web_trf 3.8.0 | arXiv 2610.29162v1",
+  "subtitle": "How hard each Claude model's prose is to read, marked with the measures from Clark, Martin and Mahowald (2026). Lower is easier.",
+  "look": "look.css",
+  "canvas": { "w": 2800, "h": 2060, "class": "none" },
+  "head": { "title": 58, "stamp": 20, "subtitle": 27 },
+  "minGap": 80,
+  "sections": [
+    { "id": "hall", "file": "sections/hall.svg", "x": 0, "y": 0 },
+    { "id": "booth-inset", "file": "sections/booth.svg", "x": 1660, "y": 0 },
+    { "id": "rubric-inset", "file": "sections/rubric.svg", "x": 1660, "y": 560 },
+    { "id": "grades-inset", "file": "sections/grades.svg", "x": 1660, "y": 1330 },
+    { "id": "effort-inset", "file": "sections/effort.svg", "x": 0, "y": 1330 },
+    { "id": "leaders", "file": "sections/leaders.svg", "x": 0, "y": 0, "overlay": true }
+  ]
+}

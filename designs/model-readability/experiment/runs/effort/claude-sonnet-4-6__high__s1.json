@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-6__high__s1",
+  "model": "claude-sonnet-4-6",
+  "effort": "high",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 23050,
+    "stop_reason": "end_turn",
+    "session_id": "ee402efb-cd41-479b-b4c6-2ccc15c6253a",
+    "total_cost_usd": 0.015819,
+    "usage": {
+      "input_tokens": 828,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 889,
+      "output_tokens_details": {
+        "thinking_tokens": 54
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 828,
+          "output_tokens": 889,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-6": {
+        "inputTokens": 828,
+        "outputTokens": 889,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.015819,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 54,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of those ideas that sounds, on first hearing, like it should absolutely allow faster-than-light communication. Two particles become entangled, you separate them by any distance you like, you measure one, and the other one instantly \"knows\" to be in the corresponding state. What could be faster than instant? The puzzle dissolves, though, once you look carefully at what actually happens during a measurement — and what doesn't.\n\nStart with what entanglement really means. When two particles are entangled, they don't each have their own independent properties. Instead, they share a single combined state. Think of it like a pair of gloves separated into two boxes and mailed to opposite sides of the world. The moment you open your box and see a left glove, you instantly know your friend has the right glove, no matter how far away they are. Nothing travels between the boxes when you open yours — the correlation was baked in from the start. Quantum entanglement is stranger than gloves in important ways, but this basic point applies: the correlation is built in, and \"discovering\" your side of it doesn't send anything anywhere.\n\nHere is the critical problem for faster-than-light signaling. When you measure your particle, you get a random result. If the particle can spin either \"up\" or \"down,\" you get one or the other, but you have no control over which one comes up. It's genuinely random. Your distant partner's particle will be in the correlated state — if you got \"up,\" they'll get \"down\" when they measure — but here's the thing: their result also looks completely random to them. They see a string of ups and downs that appears to be pure noise. There is no way for them to look at their own measurement results and tell whether you have measured your particle yet or not, because either way, their results look like random gibberish.\n\nFor a message to get through, the sender needs to be able to deliberately influence what the receiver sees. That's exactly what entanglement denies you. You cannot choose what result your measurement produces, so you cannot encode a \"0\" or a \"1\" into it. You are not writing a message onto your particle and transmitting it; you are just finding out what random value nature assigned to a correlated pair. The receiver, sitting far away, sees the same kind of randomness regardless of what you do — measure your particle, don't measure it, measure it on a different axis. None of these choices leave any detectable fingerprint on the statistics the receiver observes.\n\nThe only way the correlations become visible is if the two people later compare notes through an ordinary, slower-than-light channel — a phone call, an email, a letter. When they lay their results side by side, they can spot the pattern and confirm that yes, their particles were entangled. But that comparison itself travels at the speed of light or slower. The \"spooky\" instant connection is real, but it carries no usable information, because neither party has any control over what gets transmitted. Nature seems to have arranged things very precisely so that the nonlocal correlations of entanglement are always just out of reach as a signaling tool. The randomness isn't a technical nuisance you could engineer around — it is the fundamental reason the whole scheme fails, and physicists have proven formally that any attempt to use entanglement for signaling leads to contradictions with the rest of quantum mechanics.\n\nSo entanglement is genuinely strange and genuinely instantaneous in some sense, but \"instantaneous\" and \"useful for sending a message\" turn out to be two very different things. A correlation you cannot control is not a channel. It is more like two people who independently flip coins and happen to always get opposite results — their coins are correlated, but neither one can use that fact to tell the other anything.",
+    "ttft_ms": 1979,
+    "type": "result",
+    "duration_ms": 24995,
+    "uuid": "4c96c153-8326-45c0-b5c6-e695c62a1041",
+    "ttft_stream_ms": 1133,
+    "time_to_request_ms": 261,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 2,
+      "resume_other": 1,
+      "process_user_input": 6,
+      "input_attachments": 25,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 74,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 2,
+      "request_announcements": 7,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 81,
+      "message_normalization": 5,
+      "client_creation": 8,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 136,
+    "time_to_request_cpu_ms": 406,
+    "time_to_request_major_faults": 6372,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 12,
+      "cpu_ms": 31,
+      "major_faults": 751,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 12,
+      "render_ms": 5,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 79,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1134,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of those ideas that sounds, on first hearing, like it should absolutely allow faster-than-light communication. Two particles become entangled, you separate them by any distance you like, you measure one, and the other one instantly \"knows\" to be in the corresponding state. What could be faster than instant? The puzzle dissolves, though, once you look carefully at what actually happens during a measurement — and what doesn't.\n\nStart with what entanglement really means. When two particles are entangled, they don't each have their own independent properties. Instead, they share a single combined state. Think of it like a pair of gloves separated into two boxes and mailed to opposite sides of the world. The moment you open your box and see a left glove, you instantly know your friend has the right glove, no matter how far away they are. Nothing travels between the boxes when you open yours — the correlation was baked in from the start. Quantum entanglement is stranger than gloves in important ways, but this basic point applies: the correlation is built in, and \"discovering\" your side of it doesn't send anything anywhere.\n\nHere is the critical problem for faster-than-light signaling. When you measure your particle, you get a random result. If the particle can spin either \"up\" or \"down,\" you get one or the other, but you have no control over which one comes up. It's genuinely random. Your distant partner's particle will be in the correlated state — if you got \"up,\" they'll get \"down\" when they measure — but here's the thing: their result also looks completely random to them. They see a string of ups and downs that appears to be pure noise. There is no way for them to look at their own measurement results and tell whether you have measured your particle yet or not, because either way, their results look like random gibberish.\n\nFor a message to get through, the sender needs to be able to deliberately influence what the receiver sees. That's exactly what entanglement denies you. You cannot choose what result your measurement produces, so you cannot encode a \"0\" or a \"1\" into it. You are not writing a message onto your particle and transmitting it; you are just finding out what random value nature assigned to a correlated pair. The receiver, sitting far away, sees the same kind of randomness regardless of what you do — measure your particle, don't measure it, measure it on a different axis. None of these choices leave any detectable fingerprint on the statistics the receiver observes.\n\nThe only way the correlations become visible is if the two people later compare notes through an ordinary, slower-than-light channel — a phone call, an email, a letter. When they lay their results side by side, they can spot the pattern and confirm that yes, their particles were entangled. But that comparison itself travels at the speed of light or slower. The \"spooky\" instant connection is real, but it carries no usable information, because neither party has any control over what gets transmitted. Nature seems to have arranged things very precisely so that the nonlocal correlations of entanglement are always just out of reach as a signaling tool. The randomness isn't a technical nuisance you could engineer around — it is the fundamental reason the whole scheme fails, and physicists have proven formally that any attempt to use entanglement for signaling leads to contradictions with the rest of quantum mechanics.\n\nSo entanglement is genuinely strange and genuinely instantaneous in some sense, but \"instantaneous\" and \"useful for sending a message\" turn out to be two very different things. A correlation you cannot control is not a channel. It is more like two people who independently flip coins and happen to always get opposite results — their coins are correlated, but neither one can use that fact to tell the other anything.",
+  "served_models": [
+    "claude-sonnet-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 889,
+  "cost_usd": 0.015819,
+  "wall_s": 26.4
+}

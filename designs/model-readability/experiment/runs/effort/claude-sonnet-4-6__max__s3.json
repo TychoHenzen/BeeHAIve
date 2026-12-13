@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-6__max__s3",
+  "model": "claude-sonnet-4-6",
+  "effort": "max",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 28219,
+    "stop_reason": "end_turn",
+    "session_id": "0aed8ed7-de1e-4776-adb2-7762649ccbcf",
+    "total_cost_usd": 0.020489999999999998,
+    "usage": {
+      "input_tokens": 830,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1200,
+      "output_tokens_details": {
+        "thinking_tokens": 374
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 830,
+          "output_tokens": 1200,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-6": {
+        "inputTokens": 830,
+        "outputTokens": 1200,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.020489999999999998,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 374,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "## Why Entanglement Can't Carry a Message\n\nQuantum entanglement is one of the strangest confirmed facts in all of science, so it's completely natural to wonder: if measuring one particle instantly affects another particle far away, why can't we exploit that to send a signal? The answer comes down to a simple but deep limitation — you cannot control what you see when you look.\n\nWhen two particles are entangled, they share a kind of linked fate. If you measure one and find it spinning \"up,\" you instantly know its partner — no matter how far away — will be found spinning \"down.\" This correlation is real, it's faster than light, and it has been verified in laboratories across the world. Albert Einstein called it \"spooky action at a distance\" and disliked it intensely. But here is the crucial thing: when you actually make your measurement, the result you get is completely random. You have no say in whether your particle comes up \"up\" or \"down.\" The universe decides, not you.\n\nImagine you want to send a message to a friend on the other side of the planet using entangled particles. You have a bag of them; she has their partners. You measure yours, hoping to signal \"yes\" or \"no.\" But all you can do is observe a random sequence of outcomes — roughly half \"up\" and half \"down,\" with no pattern you chose or controlled. Your friend, measuring her particles, also sees a random sequence. Her sequence, it turns out, is perfectly correlated with yours — wherever you got \"up,\" she got \"down,\" and vice versa. But she has no way of knowing this just by looking at her own results. Her string of measurements looks like pure random noise. It is only when you call her on a regular telephone and read out your results that she can line them up against hers and discover the correlation. That phone call travels at the speed of light or slower. The entanglement gave you a beautiful shared pattern, but to read the pattern, you needed an ordinary, unhurried channel of communication.\n\nThink of it this way. Suppose you have a pair of gloves and you seal each glove in a separate box before looking at them. You ship one box to Tokyo and keep the other in New York. The moment you open your box and see a left glove, you know instantly — faster than any signal could travel — that Tokyo has the right glove. But has any information traveled to Tokyo? No. The situation was decided before the boxes were shipped. Entanglement is genuinely weirder than gloves (the particles really don't have definite states until measured, which gloves always do), but the communication argument runs the same way. The correlation exists, but your friend in Tokyo learns nothing new until you tell her what you found, and that telling is limited to the speed of light like everything else.\n\nThe deeper reason this is airtight involves what physicists call the no-communication theorem. It is a mathematical result that follows directly from the rules of quantum mechanics, and it says that no measurement you can perform on your particle will change the statistical pattern your partner sees on hers. She will always see the same random spread of outcomes regardless of whether you measured your particle, ignored it, or dropped it in a lake. Only the correlations between your two sets of results carry meaning, and those correlations are invisible to either of you independently.\n\nSo entanglement is real and extraordinary — it means the universe has non-local connections built into its fabric at the deepest level. But it is a connection you can witness, not a wire you can transmit down. Nature, it seems, carefully arranged things so that the spookiness is real but harmless to causality: the future cannot influence the past, and no message can outrun light, even with the most quantum of tricks at your disposal.",
+    "ttft_ms": 8837,
+    "type": "result",
+    "duration_ms": 31001,
+    "uuid": "38f5668c-86bd-4349-9bf4-b447516d43ae",
+    "ttft_stream_ms": 994,
+    "time_to_request_ms": 186,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 18,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 52,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 6,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 59,
+      "message_normalization": 3,
+      "client_creation": 4,
+      "request_build": 9
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 85,
+    "time_to_request_cpu_ms": 375,
+    "time_to_request_major_faults": 6399,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 62,
+      "major_faults": 696,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 8,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 57,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1288,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "## Why Entanglement Can't Carry a Message\n\nQuantum entanglement is one of the strangest confirmed facts in all of science, so it's completely natural to wonder: if measuring one particle instantly affects another particle far away, why can't we exploit that to send a signal? The answer comes down to a simple but deep limitation — you cannot control what you see when you look.\n\nWhen two particles are entangled, they share a kind of linked fate. If you measure one and find it spinning \"up,\" you instantly know its partner — no matter how far away — will be found spinning \"down.\" This correlation is real, it's faster than light, and it has been verified in laboratories across the world. Albert Einstein called it \"spooky action at a distance\" and disliked it intensely. But here is the crucial thing: when you actually make your measurement, the result you get is completely random. You have no say in whether your particle comes up \"up\" or \"down.\" The universe decides, not you.\n\nImagine you want to send a message to a friend on the other side of the planet using entangled particles. You have a bag of them; she has their partners. You measure yours, hoping to signal \"yes\" or \"no.\" But all you can do is observe a random sequence of outcomes — roughly half \"up\" and half \"down,\" with no pattern you chose or controlled. Your friend, measuring her particles, also sees a random sequence. Her sequence, it turns out, is perfectly correlated with yours — wherever you got \"up,\" she got \"down,\" and vice versa. But she has no way of knowing this just by looking at her own results. Her string of measurements looks like pure random noise. It is only when you call her on a regular telephone and read out your results that she can line them up against hers and discover the correlation. That phone call travels at the speed of light or slower. The entanglement gave you a beautiful shared pattern, but to read the pattern, you needed an ordinary, unhurried channel of communication.\n\nThink of it this way. Suppose you have a pair of gloves and you seal each glove in a separate box before looking at them. You ship one box to Tokyo and keep the other in New York. The moment you open your box and see a left glove, you know instantly — faster than any signal could travel — that Tokyo has the right glove. But has any information traveled to Tokyo? No. The situation was decided before the boxes were shipped. Entanglement is genuinely weirder than gloves (the particles really don't have definite states until measured, which gloves always do), but the communication argument runs the same way. The correlation exists, but your friend in Tokyo learns nothing new until you tell her what you found, and that telling is limited to the speed of light like everything else.\n\nThe deeper reason this is airtight involves what physicists call the no-communication theorem. It is a mathematical result that follows directly from the rules of quantum mechanics, and it says that no measurement you can perform on your particle will change the statistical pattern your partner sees on hers. She will always see the same random spread of outcomes regardless of whether you measured your particle, ignored it, or dropped it in a lake. Only the correlations between your two sets of results carry meaning, and those correlations are invisible to either of you independently.\n\nSo entanglement is real and extraordinary — it means the universe has non-local connections built into its fabric at the deepest level. But it is a connection you can witness, not a wire you can transmit down. Nature, it seems, carefully arranged things so that the spookiness is real but harmless to causality: the future cannot influence the past, and no message can outrun light, even with the most quantum of tricks at your disposal.",
+  "served_models": [
+    "claude-sonnet-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1200,
+  "cost_usd": 0.020489999999999998,
+  "wall_s": 32.4
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5__medium__s1",
+  "model": "claude-fable-5",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 12348,
+    "stop_reason": "end_turn",
+    "session_id": "7dc5ea74-9c8c-49b5-9f8f-5fe89c2f6898",
+    "total_cost_usd": 0.05892,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1050,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 758,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1050,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 758,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1050,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1050
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5": {
+        "inputTokens": 2,
+        "outputTokens": 758,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1050,
+        "webSearchRequests": 0,
+        "costUSD": 0.05892,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1050,
+        "canonicalModel": "claude-fable-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two particles that have been entangled and then separated—one stays with you, the other travels to a friend on the other side of the galaxy. When you measure yours and find, say, \"spin up,\" you instantly know your friend's particle will show \"spin down.\" It really does seem like something traveled between them instantaneously. So why can't you exploit this to send a message faster than light?\n\nThe key is to look at what each person actually experiences. When your friend measures their particle, all they see is a random result—up or down, with equal odds. They have no way of telling whether you've already measured your particle or not. Your measurement doesn't change anything detectable on their end. The correlation between the two results is real, but it's invisible to either person alone. It only becomes apparent later, when you compare notes—and comparing notes requires ordinary communication, like a phone call or a radio signal, which travels no faster than light.\n\nA helpful analogy, though imperfect, is a pair of gloves. Suppose someone puts a left glove in one box and a right glove in another, shuffles them, and mails one to you and one to your friend. When you open yours and see a left glove, you instantly know your friend has the right one—even if they're light-years away. But obviously no message traveled anywhere; you just learned something that was already correlated. Quantum entanglement is stranger than this, because the particles genuinely don't have fixed properties until measured (this is what experiments have confirmed), but the punchline is the same: learning something instantly is not the same as sending something instantly.\n\nThe crucial limitation is that you can't control the outcome of your measurement. If you could force your particle to come up \"up\" at will, your friend would see \"down\" and you'd have a faster-than-light telegraph. But nature doesn't allow it—the result is fundamentally random, and randomness carries no message. Your friend just sees a coin flip either way. The pattern hidden in the two sets of coin flips—the fact that they're perfectly anti-correlated—can only be revealed by bringing the records together through normal channels.\n\nSo entanglement gives the universe a kind of spooky coordination, but it's coordination without communication. The randomness of quantum measurements acts like a perfect censor: it guarantees that whatever strange connection links the particles, no usable information ever rides along with it. Einstein's speed limit survives intact—not by forbidding the correlation, but by making sure no one can steer it.",
+    "ttft_ms": 12515,
+    "type": "result",
+    "duration_ms": 14080,
+    "uuid": "f0429ed9-d7a9-4da0-af9d-b4d4220738d2",
+    "ttft_stream_ms": 1012,
+    "time_to_request_ms": 191,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 3,
+      "input_attachments": 16,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 53,
+      "init_frame_send": 1,
+      "engine_pickup": 1,
+      "loop_entry": 4,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 65,
+      "message_normalization": 3,
+      "client_creation": 7,
+      "request_build": 9
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 81,
+    "time_to_request_cpu_ms": 375,
+    "time_to_request_major_faults": 6802,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 7,
+      "cpu_ms": 31,
+      "major_faults": 557,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 7,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 62,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1013,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two particles that have been entangled and then separated—one stays with you, the other travels to a friend on the other side of the galaxy. When you measure yours and find, say, \"spin up,\" you instantly know your friend's particle will show \"spin down.\" It really does seem like something traveled between them instantaneously. So why can't you exploit this to send a message faster than light?\n\nThe key is to look at what each person actually experiences. When your friend measures their particle, all they see is a random result—up or down, with equal odds. They have no way of telling whether you've already measured your particle or not. Your measurement doesn't change anything detectable on their end. The correlation between the two results is real, but it's invisible to either person alone. It only becomes apparent later, when you compare notes—and comparing notes requires ordinary communication, like a phone call or a radio signal, which travels no faster than light.\n\nA helpful analogy, though imperfect, is a pair of gloves. Suppose someone puts a left glove in one box and a right glove in another, shuffles them, and mails one to you and one to your friend. When you open yours and see a left glove, you instantly know your friend has the right one—even if they're light-years away. But obviously no message traveled anywhere; you just learned something that was already correlated. Quantum entanglement is stranger than this, because the particles genuinely don't have fixed properties until measured (this is what experiments have confirmed), but the punchline is the same: learning something instantly is not the same as sending something instantly.\n\nThe crucial limitation is that you can't control the outcome of your measurement. If you could force your particle to come up \"up\" at will, your friend would see \"down\" and you'd have a faster-than-light telegraph. But nature doesn't allow it—the result is fundamentally random, and randomness carries no message. Your friend just sees a coin flip either way. The pattern hidden in the two sets of coin flips—the fact that they're perfectly anti-correlated—can only be revealed by bringing the records together through normal channels.\n\nSo entanglement gives the universe a kind of spooky coordination, but it's coordination without communication. The randomness of quantum measurements acts like a perfect censor: it guarantees that whatever strange connection links the particles, no usable information ever rides along with it. Einstein's speed limit survives intact—not by forbidding the correlation, but by making sure no one can steer it.",
+  "served_models": [
+    "claude-fable-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 758,
+  "cost_usd": 0.05892,
+  "wall_s": 15.6
+}

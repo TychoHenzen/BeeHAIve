@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5-1__medium__s4",
+  "model": "claude-fable-5-1",
+  "effort": "medium",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 22089,
+    "stop_reason": "end_turn",
+    "session_id": "a78bbc11-6678-4e5e-b1a5-b571d54e2d08",
+    "total_cost_usd": 0.07395,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1054,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1057,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1054,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1057,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1054,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1054
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-1": {
+        "inputTokens": 2,
+        "outputTokens": 1057,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1054,
+        "webSearchRequests": 0,
+        "costUSD": 0.07395,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1054,
+        "canonicalModel": "claude-fable-5-1",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two people, Alice and Bob, who each hold one of a pair of entangled particles, and then travel to opposite ends of the galaxy. Entanglement means the particles' properties are linked: if Alice measures hers and finds it \"spin up,\" Bob's will be \"spin down\" when he checks, every single time, no matter how far apart they are. It genuinely looks as though Alice's measurement reached across space and told Bob's particle what to do, instantly. So why can't she use that to send Bob a message?\n\nThe crucial detail is that Alice does not get to choose her result. When she measures, she gets up or down at random, with a fifty-fifty chance, and nothing she does can bias it. She can decide *whether* to measure, and *what kind* of measurement to make, but the outcome is thrown by nature's dice. A message requires control: you need to be able to pick \"yes\" or \"no\" and have the other person receive the one you picked. Alice can only pick \"measure now,\" and then watch a coin flip she didn't choose.\n\nNow look at it from Bob's side, which is where the argument really lands. Bob measures his particle and sees a result, up or down, with fifty-fifty odds. If Alice has already measured hers, Bob sees random up or down. If Alice has not measured at all, Bob sees random up or down. If Alice measured in some clever alternate way, Bob still sees random up or down. There is no experiment Bob can perform on his particle alone, no statistical test over a million particles, that reveals whether Alice did anything. His stream of results is pure noise either way. The correlation is real, but it only becomes visible when Alice and Bob later get together, or phone each other, and compare notebooks. Then they discover that every one of her ups matched one of his downs. That comparison is the step that carries information, and it has to travel by ordinary means, no faster than light.\n\nA rough everyday analogy helps, with one important caveat. Suppose someone takes a pair of gloves, puts the left in one box and the right in another, and mails them to opposite ends of the Earth. Whoever opens their box first instantly \"knows\" what's in the other box, yet no signal has traveled anywhere; the information was simply set up in advance. Entanglement is not quite this, because experiments in the 1970s onward (the work recognized with the 2022 Nobel Prize) showed that the particles cannot have had their answers decided ahead of time in the way the gloves did. But the gloves analogy captures the part that matters for messaging: finding out something about a distant object is not the same as sending something to it.\n\nSo the situation is stranger than it first appears, and also less useful than it first appears. The universe does seem to maintain correlations across any distance without delay, and that remains one of the deepest puzzles in physics. But those correlations are built from randomness on both ends, and randomness that nobody controls cannot carry a sentence, a bit, or even a nudge. Physicists have proven this quite generally: quantum mechanics as we understand it forbids using entanglement for faster-than-light communication, not as an accident of current technology, but as a structural feature of the theory. Entanglement lets two distant parties share a secret that neither of them wrote, which turns out to be valuable for things like unbreakable encryption, but it never lets one of them speak to the other.",
+    "ttft_ms": 22589,
+    "type": "result",
+    "duration_ms": 25119,
+    "uuid": "3a156456-aafa-401b-bb9d-12f60a267871",
+    "ttft_stream_ms": 2566,
+    "time_to_request_ms": 528,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 14,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 62,
+      "init_frame_send": 3,
+      "engine_pickup": 3,
+      "loop_entry": 6,
+      "message_prep": 2,
+      "model_config_wait": 362,
+      "autocompact": 2,
+      "request_announcements": 9,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 16,
+      "message_normalization": 3,
+      "client_creation": 8,
+      "request_build": 13
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 62,
+    "time_to_request_cpu_ms": 891,
+    "time_to_request_major_faults": 7487,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 4,
+      "cpu_ms": 0,
+      "major_faults": 28,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 4,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 14,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 2566,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two people, Alice and Bob, who each hold one of a pair of entangled particles, and then travel to opposite ends of the galaxy. Entanglement means the particles' properties are linked: if Alice measures hers and finds it \"spin up,\" Bob's will be \"spin down\" when he checks, every single time, no matter how far apart they are. It genuinely looks as though Alice's measurement reached across space and told Bob's particle what to do, instantly. So why can't she use that to send Bob a message?\n\nThe crucial detail is that Alice does not get to choose her result. When she measures, she gets up or down at random, with a fifty-fifty chance, and nothing she does can bias it. She can decide *whether* to measure, and *what kind* of measurement to make, but the outcome is thrown by nature's dice. A message requires control: you need to be able to pick \"yes\" or \"no\" and have the other person receive the one you picked. Alice can only pick \"measure now,\" and then watch a coin flip she didn't choose.\n\nNow look at it from Bob's side, which is where the argument really lands. Bob measures his particle and sees a result, up or down, with fifty-fifty odds. If Alice has already measured hers, Bob sees random up or down. If Alice has not measured at all, Bob sees random up or down. If Alice measured in some clever alternate way, Bob still sees random up or down. There is no experiment Bob can perform on his particle alone, no statistical test over a million particles, that reveals whether Alice did anything. His stream of results is pure noise either way. The correlation is real, but it only becomes visible when Alice and Bob later get together, or phone each other, and compare notebooks. Then they discover that every one of her ups matched one of his downs. That comparison is the step that carries information, and it has to travel by ordinary means, no faster than light.\n\nA rough everyday analogy helps, with one important caveat. Suppose someone takes a pair of gloves, puts the left in one box and the right in another, and mails them to opposite ends of the Earth. Whoever opens their box first instantly \"knows\" what's in the other box, yet no signal has traveled anywhere; the information was simply set up in advance. Entanglement is not quite this, because experiments in the 1970s onward (the work recognized with the 2022 Nobel Prize) showed that the particles cannot have had their answers decided ahead of time in the way the gloves did. But the gloves analogy captures the part that matters for messaging: finding out something about a distant object is not the same as sending something to it.\n\nSo the situation is stranger than it first appears, and also less useful than it first appears. The universe does seem to maintain correlations across any distance without delay, and that remains one of the deepest puzzles in physics. But those correlations are built from randomness on both ends, and randomness that nobody controls cannot carry a sentence, a bit, or even a nudge. Physicists have proven this quite generally: quantum mechanics as we understand it forbids using entanglement for faster-than-light communication, not as an accident of current technology, but as a structural feature of the theory. Entanglement lets two distant parties share a secret that neither of them wrote, which turns out to be valuable for things like unbreakable encryption, but it never lets one of them speak to the other.",
+  "served_models": [
+    "claude-fable-5-1"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1057,
+  "cost_usd": 0.07395,
+  "wall_s": 26.5
+}

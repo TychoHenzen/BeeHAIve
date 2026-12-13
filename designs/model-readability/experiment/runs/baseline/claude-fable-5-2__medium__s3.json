@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5-2__medium__s3",
+  "model": "claude-fable-5-2",
+  "effort": "medium",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 10158,
+    "stop_reason": "end_turn",
+    "session_id": "21162f43-4b4e-4eb9-9bd3-f5bf35ceebb0",
+    "total_cost_usd": 0.044767999999999995,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1037,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 704,
+      "output_tokens_details": {
+        "thinking_tokens": 34
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1037,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 704,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1037,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1037
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 2,
+        "outputTokens": 704,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1037,
+        "webSearchRequests": 0,
+        "costUSD": 0.044767999999999995,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 34,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1037,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement can't carry a message because the person measuring one particle has no control over what result they get, and a random result that you can't choose can't encode anything.\n\nWhen two particles are entangled, their properties are linked: if you measure one and get a certain result, you know what a matching measurement on the other will show, no matter how far apart they are. But each individual result is completely random. Suppose Alice and Bob each hold one particle of an entangled pair. When Alice measures hers, she gets \"up\" or \"down\" with equal odds, like a coin flip. She cannot force it to come out \"up\" to mean yes or \"down\" to mean no.\n\nNow look at it from Bob's side. When he measures his particle, he also sees a random \"up\" or \"down.\" His results look exactly like coin flips whether Alice measured first, measured second, or never measured at all. Nothing about his particle, taken on its own, reveals what Alice did or whether she did anything. Even if Alice changes how she measures, the statistics Bob sees stay the same.\n\nThe link only becomes visible when Alice and Bob compare their results. Side by side, their lists of random outcomes line up in a way that could not be coincidence. But to compare, one of them has to send their results to the other by ordinary means, such as a phone call or radio signal, which travels at the speed of light or slower. The correlation is real, but it only appears after the fact, once normal communication has taken place.\n\nA rough analogy is a pair of magic coins that always land on opposite sides when flipped, however far apart they are. You flip yours and see heads, so you instantly know your friend's shows tails. That is striking, but you didn't choose heads, and your friend just sees a random tails with no way of knowing whether you have flipped yet. The analogy isn't perfect, because entangled particles are linked in subtler ways than any pre-arranged pair of objects could be, but the point about messaging holds exactly.\n\nSo something does seem to connect the particles instantly, but what is shared is a pattern in randomness, not information you can steer. Sending a message requires controlling what the other person sees, and entanglement never gives you that control.",
+    "ttft_ms": 2354,
+    "type": "result",
+    "duration_ms": 13116,
+    "uuid": "4532cc54-2097-4b01-83ef-3b9c0e8558c4",
+    "ttft_stream_ms": 1967,
+    "time_to_request_ms": 163,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 34,
+      "input_hooks": 2,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 38,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 8,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 36,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 8
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 84,
+    "time_to_request_cpu_ms": 250,
+    "time_to_request_major_faults": 6485,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 27,
+      "cpu_ms": 78,
+      "major_faults": 1286,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 3,
+      "ambient_wait_ms": 27,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 34,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1967,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement can't carry a message because the person measuring one particle has no control over what result they get, and a random result that you can't choose can't encode anything.\n\nWhen two particles are entangled, their properties are linked: if you measure one and get a certain result, you know what a matching measurement on the other will show, no matter how far apart they are. But each individual result is completely random. Suppose Alice and Bob each hold one particle of an entangled pair. When Alice measures hers, she gets \"up\" or \"down\" with equal odds, like a coin flip. She cannot force it to come out \"up\" to mean yes or \"down\" to mean no.\n\nNow look at it from Bob's side. When he measures his particle, he also sees a random \"up\" or \"down.\" His results look exactly like coin flips whether Alice measured first, measured second, or never measured at all. Nothing about his particle, taken on its own, reveals what Alice did or whether she did anything. Even if Alice changes how she measures, the statistics Bob sees stay the same.\n\nThe link only becomes visible when Alice and Bob compare their results. Side by side, their lists of random outcomes line up in a way that could not be coincidence. But to compare, one of them has to send their results to the other by ordinary means, such as a phone call or radio signal, which travels at the speed of light or slower. The correlation is real, but it only appears after the fact, once normal communication has taken place.\n\nA rough analogy is a pair of magic coins that always land on opposite sides when flipped, however far apart they are. You flip yours and see heads, so you instantly know your friend's shows tails. That is striking, but you didn't choose heads, and your friend just sees a random tails with no way of knowing whether you have flipped yet. The analogy isn't perfect, because entangled particles are linked in subtler ways than any pre-arranged pair of objects could be, but the point about messaging holds exactly.\n\nSo something does seem to connect the particles instantly, but what is shared is a pattern in randomness, not information you can steer. Sending a message requires controlling what the other person sees, and entanglement never gives you that control.",
+  "served_models": [
+    "claude-fable-5-2"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 704,
+  "cost_usd": 0.044767999999999995,
+  "wall_s": 14.5
+}

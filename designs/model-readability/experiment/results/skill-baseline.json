@@ -1,0 +1,682 @@
+{
+  "parser": "en_core_web_trf 3.8.0",
+  "weights": [
+    0.006243310738494471,
+    0.06906885479843025,
+    0.17595433464145557,
+    0.24923296468069925,
+    0.49950053514092047
+  ],
+  "mu": {
+    "orc_overt": 0.8015526478804671,
+    "orc_reduced": 3.927108142504465,
+    "stacked": 0.1586855313341555,
+    "deplen": 2.3203401339826235,
+    "denominal": 1.4155736638049985,
+    "inanimate": 4.854170709851841
+  },
+  "sd": {
+    "orc_overt": 0.6641986433210507,
+    "orc_reduced": 1.4520527415401574,
+    "stacked": 0.2809537944622833,
+    "deplen": 0.05275680646982261,
+    "denominal": 1.0205211071948805,
+    "inanimate": 1.7083179518860936
+  },
+  "measures": [
+    "orc_overt",
+    "orc_reduced",
+    "stacked",
+    "deplen",
+    "denominal",
+    "inanimate"
+  ],
+  "cells": {
+    "claude-fable-5-1|medium": {
+      "model": "claude-fable-5-1",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 2.084056964223689,
+        "orc_reduced": 4.5154567558179926,
+        "stacked": 0.0,
+        "denominal": 2.084056964223689,
+        "inanimate": 5.210142410559222,
+        "deplen": 2.3386109301638722
+      },
+      "words_mean": 575.8,
+      "sent_len_mean": 20.418439716312058,
+      "long_sent_share": 0.1347517730496454,
+      "out_tokens_mean": 964.6,
+      "cost_usd": 0.34685,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 1.9309047515222089,
+        "orc_reduced": 0.40518405184751083,
+        "stacked": -0.5648100665017296,
+        "deplen": 0.346321117668481,
+        "denominal": 0.6550411311493193,
+        "inanimate": 0.20837555462925655
+      },
+      "composite": 0.49683609005250784,
+      "ci95": [
+        -0.21313355025699013,
+        1.55816074461814
+      ]
+    },
+    "claude-fable-5-2|medium": {
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 1.079913606911447,
+        "orc_reduced": 4.859611231101512,
+        "stacked": 0.0,
+        "denominal": 0.5399568034557235,
+        "inanimate": 5.939524838012959,
+        "deplen": 2.376219568393592
+      },
+      "words_mean": 370.4,
+      "sent_len_mean": 18.707070707070706,
+      "long_sent_share": 0.09090909090909091,
+      "out_tokens_mean": 649.8,
+      "cost_usd": 0.21244,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 0.41909293526880903,
+        "orc_reduced": 0.6421964312453028,
+        "stacked": -0.5648100665017296,
+        "deplen": 1.059189100897002,
+        "denominal": -0.8580095543110268,
+        "inanimate": 0.6353349661652953
+      },
+      "composite": 0.2221656354606088,
+      "ci95": [
+        -0.5104983136599923,
+        1.1430057922873726
+      ]
+    },
+    "claude-fable-5|medium": {
+      "model": "claude-fable-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.4045307443365696,
+        "orc_reduced": 5.258899676375404,
+        "stacked": 0.0,
+        "denominal": 0.4045307443365696,
+        "inanimate": 7.281553398058253,
+        "deplen": 2.2598039338362055
+      },
+      "words_mean": 494.4,
+      "sent_len_mean": 19.61904761904762,
+      "long_sent_share": 0.10317460317460317,
+      "out_tokens_mean": 884,
+      "cost_usd": 0.32574,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -0.597745730943914,
+        "orc_reduced": 0.9171784851687548,
+        "stacked": -0.5648100665017296,
+        "deplen": -1.1474576305342763,
+        "denominal": -0.9907124040261113,
+        "inanimate": 1.4209197330780396
+      },
+      "composite": -0.16043793562653946,
+      "ci95": [
+        -0.7926961351906864,
+        0.6306046119119766
+      ]
+    },
+    "claude-haiku-4-5|none": {
+      "model": "claude-haiku-4-5",
+      "effort": "none",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.6213109661385523,
+        "orc_reduced": 1.5532774153463809,
+        "stacked": 0.6213109661385523,
+        "denominal": 0.31065548306927615,
+        "inanimate": 1.8639328984156571,
+        "deplen": 2.2823844250729888
+      },
+      "words_mean": 643.8,
+      "sent_len_mean": 16.853403141361255,
+      "long_sent_share": 0.06806282722513089,
+      "out_tokens_mean": 1100,
+      "cost_usd": 0.031783,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -0.27136713324298706,
+        "orc_reduced": -1.6348102649771654,
+        "stacked": 1.6466246191471245,
+        "deplen": -0.7194466733187452,
+        "denominal": -1.0826999784186975,
+        "inanimate": -1.7503988693291948
+      },
+      "composite": -0.6353497166899442,
+      "ci95": [
+        -1.4717923375256894,
+        0.7464267755114137
+      ]
+    },
+    "claude-haiku-5-5|medium": {
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.9492168960607499,
+        "orc_reduced": 5.695301376364499,
+        "stacked": 0.0,
+        "denominal": 1.4238253440911248,
+        "inanimate": 8.068343616516374,
+        "deplen": 2.3479366540283864
+      },
+      "words_mean": 421.4,
+      "sent_len_mean": 18.646017699115045,
+      "long_sent_share": 0.08849557522123894,
+      "out_tokens_mean": 961.8,
+      "cost_usd": 0.0034617000000000003,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 0.22231940649855705,
+        "orc_reduced": 1.2177197034761658,
+        "stacked": -0.5648100665017296,
+        "deplen": 0.5230892825468563,
+        "denominal": 0.008085751708563705,
+        "inanimate": 1.8814840077726036
+      },
+      "composite": 0.5479813475835028,
+      "ci95": [
+        -0.09220587945861503,
+        1.2039298812431274
+      ]
+    },
+    "claude-opus-4-5|medium": {
+      "model": "claude-opus-4-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.0,
+        "orc_reduced": 2.201430930104568,
+        "stacked": 0.0,
+        "denominal": 0.550357732526142,
+        "inanimate": 3.302146395156852,
+        "deplen": 2.236198736157511
+      },
+      "words_mean": 363.4,
+      "sent_len_mean": 17.471153846153847,
+      "long_sent_share": 0.0673076923076923,
+      "out_tokens_mean": 517.6,
+      "cost_usd": 0.08859500000000001,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -1.2067965750014702,
+        "orc_reduced": -1.1884397605072616,
+        "stacked": -0.5648100665017296,
+        "deplen": -1.5948917960612785,
+        "denominal": -0.8478177718999724,
+        "inanimate": -0.9085102178909106
+      },
+      "composite": -1.0518776979771038,
+      "ci95": [
+        -1.719587979022058,
+        -0.3273854850558921
+      ]
+    },
+    "claude-opus-4-6|medium": {
+      "model": "claude-opus-4-6",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.37230081906180196,
+        "orc_reduced": 5.584512285927029,
+        "stacked": 0.7446016381236039,
+        "denominal": 1.1169024571854058,
+        "inanimate": 5.212211466865227,
+        "deplen": 2.3438769235359405
+      },
+      "words_mean": 537.2,
+      "sent_len_mean": 19.605839416058394,
+      "long_sent_share": 0.13138686131386862,
+      "out_tokens_mean": 712,
+      "cost_usd": 0.109595,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -0.6462702583557968,
+        "orc_reduced": 1.1414214484141911,
+        "stacked": 2.0854536167088673,
+        "deplen": 0.44613749633955224,
+        "denominal": -0.2926653888037202,
+        "inanimate": 0.20958672044515247
+      },
+      "composite": 0.4906106057913744,
+      "ci95": [
+        -0.7825319113260626,
+        2.0047072102712242
+      ]
+    },
+    "claude-opus-4-7|medium": {
+      "model": "claude-opus-4-7",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.0,
+        "orc_reduced": 1.7226528854435832,
+        "stacked": 0.0,
+        "denominal": 0.4306632213608958,
+        "inanimate": 5.167958656330749,
+        "deplen": 2.3533678724843625
+      },
+      "words_mean": 464.4,
+      "sent_len_mean": 21.5,
+      "long_sent_share": 0.1574074074074074,
+      "out_tokens_mean": 793.2,
+      "cost_usd": 0.127015,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -1.2067965750014702,
+        "orc_reduced": -1.5181647291424618,
+        "stacked": -0.5648100665017296,
+        "deplen": 0.6260374861892217,
+        "denominal": -0.9651054108536163,
+        "inanimate": 0.1836824029932285
+      },
+      "composite": -0.574192815386138,
+      "ci95": [
+        -0.9895880683554131,
+        -0.1489995400719057
+      ]
+    },
+    "claude-opus-4-8|medium": {
+      "model": "claude-opus-4-8",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.8463817181548878,
+        "orc_reduced": 4.231908590774439,
+        "stacked": 0.0,
+        "denominal": 2.9623360135421075,
+        "inanimate": 4.231908590774439,
+        "deplen": 2.3386322234864267
+      },
+      "words_mean": 472.6,
+      "sent_len_mean": 20.911504424778762,
+      "long_sent_share": 0.17699115044247787,
+      "out_tokens_mean": 800.4,
+      "cost_usd": 0.15258,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 0.06749346859588798,
+        "orc_reduced": 0.20991003945674816,
+        "stacked": -0.5648100665017296,
+        "deplen": 0.3467247304718204,
+        "denominal": 1.5156593419108346,
+        "inanimate": -0.36425427619629275
+      },
+      "composite": 0.2017872062895448,
+      "ci95": [
+        -0.4891783254916127,
+        1.1214533178897614
+      ]
+    },
+    "claude-opus-5-5|medium": {
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.3162555344718533,
+        "orc_reduced": 5.376344086021505,
+        "stacked": 0.0,
+        "denominal": 1.5812776723592663,
+        "inanimate": 4.743833017077799,
+        "deplen": 2.304200405495218
+      },
+      "words_mean": 632.4,
+      "sent_len_mean": 19.39877300613497,
+      "long_sent_share": 0.11042944785276074,
+      "out_tokens_mean": 1068.6,
+      "cost_usd": 0.148124,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -0.7306505640874035,
+        "orc_reduced": 0.9980601269206449,
+        "stacked": -0.5648100665017296,
+        "deplen": -0.3059269422730789,
+        "denominal": 0.1623719562349284,
+        "inanimate": -0.06458849926164043
+      },
+      "composite": -0.08425733149471318,
+      "ci95": [
+        -0.6854994193839503,
+        0.7249303339113271
+      ]
+    },
+    "claude-opus-5|medium": {
+      "model": "claude-opus-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 1.6565433462175594,
+        "orc_reduced": 3.5891772501380452,
+        "stacked": 0.27609055770292656,
+        "denominal": 3.0369961347321923,
+        "inanimate": 3.8652678078409717,
+        "deplen": 2.434717695733064
+      },
+      "words_mean": 724.4,
+      "sent_len_mean": 21.058139534883722,
+      "long_sent_share": 0.21511627906976744,
+      "out_tokens_mean": 1286.4,
+      "cost_usd": 0.21316000000000002,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 1.2872514976273737,
+        "orc_reduced": -0.23272632095166512,
+        "stacked": 0.41788019483229344,
+        "deplen": 2.1680152648334694,
+        "denominal": 1.5888181630892657,
+        "inanimate": -0.5788752034824997
+      },
+      "composite": 0.7750605993247063,
+      "ci95": [
+        0.13443852639582687,
+        1.6488096390834615
+      ]
+    },
+    "claude-sonnet-4-5|none": {
+      "model": "claude-sonnet-4-5",
+      "effort": "none",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.0,
+        "orc_reduced": 2.4154589371980677,
+        "stacked": 0.0,
+        "denominal": 0.4830917874396135,
+        "inanimate": 1.4492753623188406,
+        "deplen": 2.2922374287869056
+      },
+      "words_mean": 414,
+      "sent_len_mean": 18.0,
+      "long_sent_share": 0.034782608695652174,
+      "out_tokens_mean": 662.4,
+      "cost_usd": 0.062487,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -1.2067965750014702,
+        "orc_reduced": -1.0410429057163775,
+        "stacked": -0.5648100665017296,
+        "deplen": -0.5326839715325246,
+        "denominal": -0.9137311024644164,
+        "inanimate": -1.9931274173954419
+      },
+      "composite": -1.0420320064353268,
+      "ci95": [
+        -1.4819003792142127,
+        -0.5347937657936643
+      ]
+    },
+    "claude-sonnet-4-6|medium": {
+      "model": "claude-sonnet-4-6",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 1.4149274849663955,
+        "orc_reduced": 2.476123098691192,
+        "stacked": 0.0,
+        "denominal": 2.1223912274495933,
+        "inanimate": 4.952246197382384,
+        "deplen": 2.2275594623043435
+      },
+      "words_mean": 565.4,
+      "sent_len_mean": 18.121794871794872,
+      "long_sent_share": 0.08974358974358974,
+      "out_tokens_mean": 750.4,
+      "cost_usd": 0.068658,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 0.9234810146841028,
+        "orc_reduced": -0.9992646976956555,
+        "stacked": -0.5648100665017296,
+        "deplen": -1.758648369501884,
+        "denominal": 0.69260455140162,
+        "inanimate": 0.05741055839298595
+      },
+      "composite": -0.2748711682034267,
+      "ci95": [
+        -0.943449286726347,
+        0.43795391027177244
+      ]
+    },
+    "claude-sonnet-5-5|medium": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 1.8456995201181248,
+        "orc_reduced": 5.537098560354374,
+        "stacked": 0.7382798080472499,
+        "denominal": 3.3222591362126246,
+        "inanimate": 5.906238464377999,
+        "deplen": 2.3243101502412262
+      },
+      "words_mean": 541.8,
+      "sent_len_mean": 20.066666666666666,
+      "long_sent_share": 0.08148148148148149,
+      "out_tokens_mean": 917.2,
+      "cost_usd": 0.06661600000000001,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": 1.5720400556930272,
+        "orc_reduced": 1.1087685535046272,
+        "stacked": 2.062952300830741,
+        "deplen": 0.07525126186084827,
+        "denominal": 1.8683449651017576,
+        "inanimate": 0.6158500842097967
+      },
+      "composite": 1.2172012035334663,
+      "ci95": [
+        0.24629946130462965,
+        2.419308118708474
+      ]
+    },
+    "claude-sonnet-5|medium": {
+      "model": "claude-sonnet-5",
+      "effort": "medium",
+      "n": 5,
+      "baseline": true,
+      "rates": {
+        "orc_overt": 0.43215211754537597,
+        "orc_reduced": 3.8893690579083837,
+        "stacked": 0.0,
+        "denominal": 0.8643042350907519,
+        "inanimate": 5.617977528089888,
+        "deplen": 2.3450456000193083
+      },
+      "words_mean": 462.8,
+      "sent_len_mean": 25.152173913043477,
+      "long_sent_share": 0.31521739130434784,
+      "out_tokens_mean": 778,
+      "cost_usd": 0.061196,
+      "gist_pass": 5,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -0.5561597182554552,
+        "orc_reduced": -0.025990161043360244,
+        "stacked": -0.5648100665017296,
+        "deplen": 0.46828964241451077,
+        "denominal": -0.5401842498187303,
+        "inanimate": 0.44711045586962
+      },
+      "composite": -0.1286240162225241,
+      "ci95": [
+        -0.7904091352978765,
+        0.38851205314936266
+      ]
+    },
+    "blind-by-sonnet-4-5|none": {
+      "model": "blind-by-sonnet-4-5",
+      "effort": "none",
+      "n": 1,
+      "baseline": false,
+      "rates": {
+        "orc_overt": 0.0,
+        "orc_reduced": 2.092050209205021,
+        "stacked": 3.1380753138075312,
+        "denominal": 0.0,
+        "inanimate": 5.2301255230125525,
+        "deplen": 2.3672664559274597
+      },
+      "words_mean": 956,
+      "sent_len_mean": 18.037735849056602,
+      "long_sent_share": 0.05660377358490566,
+      "out_tokens_mean": 1873,
+      "cost_usd": 0.036291000000000004,
+      "gist_pass": 1,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -1.2067965750014702,
+        "orc_reduced": -1.2637680993274683,
+        "stacked": 10.60455434736385,
+        "deplen": 0.889483747877697,
+        "denominal": -1.3871086583363317,
+        "inanimate": 0.22007309163123462
+      },
+      "composite": 1.3094063090345853,
+      "ci95": [
+        -0.38243628859767315,
+        3.2654809957566857
+      ]
+    },
+    "rephrase-by-sonnet-4-5|none": {
+      "model": "rephrase-by-sonnet-4-5",
+      "effort": "none",
+      "n": 1,
+      "baseline": false,
+      "rates": {
+        "orc_overt": 0.0,
+        "orc_reduced": 1.529051987767584,
+        "stacked": 0.0,
+        "denominal": 3.058103975535168,
+        "inanimate": 9.174311926605505,
+        "deplen": 2.4262089652889935
+      },
+      "words_mean": 654,
+      "sent_len_mean": 19.818181818181817,
+      "long_sent_share": 0.06060606060606061,
+      "out_tokens_mean": 1312,
+      "cost_usd": 0.028829999999999998,
+      "gist_pass": 1,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -1.2067965750014702,
+        "orc_reduced": -1.6514938377467754,
+        "stacked": -0.5648100665017296,
+        "deplen": 2.0067331286803345,
+        "denominal": 1.6095015577335914,
+        "inanimate": 2.5288859207877246
+      },
+      "composite": 0.4536700213252792,
+      "ci95": [
+        -0.3947922662844702,
+        1.320333848430719
+      ]
+    },
+    "answer-by-sonnet-5-5|medium": {
+      "model": "answer-by-sonnet-5-5",
+      "effort": "medium",
+      "n": 1,
+      "baseline": false,
+      "rates": {
+        "orc_overt": 0.0,
+        "orc_reduced": 0.0,
+        "stacked": 1.7513134851138354,
+        "denominal": 5.253940455341506,
+        "inanimate": 8.756567425569177,
+        "deplen": 2.5152220647865273
+      },
+      "words_mean": 571,
+      "sent_len_mean": 17.84375,
+      "long_sent_share": 0.0625,
+      "out_tokens_mean": 969,
+      "cost_usd": 0.013854000000000002,
+      "gist_pass": 1,
+      "served_ok": true,
+      "z": {
+        "orc_overt": -1.2067965750014702,
+        "orc_reduced": -2.7045216954992117,
+        "stacked": 5.668647247949814,
+        "deplen": 3.693967543607442,
+        "denominal": 3.7611831489571785,
+        "inanimate": 2.2843503525844455
+      },
+      "composite": 1.9161383370996996,
+      "ci95": [
+        0.16948086673729662,
+        4.291564758105608
+      ]
+    },
+    "skill-seed-by-sonnet-5-5|none": {
+      "model": "skill-seed-by-sonnet-5-5",
+      "effort": "none",
+      "n": 1,
+      "baseline": false,
+      "rates": {
+        "orc_overt": 1.567398119122257,
+        "orc_reduced": 1.567398119122257,
+        "stacked": 0.0,
+        "denominal": 4.702194357366771,
+        "inanimate": 4.702194357366771,
+        "deplen": 2.3393232370659813
+      },
+      "words_mean": 638,
+      "sent_len_mean": 16.789473684210527,
+      "long_sent_share": 0.02631578947368421,
+      "out_tokens_mean": 0,
+      "cost_usd": 0,
+      "gist_pass": 1,
+      "served_ok": false,
+      "z": {
+        "orc_overt": 1.1530367894347033,
+        "orc_reduced": -1.6250856156087832,
+        "stacked": -0.5648100665017296,
+        "deplen": 0.359822823889394,
+        "denominal": 3.220531814962406,
+        "inanimate": -0.08896256830719257
+      },
+      "composite": 0.40908886297813296,
+      "ci95": [
+        -0.8740253718211746,
+        1.648848128834862
+      ]
+    }
+  }
+}

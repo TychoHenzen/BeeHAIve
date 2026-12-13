@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5-1__medium__s5",
+  "model": "claude-fable-5-1",
+  "effort": "medium",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 21208,
+    "stop_reason": "end_turn",
+    "session_id": "5dc8d43a-0174-4f07-a0ce-b0f4011b9ec4",
+    "total_cost_usd": 0.06663,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1058,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 909,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1058,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 909,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1058,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1058
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-1": {
+        "inputTokens": 2,
+        "outputTokens": 909,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1058,
+        "webSearchRequests": 0,
+        "costUSD": 0.06663,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1058,
+        "canonicalModel": "claude-fable-5-1",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been prepared together in a special way and then carried to opposite ends of the galaxy. When you flip yours, it comes up heads or tails at random, fifty-fifty. But whenever you later compare notes with the person holding the other coin, you find that theirs always came up the opposite of yours. That is roughly what quantum entanglement looks like from the outside: two particles whose measurement results are perfectly correlated, no matter how far apart they are, and with no delay. It is natural to feel that something must have travelled between them at the moment of measurement, and that if you could harness that something, you could send messages instantly.\n\nThe catch is in what you actually see at your end. Your coin comes up heads or tails at random, and you have no control over which. You cannot force it to land heads, and so you cannot encode a message into it. All you get is a stream of random outcomes. The person at the far end gets a stream of random outcomes too. Each of you, looking only at your own results, sees pure noise. The correlation between the two streams is real and striking, but it only becomes visible when you bring the two lists together and compare them side by side, and bringing them together requires an ordinary signal, a phone call or a radio message, which is limited by the speed of light.\n\nYou might think there is a loophole: perhaps you can affect the other person's results not by choosing the outcome, but by choosing whether or how to measure. In quantum mechanics you can measure a particle in different ways, a bit like asking a different question of it. Maybe measuring your particle one way versus another changes what the distant person sees. It does not. However you choose to measure, or even if you do not measure at all, the far-away particle produces the same kind of random statistics it would have anyway. The distant observer cannot tell from their own data whether you did anything. This is not an accident of poor equipment; it follows directly from the mathematics of quantum theory, and it has been checked carefully in experiments.\n\nSo the strange part is real, and the disappointing part is also real. Something about the two particles is genuinely linked across any distance, in a way that cannot be explained by imagining each particle secretly carried a pre-written answer in its pocket. Physicists have shown with great rigor that no such hidden script can account for the patterns observed. Yet the link cannot carry information, because information requires one party to make a choice that the other party can detect, and entanglement never lets either party detect the other's choice. You can only confirm the connection in hindsight, once slower-than-light communication has let you lay the two sets of results next to each other.\n\nA useful way to hold both ideas at once is this: entanglement does not send a message, it guarantees a match. The randomness at each end is not a flaw to be engineered around; it is precisely what keeps the universe's speed limit intact. Nature lets the two particles agree with each other instantly, but it does not let you tell them what to agree on.",
+    "ttft_ms": 21649,
+    "type": "result",
+    "duration_ms": 23350,
+    "uuid": "d80fe911-bed6-433d-aa7f-60def972528d",
+    "ttft_stream_ms": 3502,
+    "time_to_request_ms": 474,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 22,
+      "input_hooks": 2,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 43,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 309,
+      "autocompact": 3,
+      "request_announcements": 9,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 24,
+      "message_normalization": 5,
+      "client_creation": 10,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 54,
+    "time_to_request_cpu_ms": 625,
+    "time_to_request_major_faults": 5454,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 12,
+      "cpu_ms": 15,
+      "major_faults": 77,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 11,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 21,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 3502,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been prepared together in a special way and then carried to opposite ends of the galaxy. When you flip yours, it comes up heads or tails at random, fifty-fifty. But whenever you later compare notes with the person holding the other coin, you find that theirs always came up the opposite of yours. That is roughly what quantum entanglement looks like from the outside: two particles whose measurement results are perfectly correlated, no matter how far apart they are, and with no delay. It is natural to feel that something must have travelled between them at the moment of measurement, and that if you could harness that something, you could send messages instantly.\n\nThe catch is in what you actually see at your end. Your coin comes up heads or tails at random, and you have no control over which. You cannot force it to land heads, and so you cannot encode a message into it. All you get is a stream of random outcomes. The person at the far end gets a stream of random outcomes too. Each of you, looking only at your own results, sees pure noise. The correlation between the two streams is real and striking, but it only becomes visible when you bring the two lists together and compare them side by side, and bringing them together requires an ordinary signal, a phone call or a radio message, which is limited by the speed of light.\n\nYou might think there is a loophole: perhaps you can affect the other person's results not by choosing the outcome, but by choosing whether or how to measure. In quantum mechanics you can measure a particle in different ways, a bit like asking a different question of it. Maybe measuring your particle one way versus another changes what the distant person sees. It does not. However you choose to measure, or even if you do not measure at all, the far-away particle produces the same kind of random statistics it would have anyway. The distant observer cannot tell from their own data whether you did anything. This is not an accident of poor equipment; it follows directly from the mathematics of quantum theory, and it has been checked carefully in experiments.\n\nSo the strange part is real, and the disappointing part is also real. Something about the two particles is genuinely linked across any distance, in a way that cannot be explained by imagining each particle secretly carried a pre-written answer in its pocket. Physicists have shown with great rigor that no such hidden script can account for the patterns observed. Yet the link cannot carry information, because information requires one party to make a choice that the other party can detect, and entanglement never lets either party detect the other's choice. You can only confirm the connection in hindsight, once slower-than-light communication has let you lay the two sets of results next to each other.\n\nA useful way to hold both ideas at once is this: entanglement does not send a message, it guarantees a match. The randomness at each end is not a flaw to be engineered around; it is precisely what keeps the universe's speed limit intact. Nature lets the two particles agree with each other instantly, but it does not let you tell them what to agree on.",
+  "served_models": [
+    "claude-fable-5-1"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 909,
+  "cost_usd": 0.06663,
+  "wall_s": 24.7
+}

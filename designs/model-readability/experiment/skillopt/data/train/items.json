@@ -1,0 +1,1614 @@
+[
+ {
+  "id": "q16",
+  "qid": "q16",
+  "sample": 1,
+  "task_type": "biology",
+  "question": "Explain how a complex organ like the eye could evolve through natural selection when half an eye seems useless. Write for a curious adult with no biology background. Answer in plain prose paragraphs.",
+  "source": "The puzzle feels powerful because we picture the eye as a camera: lens, iris, retina, and nerve all working together, and if you remove any one piece the whole thing fails. Charles Darwin raised this objection against his own theory in 1859, admitting that it seemed \"absurd in the highest possible degree\" that natural selection could produce something so intricate. Then he explained why it was not absurd after all, and the evidence gathered since has strongly supported him.\n\nThe key is that \"half an eye\" is the wrong way to think about it. Evolution doesn't build half of a modern eye and wait for the rest to arrive. Each stage along the way was a complete, working light-sensing organ, just a simpler one. And a simpler eye is not useless. It is far better than no eye at all. As the biologist Richard Dawkins put it, half an eye is better than no eye, and an eye that sees 49 percent as well as ours is better than one that sees 48 percent as well. Natural selection only needs each small improvement to give its owner a slight advantage, such as spotting a predator a moment sooner or finding food a little more reliably. Over many generations, those slight advantages add up.\n\nIt helps to walk through the plausible stages, because living animals today still use eyes at nearly every one of them. The simplest starting point is a patch of light-sensitive cells on the skin. It can't form an image, but it can tell light from dark. For a small creature, that alone is valuable: a sudden shadow might mean a predator is passing overhead, and knowing which way is up or where the surface lies can matter for survival. Many simple organisms, including some flatworms and jellyfish, have little more than this.\n\nNow suppose that patch of cells sits in a slight dip in the skin rather than on a flat surface. Because the walls of the cup block light from some angles, the animal can now tell roughly which direction light is coming from, not just whether it is present. A deeper cup gives better directional information, so each small deepening is an improvement. Limpets, a kind of sea snail, have eyes at roughly this cup stage.\n\nIf the cup keeps deepening and its opening narrows, something remarkable happens: it begins to work like a pinhole camera and casts a crude image onto the light-sensitive cells at the back. The nautilus, a relative of the octopus, has an eye very much like this. It is open to the seawater and has no lens, yet it lets the animal see blurry shapes.\n\nThe trouble with a pinhole is that a small opening lets in little light, while a large one blurs the image. A transparent covering over the opening, perhaps first evolving simply to keep out dirt and parasites, solves part of that problem. If that covering happens to be slightly thicker in the middle, it bends light and focuses it a little, and now the animal gets a brighter, sharper image. Small refinements to the shape and material of that covering gradually turn it into a true lens. Octopuses and squid, which evolved camera eyes independently of vertebrates like us, have finished this journey.\n\nScientists have tested whether this sequence is realistic in the time available. In 1994, two Swedish researchers, Dan-Eric Nilsson and Susanne Pelger, built a model that started with a flat light-sensitive patch and allowed only tiny changes of about one percent at each step, keeping a change only if it improved vision. Using deliberately cautious assumptions, they estimated that a full camera eye with a lens could arise in a few hundred thousand generations. For small animals that breed yearly, that is well under a million years, a blink of an eye in geological time. The fossil record shows that eyes appeared in early animals over half a billion years ago, leaving plenty of time.\n\nA few other points reinforce the picture. First, eyes appear to have evolved many separate times in different animal groups, which is what you would expect if building one gradually is not especially difficult. Second, our own eyes carry clues to their piecemeal history. The vertebrate retina is wired backward: the nerve fibers run across the front of the light-sensing cells and must pass back through a hole in the retina to reach the brain, which creates the blind spot each of us has. An engineer designing an eye from scratch would not do this, and octopus eyes are not built this way. The quirk makes sense as a holdover from how our eye happened to develop from earlier structures. Third, at the molecular level, the light-catching proteins in eyes are related to proteins that existed before eyes did, showing that evolution often repurposes existing parts for new jobs.\n\nSo the \"half an eye\" objection rests on a misunderstanding. Evolution never needed to produce a useless intermediate. Every ancestor in the chain had a working organ suited to its life, each slightly better than the one before, and the modern eye is simply where a very long series of small, useful improvements ended up.",
+  "source_words": 867,
+  "claims": [
+   {
+    "claim": "Darwin raised the eye objection against his own theory in 1859 and admitted it seemed absurd that natural selection could produce it.",
+    "strength": "always"
+   },
+   {
+    "claim": "Darwin went on to explain why the objection was not actually absurd.",
+    "strength": "always"
+   },
+   {
+    "claim": "Evidence gathered since Darwin has strongly supported his explanation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Evolution does not build part of a modern eye and wait for the remaining parts.",
+    "strength": "never"
+   },
+   {
+    "claim": "Each stage in eye evolution was a complete, working light-sensing organ, only simpler.",
+    "strength": "always"
+   },
+   {
+    "claim": "A simpler eye is better than no eye.",
+    "strength": "always"
+   },
+   {
+    "claim": "An eye that sees slightly better gives an advantage over one that sees slightly worse.",
+    "strength": "always"
+   },
+   {
+    "claim": "Natural selection only needs each small improvement to give a slight advantage.",
+    "strength": "always"
+   },
+   {
+    "claim": "Slight advantages accumulate over many generations.",
+    "strength": "always"
+   },
+   {
+    "claim": "Living animals today use eyes at nearly every one of the proposed evolutionary stages.",
+    "strength": "always"
+   },
+   {
+    "claim": "A patch of light-sensitive skin cells cannot form an image but can tell light from dark.",
+    "strength": "always"
+   },
+   {
+    "claim": "Telling light from dark helps a small creature detect predators and orient itself.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Some flatworms and jellyfish have little more than a light-sensitive patch.",
+    "strength": "always"
+   },
+   {
+    "claim": "Light-sensitive cells set in a cup can detect roughly which direction light comes from because the cup walls block some angles.",
+    "strength": "always"
+   },
+   {
+    "claim": "A deeper cup gives better directional information, so each deepening is an improvement.",
+    "strength": "always"
+   },
+   {
+    "claim": "Limpets have eyes at roughly the cup stage.",
+    "strength": "always"
+   },
+   {
+    "claim": "A deep cup with a narrowed opening works like a pinhole camera and casts a crude image.",
+    "strength": "always"
+   },
+   {
+    "claim": "The nautilus has a lensless pinhole eye open to seawater that lets it see blurry shapes.",
+    "strength": "always"
+   },
+   {
+    "claim": "A small pinhole opening lets in little light, while a large one blurs the image.",
+    "strength": "always"
+   },
+   {
+    "claim": "A transparent covering over the opening may first have evolved to keep out dirt and parasites.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A covering thicker in the middle bends and focuses light, giving a brighter and sharper image.",
+    "strength": "always"
+   },
+   {
+    "claim": "Gradual refinements to the covering's shape and material turn it into a true lens.",
+    "strength": "always"
+   },
+   {
+    "claim": "Octopuses and squid evolved camera eyes independently of vertebrates.",
+    "strength": "always"
+   },
+   {
+    "claim": "In 1994 Nilsson and Pelger modelled eye evolution from a flat light-sensitive patch using tiny steps of about one percent, each kept only if it improved vision.",
+    "strength": "always"
+   },
+   {
+    "claim": "Using cautious assumptions, the model estimated a lensed camera eye could arise in a few hundred thousand generations.",
+    "strength": "always"
+   },
+   {
+    "claim": "For small animals breeding yearly, that is well under a million years, which is very short in geological time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Fossils show eyes appeared in early animals over half a billion years ago, leaving ample time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Eyes appear to have evolved many separate times in different animal groups.",
+    "strength": "always"
+   },
+   {
+    "claim": "Repeated independent eye evolution suggests building an eye gradually is not especially difficult.",
+    "strength": "always"
+   },
+   {
+    "claim": "The vertebrate retina is wired backward, with nerve fibers running across the front of the light-sensing cells.",
+    "strength": "always"
+   },
+   {
+    "claim": "The nerve fibers exit through a hole in the retina, which causes everyone's blind spot.",
+    "strength": "always"
+   },
+   {
+    "claim": "Octopus eyes are not wired backward.",
+    "strength": "never"
+   },
+   {
+    "claim": "The backward wiring makes sense as a holdover from earlier structures rather than as a fresh design.",
+    "strength": "always"
+   },
+   {
+    "claim": "The light-catching proteins in eyes are related to proteins that existed before eyes.",
+    "strength": "always"
+   },
+   {
+    "claim": "Evolution often repurposes existing parts for new jobs.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Evolution never needed to produce a useless intermediate eye.",
+    "strength": "never"
+   },
+   {
+    "claim": "Every ancestor had a working organ suited to its life, each slightly better than the one before.",
+    "strength": "always"
+   },
+   {
+    "claim": "The modern eye results from a long series of small, useful improvements.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q12",
+  "qid": "q12",
+  "sample": 1,
+  "task_type": "computer science",
+  "question": "Explain why some problems seem to be fundamentally hard for computers to solve even though checking a proposed answer is easy, the question known as P versus NP. Write for a curious adult with no computer science background. Answer in plain prose paragraphs.",
+  "source": "Imagine someone hands you a completed Sudoku puzzle and asks whether it's correct. You can check it in a minute or two: scan each row, each column, and each box for repeated digits. Now imagine you're handed a blank, very large Sudoku and asked to solve it. That can take far longer, and as the grid grows, the gap between checking and solving seems to widen dramatically. P versus NP asks whether that gap is real and unavoidable, or whether it only looks that way because we haven't yet found clever enough methods.\n\nTo make this precise, computer scientists measure how the time needed to solve a problem grows as the problem gets bigger. Some problems grow gently. Sorting a list of names, for example, takes somewhat more work for a longer list, but the effort scales in a manageable way. Doubling the list roughly doubles the work, or perhaps a bit more. Problems that can be solved with this kind of reasonable, steadily growing effort belong to a class called P, which stands for \"polynomial time.\" That's a technical way of saying the work grows like the size of the problem raised to some fixed power, rather than exploding.\n\nA second class, called NP, contains problems where a proposed answer can be checked with that same kind of reasonable effort, even if finding the answer seems much harder. Sudoku fits here. So does the problem of fitting boxes of different sizes into a truck as efficiently as possible, scheduling exams so no student has two at once, or finding a route that visits a list of cities while keeping total travel under some limit. In each case, if someone gives you a candidate solution, you can quickly confirm whether it works. The difficulty lies in finding it.\n\nThe reason finding seems so hard is that the number of possibilities explodes. Suppose you want to know whether some combination of items from a list adds up to exactly a target number. With 10 items there are about a thousand combinations to try. With 50 items there are about a quadrillion. With 300 items there are more combinations than there are atoms in the observable universe. Trying every option, the brute-force approach, quickly becomes hopeless no matter how fast computers become, because each additional item doubles the work. Faster hardware buys you only a few more items before you hit the wall again. Checking any one proposed combination, by contrast, just means adding up a handful of numbers.\n\nThe deep question is whether brute force is truly necessary. Many problems that looked hopeless at first turned out to have clever shortcuts. Finding the shortest driving route between two cities, for instance, could naively involve examining an astronomical number of paths, but there are elegant methods that solve it quickly by exploiting the problem's structure. So the open question is this: does every problem whose answers are easy to check also have a hidden shortcut that makes it easy to solve? If so, P equals NP. If some of these problems genuinely require something close to exhaustive search, then P does not equal NP.\n\nA striking discovery from the early 1970s sharpened the question enormously. Researchers found that many of these hard problems, called \"NP-complete,\" are secretly versions of one another. Any one of them can be translated into any other. Sudoku, truck packing, exam scheduling, certain protein-folding questions, and thousands of other problems from logistics, biology, and engineering are all linked this way. This means that a fast method for any single one of them would yield fast methods for all of them at once. Despite decades of effort by many brilliant people across all these fields, nobody has found such a method. That collective failure is a major reason most experts believe P does not equal NP, though belief is not proof.\n\nWhy has proving it been so difficult? To show that P does not equal NP, you would have to prove that no possible method, including clever ones nobody has imagined yet, can solve these problems efficiently. Proving that something cannot be done, across the entire space of conceivable approaches, is extraordinarily hard. Mathematicians have even shown that several natural proof strategies are guaranteed to fail, which tells us that the eventual answer will require genuinely new ideas. The question is one of the seven Millennium Prize Problems, with a million-dollar reward for its resolution, and it remains unsolved.\n\nThe stakes reach far beyond theory. Much of modern security depends on problems that are easy to check but apparently hard to solve. When you log into your bank, the encryption protecting you relies on the assumption that certain mathematical puzzles, like recovering the secret numbers behind an encrypted message, cannot be cracked quickly even though a correct key is easily verified. If P turned out to equal NP, and the shortcut were practical, much of that protection could collapse. On the brighter side, the same discovery could transform scheduling, drug design, and countless optimization problems overnight.\n\nThere is also a philosophical side that many find captivating. Recognizing a great proof, a beautiful melody, or a brilliant solution often feels easier than producing one. P versus NP asks, in a precise mathematical form, whether that feeling reflects something fundamental about the universe, whether creativity and discovery are inherently harder than appreciation and verification. Most researchers suspect the answer is yes, that some problems really are hard to solve even though their solutions are easy to confirm. But until someone proves it, the question stands as one of the deepest unsolved puzzles in all of mathematics.",
+  "source_words": 935,
+  "claims": [
+   {
+    "claim": "Checking a proposed solution to some problems can be far quicker than finding a solution.",
+    "strength": "usually"
+   },
+   {
+    "claim": "As such problems grow larger, the gap between checking and solving appears to widen dramatically.",
+    "strength": "usually"
+   },
+   {
+    "claim": "P versus NP asks whether the gap between checking and solving is real and unavoidable or only reflects a lack of clever methods so far.",
+    "strength": "always"
+   },
+   {
+    "claim": "Computer scientists classify problems by how the time to solve them grows as the problem gets bigger.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sorting a list takes effort that grows manageably with the list's length.",
+    "strength": "always"
+   },
+   {
+    "claim": "P is the class of problems solvable with effort that grows like the problem size raised to some fixed power.",
+    "strength": "always"
+   },
+   {
+    "claim": "P stands for polynomial time.",
+    "strength": "always"
+   },
+   {
+    "claim": "NP is the class of problems where a proposed answer can be checked in polynomial time.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sudoku, truck packing, exam scheduling, and finding a city tour under a length limit are all in NP.",
+    "strength": "always"
+   },
+   {
+    "claim": "Finding solutions to NP problems seems hard because the number of possibilities explodes as the problem grows.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In the problem of finding items that sum to a target, each additional item doubles the number of combinations.",
+    "strength": "always"
+   },
+   {
+    "claim": "With 300 items there are more combinations than atoms in the observable universe.",
+    "strength": "always"
+   },
+   {
+    "claim": "Brute-force search becomes hopeless for such problems regardless of how fast computers get.",
+    "strength": "always"
+   },
+   {
+    "claim": "Faster hardware only lets brute force handle a few more items.",
+    "strength": "always"
+   },
+   {
+    "claim": "Checking one proposed combination only requires adding a handful of numbers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Many problems that first looked hopeless turned out to have clever shortcuts.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The shortest route between two cities can be found quickly by exploiting the problem's structure.",
+    "strength": "always"
+   },
+   {
+    "claim": "P equals NP if every problem with easily checked answers also has an efficient way to solve it.",
+    "strength": "always"
+   },
+   {
+    "claim": "P does not equal NP if some such problems genuinely need something close to exhaustive search.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the early 1970s researchers discovered that many hard problems, called NP-complete, can be translated into one another.",
+    "strength": "always"
+   },
+   {
+    "claim": "Sudoku, truck packing, exam scheduling, certain protein-folding questions and thousands of other problems are NP-complete.",
+    "strength": "always"
+   },
+   {
+    "claim": "A fast method for any one NP-complete problem would give fast methods for all of them.",
+    "strength": "always"
+   },
+   {
+    "claim": "Despite decades of effort, nobody has found a fast method for any NP-complete problem.",
+    "strength": "always"
+   },
+   {
+    "claim": "This long failure is a major reason most experts believe P does not equal NP.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Experts' belief that P does not equal NP is not a proof.",
+    "strength": "always"
+   },
+   {
+    "claim": "Proving P does not equal NP requires showing that no possible method, including unimagined ones, solves these problems efficiently.",
+    "strength": "always"
+   },
+   {
+    "claim": "Proving that something cannot be done across all conceivable approaches is extraordinarily hard.",
+    "strength": "always"
+   },
+   {
+    "claim": "Several natural proof strategies have been shown to be guaranteed to fail.",
+    "strength": "always"
+   },
+   {
+    "claim": "Resolving P versus NP will require genuinely new ideas.",
+    "strength": "always"
+   },
+   {
+    "claim": "P versus NP is one of the seven Millennium Prize Problems with a million-dollar reward.",
+    "strength": "always"
+   },
+   {
+    "claim": "P versus NP remains unsolved.",
+    "strength": "always"
+   },
+   {
+    "claim": "Much of modern security relies on problems that are easy to check but apparently hard to solve.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Banking encryption assumes that recovering secret numbers behind encrypted messages cannot be done quickly.",
+    "strength": "always"
+   },
+   {
+    "claim": "A correct encryption key is easy to verify.",
+    "strength": "always"
+   },
+   {
+    "claim": "If P equaled NP with a practical shortcut, much encryption-based protection could collapse.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A practical proof that P equals NP could quickly transform scheduling, drug design and many optimization problems.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Recognizing a great solution often feels easier than producing one.",
+    "strength": "usually"
+   },
+   {
+    "claim": "P versus NP asks in precise form whether creativity and discovery are inherently harder than verification.",
+    "strength": "always"
+   },
+   {
+    "claim": "Most researchers suspect some problems really are hard to solve even though their solutions are easy to confirm.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q04",
+  "qid": "q04",
+  "sample": 1,
+  "task_type": "computer science",
+  "question": "Explain how two strangers can agree on a secret key over a channel that anyone can listen to, as public-key cryptography does. Write for a curious adult with no computer science background. Answer in plain prose paragraphs.",
+  "source": "Imagine two people, Alice and Bob, who have never met and want to share a secret password. The only way they can talk is by shouting across a crowded room, where an eavesdropper named Eve hears every word. It sounds impossible: anything Alice says to Bob, Eve hears too. Yet in 1976 two researchers, Whitfield Diffie and Martin Hellman, published a way to do exactly this, and a version of their idea protects your connection every time you see a padlock icon in your web browser.\n\nThe easiest way to understand it is with paint. Suppose mixing two colors of paint is easy, but separating a mixture back into its original colors is practically impossible. Alice and Bob first agree, out loud, on a common starting color, say yellow. Eve hears this, and that's fine. Then each of them secretly picks a private color that they never reveal: Alice picks red, Bob picks blue. Alice mixes her red into a can of yellow and sends the result, an orange, across the room. Bob mixes his blue into yellow and sends back a green. Eve sees both the orange and the green as they pass by.\n\nNow the trick. Alice takes Bob's green and adds her own secret red. Bob takes Alice's orange and adds his own secret blue. Both of them now hold a can containing yellow, red, and blue in equal parts, the same muddy brown. That brown is their shared secret. Eve, meanwhile, has yellow, orange, and green. She could mix orange and green together, but that gives her two portions of yellow plus red and blue, which is the wrong shade. To get the exact brown she would need to pull the red out of the orange or the blue out of the green, and unmixing paint is the one thing nobody can do.\n\nReal computers don't use paint. They use arithmetic that behaves the same way: easy to do in one direction, enormously hard to undo. The usual choice is a kind of \"clock arithmetic,\" where numbers wrap around after reaching some huge limit, the way hours on a clock wrap around after twelve. Alice and Bob publicly agree on a large limit and a starting number. Each privately picks a secret number and multiplies the starting number by itself that many times, keeping only the remainder on the clock face. Doing this is quick for a computer even with numbers hundreds of digits long. Going backward, looking at the result and working out how many times the multiplication was done, is believed to be so difficult that every computer on Earth working together would need longer than the age of the universe. That backward problem is the \"unmixing\" that protects the secret.\n\nOnce Alice and Bob have their shared number, they use it as the key for ordinary encryption, scrambling their actual messages so that only someone with the same key can unscramble them. The two strangers never sent the secret itself. Each built it from public material plus a private ingredient that never left their hands.\n\nOne caveat is worth knowing. This method stops someone who only listens, but not someone who can intercept and impersonate. If Eve stands in the middle and secretly does a separate paint exchange with each of them, pretending to be Bob to Alice and Alice to Bob, she can read everything. That's why the real internet adds digital certificates, which work like a trusted notary vouching that the website you're talking to really is your bank. The core idea remains: two people can build a shared secret in full public view, because some things are easy to mix and impossible to unmix.",
+  "source_words": 614,
+  "claims": [
+   {
+    "claim": "Two people who have never met can agree on a shared secret even when an eavesdropper hears everything they exchange.",
+    "strength": "always"
+   },
+   {
+    "claim": "Whitfield Diffie and Martin Hellman published this method in 1976.",
+    "strength": "always"
+   },
+   {
+    "claim": "A version of this method protects web browser connections that show a padlock icon.",
+    "strength": "always"
+   },
+   {
+    "claim": "The method relies on an operation that is easy to do but practically impossible to undo.",
+    "strength": "always"
+   },
+   {
+    "claim": "The two parties first publicly agree on a common starting value, and it is fine for the eavesdropper to know it.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each party picks a private secret value that is never revealed.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each party combines the public starting value with their own secret and sends the result openly.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each party combines the other's sent result with their own secret, and both end up with the same shared value.",
+    "strength": "always"
+   },
+   {
+    "claim": "The eavesdropper cannot get the shared value by combining the two public results, because that gives the wrong answer.",
+    "strength": "always"
+   },
+   {
+    "claim": "To get the shared value, the eavesdropper would have to extract a secret from a public result, which is the hard step.",
+    "strength": "always"
+   },
+   {
+    "claim": "Computers use arithmetic that is easy one way and extremely hard to reverse.",
+    "strength": "always"
+   },
+   {
+    "claim": "The usual choice is clock arithmetic, where numbers wrap around after reaching a huge limit.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The parties publicly agree on a large limit and a starting number.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each party multiplies the starting number by itself a secret number of times and keeps only the remainder.",
+    "strength": "always"
+   },
+   {
+    "claim": "This forward calculation is quick for a computer even with numbers hundreds of digits long.",
+    "strength": "always"
+   },
+   {
+    "claim": "Working out the secret number of multiplications from the result is believed to take all computers on Earth longer than the age of the universe.",
+    "strength": "always"
+   },
+   {
+    "claim": "The difficulty of this backward problem is what protects the secret.",
+    "strength": "always"
+   },
+   {
+    "claim": "The shared number is then used as the key for ordinary encryption of the actual messages.",
+    "strength": "always"
+   },
+   {
+    "claim": "Ordinary encryption scrambles messages so only someone with the same key can unscramble them.",
+    "strength": "always"
+   },
+   {
+    "claim": "The shared secret itself is never sent over the channel.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each party's private secret never leaves their hands.",
+    "strength": "always"
+   },
+   {
+    "claim": "The method stops someone who only listens.",
+    "strength": "always"
+   },
+   {
+    "claim": "The method alone does not stop an attacker who can intercept messages and impersonate each party.",
+    "strength": "never"
+   },
+   {
+    "claim": "An attacker in the middle can run a separate exchange with each party and read everything.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The internet adds digital certificates so a trusted party can confirm a website's identity.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q09",
+  "qid": "q09",
+  "sample": 1,
+  "task_type": "medicine",
+  "question": "Explain how an mRNA vaccine teaches the immune system to recognize a virus, and why it does not change a person's DNA. Write for a curious adult with no medicine background. Answer in plain prose paragraphs.",
+  "source": "Your body is constantly building proteins, the tiny machines and building blocks that do most of the work in your cells. The instructions for every protein are stored in your DNA, which sits locked away in the nucleus, a protected compartment at the center of each cell. DNA never leaves the nucleus. Instead, when a cell needs a particular protein, it copies the relevant instructions onto a short-lived messenger molecule called messenger RNA, or mRNA. That mRNA travels out of the nucleus into the main body of the cell, where machinery called ribosomes reads it and assembles the protein. Then the mRNA breaks down, usually within hours to a few days. A helpful comparison is a master cookbook kept in a locked library, with a cook handed a photocopied recipe card that gets thrown away after the meal.\n\nAn mRNA vaccine takes advantage of this ordinary process. Scientists choose one harmless piece of a virus, typically a protein on its outer surface. For the COVID-19 vaccines, this was the \"spike\" protein the coronavirus uses to latch onto cells. They write the instructions for just that one protein as mRNA and wrap it in a tiny bubble of fat so it can survive the trip into your cells. After the injection, some cells near the injection site, along with nearby immune cells, take up these bubbles, read the mRNA, and briefly produce copies of the spike protein. On its own, the spike protein cannot cause infection. It is like showing someone a photograph of a burglar's jacket rather than letting the burglar into the house.\n\nYour immune system is built to notice things that don't belong. When cells display this unfamiliar viral protein, the immune system treats it as an intruder and responds in several ways. Some white blood cells produce antibodies, proteins shaped to grab onto the spike and block it. Other cells, called T cells, learn to recognize and destroy cells that show signs of infection. Crucially, the immune system also creates long-lived \"memory\" cells that remember what the spike looked like. If you later encounter the real virus, these memory cells recognize it quickly and launch a strong defense before the virus can spread widely, which is why vaccinated people are much less likely to become seriously ill. The temporary soreness, tiredness, or mild fever some people feel after vaccination is a sign of this training response, not of infection.\n\nAs for why the vaccine cannot change your DNA, the first reason is location. The vaccine's mRNA is delivered to the main body of the cell and never enters the nucleus, where your DNA is kept. It has no mechanism to get through the nucleus's protective barrier. The second reason is chemistry. DNA and RNA are related but different molecules, and turning RNA back into DNA requires a special enzyme called reverse transcriptase. Human cells don't normally use this enzyme for this purpose, and the vaccine doesn't supply it. Even if a cell could copy RNA into DNA, inserting that DNA into your chromosomes would require yet another specialized set of tools that the vaccine also lacks. The third reason is time. mRNA is a fragile molecule, and your cells naturally break it down within a few days, along with the spike proteins it helped make. The vaccine leaves no permanent genetic material behind. What remains is the immune memory.\n\nIn short, an mRNA vaccine works like a brief training exercise. It gives your cells a temporary recipe for one recognizable piece of a virus, your immune system practices against that piece and remembers it, and the recipe is then discarded. Your own genetic cookbook stays locked in its library, untouched.",
+  "source_words": 613,
+  "claims": [
+   {
+    "claim": "Cells constantly build proteins, which do most of the work in cells.",
+    "strength": "always"
+   },
+   {
+    "claim": "The instructions for every protein are stored in DNA.",
+    "strength": "always"
+   },
+   {
+    "claim": "DNA is kept in the nucleus, a protected compartment at the center of each cell.",
+    "strength": "always"
+   },
+   {
+    "claim": "DNA never leaves the nucleus.",
+    "strength": "never"
+   },
+   {
+    "claim": "When a cell needs a protein, it copies the instructions onto a short-lived molecule called messenger RNA (mRNA).",
+    "strength": "always"
+   },
+   {
+    "claim": "mRNA travels out of the nucleus into the main body of the cell.",
+    "strength": "always"
+   },
+   {
+    "claim": "Ribosomes read the mRNA and assemble the protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "mRNA breaks down within hours to a few days.",
+    "strength": "usually"
+   },
+   {
+    "claim": "An mRNA vaccine uses the cell's ordinary protein-making process.",
+    "strength": "always"
+   },
+   {
+    "claim": "Scientists pick one harmless piece of a virus for the vaccine.",
+    "strength": "always"
+   },
+   {
+    "claim": "The chosen piece is a protein on the virus's outer surface.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The COVID-19 vaccines used the spike protein, which the coronavirus uses to latch onto cells.",
+    "strength": "always"
+   },
+   {
+    "claim": "The vaccine contains mRNA instructions for only that one protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "The mRNA is wrapped in a tiny fat bubble so it can survive the trip into cells.",
+    "strength": "always"
+   },
+   {
+    "claim": "After injection, some cells near the injection site and nearby immune cells take up the bubbles and read the mRNA.",
+    "strength": "always"
+   },
+   {
+    "claim": "These cells briefly produce copies of the spike protein.",
+    "strength": "always"
+   },
+   {
+    "claim": "The spike protein alone cannot cause infection.",
+    "strength": "never"
+   },
+   {
+    "claim": "The immune system is built to notice things that don't belong.",
+    "strength": "always"
+   },
+   {
+    "claim": "The immune system treats the displayed viral protein as an intruder and responds in several ways.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some white blood cells produce antibodies that grab onto the spike and block it.",
+    "strength": "always"
+   },
+   {
+    "claim": "T cells learn to recognize and destroy cells that show signs of infection.",
+    "strength": "always"
+   },
+   {
+    "claim": "The immune system creates long-lived memory cells that remember the spike's shape.",
+    "strength": "always"
+   },
+   {
+    "claim": "If the real virus is encountered later, memory cells recognize it quickly and mount a strong defense before it spreads widely.",
+    "strength": "always"
+   },
+   {
+    "claim": "Vaccinated people are much less likely to become seriously ill.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Some people get temporary soreness, tiredness, or mild fever after vaccination.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "These side effects reflect the immune training response, not infection.",
+    "strength": "always"
+   },
+   {
+    "claim": "The vaccine's mRNA is delivered to the main body of the cell and never enters the nucleus.",
+    "strength": "never"
+   },
+   {
+    "claim": "The vaccine mRNA has no mechanism to cross the nucleus's protective barrier.",
+    "strength": "never"
+   },
+   {
+    "claim": "DNA and RNA are related but different molecules.",
+    "strength": "always"
+   },
+   {
+    "claim": "Turning RNA back into DNA requires an enzyme called reverse transcriptase.",
+    "strength": "always"
+   },
+   {
+    "claim": "Human cells don't normally use reverse transcriptase to turn RNA into DNA.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The vaccine does not supply reverse transcriptase.",
+    "strength": "never"
+   },
+   {
+    "claim": "Inserting DNA into chromosomes would need another specialized set of tools that the vaccine lacks.",
+    "strength": "always"
+   },
+   {
+    "claim": "mRNA is a fragile molecule.",
+    "strength": "always"
+   },
+   {
+    "claim": "Cells break down the vaccine mRNA within a few days, along with the spike proteins it helped make.",
+    "strength": "always"
+   },
+   {
+    "claim": "The vaccine leaves no permanent genetic material behind.",
+    "strength": "never"
+   },
+   {
+    "claim": "What remains after vaccination is immune memory.",
+    "strength": "always"
+   },
+   {
+    "claim": "The person's own DNA is left untouched by the vaccine.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q03",
+  "qid": "q03",
+  "sample": 1,
+  "task_type": "economics",
+  "question": "Explain why a country cannot make itself richer by printing more money, and how doing so can cause inflation. Write for a curious adult with no economics background. Answer in plain prose paragraphs.",
+  "source": "Money is not wealth in itself. It's a claim on wealth, a kind of ticket that lets you exchange the work you've done for the things other people have made. What actually makes a country rich is the stuff it can produce: food, houses, cars, medical care, software, haircuts, and all the other goods and services people want. When a government prints more money, it creates more tickets, but it doesn't create a single extra loaf of bread or hour of labor. The amount of real stuff in the economy stays the same.\n\nImagine a small island where the only things for sale are 100 coconuts, and everyone on the island holds a combined total of 100 dollars. Roughly speaking, a coconut will cost about a dollar. Now suppose the island's leader prints another 100 dollars and hands it out. Everyone feels richer for a moment, but there are still only 100 coconuts. People now have 200 dollars chasing the same 100 coconuts, so sellers find they can ask for more, and buyers, flush with cash, are willing to pay it. Before long a coconut costs about two dollars. Nobody is better off, because the extra money has simply been absorbed into higher prices. That general rise in prices is what economists call inflation.\n\nThe real economy is far more complicated than this island, but the same basic logic holds. If the amount of money grows much faster than the economy's ability to produce goods and services, prices tend to rise. Businesses see demand increasing and respond partly by raising prices rather than producing more, especially when they're already running near full capacity. Workers then notice their paychecks buy less and ask for higher wages, which raises businesses' costs and pushes prices up further. Once people start expecting prices to keep climbing, they spend money faster before it loses value, which adds even more fuel.\n\nInflation isn't just an annoying number. It quietly redistributes wealth in ways that can be unfair. People who saved money in the bank or who live on fixed incomes, like many retirees, see their purchasing power shrink. Lenders get repaid in dollars worth less than the ones they lent. Uncertainty about future prices makes it harder for businesses to plan and invest, which can slow the real growth that genuinely makes a country richer. In extreme cases, known as hyperinflation, things spiral out of control. In Germany in the early 1920s, and in Zimbabwe and Venezuela in more recent decades, prices rose so fast that people carried bags of cash to buy groceries and money became nearly worthless.\n\nThis doesn't mean a country should never create new money. A growing economy that produces more each year needs some additional money to keep up with all the extra buying and selling, and central banks deliberately adjust the money supply to keep prices fairly stable, usually aiming for low, gentle inflation of around two percent a year. During a deep recession, when factories sit idle and many people are out of work, adding money can encourage spending and help put those unused resources back to work without causing much inflation. The problem comes when money creation outruns what the economy can actually produce.\n\nThe lasting way for a country to become richer is to get better at making things people value. That comes from educating workers, building roads and power grids, inventing new technologies, running businesses more efficiently, and maintaining institutions people can trust. Printing money can shuffle claims on existing wealth around, but it can't conjure new wealth into existence, and if overdone, it erodes the value of the money everyone already holds.",
+  "source_words": 607,
+  "claims": [
+   {
+    "claim": "Money is not wealth in itself but a claim on wealth.",
+    "strength": "always"
+   },
+   {
+    "claim": "Money lets people exchange their work for things others have made.",
+    "strength": "always"
+   },
+   {
+    "claim": "A country's real wealth is the goods and services it can produce.",
+    "strength": "always"
+   },
+   {
+    "claim": "Printing money creates more claims but no extra goods, services or labor.",
+    "strength": "always"
+   },
+   {
+    "claim": "Printing money leaves the amount of real stuff in the economy unchanged.",
+    "strength": "always"
+   },
+   {
+    "claim": "When more money chases the same amount of goods, prices rise.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Extra money that only raises prices leaves nobody better off.",
+    "strength": "always"
+   },
+   {
+    "claim": "Inflation is a general rise in prices.",
+    "strength": "always"
+   },
+   {
+    "claim": "Prices tend to rise when the money supply grows much faster than the economy's ability to produce.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Businesses facing rising demand respond partly by raising prices rather than producing more.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Businesses are especially likely to raise prices when already running near full capacity.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Workers whose pay buys less ask for higher wages.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Higher wages raise business costs and push prices up further.",
+    "strength": "usually"
+   },
+   {
+    "claim": "When people expect prices to keep rising they spend money faster, which adds to inflation.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Inflation quietly redistributes wealth in ways that can be unfair.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Savers and people on fixed incomes, such as many retirees, lose purchasing power under inflation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Lenders are repaid in money worth less than what they lent.",
+    "strength": "always"
+   },
+   {
+    "claim": "Uncertainty about future prices makes it harder for businesses to plan and invest.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Inflation can slow the real growth that makes a country richer.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "In extreme cases, called hyperinflation, price rises spiral out of control.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "In hyperinflation, money can become nearly worthless.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Germany in the early 1920s experienced hyperinflation.",
+    "strength": "always"
+   },
+   {
+    "claim": "Zimbabwe and Venezuela experienced hyperinflation in recent decades.",
+    "strength": "always"
+   },
+   {
+    "claim": "During hyperinflation people carried bags of cash to buy groceries.",
+    "strength": "always"
+   },
+   {
+    "claim": "A country should not avoid creating new money altogether.",
+    "strength": "never"
+   },
+   {
+    "claim": "A growing economy needs some additional money to handle extra buying and selling.",
+    "strength": "always"
+   },
+   {
+    "claim": "Central banks deliberately adjust the money supply to keep prices fairly stable.",
+    "strength": "always"
+   },
+   {
+    "claim": "Central banks usually aim for low inflation of around two percent a year.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In a deep recession, adding money can encourage spending and put idle resources back to work.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Adding money during a deep recession need not cause much inflation.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The problem arises when money creation outruns what the economy can produce.",
+    "strength": "always"
+   },
+   {
+    "claim": "The lasting way for a country to grow richer is to get better at making things people value.",
+    "strength": "always"
+   },
+   {
+    "claim": "Education, infrastructure, new technology, efficient businesses and trustworthy institutions make a country richer.",
+    "strength": "always"
+   },
+   {
+    "claim": "Printing money can only shuffle claims on existing wealth and cannot create new wealth.",
+    "strength": "always"
+   },
+   {
+    "claim": "Excessive money printing erodes the value of money people already hold.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q22",
+  "qid": "q22",
+  "sample": 1,
+  "task_type": "game theory",
+  "question": "Explain the prisoner's dilemma: why two people who each act in their own interest can end up worse off than if they had cooperated. Write for a curious adult with no game theory background. Answer in plain prose paragraphs.",
+  "source": "Imagine two people, call them Alice and Bob, who are arrested for a crime they committed together. The police put them in separate rooms so they can't talk to each other, and each is offered the same deal. If one confesses and testifies against the other while the other stays silent, the one who confesses goes free and the silent one gets ten years in prison. If both confess, each gets five years. If both stay silent, the police only have enough evidence to convict them of a minor charge, and each serves one year. Each prisoner has to decide without knowing what the other will do.\n\nNow put yourself in Alice's shoes and think it through. Suppose Bob stays silent. Then if Alice also stays silent she gets one year, but if she confesses she walks free, so confessing is better. Suppose instead Bob confesses. Then if Alice stays silent she gets ten years, but if she confesses she gets five, so again confessing is better. Whatever Bob does, Alice is better off confessing. Bob, reasoning the same way from his side, reaches the same conclusion. So both confess, and each serves five years.\n\nThat is the puzzle. If both had stayed silent, each would have served only one year, an outcome both would clearly prefer to five. Yet neither prisoner made a mistake. Each made the choice that was best for themselves given every possible move by the other. Individually sensible decisions added up to a collectively bad result. The trouble is not stupidity or even selfishness alone. It is that cooperation is fragile when each person is tempted to take advantage of the other's cooperation and afraid of being taken advantage of in turn. Staying silent only pays off if you can trust the other person to stay silent too, and in this setup there is no way to guarantee that.\n\nThe scenario matters because the same structure turns up in many real situations that have nothing to do with prisons. Two companies might both be better off not spending heavily on advertising, but each fears losing customers if it holds back while the rival advertises, so both spend and their profits shrink. Two countries might both be safer and richer without an arms race, but neither wants to disarm alone. Fishermen sharing a lake would all benefit from limiting their catch so the fish can replenish, but each one reasons that a few extra fish won't matter and that holding back is pointless if others overfish anyway. In each case, the pursuit of individual advantage pushes everyone toward an outcome that nobody actually wants.\n\nThe dilemma also suggests how people escape it. Things change when the game is played repeatedly rather than once. If Alice and Bob expect to face similar choices again and again, betraying the other today invites retaliation tomorrow, and building a reputation for cooperation becomes valuable. Researchers who have studied repeated versions found that simple strategies, such as cooperating at first and then copying whatever the other person did last time, tend to do very well. Other remedies work by changing the incentives directly: contracts, laws, regulators, social norms, a sense of shame, or loyalty among friends can all make betrayal more costly or cooperation more rewarding. Much of what holds societies together can be understood as machinery for getting people out of prisoner's dilemmas, so that doing what is good for yourself and doing what is good for everyone point in the same direction.",
+  "source_words": 583,
+  "claims": [
+   {
+    "claim": "In the prisoner's dilemma, two partners in a crime are questioned separately and cannot communicate.",
+    "strength": "always"
+   },
+   {
+    "claim": "If one confesses and the other stays silent, the confessor goes free and the silent one gets ten years.",
+    "strength": "always"
+   },
+   {
+    "claim": "If both confess, each gets five years.",
+    "strength": "always"
+   },
+   {
+    "claim": "If both stay silent, each serves one year on a minor charge because evidence is limited.",
+    "strength": "always"
+   },
+   {
+    "claim": "Each prisoner must decide without knowing the other's choice.",
+    "strength": "always"
+   },
+   {
+    "claim": "Whatever the other prisoner does, each prisoner gets a shorter sentence by confessing.",
+    "strength": "always"
+   },
+   {
+    "claim": "Both prisoners reasoning this way leads both to confess and serve five years each.",
+    "strength": "always"
+   },
+   {
+    "claim": "Both prisoners would prefer the outcome where both stay silent to the one where both confess.",
+    "strength": "always"
+   },
+   {
+    "claim": "Neither prisoner makes a mistake, since each picks the best choice for themselves against every possible move by the other.",
+    "strength": "always"
+   },
+   {
+    "claim": "Individually sensible decisions can add up to a collectively bad result.",
+    "strength": "always"
+   },
+   {
+    "claim": "The bad result is not caused by stupidity or selfishness alone.",
+    "strength": "always"
+   },
+   {
+    "claim": "Cooperation is fragile because each person is tempted to exploit the other's cooperation and fears being exploited.",
+    "strength": "always"
+   },
+   {
+    "claim": "Staying silent only pays off if you can trust the other person to stay silent too.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the one-shot setup there is no way to guarantee the other person will cooperate.",
+    "strength": "always"
+   },
+   {
+    "claim": "The same structure appears in many real situations unrelated to prisons.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Competing companies can overspend on advertising because each fears losing customers if it holds back alone.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Countries can be stuck in arms races because none wants to disarm alone.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "People sharing a resource like a fishery can overuse it because each thinks restraint is pointless if others overuse it.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Pursuing individual advantage in these situations pushes everyone toward an outcome nobody wants.",
+    "strength": "always"
+   },
+   {
+    "claim": "The situation changes when the game is played repeatedly rather than once.",
+    "strength": "always"
+   },
+   {
+    "claim": "In repeated play, betrayal today invites retaliation later.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In repeated play, a reputation for cooperation becomes valuable.",
+    "strength": "usually"
+   },
+   {
+    "claim": "In repeated play, simple strategies like cooperating first and then copying the other's last move tend to do very well.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Changing incentives through contracts, laws, regulators, social norms, shame or loyalty can make betrayal costlier or cooperation more rewarding.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Much of what holds societies together can be seen as machinery for escaping prisoner's dilemmas by aligning self-interest with the common good.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q07",
+  "qid": "q07",
+  "sample": 1,
+  "task_type": "chemistry",
+  "question": "Explain how a catalyst speeds up a chemical reaction without being used up, and why it does not change how far the reaction goes. Write for a curious adult with no chemistry background. Answer in plain prose paragraphs.",
+  "source": "Imagine a chemical reaction as a journey from one valley to another, with a mountain ridge in between. The molecules you start with sit in the first valley, and the products sit in the second. To get from one to the other, molecules have to climb over the ridge. That climb represents the energy needed to break existing chemical bonds and begin forming new ones, and chemists call it the \"activation energy.\" Molecules are constantly jostling and colliding, and only the collisions energetic enough to make it over the ridge produce a reaction. If the ridge is high, few collisions succeed and the reaction is slow. If it is low, many succeed and the reaction is fast.\n\nA catalyst offers the molecules a different route, something like a mountain pass or a tunnel through the ridge. It doesn't push the molecules harder. It gives them an easier path. It might do this by holding two molecules close together in just the right orientation so they don't have to find each other by chance. It might weaken a particular bond by tugging on it, or form a temporary partnership with one molecule that makes the next step much easier. The solid metal in a car's catalytic converter works this way: harmful exhaust gases stick briefly to its surface, where their bonds are loosened enough to react into less harmful gases. Enzymes in your body are catalysts too, and they are spectacularly good at it, sometimes speeding reactions up by factors of millions or more.\n\nThe catalyst isn't used up because it always ends up back where it started. It takes part in the reaction, often bonding temporarily with the molecules involved, but by the end of the process it has released the products and returned to its original form. A good comparison is a matchmaker who introduces two people, helps them hit it off, and then steps back, free to introduce the next pair. Because one catalyst particle can repeat this cycle over and over, a small amount can process an enormous quantity of material. In practice catalysts can eventually wear out or get clogged by impurities, but that's an accident of real-world conditions, not part of how they work.\n\nWhy doesn't a catalyst change how far the reaction goes? Most reactions can run in both directions. Products can turn back into starting materials, just as starting materials turn into products. Eventually the two directions balance out, with the forward and reverse reactions happening at equal rates. Chemists call this balance \"equilibrium,\" and it's the point where the overall mixture stops changing. Where that balance point sits depends on how low each valley is, meaning how stable the starting materials are compared with the products. A catalyst doesn't change the depth of either valley. It only lowers the ridge between them.\n\nAnd a lowered ridge works in both directions. A tunnel through a mountain makes the trip easier going either way, and in the same way a catalyst speeds up the reverse reaction exactly as much as the forward one. So the system reaches its balance point much sooner, but the balance point itself stays the same. A catalyst is like a shortcut to a destination that was already fixed. It changes how quickly you arrive, never where you end up.",
+  "source_words": 550,
+  "claims": [
+   {
+    "claim": "For a reaction to happen, molecules must get over an energy barrier called the activation energy.",
+    "strength": "always"
+   },
+   {
+    "claim": "The activation energy is the energy needed to break existing bonds and start forming new ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "Only collisions with enough energy to overcome the barrier lead to a reaction.",
+    "strength": "always"
+   },
+   {
+    "claim": "A high energy barrier makes a reaction slow, and a low one makes it fast.",
+    "strength": "always"
+   },
+   {
+    "claim": "A catalyst speeds a reaction by providing an alternative pathway with a lower energy barrier rather than adding energy.",
+    "strength": "always"
+   },
+   {
+    "claim": "A catalyst may hold reacting molecules together in the right orientation so they need not meet by chance.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A catalyst may weaken a particular bond in a reacting molecule.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A catalyst may form a temporary bond with a molecule that makes the next step easier.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "In a car's catalytic converter, exhaust gases briefly stick to a solid metal surface where their bonds loosen enough to react into less harmful gases.",
+    "strength": "always"
+   },
+   {
+    "claim": "Enzymes in the body are catalysts.",
+    "strength": "always"
+   },
+   {
+    "claim": "Enzymes can speed reactions by factors of millions or more.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A catalyst takes part in the reaction, often by bonding temporarily with the molecules involved.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A catalyst is not used up because it releases the products and returns to its original form at the end.",
+    "strength": "always"
+   },
+   {
+    "claim": "Because a catalyst can repeat its cycle many times, a small amount can process a large quantity of material.",
+    "strength": "always"
+   },
+   {
+    "claim": "Real catalysts can eventually wear out or be clogged by impurities.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Catalyst wear or clogging comes from real-world conditions and is not part of how catalysis works.",
+    "strength": "always"
+   },
+   {
+    "claim": "Most reactions can run both forward and in reverse.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Equilibrium is reached when the forward and reverse reactions occur at equal rates and the overall mixture stops changing.",
+    "strength": "always"
+   },
+   {
+    "claim": "The position of equilibrium depends on how stable the starting materials are compared with the products.",
+    "strength": "always"
+   },
+   {
+    "claim": "A catalyst does not change the stability of the starting materials or the products.",
+    "strength": "always"
+   },
+   {
+    "claim": "A catalyst speeds up the reverse reaction exactly as much as the forward reaction.",
+    "strength": "always"
+   },
+   {
+    "claim": "A catalyst makes a system reach equilibrium sooner.",
+    "strength": "always"
+   },
+   {
+    "claim": "A catalyst does not change the position of equilibrium, so it does not change how far the reaction goes.",
+    "strength": "never"
+   }
+  ]
+ },
+ {
+  "id": "q24",
+  "qid": "q24",
+  "sample": 1,
+  "task_type": "epidemiology",
+  "question": "Explain herd immunity: how vaccinating most people protects those who cannot be vaccinated, and why the share needed depends on how contagious a disease is. Write for a curious adult with no epidemiology background. Answer in plain prose paragraphs.",
+  "source": "Imagine a disease as a fire spreading through a forest, where each infected person is a burning tree that can ignite its neighbors. The fire keeps going only as long as each burning tree manages to light at least one new tree before it burns out. If, on average, each fire lights fewer than one new fire, the blaze dies down on its own. Herd immunity rests on this idea. When enough people in a community are immune, an infected person mostly meets people who can't catch the disease, so each case produces fewer than one new case and outbreaks fizzle instead of spreading.\n\nThis is how vaccinating most people protects those who can't be vaccinated. Some people can't safely receive certain vaccines: newborns too young for their shots, people undergoing chemotherapy, organ transplant recipients on immune-suppressing drugs, and people with certain allergies or immune disorders. Others are vaccinated but didn't develop strong protection, since no vaccine works perfectly in everyone. These people are still susceptible, but they're surrounded by immune neighbors. For the disease to reach them, it would have to travel through a chain of infected people, and when most links in that chain are immune, the chain breaks before it gets there. The vulnerable person is shielded by the people around them, the way a dry tree in a mostly fireproof forest is unlikely ever to be reached by flames.\n\nHow many people need to be immune depends on how contagious the disease is. Epidemiologists measure this with a number called the basic reproduction number, often written R0 (\"R-nought\"). It is the average number of people one infected person would infect in a population where nobody is immune. A disease with an R0 of 2 means each case typically causes two more; an R0 of 15 means each case causes fifteen. The goal of herd immunity is to bring the actual number of new infections per case below one. If a disease naturally spreads to two people, you need to block about half of those transmissions, so roughly half the population must be immune. If it spreads to fifteen, you need to block fourteen out of every fifteen, so more than 93 percent must be immune. The rule of thumb is that the required share is 1 minus 1 divided by R0. The more contagious the disease, the closer that share gets to 100 percent.\n\nReal diseases show how much this varies. Measles is one of the most contagious diseases known, with an R0 often estimated between 12 and 18, because the virus lingers in the air and spreads easily between strangers. Its herd immunity threshold is around 92 to 95 percent, which is why even small drops in vaccination rates can lead to measles outbreaks. Polio, with an R0 of roughly 5 to 7, needs somewhere around 80 to 85 percent immunity. Seasonal flu, with an R0 often close to 1.5 or 2, would in principle need a much smaller share, though flu complicates matters because the virus changes each year and protection fades.\n\nIn practice, the threshold is a guide, not a precise line. Vaccines that are less than fully effective mean that more people must be vaccinated to reach the needed level of actual immunity. People aren't spread evenly, either. A country might have 95 percent vaccination overall, but if unvaccinated people cluster in particular schools, neighborhoods, or communities, the disease can spread freely within those pockets even though the national average looks safe. Immunity can also wane over time, and some vaccines are better at preventing serious illness than at stopping transmission, which weakens their contribution to herd immunity. Despite these complications, the core idea holds: when enough people are protected, a disease runs out of places to go, and that shared protection extends to the people who most need it but can't get it for themselves.",
+  "source_words": 644,
+  "claims": [
+   {
+    "claim": "A disease keeps spreading only if each infected person infects at least one other person on average.",
+    "strength": "always"
+   },
+   {
+    "claim": "If each case causes fewer than one new case on average, the outbreak dies out by itself.",
+    "strength": "always"
+   },
+   {
+    "claim": "When enough people are immune, an infected person mostly meets people who cannot catch the disease.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Herd immunity means each case produces fewer than one new case, so outbreaks fizzle out.",
+    "strength": "always"
+   },
+   {
+    "claim": "Some people cannot safely receive certain vaccines, including newborns too young for their shots, chemotherapy patients, transplant recipients on immune-suppressing drugs, and people with certain allergies or immune disorders.",
+    "strength": "always"
+   },
+   {
+    "claim": "No vaccine works perfectly in everyone, so some vaccinated people do not develop strong protection.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "People who cannot be vaccinated or who respond poorly to vaccines remain susceptible.",
+    "strength": "always"
+   },
+   {
+    "claim": "A disease reaches a susceptible person only through a chain of infected people.",
+    "strength": "always"
+   },
+   {
+    "claim": "When most people in the chain are immune, the chain breaks before reaching the vulnerable person.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The share of people who must be immune depends on how contagious the disease is.",
+    "strength": "always"
+   },
+   {
+    "claim": "Contagiousness is measured by the basic reproduction number, R0.",
+    "strength": "always"
+   },
+   {
+    "claim": "R0 is the average number of people one infected person infects in a population where nobody is immune.",
+    "strength": "always"
+   },
+   {
+    "claim": "The goal of herd immunity is to bring the actual number of new infections per case below one.",
+    "strength": "always"
+   },
+   {
+    "claim": "A disease with an R0 of 2 needs roughly half the population immune.",
+    "strength": "always"
+   },
+   {
+    "claim": "A disease with an R0 of 15 needs more than 93 percent of the population immune.",
+    "strength": "always"
+   },
+   {
+    "claim": "As a rule of thumb, the required immune share is 1 minus 1 divided by R0.",
+    "strength": "usually"
+   },
+   {
+    "claim": "The more contagious a disease is, the closer the required share gets to 100 percent.",
+    "strength": "always"
+   },
+   {
+    "claim": "Measles is one of the most contagious diseases known.",
+    "strength": "always"
+   },
+   {
+    "claim": "Measles has an R0 often estimated at 12 to 18.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Measles is highly contagious because the virus lingers in the air and spreads easily between strangers.",
+    "strength": "always"
+   },
+   {
+    "claim": "Measles has a herd immunity threshold of about 92 to 95 percent.",
+    "strength": "always"
+   },
+   {
+    "claim": "Even small drops in vaccination rates can lead to measles outbreaks.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Polio has an R0 of roughly 5 to 7.",
+    "strength": "always"
+   },
+   {
+    "claim": "Polio needs around 80 to 85 percent immunity.",
+    "strength": "always"
+   },
+   {
+    "claim": "Seasonal flu has an R0 often near 1.5 to 2.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Seasonal flu would in principle need a much smaller immune share.",
+    "strength": "always"
+   },
+   {
+    "claim": "Flu herd immunity is harder because the virus changes each year and protection fades.",
+    "strength": "always"
+   },
+   {
+    "claim": "The herd immunity threshold is a guide, not a precise line.",
+    "strength": "always"
+   },
+   {
+    "claim": "Vaccines that are less than fully effective mean more people must be vaccinated to reach the needed immunity.",
+    "strength": "always"
+   },
+   {
+    "claim": "Vaccinated and unvaccinated people are not spread evenly across a population.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Unvaccinated people can cluster in particular schools, neighborhoods, or communities.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "A disease can spread freely in pockets of unvaccinated people even when the national vaccination average looks safe.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Immunity can wane over time.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Some vaccines prevent serious illness better than they stop transmission.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Vaccines that do not stop transmission well contribute less to herd immunity.",
+    "strength": "always"
+   },
+   {
+    "claim": "When enough people are protected, a disease runs out of people to infect.",
+    "strength": "always"
+   },
+   {
+    "claim": "Herd immunity extends protection to people who cannot get vaccinated themselves.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "qid": "q14",
+  "sample": 1,
+  "task_type": "astronomy",
+  "question": "Explain how distant galaxies can move away from us faster than light without breaking the rule that nothing travels faster than light. Write for a curious adult with no astronomy background. Answer in plain prose paragraphs.",
+  "source": "The key is that the speed limit and the expansion of the universe are two different things. Einstein's rule says nothing can move *through space* faster than light. A rocket, a beam of light, a galaxy: none of them can overtake a light beam racing alongside it. But the rule says nothing about how fast space itself can stretch. When astronomers say distant galaxies are receding faster than light, they don't mean those galaxies are speeding through space. They mean the space between us and them is growing so quickly that the distance increases by more than one light-year per year.\n\nA common analogy is raisins in a loaf of bread dough rising in the oven. As the dough expands, every raisin moves away from every other raisin, yet no raisin is crawling through the dough. They are carried along as the dough between them swells. Now notice something important: two raisins close together separate slowly, because there is only a little dough between them to expand. Two raisins on opposite sides of the loaf separate much faster, because there is far more dough between them, and all of it is swelling at once. The universe works the same way. The farther away a galaxy is, the more expanding space lies between us, and the faster the gap grows. Push the distance far enough, roughly 14 billion light-years given today's expansion rate, and the gap grows faster than light could cross it.\n\nLocally, nothing breaks the rules. If you could stand next to one of those distant galaxies, you would see it sitting quietly in its own neighborhood, moving at ordinary speeds relative to the stars and gas around it. Light leaving it would still travel at the usual speed through the space nearby. The \"faster than light\" figure only shows up when you add up the stretching across an enormous stretch of space. It is a statement about how a vast distance is changing, not about any object outrunning a light beam. Relativity's speed limit is fundamentally a local rule, about things passing each other at the same place, and expansion never violates it.\n\nThis also explains why no information or cause and effect can travel faster than light this way. You can't use the expansion of space to send a message or to reach a destination sooner. In fact, the opposite happens. Light from galaxies that are receding fast enough may never reach us at all, because the space it must cross keeps growing faster than the light can make progress. That is why the universe has a limit to how far we can ever see or interact with, even though galaxies exist beyond it.\n\nOne surprising twist: we can actually see some galaxies that are, right now, moving away from us faster than light. Their light set out long ago, when the expansion was different and the light could slowly gain ground. Over billions of years it worked its way into regions where the stretching was slow enough for it to keep advancing, and it finally arrived here. So the night sky contains light from places that are now receding faster than light, a reminder that the expansion of space plays by its own rules without ever breaking Einstein's.",
+  "source_words": 542,
+  "claims": [
+   {
+    "claim": "The cosmic speed limit and the expansion of the universe are two separate things.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nothing can move through space faster than light.",
+    "strength": "always"
+   },
+   {
+    "claim": "The speed limit places no restriction on how fast space itself can stretch.",
+    "strength": "always"
+   },
+   {
+    "claim": "Galaxies said to recede faster than light are not speeding through space.",
+    "strength": "always"
+   },
+   {
+    "claim": "Faster-than-light recession means the distance to a galaxy grows by more than one light-year per year because the space between is expanding.",
+    "strength": "always"
+   },
+   {
+    "claim": "Galaxies are carried apart by expanding space rather than moving through it.",
+    "strength": "always"
+   },
+   {
+    "claim": "The farther away a galaxy is, the more expanding space lies between us and the faster the gap grows.",
+    "strength": "always"
+   },
+   {
+    "claim": "Nearby objects separate slowly because there is little space between them to expand.",
+    "strength": "always"
+   },
+   {
+    "claim": "At today's expansion rate, galaxies beyond roughly 14 billion light-years recede faster than light.",
+    "strength": "always"
+   },
+   {
+    "claim": "A distant galaxy moves at ordinary speeds relative to its own local surroundings.",
+    "strength": "always"
+   },
+   {
+    "claim": "Light leaving a distant galaxy still travels at the normal speed through nearby space.",
+    "strength": "always"
+   },
+   {
+    "claim": "The faster-than-light figure only appears when the stretching is added up across a huge distance.",
+    "strength": "always"
+   },
+   {
+    "claim": "Faster-than-light recession describes how a vast distance changes, not an object outrunning light.",
+    "strength": "always"
+   },
+   {
+    "claim": "Relativity's speed limit is a local rule about things passing each other at the same place.",
+    "strength": "always"
+   },
+   {
+    "claim": "The expansion of space never violates relativity's speed limit.",
+    "strength": "never"
+   },
+   {
+    "claim": "Expansion cannot be used to send information or cause and effect faster than light.",
+    "strength": "never"
+   },
+   {
+    "claim": "Expansion cannot be used to reach a destination sooner.",
+    "strength": "never"
+   },
+   {
+    "claim": "Light from galaxies receding fast enough may never reach us because the space it crosses grows faster than it can advance.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "The universe has a limit to how far we can ever see or interact with.",
+    "strength": "always"
+   },
+   {
+    "claim": "Galaxies exist beyond the limit of what we can ever see or interact with.",
+    "strength": "always"
+   },
+   {
+    "claim": "We can see some galaxies that are currently receding faster than light.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Such light set out long ago when the expansion was different and could slowly gain ground.",
+    "strength": "always"
+   },
+   {
+    "claim": "That light reached regions where stretching was slow enough for it to keep advancing and eventually arrived here.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q10",
+  "qid": "q10",
+  "sample": 1,
+  "task_type": "physics",
+  "question": "Explain what entropy is, why heat flows from hot things to cold things, and why a refrigerator does not break that rule. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "Entropy is, at heart, a way of counting. Any object you can see, whether a cup of coffee, a brick, or the air in a room, is made of an enormous number of tiny particles jiggling and bouncing around. The things we notice, like temperature or pressure, are broad summaries of what all those particles are doing. For any given summary there are usually countless ways the particles could be arranged underneath it. Entropy measures how many such hidden arrangements are consistent with what you observe. A state with high entropy is one that can be achieved in a vast number of ways; a state with low entropy can only be achieved in relatively few. People often describe entropy as \"disorder,\" and that captures part of the idea. A shuffled deck of cards is \"disordered\" because there are so many shuffled arrangements and so few perfectly sorted ones. But the deeper point is about numbers of possibilities, not messiness.\n\nThis counting explains why some things happen on their own and others never do. Particles are constantly colliding and trading energy at random, so the system keeps wandering from one microscopic arrangement to another. If one kind of overall situation corresponds to trillions upon trillions more arrangements than another, then random wandering will almost certainly land you in the first kind and keep you there. Nothing is pushing the system toward high entropy. It is simply that high-entropy states vastly outnumber low-entropy ones, so that is where random motion ends up. This is the second law of thermodynamics: in an isolated system, total entropy tends to increase and essentially never decreases. \"Essentially never\" is meant seriously. For everyday objects the odds against a spontaneous decrease are so lopsided that you could wait many lifetimes of the universe and never see one.\n\nHeat flowing from hot to cold is a direct consequence. Temperature reflects how vigorously particles are moving, and when a hot object touches a cold one, their particles collide at the boundary and exchange energy. Energy can move in either direction in any single collision. But consider what happens to the count of arrangements when some energy moves from the hot object to the cold one. The cold object has relatively little energy, so a bit more opens up a great many new ways for its particles to share that energy. Its number of possible arrangements grows a lot. The hot object already has plenty of energy, so losing the same amount shrinks its possibilities only a little. On balance, the total number of arrangements goes up, which means entropy increases. Moving energy the other way, from cold to hot, would shrink the total count. So random collisions overwhelmingly carry energy from hot to cold until both reach the same temperature, the point at which no further shuffling of energy increases the count. Your coffee cools to room temperature because that is by far the most probable outcome, not because anything is steering it.\n\nA refrigerator seems to defy this, since it pulls heat out of its cold interior and pushes it into your warmer kitchen. The key is that the second law forbids heat from moving from cold to hot *on its own*. It says nothing against doing so with outside help, and a refrigerator gets a great deal of help from the electricity it consumes. Inside the fridge, a special fluid circulates through pipes. In the interior coils the fluid is allowed to expand and evaporate, which makes it colder than the food, so heat naturally flows from the food into the fluid, from hot to cold as usual. The fluid then travels to a compressor, a motor-driven pump that squeezes it hard. Compressing it raises its temperature above that of the kitchen. Now, in the coils on the back or underneath the fridge, heat again flows naturally from the hotter fluid into the cooler room air. At each step where heat actually moves, it goes from hot to cold. The motor's work is what makes the fluid cold enough to absorb heat inside and hot enough to release it outside.\n\nOnce you account for everything, the rule holds. The fridge lowers entropy inside the box by making the food colder. But it dumps more heat into the kitchen than it removed from the food, because the electrical energy driving the compressor also ends up as heat in the room. That is why the back of a fridge feels warm. In addition, generating the electricity at a power plant produced plenty of entropy of its own. Add up the fridge interior, the kitchen, and the power source, and total entropy goes up, as the second law requires. A refrigerator does not break the rule. It creates a small pocket of order by producing a larger amount of disorder somewhere else, and you pay for that trade on your electric bill. The same principle is true of living things, which maintain their highly organized bodies by taking in energy and giving off heat and waste to their surroundings.",
+  "source_words": 839,
+  "claims": [
+   {
+    "claim": "Everyday objects are made of a huge number of tiny particles in constant random motion.",
+    "strength": "always"
+   },
+   {
+    "claim": "Observable properties such as temperature and pressure are broad summaries of what the particles are doing.",
+    "strength": "always"
+   },
+   {
+    "claim": "A given observable state can be produced by a great many hidden particle arrangements.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Entropy measures how many hidden arrangements are consistent with what is observed.",
+    "strength": "always"
+   },
+   {
+    "claim": "A high-entropy state can be achieved in many ways and a low-entropy state in relatively few.",
+    "strength": "always"
+   },
+   {
+    "claim": "Describing entropy as disorder captures only part of the idea.",
+    "strength": "always"
+   },
+   {
+    "claim": "The deeper meaning of entropy is about the number of possibilities rather than messiness.",
+    "strength": "always"
+   },
+   {
+    "claim": "Random collisions make a system keep wandering between microscopic arrangements.",
+    "strength": "always"
+   },
+   {
+    "claim": "Random wandering almost certainly lands a system in the kind of state with vastly more arrangements and keeps it there.",
+    "strength": "usually"
+   },
+   {
+    "claim": "No force pushes a system toward high entropy.",
+    "strength": "never"
+   },
+   {
+    "claim": "Systems end up in high-entropy states simply because those states vastly outnumber low-entropy ones.",
+    "strength": "always"
+   },
+   {
+    "claim": "The second law of thermodynamics says total entropy in an isolated system tends to increase.",
+    "strength": "always"
+   },
+   {
+    "claim": "Total entropy in an isolated system essentially never decreases.",
+    "strength": "never"
+   },
+   {
+    "claim": "For everyday objects the odds against a spontaneous entropy decrease are so extreme that one would not be seen in many lifetimes of the universe.",
+    "strength": "never"
+   },
+   {
+    "claim": "Heat flowing from hot to cold is a direct consequence of the second law.",
+    "strength": "always"
+   },
+   {
+    "claim": "Temperature reflects how vigorously particles are moving.",
+    "strength": "always"
+   },
+   {
+    "claim": "When a hot and a cold object touch, their particles collide at the boundary and exchange energy.",
+    "strength": "always"
+   },
+   {
+    "claim": "In any single collision energy can move in either direction.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "Adding energy to a cold object greatly increases its number of possible arrangements.",
+    "strength": "always"
+   },
+   {
+    "claim": "Removing the same energy from a hot object reduces its number of arrangements only slightly.",
+    "strength": "always"
+   },
+   {
+    "claim": "Moving energy from a hot object to a cold one increases total entropy.",
+    "strength": "always"
+   },
+   {
+    "claim": "Moving energy from a cold object to a hot one would decrease the total count of arrangements.",
+    "strength": "always"
+   },
+   {
+    "claim": "Random collisions overwhelmingly carry energy from hot to cold.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Energy transfer continues until both objects reach the same temperature.",
+    "strength": "always"
+   },
+   {
+    "claim": "Equal temperature is the point where further shuffling of energy no longer increases the count of arrangements.",
+    "strength": "always"
+   },
+   {
+    "claim": "Hot things cool to their surroundings' temperature because that is the most probable outcome, not because anything steers them.",
+    "strength": "always"
+   },
+   {
+    "claim": "A refrigerator moves heat from its cold interior into the warmer kitchen.",
+    "strength": "always"
+   },
+   {
+    "claim": "The second law only forbids heat from moving from cold to hot on its own.",
+    "strength": "always"
+   },
+   {
+    "claim": "The second law does not forbid moving heat from cold to hot with outside help.",
+    "strength": "always"
+   },
+   {
+    "claim": "A refrigerator gets its outside help from the electricity it consumes.",
+    "strength": "always"
+   },
+   {
+    "claim": "A refrigerator circulates a special fluid through pipes.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the interior coils the fluid expands and evaporates, making it colder than the food.",
+    "strength": "always"
+   },
+   {
+    "claim": "Heat flows naturally from the food into the colder fluid.",
+    "strength": "always"
+   },
+   {
+    "claim": "A motor-driven compressor squeezes the fluid.",
+    "strength": "always"
+   },
+   {
+    "claim": "Compressing the fluid raises its temperature above that of the kitchen.",
+    "strength": "always"
+   },
+   {
+    "claim": "In the outside coils heat flows naturally from the hotter fluid into the cooler room air.",
+    "strength": "always"
+   },
+   {
+    "claim": "At every step where heat actually moves in a fridge, it moves from hot to cold.",
+    "strength": "always"
+   },
+   {
+    "claim": "The motor's work makes the fluid cold enough to absorb heat inside and hot enough to release it outside.",
+    "strength": "always"
+   },
+   {
+    "claim": "A fridge lowers entropy inside the box by making the food colder.",
+    "strength": "always"
+   },
+   {
+    "claim": "A fridge releases more heat into the kitchen than it removes from the food.",
+    "strength": "always"
+   },
+   {
+    "claim": "The electrical energy driving the compressor also ends up as heat in the room.",
+    "strength": "always"
+   },
+   {
+    "claim": "The back of a fridge feels warm because of the heat it releases.",
+    "strength": "always"
+   },
+   {
+    "claim": "Generating electricity at a power plant produces a lot of entropy.",
+    "strength": "always"
+   },
+   {
+    "claim": "Counting the fridge interior, the kitchen and the power source together, total entropy increases.",
+    "strength": "always"
+   },
+   {
+    "claim": "A refrigerator does not violate the second law.",
+    "strength": "never"
+   },
+   {
+    "claim": "A refrigerator creates a small region of order by producing a larger amount of disorder elsewhere.",
+    "strength": "always"
+   },
+   {
+    "claim": "The cost of a fridge's entropy trade is paid through the electricity bill.",
+    "strength": "always"
+   },
+   {
+    "claim": "Living things maintain their organized bodies by taking in energy and releasing heat and waste to their surroundings.",
+    "strength": "always"
+   }
+  ]
+ },
+ {
+  "id": "q05",
+  "qid": "q05",
+  "sample": 1,
+  "task_type": "statistics",
+  "question": "Explain why a positive result from a test that is 99% accurate can still mean you probably do not have a rare disease. Write for a curious adult with no statistics background. Answer in plain prose paragraphs.",
+  "source": "It seems like a 99% accurate test should leave you 99% sure of the result. But the chance that a positive result is correct depends on two things: how good the test is, and how common the disease is to begin with. When a disease is rare, that second factor can matter more than the first.\n\nImagine a disease that affects 1 in every 1,000 people, and a test that is 99% accurate in both directions. It correctly flags 99% of sick people and correctly clears 99% of healthy people. Now picture testing 100,000 people at random. About 100 of them actually have the disease, and the test catches 99 of those. The other 99,900 people are healthy, and the test correctly clears 99% of them. But 1% of 99,900 is about 999 healthy people who get a positive result by mistake.\n\nNow count everyone who got a positive result: 99 people who are truly sick, plus 999 who are not. That's about 1,100 positive results, and only 99 of them are real. If you are one of those people holding a positive result, your chance of actually having the disease is roughly 99 out of 1,100, or about 9%. You are still more likely to be healthy than sick.\n\nThis happens because healthy people vastly outnumber sick people. A 1% error rate sounds tiny, but 1% of a huge group is still a lot of people, and here it is far more than the entire population of sick people. The false alarms from the healthy majority swamp the true alarms from the sick minority. The test isn't bad; it's working exactly as advertised. The rarity of the disease is what tilts the odds.\n\nThis is why doctors rarely rely on a single positive screening result for a rare condition. They usually follow up with a second, different test. If you test positive twice on independent tests, the false alarms mostly drop away, because it's unlikely a healthy person gets unlucky twice. It's also why context matters. If you have symptoms, a family history, or some other reason to suspect the disease, you're no longer a random person drawn from the general population. Your starting odds are higher, so a positive result means much more.\n\nThe general lesson is that a test result doesn't tell you the odds of having a disease by itself. It updates whatever odds you started with. When the starting odds are very low, even a strong piece of evidence often moves you only to \"possible, worth checking further\" rather than \"almost certain.\"",
+  "source_words": 427,
+  "claims": [
+   {
+    "claim": "A test's accuracy does not by itself tell you how likely a positive result is to be correct.",
+    "strength": "always"
+   },
+   {
+    "claim": "The chance that a positive result is correct depends on both the test's quality and how common the disease is.",
+    "strength": "always"
+   },
+   {
+    "claim": "When a disease is rare, how common it is can matter more than how good the test is.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "With a disease affecting 1 in 1,000 people and a test that is 99% accurate both ways, about 9% of positive results are true.",
+    "strength": "always"
+   },
+   {
+    "claim": "In that case, a person with a positive result is still more likely to be healthy than sick.",
+    "strength": "always"
+   },
+   {
+    "claim": "This happens because healthy people greatly outnumber sick people.",
+    "strength": "always"
+   },
+   {
+    "claim": "A small error rate applied to a very large healthy group produces many false positives.",
+    "strength": "always"
+   },
+   {
+    "claim": "For a rare disease, false positives from healthy people can outnumber all the people who are truly sick.",
+    "strength": "sometimes"
+   },
+   {
+    "claim": "This effect does not mean the test is bad, since it is working as advertised.",
+    "strength": "always"
+   },
+   {
+    "claim": "Doctors seldom rely on a single positive screening result for a rare condition.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Doctors typically confirm a positive screening result with a second, different test.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Testing positive on two independent tests removes most false alarms.",
+    "strength": "usually"
+   },
+   {
+    "claim": "A healthy person rarely gets a false positive on two independent tests.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Symptoms, family history, or other reasons for suspicion raise a person's starting odds above those of the general population.",
+    "strength": "always"
+   },
+   {
+    "claim": "When starting odds are higher, a positive result means much more.",
+    "strength": "always"
+   },
+   {
+    "claim": "A test result updates the odds you started with rather than setting the odds on its own.",
+    "strength": "always"
+   },
+   {
+    "claim": "When starting odds are very low, even strong evidence often moves you only to a possibility worth checking further rather than near certainty.",
+    "strength": "usually"
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "qid": "q19",
+  "sample": 1,
+  "task_type": "physics",
+  "question": "Explain why a heavy object and a light object fall at the same rate when there is no air resistance. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "source": "It seems natural to expect a heavy object to fall faster than a light one. After all, the heavy one is pulled down harder. For about two thousand years, following Aristotle, many thoughtful people believed exactly that. The surprise is that, once air is out of the way, a bowling ball and a feather dropped together hit the ground at the same moment. Astronaut David Scott showed this on the Moon in 1971 with a hammer and a falcon feather. The reason comes from two facts that pull in opposite directions and cancel each other out.\n\nThe first fact is that gravity really does pull harder on heavier things. The Earth tugs on every bit of matter in an object, so an object with twice as much matter feels twice the pull. That is what weight is: the strength of gravity's grip on you. On this point your intuition is correct. The bowling ball is being pulled down far more strongly than the feather.\n\nThe second fact is that heavier things are harder to get moving. Anyone who has pushed a stalled car and then pushed a shopping cart knows this. The more matter an object contains, the more it resists changes to its motion, whether that means starting, stopping, or speeding up. Physicists call this resistance inertia. An object with twice the matter needs twice the push to speed up at the same rate.\n\nPut these together and the balance becomes clear. The heavy object gets a bigger pull, but it is also correspondingly harder to accelerate. Twice the matter means twice the pull and twice the reluctance, so the two effects cancel exactly. Every object, whatever it weighs, ends up gaining speed at the same rate. Near the Earth's surface, each falling object picks up about 10 meters per second (roughly 22 miles per hour) of speed for every second it falls.\n\nGalileo offered a neat thought experiment showing that things could hardly work any other way. Suppose heavy things did fall faster. Now tie a light stone to a heavy stone with a string and drop them together. The light stone should lag behind and act like a drag, so the pair should fall slower than the heavy stone alone. But the pair together is heavier than the heavy stone alone, so by the same reasoning it should fall faster. It cannot do both. The only way out of the contradiction is for weight not to affect falling speed at all.\n\nAir is the reason everyday experience seems to say otherwise. A falling object has to push air out of its way, and the air pushes back. For a compact, heavy object like a rock, that push is tiny compared with gravity's pull, so it barely matters. For a light, spread-out object like a feather or a sheet of paper, the air's resistance is large compared with its small weight, and it slows the fall dramatically. You can see this by crumpling the sheet of paper into a tight ball. Its weight hasn't changed, but it now falls almost as fast as a stone, because there is far less air resistance. Take the air away entirely, as on the Moon or in a vacuum chamber, and only gravity is left, which treats everything equally.",
+  "source_words": 547,
+  "claims": [
+   {
+    "claim": "Without air resistance, heavy and light objects fall at the same rate.",
+    "strength": "always"
+   },
+   {
+    "claim": "For about two thousand years, following Aristotle, many people believed heavier objects fall faster.",
+    "strength": "always"
+   },
+   {
+    "claim": "Astronaut David Scott dropped a hammer and a falcon feather on the Moon in 1971 and they landed together.",
+    "strength": "always"
+   },
+   {
+    "claim": "Gravity pulls harder on objects that contain more matter.",
+    "strength": "always"
+   },
+   {
+    "claim": "Gravity acts on every bit of matter in an object, so twice the matter means twice the pull.",
+    "strength": "always"
+   },
+   {
+    "claim": "Weight is the strength of gravity's pull on an object.",
+    "strength": "always"
+   },
+   {
+    "claim": "Objects with more matter resist changes to their motion more strongly.",
+    "strength": "always"
+   },
+   {
+    "claim": "This resistance to changes in motion applies to starting, stopping and speeding up.",
+    "strength": "always"
+   },
+   {
+    "claim": "Physicists call this resistance to changes in motion inertia.",
+    "strength": "always"
+   },
+   {
+    "claim": "An object with twice the matter needs twice the force to speed up at the same rate.",
+    "strength": "always"
+   },
+   {
+    "claim": "The extra pull of gravity and the extra inertia of a heavier object cancel exactly.",
+    "strength": "always"
+   },
+   {
+    "claim": "Every object gains speed at the same rate when falling, whatever its weight.",
+    "strength": "always"
+   },
+   {
+    "claim": "Near Earth's surface, a falling object gains about 10 meters per second of speed each second.",
+    "strength": "always"
+   },
+   {
+    "claim": "That rate is roughly 22 miles per hour of speed gained each second.",
+    "strength": "always"
+   },
+   {
+    "claim": "Galileo's thought experiment showed that if heavier things fell faster, a light stone tied to a heavy one would have to fall both slower and faster than the heavy stone alone.",
+    "strength": "always"
+   },
+   {
+    "claim": "The only way to resolve Galileo's contradiction is that weight does not affect falling speed.",
+    "strength": "always"
+   },
+   {
+    "claim": "Air resistance is why everyday experience suggests heavy things fall faster.",
+    "strength": "always"
+   },
+   {
+    "claim": "A falling object must push air aside, and the air pushes back against it.",
+    "strength": "always"
+   },
+   {
+    "claim": "For compact, heavy objects, air resistance is tiny compared with gravity and barely affects the fall.",
+    "strength": "usually"
+   },
+   {
+    "claim": "For light, spread-out objects, air resistance is large compared with their weight and slows them greatly.",
+    "strength": "usually"
+   },
+   {
+    "claim": "Crumpling a sheet of paper into a ball leaves its weight unchanged but makes it fall almost as fast as a stone, because air resistance drops.",
+    "strength": "always"
+   },
+   {
+    "claim": "In a vacuum or on the Moon only gravity acts, and it accelerates all objects equally.",
+    "strength": "always"
+   }
+  ]
+ }
+]

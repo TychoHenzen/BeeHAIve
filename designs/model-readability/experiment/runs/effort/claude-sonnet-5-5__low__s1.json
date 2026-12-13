@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__low__s1",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 9654,
+    "stop_reason": "end_turn",
+    "session_id": "fb4e3df3-1a17-424a-9ee9-cc5cce7e32d0",
+    "total_cost_usd": 0.014288000000000002,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1041,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1012,
+      "output_tokens_details": {
+        "thinking_tokens": 8
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1041,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1012,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1041,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1041
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1012,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1041,
+        "webSearchRequests": 0,
+        "costUSD": 0.014288000000000002,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 8,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1041,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins made in a special way and sent to opposite ends of the galaxy. Each coin, when flipped, lands heads or tails completely at random. Yet whenever you compare notes afterward, the two coins always landed the same way: if one shows heads, so does the other. Entangled particles behave somewhat like this. Before anyone measures them, neither particle has a definite answer. The moment one is measured, the outcome for the other appears to be settled, no matter how far away it is. This is the part that sounds like instant influence, and in a real sense it is strange. Einstein called it \"spooky action at a distance.\"\n\nThe key to why you can't use this to send a message is that you don't get to choose the outcome. When Alice measures her particle, she gets a random result, heads or tails, fifty-fifty. She cannot force it to come up heads to mean \"yes\" or tails to mean \"no.\" Nature picks, and nature picks randomly. So whatever Alice \"sends\" to Bob's particle is a random result she didn't choose. It's like trying to send a message by flipping a coin: the coin carries no information from you, because you had no say in how it landed.\n\nNow look at it from Bob's side. He measures his particle and also sees heads or tails, fifty-fifty. Crucially, his results look exactly the same whether Alice measured her particle a second ago, measured it last year, or never touched it at all. Every result Bob sees is a random string of heads and tails that he can't tell apart from ordinary coin flips. There is no pattern on his end that reveals anything about what Alice did. The connection between the particles is real, but it is invisible to either person looking only at their own results.\n\nThe connection shows up only when Alice and Bob bring their records together and compare them. Then they discover the remarkable matching. But to compare records, they have to communicate in the ordinary way, by radio, phone call, or letter, all of which travel at or below the speed of light. So the correlation exists, but nobody can read it until a normal, slower-than-light message has made the trip. By the time anyone learns anything, light-speed rules have already been obeyed.\n\nA helpful way to think about it is that entanglement creates a shared coincidence, not a channel. It is like two people who each open a sealed envelope and find matching random numbers inside. The match is guaranteed and genuinely puzzling in the quantum case, because the numbers weren't written down in advance in any simple way. But neither person can use their envelope to tell the other anything, because neither controls what's inside. Physicists have proven this as a general rule, sometimes called the \"no-communication theorem\": no matter how cleverly you measure entangled particles, you cannot change the statistics of what the other person sees.\n\nThis is why entanglement is still useful despite being useless for faster-than-light messaging. Because the shared randomness is perfectly correlated and private, it can serve as a secret key for encryption that eavesdroppers can't steal without being detected, and it plays a central role in quantum computing. Entanglement lets two distant places share something deeply connected, but the universe makes sure that connection can only be read with the help of ordinary, light-speed communication.",
+    "ttft_ms": 987,
+    "type": "result",
+    "duration_ms": 12346,
+    "uuid": "3c3b7aca-f662-4d00-8492-41800d9bdb15",
+    "ttft_stream_ms": 933,
+    "time_to_request_ms": 469,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 55,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 6,
+      "init_message": 82,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 12,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 15,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 221,
+      "message_normalization": 6,
+      "client_creation": 13,
+      "request_build": 20
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 233,
+    "time_to_request_cpu_ms": 421,
+    "time_to_request_major_faults": 5529,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 42,
+      "cpu_ms": 63,
+      "major_faults": 983,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 42,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 219,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 4,
+      "headers_ms": 2,
+      "cache_break_record_ms": 3,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 933,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins made in a special way and sent to opposite ends of the galaxy. Each coin, when flipped, lands heads or tails completely at random. Yet whenever you compare notes afterward, the two coins always landed the same way: if one shows heads, so does the other. Entangled particles behave somewhat like this. Before anyone measures them, neither particle has a definite answer. The moment one is measured, the outcome for the other appears to be settled, no matter how far away it is. This is the part that sounds like instant influence, and in a real sense it is strange. Einstein called it \"spooky action at a distance.\"\n\nThe key to why you can't use this to send a message is that you don't get to choose the outcome. When Alice measures her particle, she gets a random result, heads or tails, fifty-fifty. She cannot force it to come up heads to mean \"yes\" or tails to mean \"no.\" Nature picks, and nature picks randomly. So whatever Alice \"sends\" to Bob's particle is a random result she didn't choose. It's like trying to send a message by flipping a coin: the coin carries no information from you, because you had no say in how it landed.\n\nNow look at it from Bob's side. He measures his particle and also sees heads or tails, fifty-fifty. Crucially, his results look exactly the same whether Alice measured her particle a second ago, measured it last year, or never touched it at all. Every result Bob sees is a random string of heads and tails that he can't tell apart from ordinary coin flips. There is no pattern on his end that reveals anything about what Alice did. The connection between the particles is real, but it is invisible to either person looking only at their own results.\n\nThe connection shows up only when Alice and Bob bring their records together and compare them. Then they discover the remarkable matching. But to compare records, they have to communicate in the ordinary way, by radio, phone call, or letter, all of which travel at or below the speed of light. So the correlation exists, but nobody can read it until a normal, slower-than-light message has made the trip. By the time anyone learns anything, light-speed rules have already been obeyed.\n\nA helpful way to think about it is that entanglement creates a shared coincidence, not a channel. It is like two people who each open a sealed envelope and find matching random numbers inside. The match is guaranteed and genuinely puzzling in the quantum case, because the numbers weren't written down in advance in any simple way. But neither person can use their envelope to tell the other anything, because neither controls what's inside. Physicists have proven this as a general rule, sometimes called the \"no-communication theorem\": no matter how cleverly you measure entangled particles, you cannot change the statistics of what the other person sees.\n\nThis is why entanglement is still useful despite being useless for faster-than-light messaging. Because the shared randomness is perfectly correlated and private, it can serve as a secret key for encryption that eavesdroppers can't steal without being detected, and it plays a central role in quantum computing. Entanglement lets two distant places share something deeply connected, but the universe makes sure that connection can only be read with the help of ordinary, light-speed communication.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1012,
+  "cost_usd": 0.014288000000000002,
+  "wall_s": 15.3
+}

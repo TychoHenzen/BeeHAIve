@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-4-7__max__s2",
+  "model": "claude-opus-4-7",
+  "effort": "max",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 22104,
+    "stop_reason": "end_turn",
+    "session_id": "4bf18c96-d7b9-49bf-a00e-183ecc8144e0",
+    "total_cost_usd": 0.03542,
+    "usage": {
+      "input_tokens": 1114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1194,
+      "output_tokens_details": {
+        "thinking_tokens": 223
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 1114,
+          "output_tokens": 1194,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-4-7": {
+        "inputTokens": 1114,
+        "outputTokens": 1194,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.03542,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 223,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-opus-4-7",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement really does produce one of the strangest effects in nature. If you prepare two particles in an entangled state and send them light-years apart, then measure a property of one, the other particle's matching property is instantly determined. It's tempting to imagine using this to send a message—flick a switch here, and someone on Mars sees the result before any light signal could possibly arrive. But nature has arranged things so that this trick cannot work, and the reason is subtle but beautiful.\n\nThe key fact is that when you measure one of the entangled particles, the result you personally see is completely random. Imagine the particles are like a pair of magical coins that always land on opposite faces when flipped. If I flip mine in New York and get heads, I know yours in Tokyo will read tails. But I had no control over whether I got heads or tails in the first place—it was a 50-50 outcome from my side. The person in Tokyo, looking only at their own coin, also sees a perfectly random sequence of heads and tails as flips happen. They have no way to tell whether I have already flipped mine, am about to, or exist at all. Their stream of results looks like meaningless noise until it is compared with mine.\n\nThat comparison is where the magic hides, and it is also where the speed limit sneaks back in. The correlations between the two particles only reveal themselves when both sets of results are placed side by side. To put them side by side, somebody has to carry one set of results to where the other set is—by phone, radio, letter, or any ordinary channel—and such channels are limited by the speed of light. The \"spooky\" link coordinates the two outcomes perfectly, but it does not carry a signal; it only guarantees that when the two lists are eventually matched up, they fit together in a way that no everyday physics could explain.\n\nAnother way to see it is to ask what the sender could possibly do to transmit information. To send a message, you need to choose between options: dot or dash, zero or one, yes or no. In entanglement, the sender does not choose the outcome of their measurement; the universe does. The sender can choose what kind of measurement to perform—which \"question\" to ask the particle—but it turns out that whatever they choose, the pattern of random results seen by the distant partner is exactly the same. Any possible strategy on the sender's side produces, on the receiver's side, the same statistically featureless hiss. Without a difference the receiver can detect, there is no bit of information being conveyed.\n\nSo entanglement produces a kind of cosmic coordination without communication. Two distant observers, each watching an apparently random sequence of events, later discover that their sequences were woven together in ways no local explanation can account for. This is genuinely strange, and physicists still argue about what it tells us about the nature of reality. But the strangeness is carefully packaged so that nothing useful, no message, no instruction, no influence on another person's choices, can slip through the gap. Einstein's cosmic speed limit remains intact, not by a loophole or a trick, but by a quiet mathematical conspiracy built into the rules of the quantum world.",
+    "ttft_ms": 3712,
+    "type": "result",
+    "duration_ms": 23773,
+    "uuid": "7c71969a-b0e3-4a3a-9bbd-baacfd46a750",
+    "ttft_stream_ms": 838,
+    "time_to_request_ms": 162,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 18,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 51,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 4,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 6,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 35,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 9
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 82,
+    "time_to_request_cpu_ms": 188,
+    "time_to_request_major_faults": 6027,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 16,
+      "major_faults": 587,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 9,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 34,
+      "placement_ms": 0,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1165,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement really does produce one of the strangest effects in nature. If you prepare two particles in an entangled state and send them light-years apart, then measure a property of one, the other particle's matching property is instantly determined. It's tempting to imagine using this to send a message—flick a switch here, and someone on Mars sees the result before any light signal could possibly arrive. But nature has arranged things so that this trick cannot work, and the reason is subtle but beautiful.\n\nThe key fact is that when you measure one of the entangled particles, the result you personally see is completely random. Imagine the particles are like a pair of magical coins that always land on opposite faces when flipped. If I flip mine in New York and get heads, I know yours in Tokyo will read tails. But I had no control over whether I got heads or tails in the first place—it was a 50-50 outcome from my side. The person in Tokyo, looking only at their own coin, also sees a perfectly random sequence of heads and tails as flips happen. They have no way to tell whether I have already flipped mine, am about to, or exist at all. Their stream of results looks like meaningless noise until it is compared with mine.\n\nThat comparison is where the magic hides, and it is also where the speed limit sneaks back in. The correlations between the two particles only reveal themselves when both sets of results are placed side by side. To put them side by side, somebody has to carry one set of results to where the other set is—by phone, radio, letter, or any ordinary channel—and such channels are limited by the speed of light. The \"spooky\" link coordinates the two outcomes perfectly, but it does not carry a signal; it only guarantees that when the two lists are eventually matched up, they fit together in a way that no everyday physics could explain.\n\nAnother way to see it is to ask what the sender could possibly do to transmit information. To send a message, you need to choose between options: dot or dash, zero or one, yes or no. In entanglement, the sender does not choose the outcome of their measurement; the universe does. The sender can choose what kind of measurement to perform—which \"question\" to ask the particle—but it turns out that whatever they choose, the pattern of random results seen by the distant partner is exactly the same. Any possible strategy on the sender's side produces, on the receiver's side, the same statistically featureless hiss. Without a difference the receiver can detect, there is no bit of information being conveyed.\n\nSo entanglement produces a kind of cosmic coordination without communication. Two distant observers, each watching an apparently random sequence of events, later discover that their sequences were woven together in ways no local explanation can account for. This is genuinely strange, and physicists still argue about what it tells us about the nature of reality. But the strangeness is carefully packaged so that nothing useful, no message, no instruction, no influence on another person's choices, can slip through the gap. Einstein's cosmic speed limit remains intact, not by a loophole or a trick, but by a quiet mathematical conspiracy built into the rules of the quantum world.",
+  "served_models": [
+    "claude-opus-4-7"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1194,
+  "cost_usd": 0.03542,
+  "wall_s": 24.9
+}

@@ -1,0 +1,71 @@
+/* Exam hall seen from above: off-white paper, graphite walls, blue-black
+   printed ink, a marker's red pen. Difficulty is a blue-black wash on the
+   answer sheets, always paired with a printed number. */
+
+svg { background: #f4f0e6; }
+
+text { font-family: Georgia, "Times New Roman", serif; fill: #1f2a44; }
+.head .title { font-weight: 700; fill: #1f2a44; }
+.head .stamp { font-family: Consolas, "Courier New", monospace; fill: #5b5850; }
+.head .subtitle { font-style: italic; fill: #3b3a36; }
+
+/* hall */
+.floor { fill: #ebe5d6; }
+.tile { stroke: #e0d8c6; stroke-width: 1.2; fill: none; }
+.wall { stroke: #3b3a36; stroke-width: 10; fill: none; stroke-linecap: round; filter: url(#rough); }
+.door { stroke: #6f6a5f; stroke-width: 2.5; fill: none; stroke-dasharray: 6 6; }
+.partition { stroke: #4a4842; stroke-width: 6; fill: none; stroke-linecap: round; filter: url(#rough); }
+.desk { fill: #dccaa5; stroke: #6b5a3e; stroke-width: 2; }
+.table { fill: #cdb68a; stroke: #6b5a3e; stroke-width: 2.5; filter: url(#rough); }
+.sheet { stroke: #3b3a36; stroke-width: 1.5; }
+.paper { fill: #fffdf7; stroke: #6f6a5f; stroke-width: 1.5; }
+.paper-shadow { fill: #d9d2c2; }
+.empty-slot { fill: none; stroke: #b7ad98; stroke-width: 2; stroke-dasharray: 9 8; }
+.row-sign { font-weight: 700; font-size: 26px; }
+.col-sign { font-weight: 700; font-size: 24px; fill: #3b3a36; }
+.score { font-weight: 700; font-size: 32px; }
+.score.light { fill: #ffffff; }
+.rank { font-size: 15px; }
+.rank.light { fill: #e8edf5; }
+.desk-label { font-size: 18px; }
+
+/* red pen */
+.pen { stroke: #c0392b; fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+.pen-thin { stroke: #c0392b; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pen-text { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; fill: #b03224; }
+.stamp-box { fill: none; stroke: #c0392b; stroke-width: 4; }
+.stamp-text { font-family: Consolas, "Courier New", monospace; font-weight: 700; fill: #c0392b; letter-spacing: 3px; }
+
+/* furniture */
+.cupboard { fill: #d6cbb5; stroke: #4a4842; stroke-width: 3; filter: url(#rough); }
+.shelf { fill: url(#hatch); stroke: #6f6a5f; stroke-width: 1.5; }
+.shelf-label { font-size: 17px; fill: #3b3a36; }
+.lock { fill: #8d8577; stroke: #3b3a36; stroke-width: 2; }
+.notice { fill: #fff6cf; stroke: #8a7a3a; stroke-width: 1.5; }
+.clock-face { fill: #fffdf7; stroke: #3b3a36; stroke-width: 4; }
+.clock-hand { stroke: #3b3a36; stroke-width: 4; stroke-linecap: round; }
+
+/* insets */
+.frame { fill: #fbf9f3; stroke: #3b3a36; stroke-width: 2.5; }
+.inset-title { font-weight: 700; font-size: 32px; }
+.caption { font-style: italic; font-size: 19px; fill: #3b3a36; }
+.small { font-size: 15px; fill: #3b3a36; }
+.tiny { font-size: 13px; fill: #4a4842; }
+.mono { font-family: Consolas, "Courier New", monospace; }
+.strong { font-weight: 700; }
+.muted { fill: #8a8478; }
+.marked { fill: #b03224; text-decoration: underline; }
+.axis { stroke: #6f6a5f; stroke-width: 1.5; fill: none; }
+.zero { stroke: #3b3a36; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+.whisker { stroke: #1f2a44; stroke-width: 3; stroke-linecap: round; }
+.dot { stroke: #1f2a44; stroke-width: 2; }
+.bar { fill: #c9c0ac; stroke: #6f6a5f; stroke-width: 1; }
+.band { fill: #efe8d8; }
+.card { fill: #fffdf7; stroke: #6f6a5f; stroke-width: 1.5; }
+.card-out { fill: #f3efe6; stroke: #a59d8c; stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+/* leaders */
+.lens { fill: none; stroke: #1f2a44; stroke-width: 4; }
+.leader { stroke: #1f2a44; stroke-width: 3; fill: none; stroke-dasharray: 2 7; stroke-linecap: round; }
+.halo { paint-order: stroke; stroke: #fbf9f3; stroke-width: 6px; stroke-linejoin: round; }
+.halo-floor { paint-order: stroke; stroke: #ebe5d6; stroke-width: 6px; stroke-linejoin: round; }

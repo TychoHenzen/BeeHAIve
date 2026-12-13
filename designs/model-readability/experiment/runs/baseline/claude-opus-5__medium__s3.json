@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__medium__s3",
+  "model": "claude-opus-5",
+  "effort": "medium",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 27160,
+    "stop_reason": "end_turn",
+    "session_id": "10dc9e83-8da4-4949-a99b-29d4405adb7e",
+    "total_cost_usd": 0.052930000000000005,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1047,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1698,
+      "output_tokens_details": {
+        "thinking_tokens": 17
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1047,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1698,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1047,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1047
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 1698,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1047,
+        "webSearchRequests": 0,
+        "costUSD": 0.052930000000000005,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 17,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1047,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is often described in a way that makes it sound like a telephone line between particles: measure one, and the other \"instantly knows.\" The strange thing is that the first half of that description is roughly right, and the second half still doesn't let you send a message. Understanding why requires being careful about what a message actually is.\n\nStart with what entanglement gives you. Suppose you prepare two particles together in a special shared state and send one to Alice in Tokyo and one to Bob in Lima. Each particle has a property — call it spin, though the details don't matter — that can come out \"up\" or \"down\" when measured. The entangled state is arranged so that the two answers are always opposite: if Alice gets up, Bob gets down, and vice versa. Quantum mechanics insists that neither particle has a definite answer before measurement; the pair only has a definite relationship. So when Alice measures and gets \"up,\" it is genuinely true that Bob's particle, however far away, is now committed to \"down.\" That commitment does seem to happen immediately, and physicists have confirmed experimentally that no slower, local explanation involving hidden pre-set answers can reproduce the full pattern of correlations.\n\nHere is the catch. When Alice measures her particle, she cannot choose which result she gets. She gets up or down with fifty-fifty odds, and nothing she does — not the timing, not the orientation of her equipment, not how hard she concentrates — biases that coin flip. The randomness is fundamental, not a limitation of her instruments. So Alice has no lever to push. A message requires the sender to make a choice that the receiver can detect, and entanglement hands Alice no choice to make. She can only receive a random number that happens to be correlated with Bob's random number.\n\nLook at it from Bob's side and the point becomes even sharper. Bob measures his particle and gets, say, \"down.\" That is exactly what he would have gotten with fifty-fifty probability whether or not Alice had measured hers, whether she measured a minute ago or will measure next week, whether she measured at all. His results are a stream of random ups and downs, statistically indistinguishable from flipping a fair coin. There is no feature of his data — no shift in the average, no change in the distribution, nothing however subtle — that depends on what Alice did. This is not a lucky accident; it is a theorem. The mathematics of quantum mechanics guarantees that local measurements on one half of an entangled pair produce statistics completely independent of anything done to the other half. The result is sometimes called the no-communication theorem.\n\nThe correlation only becomes visible when the two sets of results are brought together and compared, and that comparison requires an ordinary conversation — a phone call, an email, a radio signal — travelling at or below the speed of light. Only then does anyone notice that Alice's list of ups and downs is the exact mirror image of Bob's. The spooky pattern is real, but it lives in the relationship between the two datasets, and relationships can't be read off from one side alone. It's a bit like being handed one half of a torn photograph: the fact that the tear matches perfectly is remarkable, but you learn nothing about the other half's contents until someone physically brings it to you.\n\nA useful analogy, imperfect but clarifying: imagine a machine that prints two identical copies of a random secret code, sealed in envelopes, and mails one to each of you. Opening your envelope tells you instantly what the other envelope says. No information travelled; the correlation was established back when the envelopes were made and shipped, at ordinary speeds. Entanglement is genuinely stranger than this — the envelope analogy fails to reproduce certain correlations that appear when Alice and Bob choose among different kinds of measurements, which is precisely what Bell's experiments demonstrate — but it captures the essential bookkeeping. Whatever was shared between Alice and Bob was shared when the particles were together and then carried apart no faster than light. The measurement reveals something about that shared history; it does not transmit anything new.\n\nSo the honest summary is that entanglement produces correlations too strong to be explained by any local, pre-arranged story, and that those correlations are nonetheless useless for signalling, because the price of the strong correlation is that each side's individual outcomes are perfectly random and perfectly uncontrollable. Nature appears to have threaded a very fine needle: the non-locality is real, but it is packaged so that no one can exploit it to outrun light. This is not a loophole physicists are hoping to close — it is a structural feature, and the reason quantum mechanics and relativity coexist without contradiction.\n\nEntanglement is still enormously useful, incidentally; it just can't be used alone. In quantum teleportation, Alice can transfer the full quantum state of a particle to Bob, but only by also sending him two classical bits over a normal channel — without that light-speed-limited message, Bob's particle is useless garbage. In quantum cryptography, entanglement lets Alice and Bob generate a shared secret key that no eavesdropper can have copied, but they still have to send their encrypted messages the old-fashioned way. In every application, entanglement supplies a kind of pre-shared correlation that makes classical communication more powerful, never a replacement for it.",
+    "ttft_ms": 1634,
+    "type": "result",
+    "duration_ms": 29306,
+    "uuid": "9f83fb4f-4ae8-4942-9b0a-574994e2fda9",
+    "ttft_stream_ms": 995,
+    "time_to_request_ms": 232,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 17,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 69,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 9,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 83,
+      "message_normalization": 5,
+      "client_creation": 5,
+      "request_build": 11
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 113,
+    "time_to_request_cpu_ms": 421,
+    "time_to_request_major_faults": 6490,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 8,
+      "cpu_ms": 32,
+      "major_faults": 554,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 8,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 81,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 996,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is often described in a way that makes it sound like a telephone line between particles: measure one, and the other \"instantly knows.\" The strange thing is that the first half of that description is roughly right, and the second half still doesn't let you send a message. Understanding why requires being careful about what a message actually is.\n\nStart with what entanglement gives you. Suppose you prepare two particles together in a special shared state and send one to Alice in Tokyo and one to Bob in Lima. Each particle has a property — call it spin, though the details don't matter — that can come out \"up\" or \"down\" when measured. The entangled state is arranged so that the two answers are always opposite: if Alice gets up, Bob gets down, and vice versa. Quantum mechanics insists that neither particle has a definite answer before measurement; the pair only has a definite relationship. So when Alice measures and gets \"up,\" it is genuinely true that Bob's particle, however far away, is now committed to \"down.\" That commitment does seem to happen immediately, and physicists have confirmed experimentally that no slower, local explanation involving hidden pre-set answers can reproduce the full pattern of correlations.\n\nHere is the catch. When Alice measures her particle, she cannot choose which result she gets. She gets up or down with fifty-fifty odds, and nothing she does — not the timing, not the orientation of her equipment, not how hard she concentrates — biases that coin flip. The randomness is fundamental, not a limitation of her instruments. So Alice has no lever to push. A message requires the sender to make a choice that the receiver can detect, and entanglement hands Alice no choice to make. She can only receive a random number that happens to be correlated with Bob's random number.\n\nLook at it from Bob's side and the point becomes even sharper. Bob measures his particle and gets, say, \"down.\" That is exactly what he would have gotten with fifty-fifty probability whether or not Alice had measured hers, whether she measured a minute ago or will measure next week, whether she measured at all. His results are a stream of random ups and downs, statistically indistinguishable from flipping a fair coin. There is no feature of his data — no shift in the average, no change in the distribution, nothing however subtle — that depends on what Alice did. This is not a lucky accident; it is a theorem. The mathematics of quantum mechanics guarantees that local measurements on one half of an entangled pair produce statistics completely independent of anything done to the other half. The result is sometimes called the no-communication theorem.\n\nThe correlation only becomes visible when the two sets of results are brought together and compared, and that comparison requires an ordinary conversation — a phone call, an email, a radio signal — travelling at or below the speed of light. Only then does anyone notice that Alice's list of ups and downs is the exact mirror image of Bob's. The spooky pattern is real, but it lives in the relationship between the two datasets, and relationships can't be read off from one side alone. It's a bit like being handed one half of a torn photograph: the fact that the tear matches perfectly is remarkable, but you learn nothing about the other half's contents until someone physically brings it to you.\n\nA useful analogy, imperfect but clarifying: imagine a machine that prints two identical copies of a random secret code, sealed in envelopes, and mails one to each of you. Opening your envelope tells you instantly what the other envelope says. No information travelled; the correlation was established back when the envelopes were made and shipped, at ordinary speeds. Entanglement is genuinely stranger than this — the envelope analogy fails to reproduce certain correlations that appear when Alice and Bob choose among different kinds of measurements, which is precisely what Bell's experiments demonstrate — but it captures the essential bookkeeping. Whatever was shared between Alice and Bob was shared when the particles were together and then carried apart no faster than light. The measurement reveals something about that shared history; it does not transmit anything new.\n\nSo the honest summary is that entanglement produces correlations too strong to be explained by any local, pre-arranged story, and that those correlations are nonetheless useless for signalling, because the price of the strong correlation is that each side's individual outcomes are perfectly random and perfectly uncontrollable. Nature appears to have threaded a very fine needle: the non-locality is real, but it is packaged so that no one can exploit it to outrun light. This is not a loophole physicists are hoping to close — it is a structural feature, and the reason quantum mechanics and relativity coexist without contradiction.\n\nEntanglement is still enormously useful, incidentally; it just can't be used alone. In quantum teleportation, Alice can transfer the full quantum state of a particle to Bob, but only by also sending him two classical bits over a normal channel — without that light-speed-limited message, Bob's particle is useless garbage. In quantum cryptography, entanglement lets Alice and Bob generate a shared secret key that no eavesdropper can have copied, but they still have to send their encrypted messages the old-fashioned way. In every application, entanglement supplies a kind of pre-shared correlation that makes classical communication more powerful, never a replacement for it.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1698,
+  "cost_usd": 0.052930000000000005,
+  "wall_s": 30.6
+}

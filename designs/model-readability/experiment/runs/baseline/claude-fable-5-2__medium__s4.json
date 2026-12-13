@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5-2__medium__s4",
+  "model": "claude-fable-5-2",
+  "effort": "medium",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 9891,
+    "stop_reason": "end_turn",
+    "session_id": "074f861f-df00-4727-b720-fcdb6720e77f",
+    "total_cost_usd": 0.043672,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1026,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 681,
+      "output_tokens_details": {
+        "thinking_tokens": 43
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1026,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 681,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1026,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1026
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 2,
+        "outputTokens": 681,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1026,
+        "webSearchRequests": 0,
+        "costUSD": 0.043672,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 43,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1026,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The short answer is that entanglement gives two people perfectly matched random results, and randomness that you cannot control cannot carry a message.\n\nImagine two entangled particles sent to two distant people, Alice and Bob. When Alice measures hers, she gets a result, say \"up\" or \"down,\" and she has no say in which one. It is as random as a coin flip. Bob's result will be correlated with hers: in a simple setup, if she got \"up,\" he gets \"down.\" But from Bob's side, all he ever sees is his own string of random ups and downs. That string looks exactly the same whether Alice measured first, measured afterward, or went home without measuring at all. Nothing in his results tells him what she did.\n\nTo send a message, Alice would need to force her particle to come out \"up\" or \"down\" on purpose, so that Bob's result spelled out something she chose. Quantum mechanics does not allow this. She can choose what kind of measurement to make, but not its outcome. If she does try to set her particle to a particular state, that breaks the entanglement, and Bob's particle no longer has any connection to hers.\n\nThe link between the particles only shows up when Alice and Bob compare notes. Placed side by side, their two lists of results match in a way that no coincidence could explain. But comparing notes requires an ordinary phone call, email, or letter, which travels at the speed of light or slower. Before that comparison, each of them holds only meaningless noise.\n\nA rough analogy is two sealed envelopes, each containing one glove from the same pair. If you open yours on Mars and find the left glove, you instantly know the one on Earth is the right. You learned something about a faraway place, but no signal went there, and you could not have used the envelopes to tell anyone anything.\n\nEntanglement is stranger than gloves, because experiments show the particles do not have settled results before they are measured, which is why physicists find it so remarkable. But the conclusion about messaging is the same: knowing instantly what the other person will find is not the same as being able to tell them something.",
+    "ttft_ms": 2886,
+    "type": "result",
+    "duration_ms": 11555,
+    "uuid": "b5ccbd66-6a20-468d-907d-8b5c228a68bf",
+    "ttft_stream_ms": 2398,
+    "time_to_request_ms": 503,
+    "time_to_request_phases_ms": {
+      "other": 9,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 21,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 72,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 5,
+      "message_prep": 3,
+      "model_config_wait": 303,
+      "autocompact": 3,
+      "request_announcements": 14,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 28,
+      "message_normalization": 3,
+      "client_creation": 7,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 90,
+    "time_to_request_cpu_ms": 625,
+    "time_to_request_major_faults": 6894,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 10,
+      "cpu_ms": 16,
+      "major_faults": 23,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 10,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 26,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 2399,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "The short answer is that entanglement gives two people perfectly matched random results, and randomness that you cannot control cannot carry a message.\n\nImagine two entangled particles sent to two distant people, Alice and Bob. When Alice measures hers, she gets a result, say \"up\" or \"down,\" and she has no say in which one. It is as random as a coin flip. Bob's result will be correlated with hers: in a simple setup, if she got \"up,\" he gets \"down.\" But from Bob's side, all he ever sees is his own string of random ups and downs. That string looks exactly the same whether Alice measured first, measured afterward, or went home without measuring at all. Nothing in his results tells him what she did.\n\nTo send a message, Alice would need to force her particle to come out \"up\" or \"down\" on purpose, so that Bob's result spelled out something she chose. Quantum mechanics does not allow this. She can choose what kind of measurement to make, but not its outcome. If she does try to set her particle to a particular state, that breaks the entanglement, and Bob's particle no longer has any connection to hers.\n\nThe link between the particles only shows up when Alice and Bob compare notes. Placed side by side, their two lists of results match in a way that no coincidence could explain. But comparing notes requires an ordinary phone call, email, or letter, which travels at the speed of light or slower. Before that comparison, each of them holds only meaningless noise.\n\nA rough analogy is two sealed envelopes, each containing one glove from the same pair. If you open yours on Mars and find the left glove, you instantly know the one on Earth is the right. You learned something about a faraway place, but no signal went there, and you could not have used the envelopes to tell anyone anything.\n\nEntanglement is stranger than gloves, because experiments show the particles do not have settled results before they are measured, which is why physicists find it so remarkable. But the conclusion about messaging is the same: knowing instantly what the other person will find is not the same as being able to tell them something.",
+  "served_models": [
+    "claude-fable-5-2"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 681,
+  "cost_usd": 0.043672,
+  "wall_s": 13.2
+}

@@ -5,6 +5,8 @@
 import { DAY_MS, MOST_PAGES, PAGE_SIZE, reachedStart } from "./overview-model.js";
 import { batches } from "./run-outcomes.js";
 
+export { throttled } from "./throttle.js";
+
 const never = () => false;
 
 // Every run on the pages that reach back to the day before nowMs, and whether
@@ -34,38 +36,4 @@ export async function readOutcomes(api, ids, outcomes, { onBatch = () => {}, sto
     Object.assign(outcomes, reply?.outcomes ?? {});
     onBatch();
   }
-}
-
-// Runs `read` at most once every `everyMs`, and never while a read is still
-// under way, however often `soon` is called. A call to `soon` inside the wait
-// runs once the wait ends; when a read is still going by then, it is dropped,
-// and the next call to `soon` asks again. After `stop` nothing runs. `read`
-// handles its own errors, because nothing waits on the timer that starts it.
-export function throttled(read, everyMs, clock = Date.now) {
-  let last = -Infinity;
-  let timer = null;
-  let reading = false;
-  let stopped = false;
-  async function run() {
-    timer = null;
-    if (reading || stopped) return;
-    reading = true;
-    last = clock();
-    try {
-      await read();
-    } finally {
-      reading = false;
-    }
-  }
-  return {
-    soon() {
-      if (timer !== null || stopped) return;
-      timer = setTimeout(run, Math.max(0, last + everyMs - clock()));
-    },
-    stop() {
-      stopped = true;
-      clearTimeout(timer);
-      timer = null;
-    },
-  };
 }

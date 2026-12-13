@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__xhigh__s1",
+  "model": "claude-opus-5",
+  "effort": "xhigh",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 45302,
+    "stop_reason": "end_turn",
+    "session_id": "87541a37-eb03-4dcf-a299-f933533008f1",
+    "total_cost_usd": 0.08062,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1046,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2806,
+      "output_tokens_details": {
+        "thinking_tokens": 1107
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1046,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2806,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1046,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1046
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 2806,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1046,
+        "webSearchRequests": 0,
+        "costUSD": 0.08062,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 1107,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1046,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine a machine that makes pairs of particles and shoots one to you in Tokyo and one to a friend in Lima. Each particle has a property — call it \"spin\" — that, when you measure it, comes out either *up* or *down*. The pairs are prepared so that the two answers are always opposite: if you get up, your friend gets down, every single time, no matter how far apart you are and no matter how soon after each other you look. This is entanglement, and the correlation is real, experimentally confirmed thousands of times, and genuinely strange. The reason it can't carry a message is not that the effect is weak or that the engineering is hard. It's something more basic: the correlation is perfect, but the individual answers are not yours to choose.\n\nHere is the crux. To send a message, you need to control something that the receiver can detect. You need to be able to decide between \"up\" and \"down\" the way you decide between \"0\" and \"1\" when typing a bit. But a quantum measurement does not work like a switch you flip; it works like a coin you toss. When you measure your particle, you get up or down with fifty-fifty odds, and nothing you do changes those odds. You cannot coax it, aim it, or bias it. You are not a typist at a keyboard, you are a person rolling dice and writing down what comes up. Your friend in Lima reliably gets the opposite of your roll — but since your roll is random, what she receives is also just a random sequence. A random sequence carries no news.\n\nYou might hope to cheat by varying *how* you measure rather than *what* you get — measuring along a different axis, say, or choosing not to measure at all. This turns out not to help either, and that is the deep part. If your friend looks only at her own particles and tabulates her results, she gets a fifty-fifty mix of ups and downs. If you measure along a different axis first, she still gets fifty-fifty. If you throw your particle into the sun without measuring it, she still gets fifty-fifty. Nothing she can do on her end — no clever instrument, no statistical analysis of a billion particles — produces a result that depends on your choices. This is a proven consequence of the theory, not a practical limitation, and it has a name: the no-signaling theorem. Anything she could possibly observe locally is mathematically guaranteed to look identical whatever you do.\n\nSo where does the famous correlation actually show up? Only when the two of you put your lists side by side. Your column of ups and downs and her column of ups and downs are each individually meaningless noise; laid against each other, they match perfectly, line by line, in a way that is impossible to explain by any ordinary mechanism. But to lay them side by side, somebody has to send somebody else a list — by phone, email, radio, a letter in the mail. And that transmission crawls along at the speed of light or slower, like everything else. The spooky part of entanglement is locked inside a comparison that requires a perfectly ordinary, perfectly slow message to unlock it.\n\nIt's tempting to defuse all of this with an analogy: the machine is just splitting a pair of gloves, one left and one right, and sealing each in a box. Of course the boxes are correlated, and of course that's not communication — the answers were fixed when the gloves were packed. That analogy gets the no-signaling part exactly right, and it's worth holding onto for that purpose. But it's wrong about the physics, and importantly so. In the 1960s John Bell showed that if the particles carried predetermined answers like gloves, certain patterns of correlation would be mathematically impossible, and experiments have since found exactly those impossible patterns. So the glove story is too tame. The correlation is not a pre-packed agreement; it is something genuinely without classical precedent. The point is that being weirder than gloves does not make entanglement more useful for signaling, because the obstacle isn't the nature of the correlation, it's the randomness of each individual outcome.\n\nIt also helps to be careful about what \"instantly affects the other particle\" means. What changes instantly when you measure is the *description* — the best possible prediction anyone can make about the distant particle. Before, you'd have said fifty-fifty; after, you'd say \"definitely down.\" But a prediction is not a push. Nothing locally detectable happens in Lima at the moment you look in Tokyo. Physicists disagree, sometimes heatedly, about what is \"really\" going on underneath — whether something travels, whether both outcomes happen, whether the question is even well posed — and the honest situation is that these interpretations are unsettled. What they all agree on is the prediction: no local measurement reveals the distant choice, so no message gets through.\n\nNone of this makes entanglement useless. It's the backbone of quantum key distribution, where two parties exploit shared randomness to build an eavesdrop-proof encryption key — note that it gives them a *key*, not a message, which is precisely the kind of thing random correlated noise is good for. And in quantum teleportation, entanglement lets you transfer a particle's exact quantum state to a distant lab, but the recipe explicitly requires sending a couple of ordinary classical bits by ordinary means. Without that slow phone call, the distant lab holds nothing but noise. Entanglement is a remarkable resource, but it always needs a conventional channel as its partner, and that partner sets the speed limit.",
+    "ttft_ms": 17796,
+    "type": "result",
+    "duration_ms": 48557,
+    "uuid": "34a492c1-37ec-4ccf-bcd2-94f77410d566",
+    "ttft_stream_ms": 1074,
+    "time_to_request_ms": 303,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 60,
+      "input_hooks": 5,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 75,
+      "init_frame_send": 2,
+      "engine_pickup": 3,
+      "loop_entry": 8,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 4,
+      "request_announcements": 18,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 70,
+      "message_normalization": 5,
+      "client_creation": 7,
+      "request_build": 17
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 199,
+    "time_to_request_cpu_ms": 375,
+    "time_to_request_major_faults": 6600,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 46,
+      "cpu_ms": 61,
+      "major_faults": 1229,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 46,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 68,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 1,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1075,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine a machine that makes pairs of particles and shoots one to you in Tokyo and one to a friend in Lima. Each particle has a property — call it \"spin\" — that, when you measure it, comes out either *up* or *down*. The pairs are prepared so that the two answers are always opposite: if you get up, your friend gets down, every single time, no matter how far apart you are and no matter how soon after each other you look. This is entanglement, and the correlation is real, experimentally confirmed thousands of times, and genuinely strange. The reason it can't carry a message is not that the effect is weak or that the engineering is hard. It's something more basic: the correlation is perfect, but the individual answers are not yours to choose.\n\nHere is the crux. To send a message, you need to control something that the receiver can detect. You need to be able to decide between \"up\" and \"down\" the way you decide between \"0\" and \"1\" when typing a bit. But a quantum measurement does not work like a switch you flip; it works like a coin you toss. When you measure your particle, you get up or down with fifty-fifty odds, and nothing you do changes those odds. You cannot coax it, aim it, or bias it. You are not a typist at a keyboard, you are a person rolling dice and writing down what comes up. Your friend in Lima reliably gets the opposite of your roll — but since your roll is random, what she receives is also just a random sequence. A random sequence carries no news.\n\nYou might hope to cheat by varying *how* you measure rather than *what* you get — measuring along a different axis, say, or choosing not to measure at all. This turns out not to help either, and that is the deep part. If your friend looks only at her own particles and tabulates her results, she gets a fifty-fifty mix of ups and downs. If you measure along a different axis first, she still gets fifty-fifty. If you throw your particle into the sun without measuring it, she still gets fifty-fifty. Nothing she can do on her end — no clever instrument, no statistical analysis of a billion particles — produces a result that depends on your choices. This is a proven consequence of the theory, not a practical limitation, and it has a name: the no-signaling theorem. Anything she could possibly observe locally is mathematically guaranteed to look identical whatever you do.\n\nSo where does the famous correlation actually show up? Only when the two of you put your lists side by side. Your column of ups and downs and her column of ups and downs are each individually meaningless noise; laid against each other, they match perfectly, line by line, in a way that is impossible to explain by any ordinary mechanism. But to lay them side by side, somebody has to send somebody else a list — by phone, email, radio, a letter in the mail. And that transmission crawls along at the speed of light or slower, like everything else. The spooky part of entanglement is locked inside a comparison that requires a perfectly ordinary, perfectly slow message to unlock it.\n\nIt's tempting to defuse all of this with an analogy: the machine is just splitting a pair of gloves, one left and one right, and sealing each in a box. Of course the boxes are correlated, and of course that's not communication — the answers were fixed when the gloves were packed. That analogy gets the no-signaling part exactly right, and it's worth holding onto for that purpose. But it's wrong about the physics, and importantly so. In the 1960s John Bell showed that if the particles carried predetermined answers like gloves, certain patterns of correlation would be mathematically impossible, and experiments have since found exactly those impossible patterns. So the glove story is too tame. The correlation is not a pre-packed agreement; it is something genuinely without classical precedent. The point is that being weirder than gloves does not make entanglement more useful for signaling, because the obstacle isn't the nature of the correlation, it's the randomness of each individual outcome.\n\nIt also helps to be careful about what \"instantly affects the other particle\" means. What changes instantly when you measure is the *description* — the best possible prediction anyone can make about the distant particle. Before, you'd have said fifty-fifty; after, you'd say \"definitely down.\" But a prediction is not a push. Nothing locally detectable happens in Lima at the moment you look in Tokyo. Physicists disagree, sometimes heatedly, about what is \"really\" going on underneath — whether something travels, whether both outcomes happen, whether the question is even well posed — and the honest situation is that these interpretations are unsettled. What they all agree on is the prediction: no local measurement reveals the distant choice, so no message gets through.\n\nNone of this makes entanglement useless. It's the backbone of quantum key distribution, where two parties exploit shared randomness to build an eavesdrop-proof encryption key — note that it gives them a *key*, not a message, which is precisely the kind of thing random correlated noise is good for. And in quantum teleportation, entanglement lets you transfer a particle's exact quantum state to a distant lab, but the recipe explicitly requires sending a couple of ordinary classical bits by ordinary means. Without that slow phone call, the distant lab holds nothing but noise. Entanglement is a remarkable resource, but it always needs a conventional channel as its partner, and that partner sets the speed limit.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2806,
+  "cost_usd": 0.08062,
+  "wall_s": 53.7
+}

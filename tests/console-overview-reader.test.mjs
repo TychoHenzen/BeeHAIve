@@ -126,7 +126,7 @@ test("a refresh runs at once, then at most once per wait, and never after stop",
   assert.equal(reads, 2);
 });
 
-test("a refresh that comes due while a slow read is still going is dropped", async (t) => {
+test("a refresh asked for during a slow read runs once after it, and only once", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   let now = 0;
   let reads = 0;
@@ -142,14 +142,21 @@ test("a refresh that comes due while a slow read is still going is dropped", asy
   reader.soon();
   t.mock.timers.tick(1);
   assert.equal(reads, 1);
+  // Events keep arriving while the read is going: no second read starts.
+  reader.soon();
   reader.soon();
   now = 100;
   t.mock.timers.tick(100);
   assert.equal(reads, 1);
+  // Once it ends, one more read shows what changed meanwhile.
+  now = 250;
   finish();
   await settle();
-  // The read is done, so the next request runs as soon as it is asked for.
-  reader.soon();
   t.mock.timers.tick(1);
+  assert.equal(reads, 2);
+  // Nothing asked during the second read, so no third follows it.
+  finish();
+  await settle();
+  t.mock.timers.tick(1000);
   assert.equal(reads, 2);
 });

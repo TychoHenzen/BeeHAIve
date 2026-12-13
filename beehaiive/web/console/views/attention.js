@@ -12,6 +12,7 @@ import {
   itemWorkflow,
   questionGroups,
 } from "../queue-model.js";
+import { LIVE_REFRESH_MS, throttled } from "../throttle.js";
 
 export default {
   id: "attention",
@@ -45,7 +46,9 @@ export default {
     let queue = {};
     const keyOf = (item) => itemKey(item, itemRefusal(queue, item));
     const panelOf = (item) => panels.get(keyOf(item));
-    const refresh = () => (load(), ctx.refreshAttention());
+    // Live events come in bursts while runs work, so they share one gate.
+    const reader = throttled(() => load(), LIVE_REFRESH_MS);
+    const refresh = () => (reader.soon(), ctx.refreshAttention());
     const send = (item) => (picked, text) => ctx.api.answerItem(itemAnswerBody(item, picked, text));
     const newPanel = (item) =>
       attentionPanel(
@@ -181,7 +184,11 @@ export default {
       return article;
     }
 
-    load();
-    return ctx.live.subscribe(load);
+    reader.soon();
+    const unsubscribe = ctx.live.subscribe(reader.soon);
+    return () => {
+      reader.stop();
+      unsubscribe();
+    };
   },
 };

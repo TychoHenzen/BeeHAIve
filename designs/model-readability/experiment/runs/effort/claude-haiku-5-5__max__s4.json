@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__max__s4",
+  "model": "claude-haiku-5-5",
+  "effort": "max",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 121814,
+    "stop_reason": "end_turn",
+    "session_id": "f925c48c-b6e5-48b4-a1b9-40407138a489",
+    "total_cost_usd": 0.013815000000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1054,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 27208,
+      "output_tokens_details": {
+        "thinking_tokens": 25994
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1054,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 27208,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1054,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1054
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 27208,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1054,
+        "webSearchRequests": 0,
+        "costUSD": 0.013815000000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 25994,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1054,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The link in entanglement is real, but it can only be seen after the two sets of results are compared, and that comparison has to travel at ordinary speed. Here is the basic setup. Two particles are created together so that a property of each, such as spin (which can be measured along any direction and always comes out as either \"up\" or \"down\"), is linked to the other. Picture Alice and Bob, the standard names for two distant observers in physics, each holding one of the particles. For one common kind of pair, if they both measure along the same direction, their answers are always opposite. Yet if you look at either particle alone, its answer looks like a pure coin flip. Neither Alice nor Bob can choose it, predict it, or nudge it toward one result. The matching only shows up when the two lists of results are placed side by side.\n\nThis is where the hope of instant messaging falls apart. It is tempting to think that Alice's measurement reaches across and sets Bob's particle, which would let her send a signal by choosing what to measure. But her choice only shapes the overall pattern of matches and mismatches between the two lists. Bob, looking only at his own results, sees a stream of coin flips, and every measurement he can make on his own particle has exactly the same odds no matter what Alice does. Whether she measures, which direction she picks, or whether she does nothing at all, the odds of what Bob sees stay the same. A message requires a difference the receiver can detect, and on Bob's side there is no difference to detect.\n\nThe only way to see the connection is to bring the two lists together, and that requires an ordinary signal such as a phone call, a radio message, or a letter. All of these are limited by the speed of light. So the instantaneous correlation is real, but nothing useful travels through it. Until Bob receives Alice's list, the pattern is invisible to him, and the list itself can only arrive as fast as light allows.\n\nA familiar picture helps. Pack a left glove in one box and a right glove in another, mail them to opposite ends of the world, and opening one box tells you instantly what the other contains. But you did not choose which glove you got, so there is no way to use the pair to send a message. Entanglement is stranger than gloves, though. Experiments since the early 1980s, and especially more decisive tests in 2015, show that its correlations cannot be explained by the particles simply carrying pre-set answers, which is the assumption the glove picture relies on. The message problem, however, is the same in both cases. Learning something instantly is not the same as being able to choose what you learn.\n\nPhysicists have tried to find a way around this. A natural idea is to make many copies of Bob's particle so that repeated measurements could reveal a subtle shift in the odds caused by Alice's choices. In 1982, the physicist Nick Herbert proposed a version of this, and it was quickly shown to fail. The obstacle is the no-cloning theorem, which says that an unknown quantum state cannot be copied perfectly, so the copies needed to detect a shift simply cannot be made. This is not just a case of nobody having found the right trick yet. The no-signaling principle, as physicists call it, follows directly from the standard rules of quantum mechanics, so no arrangement of entangled particles and measurements can get around it.\n\nEntanglement is still genuinely useful. It is used in quantum cryptography, which can detect eavesdroppers, and in quantum teleportation, which moves the quantum state of one particle onto a distant one. But in each case the results still depend on ordinary messages traveling no faster than light. Physicists still debate what is physically happening when a measurement occurs, and different interpretations of quantum theory, which are competing accounts of what the math means, tell that story in different ways. Yet every one of them agrees on the crucial point: however the connection is understood, it cannot carry a message.",
+    "ttft_ms": 118843,
+    "type": "result",
+    "duration_ms": 123570,
+    "uuid": "358ab760-5c1c-4d79-a266-9828768169f6",
+    "ttft_stream_ms": 849,
+    "time_to_request_ms": 174,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 37,
+      "input_hooks": 2,
+      "conversation_append": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 37,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 2,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 1,
+      "model_gates": 0,
+      "tool_schema_build": 46,
+      "message_normalization": 3,
+      "client_creation": 4,
+      "request_build": 9
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 96,
+    "time_to_request_cpu_ms": 219,
+    "time_to_request_major_faults": 6321,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 28,
+      "cpu_ms": 62,
+      "major_faults": 1206,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 4,
+      "ambient_wait_ms": 28,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 44,
+      "placement_ms": 0,
+      "render_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 2,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 849,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "The link in entanglement is real, but it can only be seen after the two sets of results are compared, and that comparison has to travel at ordinary speed. Here is the basic setup. Two particles are created together so that a property of each, such as spin (which can be measured along any direction and always comes out as either \"up\" or \"down\"), is linked to the other. Picture Alice and Bob, the standard names for two distant observers in physics, each holding one of the particles. For one common kind of pair, if they both measure along the same direction, their answers are always opposite. Yet if you look at either particle alone, its answer looks like a pure coin flip. Neither Alice nor Bob can choose it, predict it, or nudge it toward one result. The matching only shows up when the two lists of results are placed side by side.\n\nThis is where the hope of instant messaging falls apart. It is tempting to think that Alice's measurement reaches across and sets Bob's particle, which would let her send a signal by choosing what to measure. But her choice only shapes the overall pattern of matches and mismatches between the two lists. Bob, looking only at his own results, sees a stream of coin flips, and every measurement he can make on his own particle has exactly the same odds no matter what Alice does. Whether she measures, which direction she picks, or whether she does nothing at all, the odds of what Bob sees stay the same. A message requires a difference the receiver can detect, and on Bob's side there is no difference to detect.\n\nThe only way to see the connection is to bring the two lists together, and that requires an ordinary signal such as a phone call, a radio message, or a letter. All of these are limited by the speed of light. So the instantaneous correlation is real, but nothing useful travels through it. Until Bob receives Alice's list, the pattern is invisible to him, and the list itself can only arrive as fast as light allows.\n\nA familiar picture helps. Pack a left glove in one box and a right glove in another, mail them to opposite ends of the world, and opening one box tells you instantly what the other contains. But you did not choose which glove you got, so there is no way to use the pair to send a message. Entanglement is stranger than gloves, though. Experiments since the early 1980s, and especially more decisive tests in 2015, show that its correlations cannot be explained by the particles simply carrying pre-set answers, which is the assumption the glove picture relies on. The message problem, however, is the same in both cases. Learning something instantly is not the same as being able to choose what you learn.\n\nPhysicists have tried to find a way around this. A natural idea is to make many copies of Bob's particle so that repeated measurements could reveal a subtle shift in the odds caused by Alice's choices. In 1982, the physicist Nick Herbert proposed a version of this, and it was quickly shown to fail. The obstacle is the no-cloning theorem, which says that an unknown quantum state cannot be copied perfectly, so the copies needed to detect a shift simply cannot be made. This is not just a case of nobody having found the right trick yet. The no-signaling principle, as physicists call it, follows directly from the standard rules of quantum mechanics, so no arrangement of entangled particles and measurements can get around it.\n\nEntanglement is still genuinely useful. It is used in quantum cryptography, which can detect eavesdroppers, and in quantum teleportation, which moves the quantum state of one particle onto a distant one. But in each case the results still depend on ordinary messages traveling no faster than light. Physicists still debate what is physically happening when a measurement occurs, and different interpretations of quantum theory, which are competing accounts of what the math means, tell that story in different ways. Yet every one of them agrees on the crucial point: however the connection is understood, it cannot carry a message.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 27208,
+  "cost_usd": 0.013815000000000001,
+  "wall_s": 124.8
+}

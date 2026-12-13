@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__medium__s5",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "sample": 5,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 8572,
+    "stop_reason": "end_turn",
+    "session_id": "1036f2d7-31c0-4bfe-b22c-8d7bde86032c",
+    "total_cost_usd": 0.013116,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1038,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 896,
+      "output_tokens_details": {
+        "thinking_tokens": 17
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1038,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 896,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1038,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1038
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 896,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1038,
+        "webSearchRequests": 0,
+        "costUSD": 0.013116,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 17,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1038,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been linked in a special quantum way and then carried far apart, one to you in New York and one to a friend on Mars. Neither coin has a definite heads or tails until someone looks. When you look at yours and see heads, you know instantly that your friend's coin will show tails, even though Mars is light-minutes away. It's tempting to think you've just \"done something\" to the distant coin, and that you could use this to send a message faster than light. But you can't, and the reason comes down to one simple fact: you don't get to choose what your coin shows.\n\nWhen you look at your entangled coin, the result is completely random. Fifty percent of the time it's heads, fifty percent tails, and nothing you do can push it one way or the other. So suppose you and your friend agree on a code: heads means \"yes,\" tails means \"no.\" When you look, you don't get to pick heads. You just find out which one nature handed you. Your friend's coin is correlated with yours, but since yours was random, theirs is random too. You haven't put any of your own choice into the system, so there's no message in it to send.\n\nFrom your friend's side, the situation looks even less like communication. If they look at their coin, they just see a random result. They see heads half the time and tails half the time, exactly as they would if you had never touched your coin, or never existed. Nothing about their coin changes in a way they could detect when you make your measurement. The pattern only shows up later, when the two of you compare notes and notice that your results were perfectly opposite every time. And comparing notes requires an ordinary phone call, radio signal, or letter, all of which travel at or below the speed of light.\n\nA good analogy is a pair of gloves. Someone puts one glove in a box mailed to you and the other in a box mailed to your friend, without telling either of you which is which. When you open yours and see a left glove, you instantly know your friend has the right one. Nothing traveled between the boxes; you simply learned something. Quantum entanglement is stranger than the gloves in important ways: experiments show the outcomes really weren't settled in advance like the gloves were, and the correlations are stronger than any pre-arranged plan could produce. But it shares the key feature that makes the gloves useless for messaging. Opening your box tells you about the other one, but it doesn't let you change what's in it in any way you control.\n\nSo entanglement creates a genuinely mysterious link between distant particles, one that physicists still debate how to interpret. But the link only appears as a coincidence in random results, visible only after the two sides compare their records through normal channels. Because neither person can control their own outcome, and neither can notice anything different on their own end, no information actually crosses the gap. Nature seems to allow this spooky connection precisely because it can never be used to break the cosmic speed limit.",
+    "ttft_ms": 1144,
+    "type": "result",
+    "duration_ms": 10667,
+    "uuid": "08dd967a-b555-4678-85bf-cd642672edae",
+    "ttft_stream_ms": 1081,
+    "time_to_request_ms": 543,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 5,
+      "input_attachments": 18,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 47,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 385,
+      "autocompact": 3,
+      "request_announcements": 10,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 16,
+      "message_normalization": 5,
+      "client_creation": 8,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 78,
+    "time_to_request_cpu_ms": 610,
+    "time_to_request_major_faults": 6222,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 8,
+      "cpu_ms": 16,
+      "major_faults": 223,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 8,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 14,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1082,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been linked in a special quantum way and then carried far apart, one to you in New York and one to a friend on Mars. Neither coin has a definite heads or tails until someone looks. When you look at yours and see heads, you know instantly that your friend's coin will show tails, even though Mars is light-minutes away. It's tempting to think you've just \"done something\" to the distant coin, and that you could use this to send a message faster than light. But you can't, and the reason comes down to one simple fact: you don't get to choose what your coin shows.\n\nWhen you look at your entangled coin, the result is completely random. Fifty percent of the time it's heads, fifty percent tails, and nothing you do can push it one way or the other. So suppose you and your friend agree on a code: heads means \"yes,\" tails means \"no.\" When you look, you don't get to pick heads. You just find out which one nature handed you. Your friend's coin is correlated with yours, but since yours was random, theirs is random too. You haven't put any of your own choice into the system, so there's no message in it to send.\n\nFrom your friend's side, the situation looks even less like communication. If they look at their coin, they just see a random result. They see heads half the time and tails half the time, exactly as they would if you had never touched your coin, or never existed. Nothing about their coin changes in a way they could detect when you make your measurement. The pattern only shows up later, when the two of you compare notes and notice that your results were perfectly opposite every time. And comparing notes requires an ordinary phone call, radio signal, or letter, all of which travel at or below the speed of light.\n\nA good analogy is a pair of gloves. Someone puts one glove in a box mailed to you and the other in a box mailed to your friend, without telling either of you which is which. When you open yours and see a left glove, you instantly know your friend has the right one. Nothing traveled between the boxes; you simply learned something. Quantum entanglement is stranger than the gloves in important ways: experiments show the outcomes really weren't settled in advance like the gloves were, and the correlations are stronger than any pre-arranged plan could produce. But it shares the key feature that makes the gloves useless for messaging. Opening your box tells you about the other one, but it doesn't let you change what's in it in any way you control.\n\nSo entanglement creates a genuinely mysterious link between distant particles, one that physicists still debate how to interpret. But the link only appears as a coincidence in random results, visible only after the two sides compare their records through normal channels. Because neither person can control their own outcome, and neither can notice anything different on their own end, no information actually crosses the gap. Nature seems to allow this spooky connection precisely because it can never be used to break the cosmic speed limit.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 896,
+  "cost_usd": 0.013116,
+  "wall_s": 12.8
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__max__s1",
+  "model": "claude-sonnet-5-5",
+  "effort": "max",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 106177,
+    "stop_reason": "end_turn",
+    "session_id": "40b9283c-a83c-4b7b-a065-9867801f0ea8",
+    "total_cost_usd": 0.1438,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1034,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 13966,
+      "output_tokens_details": {
+        "thinking_tokens": 12385
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1034,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 13966,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1034,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1034
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 13966,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1034,
+        "webSearchRequests": 0,
+        "costUSD": 0.1438,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 12385,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1034,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Physicists can create a pair of particles, often particles of light, that are linked in a special way, then send them far apart. One goes to a person we'll call Alice and the other to Bob. When either of them measures their particle, they get one of two possible answers, which we can call \"up\" and \"down.\" Each answer on its own is completely random, like a coin toss. But whenever Alice and Bob measure in the same way, their answers are always opposite. If Alice gets up, Bob gets down, and vice versa, even if they are on different continents and measure at nearly the same moment. It really does look as though Alice's measurement reached across space and instantly settled Bob's result. Einstein famously called this \"spooky action at a distance.\"\n\nThe catch is that Alice doesn't get to choose her answer. To send a message, you need to control something the other person can see. If Alice could force her particle to come up \"up,\" she could use that to mean \"yes,\" and Bob's particle would show \"down\" on the other side of the world at that very moment. But she can't. Nature picks her result at random. The link between the particles only guarantees that the two random results line up. Picture two magic coins that always land opposite each other no matter how far apart they are flipped. That would be astonishing, but if neither person can control how their own coin lands, they can't spell out a message with them.\n\nNow look at things from Bob's side alone. He measures a long series of particles and writes down the answers: up, down, down, up, down, and so on. To him this looks exactly like a list of coin flips, whether Alice measured her particles a moment ago or never touched them at all. No test he can run on his particle reveals whether its partner has been measured. He also can't make copies of his particle to study more closely, because quantum physics forbids copying an unknown particle's state. In fact, an early-1980s proposal for a faster-than-light signaling device depended on exactly this kind of copying, and the effort to find its flaw helped establish the no-copying rule.\n\nThe link between the particles is completely real, but it only shows up when Alice and Bob put their lists side by side. Only then can they see that every time one of them got up, the other got down. To compare lists, they need to communicate in some ordinary way, such as a phone call, an email, or a radio signal, and none of these travels faster than light. Knowing her own result, Alice instantly knows what Bob will find if he measures the same way. But knowing isn't telling. Bob learns nothing until an ordinary message arrives from her.\n\nYou might look for another lever Alice can pull. She can't choose her results, but she can choose how to measure, because these particles can be measured along different directions. Couldn't her choice of direction carry the message? It turns out not. Her choice changes how the two lists relate to each other when compared. It changes nothing about Bob's list on its own, which stays a random fifty-fifty mix whatever she decides. Physicists have proven a general rule, called the no-communication theorem: nothing Alice does to her particle changes the odds of any result Bob can observe by himself. Every attempt at a faster-than-light signal runs into this same wall.\n\nYou might also wonder whether the particles are simply like a pair of gloves, one left and one right, mailed in separate boxes. Open yours, find a left glove, and you instantly know the other box holds a right one, yet nothing traveled between the boxes because the answer was there from the start. That picture captures why no message gets sent, but entanglement is genuinely stranger than gloves. Experiments, including work recognized with the 2022 Nobel Prize in Physics, have shown that the particles' coordination can't be explained by answers fixed in advance and carried along. Physicists still debate how best to describe what is really going on. What they agree on is that the strangeness lives entirely in the match between the two lists, never in anything one person can control or detect alone.\n\nEinstein's theory of relativity shows why it matters that no signal is sent. Suppose two events happen so far apart and so close together in time that not even light could travel from one to the other in between. Then observers moving at different speeds can genuinely disagree about which event came first. One observer would say Alice measured first and \"caused\" Bob's result, while another would say Bob measured first and caused Alice's. If entanglement carried a real signal, this disagreement would create paradoxes, such as messages arriving before they were sent. Because it carries none, both versions predict exactly the same results and never contradict each other.\n\nSo entanglement does something real and strange, just not what it first appears to. It gives two distant people matching random lists, like coin flips that nobody, not even Alice and Bob, could have chosen in advance. That turns out to be useful, for instance in creating secret encryption keys, because an eavesdropper who tampers with the particles disturbs the match and gives themselves away. But a random list, however perfectly matched, isn't a message. Entanglement lets distant particles agree on an answer, and because nobody gets to choose that answer, it can never be used to send a message faster than light.",
+    "ttft_ms": 98763,
+    "type": "result",
+    "duration_ms": 110449,
+    "uuid": "04c94fb3-a7a1-4d3f-aaca-229f63da1172",
+    "ttft_stream_ms": 2379,
+    "time_to_request_ms": 1237,
+    "time_to_request_phases_ms": {
+      "other": 51,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 8,
+      "input_attachments": 57,
+      "input_hooks": 93,
+      "conversation_append": 2,
+      "tool_pool_refresh": 9,
+      "init_message": 398,
+      "init_frame_send": 3,
+      "engine_pickup": 5,
+      "loop_entry": 12,
+      "message_prep": 8,
+      "model_config_wait": 4,
+      "autocompact": 6,
+      "request_announcements": 24,
+      "query_setup": 6,
+      "model_gates": 1,
+      "tool_schema_build": 449,
+      "message_normalization": 5,
+      "client_creation": 7,
+      "request_build": 86
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 842,
+    "time_to_request_cpu_ms": 640,
+    "time_to_request_major_faults": 7196,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 13,
+      "cpu_ms": 78,
+      "major_faults": 760,
+      "setup_ms": 5,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 32,
+      "ambient_wait_ms": 13,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 447,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 43,
+      "system_ms": 4,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 24,
+      "record_attempt_ms": 7,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 19
+    },
+    "first_content_frame_ms": 2381,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Physicists can create a pair of particles, often particles of light, that are linked in a special way, then send them far apart. One goes to a person we'll call Alice and the other to Bob. When either of them measures their particle, they get one of two possible answers, which we can call \"up\" and \"down.\" Each answer on its own is completely random, like a coin toss. But whenever Alice and Bob measure in the same way, their answers are always opposite. If Alice gets up, Bob gets down, and vice versa, even if they are on different continents and measure at nearly the same moment. It really does look as though Alice's measurement reached across space and instantly settled Bob's result. Einstein famously called this \"spooky action at a distance.\"\n\nThe catch is that Alice doesn't get to choose her answer. To send a message, you need to control something the other person can see. If Alice could force her particle to come up \"up,\" she could use that to mean \"yes,\" and Bob's particle would show \"down\" on the other side of the world at that very moment. But she can't. Nature picks her result at random. The link between the particles only guarantees that the two random results line up. Picture two magic coins that always land opposite each other no matter how far apart they are flipped. That would be astonishing, but if neither person can control how their own coin lands, they can't spell out a message with them.\n\nNow look at things from Bob's side alone. He measures a long series of particles and writes down the answers: up, down, down, up, down, and so on. To him this looks exactly like a list of coin flips, whether Alice measured her particles a moment ago or never touched them at all. No test he can run on his particle reveals whether its partner has been measured. He also can't make copies of his particle to study more closely, because quantum physics forbids copying an unknown particle's state. In fact, an early-1980s proposal for a faster-than-light signaling device depended on exactly this kind of copying, and the effort to find its flaw helped establish the no-copying rule.\n\nThe link between the particles is completely real, but it only shows up when Alice and Bob put their lists side by side. Only then can they see that every time one of them got up, the other got down. To compare lists, they need to communicate in some ordinary way, such as a phone call, an email, or a radio signal, and none of these travels faster than light. Knowing her own result, Alice instantly knows what Bob will find if he measures the same way. But knowing isn't telling. Bob learns nothing until an ordinary message arrives from her.\n\nYou might look for another lever Alice can pull. She can't choose her results, but she can choose how to measure, because these particles can be measured along different directions. Couldn't her choice of direction carry the message? It turns out not. Her choice changes how the two lists relate to each other when compared. It changes nothing about Bob's list on its own, which stays a random fifty-fifty mix whatever she decides. Physicists have proven a general rule, called the no-communication theorem: nothing Alice does to her particle changes the odds of any result Bob can observe by himself. Every attempt at a faster-than-light signal runs into this same wall.\n\nYou might also wonder whether the particles are simply like a pair of gloves, one left and one right, mailed in separate boxes. Open yours, find a left glove, and you instantly know the other box holds a right one, yet nothing traveled between the boxes because the answer was there from the start. That picture captures why no message gets sent, but entanglement is genuinely stranger than gloves. Experiments, including work recognized with the 2022 Nobel Prize in Physics, have shown that the particles' coordination can't be explained by answers fixed in advance and carried along. Physicists still debate how best to describe what is really going on. What they agree on is that the strangeness lives entirely in the match between the two lists, never in anything one person can control or detect alone.\n\nEinstein's theory of relativity shows why it matters that no signal is sent. Suppose two events happen so far apart and so close together in time that not even light could travel from one to the other in between. Then observers moving at different speeds can genuinely disagree about which event came first. One observer would say Alice measured first and \"caused\" Bob's result, while another would say Bob measured first and caused Alice's. If entanglement carried a real signal, this disagreement would create paradoxes, such as messages arriving before they were sent. Because it carries none, both versions predict exactly the same results and never contradict each other.\n\nSo entanglement does something real and strange, just not what it first appears to. It gives two distant people matching random lists, like coin flips that nobody, not even Alice and Bob, could have chosen in advance. That turns out to be useful, for instance in creating secret encryption keys, because an eavesdropper who tampers with the particles disturbs the match and gives themselves away. But a random list, however perfectly matched, isn't a message. Entanglement lets distant particles agree on an answer, and because nobody gets to choose that answer, it can never be used to send a message faster than light.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 13966,
+  "cost_usd": 0.1438,
+  "wall_s": 116.2
+}

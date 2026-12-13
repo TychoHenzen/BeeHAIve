@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__medium__s4",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "sample": 4,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 9605,
+    "stop_reason": "end_turn",
+    "session_id": "fce4a2f2-cb24-45b1-83e5-9958d6300fc5",
+    "total_cost_usd": 0.014332000000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1037,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1018,
+      "output_tokens_details": {
+        "thinking_tokens": 11
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1037,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1018,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1037,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1037
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1018,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1037,
+        "webSearchRequests": 0,
+        "costUSD": 0.014332000000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 11,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1037,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two people, Alice and Bob, who share a pair of entangled particles. Alice takes hers to Tokyo and Bob takes his to Paris. When Alice measures her particle, she gets a result, say \"up\" or \"down,\" and Bob's particle will then give a result that is perfectly correlated with hers, no matter how far apart they are. It is natural to think: if Alice's measurement instantly affects Bob's particle, couldn't she use that effect to send him a message? The surprising answer is no, and the reason comes down to one key fact: Alice cannot choose what result she gets.\n\nWhen Alice measures her particle, the outcome is completely random. She has a fifty-fifty chance of getting \"up\" or \"down,\" and nothing she does can tip the odds. She can't decide to make her particle come out \"up\" to signal \"yes\" and \"down\" to signal \"no.\" Nature picks the result for her, like a coin flip she has no control over. So although her result is linked to Bob's, the link carries no information she has put into it. It is randomness on her side matched by randomness on his side.\n\nNow look at it from Bob's point of view. When he measures his particle in Paris, he also sees a random-looking result, \"up\" half the time and \"down\" half the time. Crucially, his results look exactly the same whether or not Alice has measured hers, and regardless of how she chose to measure it. If Bob looked at a long list of his own results, he would see an unremarkable random sequence either way. There is no pattern he can examine, alone in his lab, that reveals anything Alice did. Since a message needs to change something the receiver can detect, and nothing detectable changes for Bob, no message gets through.\n\nThe correlation is real, but it only becomes visible when the two sets of results are brought together and compared. If Alice phones Bob and reads off her list, they will discover that their results match in the predicted way. But that phone call is an ordinary signal that travels at or below the speed of light. The entanglement told them something remarkable about how their results relate, but it could only be revealed after slower-than-light communication had taken place.\n\nAn everyday analogy can help, with a caveat. Suppose someone puts one red glove and one blue glove into two boxes and mails one to each of you. When you open yours and see red, you instantly know the other is blue, but nothing travelled between the boxes, and you couldn't use the gloves to send news. Entanglement is stranger than this, because experiments show the particles did not simply carry fixed, predetermined answers the way the gloves did. The correlations are stronger than any such hidden instructions could produce. Yet in one important respect the analogy holds: each person sees only a random result, and the connection appears only when the two records are compared.\n\nSo entanglement does involve a genuine, deep connection between distant particles that has no counterpart in everyday experience. But because each individual outcome is random and uncontrollable, and because neither side can notice any change without comparing notes through ordinary channels, the connection cannot be harnessed to send a message. Physicists sum this up by saying that quantum mechanics is \"nonlocal\" in its correlations but still respects the rule that no usable signal can outrun light.",
+    "ttft_ms": 1307,
+    "type": "result",
+    "duration_ms": 13423,
+    "uuid": "b97e40cc-354f-4fe6-afa1-874835eefa6d",
+    "ttft_stream_ms": 1267,
+    "time_to_request_ms": 797,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 6,
+      "input_attachments": 18,
+      "input_hooks": 5,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 51,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 637,
+      "autocompact": 3,
+      "request_announcements": 10,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 10,
+      "message_normalization": 5,
+      "client_creation": 7,
+      "request_build": 14
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 58,
+    "time_to_request_cpu_ms": 984,
+    "time_to_request_major_faults": 8724,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 5,
+      "cpu_ms": 47,
+      "major_faults": 235,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 5,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 7,
+      "placement_ms": 1,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 3,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1268,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two people, Alice and Bob, who share a pair of entangled particles. Alice takes hers to Tokyo and Bob takes his to Paris. When Alice measures her particle, she gets a result, say \"up\" or \"down,\" and Bob's particle will then give a result that is perfectly correlated with hers, no matter how far apart they are. It is natural to think: if Alice's measurement instantly affects Bob's particle, couldn't she use that effect to send him a message? The surprising answer is no, and the reason comes down to one key fact: Alice cannot choose what result she gets.\n\nWhen Alice measures her particle, the outcome is completely random. She has a fifty-fifty chance of getting \"up\" or \"down,\" and nothing she does can tip the odds. She can't decide to make her particle come out \"up\" to signal \"yes\" and \"down\" to signal \"no.\" Nature picks the result for her, like a coin flip she has no control over. So although her result is linked to Bob's, the link carries no information she has put into it. It is randomness on her side matched by randomness on his side.\n\nNow look at it from Bob's point of view. When he measures his particle in Paris, he also sees a random-looking result, \"up\" half the time and \"down\" half the time. Crucially, his results look exactly the same whether or not Alice has measured hers, and regardless of how she chose to measure it. If Bob looked at a long list of his own results, he would see an unremarkable random sequence either way. There is no pattern he can examine, alone in his lab, that reveals anything Alice did. Since a message needs to change something the receiver can detect, and nothing detectable changes for Bob, no message gets through.\n\nThe correlation is real, but it only becomes visible when the two sets of results are brought together and compared. If Alice phones Bob and reads off her list, they will discover that their results match in the predicted way. But that phone call is an ordinary signal that travels at or below the speed of light. The entanglement told them something remarkable about how their results relate, but it could only be revealed after slower-than-light communication had taken place.\n\nAn everyday analogy can help, with a caveat. Suppose someone puts one red glove and one blue glove into two boxes and mails one to each of you. When you open yours and see red, you instantly know the other is blue, but nothing travelled between the boxes, and you couldn't use the gloves to send news. Entanglement is stranger than this, because experiments show the particles did not simply carry fixed, predetermined answers the way the gloves did. The correlations are stronger than any such hidden instructions could produce. Yet in one important respect the analogy holds: each person sees only a random result, and the connection appears only when the two records are compared.\n\nSo entanglement does involve a genuine, deep connection between distant particles that has no counterpart in everyday experience. But because each individual outcome is random and uncontrollable, and because neither side can notice any change without comparing notes through ordinary channels, the connection cannot be harnessed to send a message. Physicists sum this up by saying that quantum mechanics is \"nonlocal\" in its correlations but still respects the rule that no usable signal can outrun light.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1018,
+  "cost_usd": 0.014332000000000001,
+  "wall_s": 15.5
+}

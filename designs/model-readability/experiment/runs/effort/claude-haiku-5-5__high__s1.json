@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__high__s1",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 7755,
+    "stop_reason": "end_turn",
+    "session_id": "18f7b0ef-76e1-4c83-bc30-0c487b67c805",
+    "total_cost_usd": 0.0008123,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1058,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1201,
+      "output_tokens_details": {
+        "thinking_tokens": 439
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1058,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1201,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1058,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1058
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1201,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1058,
+        "webSearchRequests": 0,
+        "costUSD": 0.0008123,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 439,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1058,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entangled particles are linked in a way that no ordinary object is. Suppose two particles are prepared together so that their measurements are correlated. If you measure one and get a particular result, the other will always agree with it (or disagree, depending on how they were prepared), no matter how far apart they are. That sounds like a ready-made telegraph: change something on your end and the other person sees the change immediately. The reason it doesn't work is that the link shows up only in the comparison of results, and the individual results carry no information on their own.\n\nConsider what happens on your side when you measure your particle. The outcome is random. Each result, taken alone, looks like a coin flip. You can't choose whether you get \"up\" or \"down,\" and you can't force the particle to give a particular answer. Your friend on the other side of the world, measuring her own particle, sees her own random sequence of results. If you and she each look only at your own list, you'll find that each list looks completely ordinary, with no pattern that depends on what the other person did.\n\nThis is the key point. Whatever your friend does to her particle, whether she measures it, leaves it alone, or measures it in a different direction, the statistics of your results stay exactly the same. A simple way to see this is that the correlation exists only in the matched pairs. To see it, the two of you must eventually bring your records together and line them up. That comparison has to travel by an ordinary means, such as a phone call, email, or a letter, and those are limited by the speed of light. So the \"instant\" connection never carries any information that you could act on before the slower message arrives.\n\nPhysicists have proven this mathematically. Within quantum mechanics itself, there is a result often called the no-signaling theorem, which shows that no choice of measurement on one side can change the probabilities of outcomes on the other side. Because the theory is built this way, it is consistent with the rule that information cannot outrun light. There is also a related principle called the no-cloning theorem: quantum states can't be copied perfectly. This blocks a clever workaround where someone might try to amplify the signal by duplicating the particle to read out a message.\n\nSo entanglement is real, and the correlations between distant particles are genuine and have been confirmed in many experiments. But they are a kind of shared secret that can only be verified after the fact, using ordinary communication. They don't give you a way to send a message faster than light, because the thing you control on your side is never visible on the other side until the two records are compared.",
+    "ttft_ms": 3302,
+    "type": "result",
+    "duration_ms": 9598,
+    "uuid": "9266d3aa-7714-4129-8af2-2d50e6067940",
+    "ttft_stream_ms": 992,
+    "time_to_request_ms": 294,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 9,
+      "input_attachments": 39,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 4,
+      "init_message": 83,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 2,
+      "model_config_wait": 4,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 2,
+      "model_gates": 0,
+      "tool_schema_build": 82,
+      "message_normalization": 6,
+      "client_creation": 7,
+      "request_build": 13
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 162,
+    "time_to_request_cpu_ms": 344,
+    "time_to_request_major_faults": 8368,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 24,
+      "cpu_ms": 31,
+      "major_faults": 796,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 24,
+      "render_ms": 4,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 79,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 993,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entangled particles are linked in a way that no ordinary object is. Suppose two particles are prepared together so that their measurements are correlated. If you measure one and get a particular result, the other will always agree with it (or disagree, depending on how they were prepared), no matter how far apart they are. That sounds like a ready-made telegraph: change something on your end and the other person sees the change immediately. The reason it doesn't work is that the link shows up only in the comparison of results, and the individual results carry no information on their own.\n\nConsider what happens on your side when you measure your particle. The outcome is random. Each result, taken alone, looks like a coin flip. You can't choose whether you get \"up\" or \"down,\" and you can't force the particle to give a particular answer. Your friend on the other side of the world, measuring her own particle, sees her own random sequence of results. If you and she each look only at your own list, you'll find that each list looks completely ordinary, with no pattern that depends on what the other person did.\n\nThis is the key point. Whatever your friend does to her particle, whether she measures it, leaves it alone, or measures it in a different direction, the statistics of your results stay exactly the same. A simple way to see this is that the correlation exists only in the matched pairs. To see it, the two of you must eventually bring your records together and line them up. That comparison has to travel by an ordinary means, such as a phone call, email, or a letter, and those are limited by the speed of light. So the \"instant\" connection never carries any information that you could act on before the slower message arrives.\n\nPhysicists have proven this mathematically. Within quantum mechanics itself, there is a result often called the no-signaling theorem, which shows that no choice of measurement on one side can change the probabilities of outcomes on the other side. Because the theory is built this way, it is consistent with the rule that information cannot outrun light. There is also a related principle called the no-cloning theorem: quantum states can't be copied perfectly. This blocks a clever workaround where someone might try to amplify the signal by duplicating the particle to read out a message.\n\nSo entanglement is real, and the correlations between distant particles are genuine and have been confirmed in many experiments. But they are a kind of shared secret that can only be verified after the fact, using ordinary communication. They don't give you a way to send a message faster than light, because the thing you control on your side is never visible on the other side until the two records are compared.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1201,
+  "cost_usd": 0.0008123,
+  "wall_s": 11.4
+}

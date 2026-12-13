@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__xhigh__s3",
+  "model": "claude-opus-5",
+  "effort": "xhigh",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 57502,
+    "stop_reason": "end_turn",
+    "session_id": "07d7388b-10de-48ff-9888-3cde2a5fc28a",
+    "total_cost_usd": 0.097785,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1050,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3491,
+      "output_tokens_details": {
+        "thinking_tokens": 1620
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1050,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3491,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1050,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1050
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 3491,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1050,
+        "webSearchRequests": 0,
+        "costUSD": 0.097785,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 1620,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1050,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement really is as strange as advertised, so it's worth being precise about what's strange and what isn't. When two particles are created together in the right way, their properties can be linked such that neither one has a definite value on its own, yet the pair has a definite relationship. Think of two coins that are guaranteed to land the same way up, even though neither coin has decided which way it will land until it's flipped. Separate them by a mile or a light-year, flip them both, and the results match. Nothing in everyday life behaves like this, and the matching is not a trick of hidden pre-arrangement, as I'll come back to.\n\nThe reason this can't carry a message comes down to a single, deceptively simple fact: when you measure your particle, you do not get to choose what you find. The outcome is random. If Alice measures her half of an entangled pair and sees \"up,\" she now knows Bob's will be \"down,\" and she learns this instantly. But she had no say in getting \"up\" rather than \"down.\" Sending a message requires imposing something you've chosen onto the other end, and the one thing quantum measurement never gives you is control over the result. Alice can't decide to transmit the letter A by forcing a particular outcome any more than you could send Morse code by flipping a fair coin and hoping it cooperates.\n\nLook at it from Bob's side, which is where the argument becomes airtight. Bob holds his particles and measures them. What does he see? A random sequence: up, down, down, up, up, down, in the proportions you'd get from honest coin flips. Now suppose Alice measures her particles first, perhaps in a frenzy of activity, perhaps not at all, perhaps an hour ago, perhaps never. Bob's data looks exactly the same in every case. There is no statistical test he can run on his own results, no clever apparatus he can build, that distinguishes \"Alice already measured hers\" from \"Alice went to lunch.\" His side of the experiment is pure noise, and noise that never changes its character cannot encode anything. This isn't a practical limitation awaiting better technology; it's a theorem about the mathematics, and it holds for every entangled state and every possible measurement.\n\nSo where did the mysterious correlation go? It's real, but it lives only in the comparison of the two sets of results, and the comparison can only be made by someone who holds both lists. Each list alone is meaningless gibberish; put them side by side and the uncanny matching leaps out. But getting Alice's list to Bob requires a phone call, an email, a radio signal, a courier, and all of those crawl along at or below the speed of light. It's a bit like each of them holding one torn half of a photograph: the fit between the ragged edges is a genuine fact about the pair, but you can't see it until the halves are physically brought together, and bringing them together takes time.\n\nThere's one more avenue worth closing off, because it's the cleverest place to look for a loophole. Alice doesn't only choose whether to measure; she can also choose how. She can orient her detector in different directions, and her choice genuinely matters: it determines which flavor of correlation shows up between her results and Bob's. Measure along one axis and the results match perfectly; measure along another and they match only three-quarters of the time. Surely Bob could detect which axis she chose and read that as a bit of information? He cannot, and for the same reason as before. Whatever axis Alice picks, Bob's own outcomes remain a featureless fifty-fifty scatter. The axis she chose shows up in the pattern of agreement between the two lists, never in the shape of either list by itself. Once again, the information is in the overlap, and the overlap is only computable after the two halves meet.\n\nI promised to return to the question of pre-arrangement, because it's the part people most often get backwards. You might reasonably suspect that the particles simply agreed on their answers at birth, like two travelers who each packed one glove from a pair, in which case there'd be no mystery and nothing nonlocal to explain. In the 1960s John Bell showed that this explanation is testable, and experiments have resoundingly killed it. The correlations quantum particles display are stronger and more intricate than any scheme of answers fixed in advance could produce. So the connection is not mere shared history; something genuinely nonlocal is going on in nature. And yet that something still refuses to carry a signal. This is the real wonder of the situation: the universe permits correlations too strong to be explained locally, while withholding, with perfect precision, any ability to exploit them for communication. Nature allows the coincidence but not the command.\n\nThe sharpest illustration is a procedure actually called quantum teleportation, which does transfer a quantum state from one place to another using entanglement. It sounds like the counterexample, and it is instead the clinching example, because the protocol only works if Alice also sends Bob a couple of ordinary bits over an ordinary channel telling him what she found. Until those bits arrive, what Bob holds is indistinguishable from garbage. The entanglement did essential work, but the arrival of the message was gated, down to the last microsecond, by the slow classical signal.\n\nA final word on the phrase \"instantly affects the other.\" What changes instantly is the relationship between the two particles, or if you prefer, what each observer is entitled to predict about the other's results. Whether that constitutes a physical influence racing across space, or merely an update in a description, is a question physicists still argue about, and different interpretations of quantum mechanics answer it differently. What no interpretation disputes is the observable bottom line: there is no measurement Bob can make that reveals the change, so no bit of chosen information crosses the gap. Entanglement is a shared secret, not a telephone. It's a superb resource for encryption, for certain kinds of computing, and for ruling out tidy classical pictures of reality, but the one thing it will not do is let you beat a radio wave.",
+    "ttft_ms": 26957,
+    "type": "result",
+    "duration_ms": 59947,
+    "uuid": "8063a3a8-be71-4b8c-9020-88717eb09110",
+    "ttft_stream_ms": 1132,
+    "time_to_request_ms": 334,
+    "time_to_request_phases_ms": {
+      "other": 15,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 13,
+      "input_attachments": 33,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 103,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 12,
+      "message_prep": 4,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 19,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 78,
+      "message_normalization": 6,
+      "client_creation": 8,
+      "request_build": 19
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 229,
+    "time_to_request_cpu_ms": 375,
+    "time_to_request_major_faults": 5557,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 15,
+      "cpu_ms": 32,
+      "major_faults": 507,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 11,
+      "ambient_wait_ms": 14,
+      "render_ms": 3,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 75,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 1,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 8,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1133,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement really is as strange as advertised, so it's worth being precise about what's strange and what isn't. When two particles are created together in the right way, their properties can be linked such that neither one has a definite value on its own, yet the pair has a definite relationship. Think of two coins that are guaranteed to land the same way up, even though neither coin has decided which way it will land until it's flipped. Separate them by a mile or a light-year, flip them both, and the results match. Nothing in everyday life behaves like this, and the matching is not a trick of hidden pre-arrangement, as I'll come back to.\n\nThe reason this can't carry a message comes down to a single, deceptively simple fact: when you measure your particle, you do not get to choose what you find. The outcome is random. If Alice measures her half of an entangled pair and sees \"up,\" she now knows Bob's will be \"down,\" and she learns this instantly. But she had no say in getting \"up\" rather than \"down.\" Sending a message requires imposing something you've chosen onto the other end, and the one thing quantum measurement never gives you is control over the result. Alice can't decide to transmit the letter A by forcing a particular outcome any more than you could send Morse code by flipping a fair coin and hoping it cooperates.\n\nLook at it from Bob's side, which is where the argument becomes airtight. Bob holds his particles and measures them. What does he see? A random sequence: up, down, down, up, up, down, in the proportions you'd get from honest coin flips. Now suppose Alice measures her particles first, perhaps in a frenzy of activity, perhaps not at all, perhaps an hour ago, perhaps never. Bob's data looks exactly the same in every case. There is no statistical test he can run on his own results, no clever apparatus he can build, that distinguishes \"Alice already measured hers\" from \"Alice went to lunch.\" His side of the experiment is pure noise, and noise that never changes its character cannot encode anything. This isn't a practical limitation awaiting better technology; it's a theorem about the mathematics, and it holds for every entangled state and every possible measurement.\n\nSo where did the mysterious correlation go? It's real, but it lives only in the comparison of the two sets of results, and the comparison can only be made by someone who holds both lists. Each list alone is meaningless gibberish; put them side by side and the uncanny matching leaps out. But getting Alice's list to Bob requires a phone call, an email, a radio signal, a courier, and all of those crawl along at or below the speed of light. It's a bit like each of them holding one torn half of a photograph: the fit between the ragged edges is a genuine fact about the pair, but you can't see it until the halves are physically brought together, and bringing them together takes time.\n\nThere's one more avenue worth closing off, because it's the cleverest place to look for a loophole. Alice doesn't only choose whether to measure; she can also choose how. She can orient her detector in different directions, and her choice genuinely matters: it determines which flavor of correlation shows up between her results and Bob's. Measure along one axis and the results match perfectly; measure along another and they match only three-quarters of the time. Surely Bob could detect which axis she chose and read that as a bit of information? He cannot, and for the same reason as before. Whatever axis Alice picks, Bob's own outcomes remain a featureless fifty-fifty scatter. The axis she chose shows up in the pattern of agreement between the two lists, never in the shape of either list by itself. Once again, the information is in the overlap, and the overlap is only computable after the two halves meet.\n\nI promised to return to the question of pre-arrangement, because it's the part people most often get backwards. You might reasonably suspect that the particles simply agreed on their answers at birth, like two travelers who each packed one glove from a pair, in which case there'd be no mystery and nothing nonlocal to explain. In the 1960s John Bell showed that this explanation is testable, and experiments have resoundingly killed it. The correlations quantum particles display are stronger and more intricate than any scheme of answers fixed in advance could produce. So the connection is not mere shared history; something genuinely nonlocal is going on in nature. And yet that something still refuses to carry a signal. This is the real wonder of the situation: the universe permits correlations too strong to be explained locally, while withholding, with perfect precision, any ability to exploit them for communication. Nature allows the coincidence but not the command.\n\nThe sharpest illustration is a procedure actually called quantum teleportation, which does transfer a quantum state from one place to another using entanglement. It sounds like the counterexample, and it is instead the clinching example, because the protocol only works if Alice also sends Bob a couple of ordinary bits over an ordinary channel telling him what she found. Until those bits arrive, what Bob holds is indistinguishable from garbage. The entanglement did essential work, but the arrival of the message was gated, down to the last microsecond, by the slow classical signal.\n\nA final word on the phrase \"instantly affects the other.\" What changes instantly is the relationship between the two particles, or if you prefer, what each observer is entitled to predict about the other's results. Whether that constitutes a physical influence racing across space, or merely an update in a description, is a question physicists still argue about, and different interpretations of quantum mechanics answer it differently. What no interpretation disputes is the observable bottom line: there is no measurement Bob can make that reveals the change, so no bit of chosen information crosses the gap. Entanglement is a shared secret, not a telephone. It's a superb resource for encryption, for certain kinds of computing, and for ruling out tidy classical pictures of reality, but the one thing it will not do is let you beat a radio wave.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3491,
+  "cost_usd": 0.097785,
+  "wall_s": 63.3
+}

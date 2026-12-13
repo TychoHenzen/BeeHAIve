@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__xhigh__s3",
+  "model": "claude-sonnet-5-5",
+  "effort": "xhigh",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 12150,
+    "stop_reason": "end_turn",
+    "session_id": "59a81653-9477-49bf-8013-61d7a421f4fd",
+    "total_cost_usd": 0.016282,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1037,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1213,
+      "output_tokens_details": {
+        "thinking_tokens": 209
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1037,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1213,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1037,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1037
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1213,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1037,
+        "webSearchRequests": 0,
+        "costUSD": 0.016282,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 209,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1037,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been \"entangled\" in a special way, so that whenever you flip them, they always land opposite to each other. If one shows heads, the other shows tails, every time, even if one coin is in New York and the other is on Mars. When you flip your coin in New York and see heads, you instantly know that your friend on Mars got tails. That instant knowledge seems like it should be useful for communication. The reason it isn't comes down to one simple fact: you don't get to choose how your coin lands.\n\nWhen you measure an entangled particle, the result is completely random. You can't make it come out \"heads\" to send a signal, any more than you can make a fair coin land the way you want by wishing. Nature picks the outcome for you. So although your result is perfectly linked to your friend's result, neither of you controls what that result is. A message requires that the sender choose something, such as a yes or a no, a one or a zero. With entanglement, the only thing you can choose is whether and how to measure, not what you'll find.\n\nYou might then wonder whether your friend could at least tell that you've measured your particle, and use that as a signal. Perhaps measuring changes something on their end that they could detect. It doesn't. From your friend's point of view, their particle gives random results either way. Whether you measured yours an hour ago, are measuring it right now, or never touch it at all, their results look exactly the same: a meaningless string of random outcomes, like a long series of coin flips. There is no test they can perform on their own particle that reveals anything about what you did. This is a proven result in physics, sometimes called the \"no-signaling\" principle.\n\nSo where does the remarkable linkage show up? Only when the two of you get together and compare notes. If you each write down your list of results and later bring the lists side by side, you'll discover the striking pattern: every one of your heads matches one of their tails. But to compare lists, you have to send your results to each other through ordinary means, by phone, radio, or letter, and those are all limited by the speed of light. The correlation is real, but it's hidden inside randomness until ordinary communication reveals it.\n\nIt's worth noting that the coin picture is a simplification. You might think entanglement is just like putting a left glove and a right glove into two boxes and shipping them apart, so that opening one tells you what's in the other without anything mysterious happening. Experiments have shown that quantum entanglement is stranger than that. The particles don't seem to carry pre-set answers the way gloves do, and the correlations they produce are stronger than any such \"hidden instructions\" could explain. That's why physicists find entanglement so puzzling and why it sounds like something is traveling instantly between the particles. Yet even with all that strangeness, the randomness of each individual result always hides the connection from anyone looking at only one side.\n\nThe upshot is a delicate balance. Nature allows distant particles to be linked in ways that defy everyday intuition, but it arranges things so that the link can never be used to push information faster than light. You can share a mysterious, perfectly coordinated randomness with someone across the universe, but you can't use it to tell them anything until a slower, ordinary message arrives to help you make sense of it.",
+    "ttft_ms": 2908,
+    "type": "result",
+    "duration_ms": 14121,
+    "uuid": "45e954b1-e2aa-4c58-aa75-317d1f3cb981",
+    "ttft_stream_ms": 1012,
+    "time_to_request_ms": 326,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 16,
+      "input_attachments": 61,
+      "input_hooks": 13,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 58,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 6,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 11,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 103,
+      "message_normalization": 6,
+      "client_creation": 7,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 221,
+    "time_to_request_cpu_ms": 548,
+    "time_to_request_major_faults": 4953,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 48,
+      "cpu_ms": 63,
+      "major_faults": 760,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 48,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 99,
+      "placement_ms": 2,
+      "render_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 1,
+      "cache_break_record_ms": 2,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1012,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been \"entangled\" in a special way, so that whenever you flip them, they always land opposite to each other. If one shows heads, the other shows tails, every time, even if one coin is in New York and the other is on Mars. When you flip your coin in New York and see heads, you instantly know that your friend on Mars got tails. That instant knowledge seems like it should be useful for communication. The reason it isn't comes down to one simple fact: you don't get to choose how your coin lands.\n\nWhen you measure an entangled particle, the result is completely random. You can't make it come out \"heads\" to send a signal, any more than you can make a fair coin land the way you want by wishing. Nature picks the outcome for you. So although your result is perfectly linked to your friend's result, neither of you controls what that result is. A message requires that the sender choose something, such as a yes or a no, a one or a zero. With entanglement, the only thing you can choose is whether and how to measure, not what you'll find.\n\nYou might then wonder whether your friend could at least tell that you've measured your particle, and use that as a signal. Perhaps measuring changes something on their end that they could detect. It doesn't. From your friend's point of view, their particle gives random results either way. Whether you measured yours an hour ago, are measuring it right now, or never touch it at all, their results look exactly the same: a meaningless string of random outcomes, like a long series of coin flips. There is no test they can perform on their own particle that reveals anything about what you did. This is a proven result in physics, sometimes called the \"no-signaling\" principle.\n\nSo where does the remarkable linkage show up? Only when the two of you get together and compare notes. If you each write down your list of results and later bring the lists side by side, you'll discover the striking pattern: every one of your heads matches one of their tails. But to compare lists, you have to send your results to each other through ordinary means, by phone, radio, or letter, and those are all limited by the speed of light. The correlation is real, but it's hidden inside randomness until ordinary communication reveals it.\n\nIt's worth noting that the coin picture is a simplification. You might think entanglement is just like putting a left glove and a right glove into two boxes and shipping them apart, so that opening one tells you what's in the other without anything mysterious happening. Experiments have shown that quantum entanglement is stranger than that. The particles don't seem to carry pre-set answers the way gloves do, and the correlations they produce are stronger than any such \"hidden instructions\" could explain. That's why physicists find entanglement so puzzling and why it sounds like something is traveling instantly between the particles. Yet even with all that strangeness, the randomness of each individual result always hides the connection from anyone looking at only one side.\n\nThe upshot is a delicate balance. Nature allows distant particles to be linked in ways that defy everyday intuition, but it arranges things so that the link can never be used to push information faster than light. You can share a mysterious, perfectly coordinated randomness with someone across the universe, but you can't use it to tell them anything until a slower, ordinary message arrives to help you make sense of it.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1213,
+  "cost_usd": 0.016282,
+  "wall_s": 16.3
+}

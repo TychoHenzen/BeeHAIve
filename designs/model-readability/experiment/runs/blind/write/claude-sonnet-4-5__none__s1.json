@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-5__none__s1",
+  "model": "claude-sonnet-4-5",
+  "effort": "none",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.\n\nYour explanation must make every one of the following points. Order them and choose your own examples as you see fit.\n\n- The remote statistics remain constant regardless of local measurement decisions.\n- Laboratory tests have confirmed these correlations occur.\n- The relationship is encoded in how the two lists match up, not within either list.\n- Your measurement choices produce no detectable change in what the distant observer sees.\n- Your measurement strategy selection influences how the two datasets align with each other.\n- An observer has no control over which outcome their measurement will produce.\n- Neither observer can use their particle to transmit information to the other.\n- A mathematical proof called the no-communication theorem establishes this impossibility.\n- Before observation, neither particle has a determined state.\n- Each observer sees what appears to be unpatterned randomness.\n- Examining one particle alone reveals no sign that the other particle was measured.\n- One particle's statistical behavior looks identical whether entanglement exists or not.\n- When corresponding measurements are made, the results always show a specific relationship.\n- Entanglement provides correlated randomness rather than a communication mechanism.\n- Entanglement will not enable instantaneous communication across large distances.\n- The phenomenon is consistent with the prohibition on exceeding light speed for information transfer.\n- Cryptographic systems benefit from having access to shared random values.\n- The quantum correlations are stronger than any achievable with classical systems.\n- The effect has practical uses in quantum cryptography applications.\n- One might imagine that selecting different measurement approaches could transmit signals.\n- Each particle's measurement results form a random sequence.\n- Observing one particle yields an unpredictable result.\n- Bringing the lists together for comparison requires ordinary information transmission.\n- Such schemes also fail to permit faster-than-light signaling.\n- The relationship appears to establish itself instantly.\n- Nothing in the local measurements changes based on what happens remotely.\n- Standard communication methods cannot exceed light speed.\n- The correlation persists regardless of separation distance.\n- Theories proposing predetermined outcomes cannot match experimental observations.\n- Until comparison occurs, each list resembles meaningless noise.\n- The special relationship only becomes visible when both result lists are examined together.\n- Researchers have thoroughly investigated whether measurement strategy choices could enable messaging.\n- Quantum entanglement produces correlated outcomes between spatially separated particles.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 35767,
+    "stop_reason": "end_turn",
+    "session_id": "744544cc-1e4c-4b2f-a2e2-72fac549e993",
+    "total_cost_usd": 0.036291000000000004,
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 1361,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1873,
+      "output_tokens_details": {
+        "thinking_tokens": 694
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1361,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "not_available",
+      "iterations": [
+        {
+          "input_tokens": 10,
+          "output_tokens": 1873,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1361,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1361
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-5": {
+        "inputTokens": 10,
+        "outputTokens": 1873,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1361,
+        "webSearchRequests": 0,
+        "costUSD": 0.036291000000000004,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 694,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1361,
+        "canonicalModel": "claude-sonnet-4-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement produces correlated outcomes between spatially separated particles in a way that feels almost magical. When two particles become entangled, they form a special relationship that persists even when they're separated by vast distances. Laboratory tests have confirmed these correlations occur, and they've captured the imagination of scientists and science fiction writers alike. The correlation persists regardless of separation distance, leading many to wonder whether this phenomenon could be exploited to send messages instantly across space. Unfortunately, despite how tantalizing the possibility seems, entanglement will not enable instantaneous communication across large distances.\n\nTo understand why, we first need to grasp what entanglement actually looks like in practice. Before observation, neither particle has a determined state. When you finally observe one particle, you get a result, but observing one particle yields an unpredictable result. An observer has no control over which outcome their measurement will produce. If you measure your particle repeatedly, each particle's measurement results form a random sequence. Each observer sees what appears to be unpatterned randomness, like flipping a coin over and over with no pattern to predict what comes next.\n\nHere's where things get interesting. When corresponding measurements are made on both entangled particles, the results always show a specific relationship. The relationship appears to establish itself instantly, no matter how far apart the particles are. If Alice measures her particle and gets \"up,\" Bob might always get \"down\" when he measures his particle in the same way. The quantum correlations are stronger than any achievable with classical systems, and theories proposing predetermined outcomes cannot match experimental observations. The particles don't simply carry hidden instructions that were set when they were created together.\n\nBut here's the crucial part: the special relationship only becomes visible when both result lists are examined together. The relationship is encoded in how the two lists match up, not within either list. Until comparison occurs, each list resembles meaningless noise. If Alice gets the sequence \"up, down, up, up, down\" and Bob gets \"down, up, down, down, up,\" each sequence alone looks completely random. Only when they bring their notebooks together and compare them side by side does the perfect anti-correlation become apparent.\n\nThis is why entanglement can't be used for faster-than-light messaging. Examining one particle alone reveals no sign that the other particle was measured. One particle's statistical behavior looks identical whether entanglement exists or not. If Bob is across the galaxy looking at his particle, nothing in the local measurements changes based on what happens remotely at Alice's location. Your measurement choices produce no detectable change in what the distant observer sees. The remote statistics remain constant regardless of local measurement decisions. Bob's random-looking sequence of results stays exactly the same whether Alice is measuring her particle, sleeping, or hasn't even received her particle yet.\n\nOne might imagine that selecting different measurement approaches could transmit signals. Perhaps Alice could choose to measure her particle one way to send a \"1\" and another way to send a \"0,\" and Bob would somehow detect this choice by looking at his results. This is a natural thought, and researchers have thoroughly investigated whether measurement strategy choices could enable messaging. While your measurement strategy selection influences how the two datasets align with each other, it doesn't create any detectable change in Bob's local data. Bob still sees randomness regardless of what Alice does. Such schemes also fail to permit faster-than-light signaling.\n\nNeither observer can use their particle to transmit information to the other. To actually use the correlation, bringing the lists together for comparison requires ordinary information transmission. Alice needs to call Bob, send an email, or use some conventional method to share her results, and standard communication methods cannot exceed light speed. By the time Alice's information reaches Bob so they can compare their lists and see the correlation, any speed advantage from entanglement has evaporated.\n\nThis isn't just an engineering challenge we might overcome with better technology. A mathematical proof called the no-communication theorem establishes this impossibility. The phenomenon is consistent with the prohibition on exceeding light speed for information transfer. Entanglement provides correlated randomness rather than a communication mechanism. It's like two people flipping coins that always land opposite to each other, except neither person can control whether their coin shows heads or tails, and neither person can tell just by looking at their own coin whether the other person has flipped theirs yet.\n\nDespite this limitation, the effect has practical uses in quantum cryptography applications. Cryptographic systems benefit from having access to shared random values. If Alice and Bob each have a list of random numbers that are perfectly correlated with each other, they can use those numbers as a secret code. Because the correlations only exist between their two lists and no one else can predict what the numbers will be without measuring one of the entangled particles themselves, this provides a powerful security guarantee. Any eavesdropper trying to intercept the quantum particles and measure them would disturb the entanglement in a detectable way.\n\nThe seeming paradox of quantum entanglement—that measuring one particle appears to instantly affect its partner—has fascinated physicists for decades. But the resolution is elegant: while the correlation is real and instantaneous, the information about that correlation cannot travel faster than light. The randomness you experience locally contains no message from the distant observer, and no clever measurement scheme can change that fundamental fact. Entanglement gives us something remarkable—perfectly synchronized random sequences appearing at opposite ends of the universe—but it respects the cosmic speed limit that prevents information itself from traveling instantaneously.",
+    "ttft_ms": 10967,
+    "type": "result",
+    "duration_ms": 38239,
+    "uuid": "7490e13f-3b60-4518-a0af-93d39e4557b6",
+    "ttft_stream_ms": 1018,
+    "time_to_request_ms": 165,
+    "time_to_request_phases_ms": {
+      "other": 6,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 3,
+      "input_attachments": 17,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 56,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 1,
+      "model_config_wait": 2,
+      "autocompact": 1,
+      "request_announcements": 6,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 38,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 83,
+    "time_to_request_cpu_ms": 250,
+    "time_to_request_major_faults": 6408,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 7,
+      "cpu_ms": 31,
+      "major_faults": 580,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 7,
+      "render_ms": 1,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 36,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1018,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement produces correlated outcomes between spatially separated particles in a way that feels almost magical. When two particles become entangled, they form a special relationship that persists even when they're separated by vast distances. Laboratory tests have confirmed these correlations occur, and they've captured the imagination of scientists and science fiction writers alike. The correlation persists regardless of separation distance, leading many to wonder whether this phenomenon could be exploited to send messages instantly across space. Unfortunately, despite how tantalizing the possibility seems, entanglement will not enable instantaneous communication across large distances.\n\nTo understand why, we first need to grasp what entanglement actually looks like in practice. Before observation, neither particle has a determined state. When you finally observe one particle, you get a result, but observing one particle yields an unpredictable result. An observer has no control over which outcome their measurement will produce. If you measure your particle repeatedly, each particle's measurement results form a random sequence. Each observer sees what appears to be unpatterned randomness, like flipping a coin over and over with no pattern to predict what comes next.\n\nHere's where things get interesting. When corresponding measurements are made on both entangled particles, the results always show a specific relationship. The relationship appears to establish itself instantly, no matter how far apart the particles are. If Alice measures her particle and gets \"up,\" Bob might always get \"down\" when he measures his particle in the same way. The quantum correlations are stronger than any achievable with classical systems, and theories proposing predetermined outcomes cannot match experimental observations. The particles don't simply carry hidden instructions that were set when they were created together.\n\nBut here's the crucial part: the special relationship only becomes visible when both result lists are examined together. The relationship is encoded in how the two lists match up, not within either list. Until comparison occurs, each list resembles meaningless noise. If Alice gets the sequence \"up, down, up, up, down\" and Bob gets \"down, up, down, down, up,\" each sequence alone looks completely random. Only when they bring their notebooks together and compare them side by side does the perfect anti-correlation become apparent.\n\nThis is why entanglement can't be used for faster-than-light messaging. Examining one particle alone reveals no sign that the other particle was measured. One particle's statistical behavior looks identical whether entanglement exists or not. If Bob is across the galaxy looking at his particle, nothing in the local measurements changes based on what happens remotely at Alice's location. Your measurement choices produce no detectable change in what the distant observer sees. The remote statistics remain constant regardless of local measurement decisions. Bob's random-looking sequence of results stays exactly the same whether Alice is measuring her particle, sleeping, or hasn't even received her particle yet.\n\nOne might imagine that selecting different measurement approaches could transmit signals. Perhaps Alice could choose to measure her particle one way to send a \"1\" and another way to send a \"0,\" and Bob would somehow detect this choice by looking at his results. This is a natural thought, and researchers have thoroughly investigated whether measurement strategy choices could enable messaging. While your measurement strategy selection influences how the two datasets align with each other, it doesn't create any detectable change in Bob's local data. Bob still sees randomness regardless of what Alice does. Such schemes also fail to permit faster-than-light signaling.\n\nNeither observer can use their particle to transmit information to the other. To actually use the correlation, bringing the lists together for comparison requires ordinary information transmission. Alice needs to call Bob, send an email, or use some conventional method to share her results, and standard communication methods cannot exceed light speed. By the time Alice's information reaches Bob so they can compare their lists and see the correlation, any speed advantage from entanglement has evaporated.\n\nThis isn't just an engineering challenge we might overcome with better technology. A mathematical proof called the no-communication theorem establishes this impossibility. The phenomenon is consistent with the prohibition on exceeding light speed for information transfer. Entanglement provides correlated randomness rather than a communication mechanism. It's like two people flipping coins that always land opposite to each other, except neither person can control whether their coin shows heads or tails, and neither person can tell just by looking at their own coin whether the other person has flipped theirs yet.\n\nDespite this limitation, the effect has practical uses in quantum cryptography applications. Cryptographic systems benefit from having access to shared random values. If Alice and Bob each have a list of random numbers that are perfectly correlated with each other, they can use those numbers as a secret code. Because the correlations only exist between their two lists and no one else can predict what the numbers will be without measuring one of the entangled particles themselves, this provides a powerful security guarantee. Any eavesdropper trying to intercept the quantum particles and measure them would disturb the entanglement in a detectable way.\n\nThe seeming paradox of quantum entanglement—that measuring one particle appears to instantly affect its partner—has fascinated physicists for decades. But the resolution is elegant: while the correlation is real and instantaneous, the information about that correlation cannot travel faster than light. The randomness you experience locally contains no message from the distant observer, and no clever measurement scheme can change that fundamental fact. Entanglement gives us something remarkable—perfectly synchronized random sequences appearing at opposite ends of the universe—but it respects the cosmic speed limit that prevents information itself from traveling instantaneously.",
+  "served_models": [
+    "claude-sonnet-4-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1873,
+  "cost_usd": 0.036291000000000004,
+  "wall_s": 39.3
+}

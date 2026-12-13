@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-4-6__high__s3",
+  "model": "claude-sonnet-4-6",
+  "effort": "high",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 18400,
+    "stop_reason": "end_turn",
+    "session_id": "e0f23277-53da-4250-b766-d9a7e1fbc34a",
+    "total_cost_usd": 0.014598,
+    "usage": {
+      "input_tokens": 826,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 808,
+      "output_tokens_details": {
+        "thinking_tokens": 53
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 826,
+          "output_tokens": 808,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-4-6": {
+        "inputTokens": 826,
+        "outputTokens": 808,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.014598,
+        "contextWindow": 200000,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 53,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-sonnet-4-6",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Quantum entanglement is one of those phenomena that sounds, at first glance, like a loophole in the universe's speed limit. Two particles become entangled, you send one to the far side of the galaxy, you measure yours, and — instantly, faster than any signal could travel — the distant particle's fate is sealed. Surely you could use that instant connection to send a message? The answer is no, and the reason why is subtle but beautiful once you see it.\n\nThe key is understanding what actually happens when you measure an entangled particle. Before measurement, an entangled particle doesn't have a definite state — it's genuinely undecided, in a kind of blur between possibilities. When you measure it, it snaps to one outcome at random. The distant particle simultaneously snaps to a correlated outcome. So far, so mysterious. But here's the catch: you don't get to choose what result you get. The outcome is random. You might get \"spin up\" or \"spin down,\" and you have no control over which one. Nature picks, not you.\n\nNow imagine you're trying to send a message this way. You want to transmit, say, the letter \"A.\" You'd need to deliberately cause the distant particle to do something specific — something your friend could read as a signal. But you can't. All you can do is measure your particle and get a random result. Your friend, measuring theirs, also gets a result. Their result is correlated with yours, yes, but from their perspective, they just see a random outcome. They have no way to tell whether their result was correlated with yours because you measured first, or whether it was simply random on its own. The correlation only becomes visible afterward, when the two of you compare notes through a normal, slower-than-light channel like a phone call or the internet.\n\nThink of it this way. Imagine you and a friend each reach into a bag containing one red glove and one blue glove, grab one without looking, and travel to opposite ends of the Earth. When your friend opens their bag and sees blue, they instantly know you have red — information that was \"transmitted\" instantaneously across the planet. But no actual message traveled. The correlation was baked in from the start, and your friend can't tell anything meaningful from their glove alone. Entanglement is stranger and more profound than this analogy, but it has the same basic limitation: the correlation is real and instantaneous, yet it carries no controllable information on its own.\n\nThe deeper reason this holds is something physicists call the no-communication theorem. It's not just an engineering limitation — it's a provable consequence of how quantum mechanics works. For a message to travel, the sender must be able to influence what the receiver observes. In entanglement, the sender's measurement changes nothing about the statistical pattern the receiver sees. Before the sender measures, the receiver sees random results. After the sender measures, the receiver still sees random results — the exact same distribution. The only thing that changes is a correlation that neither party can detect without comparing data, and comparing data requires ordinary communication, which is bounded by the speed of light.\n\nSo entanglement is not a secret backdoor through Einstein's cosmic speed limit. It's more like a strange kind of coordinated randomness — real, verified in laboratories around the world, deeply weird, and utterly useless for sending a message ahead of light. The universe, it turns out, is very careful about closing its own loopholes.",
+    "ttft_ms": 1766,
+    "type": "result",
+    "duration_ms": 19897,
+    "uuid": "2ee145b1-7034-4521-a9db-1a67554102e2",
+    "ttft_stream_ms": 1123,
+    "time_to_request_ms": 274,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 4,
+      "input_attachments": 23,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 66,
+      "init_frame_send": 4,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 3,
+      "autocompact": 2,
+      "request_announcements": 9,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 96,
+      "message_normalization": 8,
+      "client_creation": 8,
+      "request_build": 17
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 137,
+    "time_to_request_cpu_ms": 453,
+    "time_to_request_major_faults": 6388,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 9,
+      "cpu_ms": 46,
+      "major_faults": 589,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 9,
+      "render_ms": 5,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 93,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 5,
+      "images_ms": 0,
+      "post_process_ms": 2,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 1
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 3,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 0,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1123,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Quantum entanglement is one of those phenomena that sounds, at first glance, like a loophole in the universe's speed limit. Two particles become entangled, you send one to the far side of the galaxy, you measure yours, and — instantly, faster than any signal could travel — the distant particle's fate is sealed. Surely you could use that instant connection to send a message? The answer is no, and the reason why is subtle but beautiful once you see it.\n\nThe key is understanding what actually happens when you measure an entangled particle. Before measurement, an entangled particle doesn't have a definite state — it's genuinely undecided, in a kind of blur between possibilities. When you measure it, it snaps to one outcome at random. The distant particle simultaneously snaps to a correlated outcome. So far, so mysterious. But here's the catch: you don't get to choose what result you get. The outcome is random. You might get \"spin up\" or \"spin down,\" and you have no control over which one. Nature picks, not you.\n\nNow imagine you're trying to send a message this way. You want to transmit, say, the letter \"A.\" You'd need to deliberately cause the distant particle to do something specific — something your friend could read as a signal. But you can't. All you can do is measure your particle and get a random result. Your friend, measuring theirs, also gets a result. Their result is correlated with yours, yes, but from their perspective, they just see a random outcome. They have no way to tell whether their result was correlated with yours because you measured first, or whether it was simply random on its own. The correlation only becomes visible afterward, when the two of you compare notes through a normal, slower-than-light channel like a phone call or the internet.\n\nThink of it this way. Imagine you and a friend each reach into a bag containing one red glove and one blue glove, grab one without looking, and travel to opposite ends of the Earth. When your friend opens their bag and sees blue, they instantly know you have red — information that was \"transmitted\" instantaneously across the planet. But no actual message traveled. The correlation was baked in from the start, and your friend can't tell anything meaningful from their glove alone. Entanglement is stranger and more profound than this analogy, but it has the same basic limitation: the correlation is real and instantaneous, yet it carries no controllable information on its own.\n\nThe deeper reason this holds is something physicists call the no-communication theorem. It's not just an engineering limitation — it's a provable consequence of how quantum mechanics works. For a message to travel, the sender must be able to influence what the receiver observes. In entanglement, the sender's measurement changes nothing about the statistical pattern the receiver sees. Before the sender measures, the receiver sees random results. After the sender measures, the receiver still sees random results — the exact same distribution. The only thing that changes is a correlation that neither party can detect without comparing data, and comparing data requires ordinary communication, which is bounded by the speed of light.\n\nSo entanglement is not a secret backdoor through Einstein's cosmic speed limit. It's more like a strange kind of coordinated randomness — real, verified in laboratories around the world, deeply weird, and utterly useless for sending a message ahead of light. The universe, it turns out, is very careful about closing its own loopholes.",
+  "served_models": [
+    "claude-sonnet-4-6"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 808,
+  "cost_usd": 0.014598,
+  "wall_s": 22.2
+}

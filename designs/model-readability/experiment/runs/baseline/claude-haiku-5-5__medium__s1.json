@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__medium__s1",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 6506,
+    "stop_reason": "end_turn",
+    "session_id": "7fc58fe3-7a03-4cd2-961f-6ae084e8c36e",
+    "total_cost_usd": 0.0007027000000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1060,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 981,
+      "output_tokens_details": {
+        "thinking_tokens": 198
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1060,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 981,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1060,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1060
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 981,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1060,
+        "webSearchRequests": 0,
+        "costUSD": 0.0007027000000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 198,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1060,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "When two particles are entangled, their measurement results are linked in a way that no ordinary shared property can explain. Measure one and get \"up,\" and the other, measured in the same orientation, will always give \"down.\" It seems natural to conclude that the first measurement somehow reaches across the distance and tells the second particle what to do, and if that happened instantly, you could send information faster than light. The reason this doesn't work is subtler than the correlation itself, and it comes down to what you can and cannot control.\n\nThe key fact is that the result of any single measurement is random. When you measure one entangled particle, you get \"up\" or \"down\" with fifty-fifty odds, and you have no way to choose which one you'll get. Your distant partner, measuring their own particle, also sees a random result with the same fifty-fifty odds, no matter what you did. If you decided to send a \"1\" by measuring one way and a \"0\" by measuring another, your partner would still see only random noise on their end. Nothing you do changes the odds of what they see. Their particle looks, from their side alone, exactly like a stream of coin flips.\n\nThe link between the two results only becomes visible when you bring the two sets of results together and compare them, and that comparison has to happen through ordinary channels such as a phone call, a text, or a letter, none of which can travel faster than light. Looking at your own list of results tells you nothing about your partner's list until you have both lists side by side. Only then do you see the pattern in which their outcomes match yours. So the information that makes the correlation meaningful arrives no faster than the ordinary messages that carry it. Physicists call this the no-signaling principle, and it has been checked in countless experiments and is built into the mathematics of quantum mechanics itself.\n\nA useful comparison is a pair of sealed envelopes, each containing one of two cards, with each card's contents determined by how the envelopes were prepared. If you open yours and see a red card, you instantly know your partner's envelope holds a black one, and that knowledge seems to flow across the distance. But notice that you learned nothing you could use to send a message, because the card you got was determined by the preparation, not by any choice you made while opening it. Entanglement works in a similar way, except that quantum rules forbid the sealed envelopes from having a definite color in advance, which is why no simple hidden-property explanation works. The mystery of the correlation is real, but the randomness of each individual result is exactly what keeps the universe from allowing messages to outrun light.",
+    "ttft_ms": 2249,
+    "type": "result",
+    "duration_ms": 9773,
+    "uuid": "c84f0f3f-bbf1-440a-93ee-b46b8b003163",
+    "ttft_stream_ms": 1166,
+    "time_to_request_ms": 432,
+    "time_to_request_phases_ms": {
+      "other": 13,
+      "system_prompt": 4,
+      "resume_other": 1,
+      "process_user_input": 10,
+      "input_attachments": 48,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 136,
+      "init_frame_send": 2,
+      "engine_pickup": 3,
+      "loop_entry": 8,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 14,
+      "query_setup": 1,
+      "model_gates": 2,
+      "tool_schema_build": 133,
+      "message_normalization": 6,
+      "client_creation": 9,
+      "request_build": 24
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 289,
+    "time_to_request_cpu_ms": 374,
+    "time_to_request_major_faults": 4374,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 28,
+      "cpu_ms": 46,
+      "major_faults": 476,
+      "setup_ms": 3,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 11,
+      "ambient_wait_ms": 28,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 131,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 4,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 3,
+      "cache_break_record_ms": 3,
+      "plans_ms": 3,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 8,
+      "record_attempt_ms": 1,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 3,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1166,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "When two particles are entangled, their measurement results are linked in a way that no ordinary shared property can explain. Measure one and get \"up,\" and the other, measured in the same orientation, will always give \"down.\" It seems natural to conclude that the first measurement somehow reaches across the distance and tells the second particle what to do, and if that happened instantly, you could send information faster than light. The reason this doesn't work is subtler than the correlation itself, and it comes down to what you can and cannot control.\n\nThe key fact is that the result of any single measurement is random. When you measure one entangled particle, you get \"up\" or \"down\" with fifty-fifty odds, and you have no way to choose which one you'll get. Your distant partner, measuring their own particle, also sees a random result with the same fifty-fifty odds, no matter what you did. If you decided to send a \"1\" by measuring one way and a \"0\" by measuring another, your partner would still see only random noise on their end. Nothing you do changes the odds of what they see. Their particle looks, from their side alone, exactly like a stream of coin flips.\n\nThe link between the two results only becomes visible when you bring the two sets of results together and compare them, and that comparison has to happen through ordinary channels such as a phone call, a text, or a letter, none of which can travel faster than light. Looking at your own list of results tells you nothing about your partner's list until you have both lists side by side. Only then do you see the pattern in which their outcomes match yours. So the information that makes the correlation meaningful arrives no faster than the ordinary messages that carry it. Physicists call this the no-signaling principle, and it has been checked in countless experiments and is built into the mathematics of quantum mechanics itself.\n\nA useful comparison is a pair of sealed envelopes, each containing one of two cards, with each card's contents determined by how the envelopes were prepared. If you open yours and see a red card, you instantly know your partner's envelope holds a black one, and that knowledge seems to flow across the distance. But notice that you learned nothing you could use to send a message, because the card you got was determined by the preparation, not by any choice you made while opening it. Entanglement works in a similar way, except that quantum rules forbid the sealed envelopes from having a definite color in advance, which is why no simple hidden-property explanation works. The mystery of the correlation is real, but the randomness of each individual result is exactly what keeps the universe from allowing messages to outrun light.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 981,
+  "cost_usd": 0.0007027000000000001,
+  "wall_s": 11.9
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__xhigh__s2",
+  "model": "claude-haiku-5-5",
+  "effort": "xhigh",
+  "sample": 2,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 19652,
+    "stop_reason": "end_turn",
+    "session_id": "e234d877-5cfb-4c32-a22a-effb8cfbc0a1",
+    "total_cost_usd": 0.0019217,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1060,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3419,
+      "output_tokens_details": {
+        "thinking_tokens": 2465
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1060,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3419,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1060,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1060
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 3419,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1060,
+        "webSearchRequests": 0,
+        "costUSD": 0.0019217,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2465,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1060,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement creates a real link between two particles, but that link can't carry a message. Two entangled particles share a single combined state. Looked at individually, each one appears completely random. If you measure one particle's spin, you get \"up\" or \"down\" with equal odds, and you can't predict which. The strange part shows up when you later compare results from both particles: they are correlated in a specific, predictable way. That is why it seems as though measuring one particle instantly fixes the other's result, and why the idea of faster-than-light communication is tempting.\n\nTo see why it fails, consider what the distant partner, Bob, can observe. Suppose Bob measures his particle and gets \"up\" or \"down,\" each with about 50 percent probability. His results look like pure noise. Crucially, they look exactly the same whether or not Alice has already measured her particle, and no matter which direction she chose to measure in. Alice's measurement changes the joint state of the pair, but it doesn't change the odds for Bob's particle on its own. From Bob's side, nothing has changed.\n\nCould Alice encode a message by choosing her results? No, because her outcomes are random too. She cannot make her particle come out \"up\" when she wants it to. What she can choose is the direction of her measurement, and that choice affects only the pattern of correlations that would appear if the two sets of results were compared later. But Bob can't see that pattern from his own list alone.\n\nThe pattern becomes visible only when the two records are brought together, and that requires an ordinary message, such as a phone call, a text, or a letter, travelling at normal speed or slower. Without that comparison, the correlation is invisible. So any usable information still has to cross the gap the ordinary way, no faster than light.\n\nPhysicists sometimes describe the instant update of the pair's mathematical description as the \"collapse\" of the wavefunction. That update is real in the formalism, but it reflects a change in what we know about the combined system, not a physical signal that Bob could detect. Physicists have proven this in general as the \"no-signaling theorem,\" which follows from the basic rules of quantum mechanics: the statistics of results on one side cannot depend on choices made on the other side.\n\nAnother rule closes off a possible workaround. Quantum mechanics forbids perfectly copying an unknown quantum state, so Bob can't make many copies of his particle to tease out a hidden message from Alice's choices. Together, these principles rule out any way to send information faster than light.\n\nIt helps to be careful with analogies. You might imagine two sealed envelopes prepared so that their contents always match, and that Alice and Bob each open theirs at a distance. But that picture implies the answers were fixed in advance, and experiments testing Bell's theorem show that quantum correlations can't be explained that way. The entangled outcomes are genuinely random until measured, and the link between them is stronger than any classical arrangement allows. Yet that link exists only in the combined record, and it can be read only after an ordinary, slower-than-light comparison.",
+    "ttft_ms": 14980,
+    "type": "result",
+    "duration_ms": 22067,
+    "uuid": "b0810ba4-a820-4eec-a5b9-d5e66d1bb1af",
+    "ttft_stream_ms": 1099,
+    "time_to_request_ms": 444,
+    "time_to_request_phases_ms": {
+      "other": 13,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 14,
+      "input_attachments": 103,
+      "input_hooks": 4,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 68,
+      "init_frame_send": 2,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 2,
+      "autocompact": 3,
+      "request_announcements": 19,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 147,
+      "message_normalization": 5,
+      "client_creation": 18,
+      "request_build": 26
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 320,
+    "time_to_request_cpu_ms": 500,
+    "time_to_request_major_faults": 5523,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 85,
+      "cpu_ms": 125,
+      "major_faults": 1028,
+      "setup_ms": 1,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 87,
+      "render_ms": 5,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 144,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 1,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 3,
+      "headers_ms": 2,
+      "cache_break_record_ms": 6,
+      "plans_ms": 5,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 6,
+      "record_attempt_ms": 1,
+      "other_ms": 1,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1099,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement creates a real link between two particles, but that link can't carry a message. Two entangled particles share a single combined state. Looked at individually, each one appears completely random. If you measure one particle's spin, you get \"up\" or \"down\" with equal odds, and you can't predict which. The strange part shows up when you later compare results from both particles: they are correlated in a specific, predictable way. That is why it seems as though measuring one particle instantly fixes the other's result, and why the idea of faster-than-light communication is tempting.\n\nTo see why it fails, consider what the distant partner, Bob, can observe. Suppose Bob measures his particle and gets \"up\" or \"down,\" each with about 50 percent probability. His results look like pure noise. Crucially, they look exactly the same whether or not Alice has already measured her particle, and no matter which direction she chose to measure in. Alice's measurement changes the joint state of the pair, but it doesn't change the odds for Bob's particle on its own. From Bob's side, nothing has changed.\n\nCould Alice encode a message by choosing her results? No, because her outcomes are random too. She cannot make her particle come out \"up\" when she wants it to. What she can choose is the direction of her measurement, and that choice affects only the pattern of correlations that would appear if the two sets of results were compared later. But Bob can't see that pattern from his own list alone.\n\nThe pattern becomes visible only when the two records are brought together, and that requires an ordinary message, such as a phone call, a text, or a letter, travelling at normal speed or slower. Without that comparison, the correlation is invisible. So any usable information still has to cross the gap the ordinary way, no faster than light.\n\nPhysicists sometimes describe the instant update of the pair's mathematical description as the \"collapse\" of the wavefunction. That update is real in the formalism, but it reflects a change in what we know about the combined system, not a physical signal that Bob could detect. Physicists have proven this in general as the \"no-signaling theorem,\" which follows from the basic rules of quantum mechanics: the statistics of results on one side cannot depend on choices made on the other side.\n\nAnother rule closes off a possible workaround. Quantum mechanics forbids perfectly copying an unknown quantum state, so Bob can't make many copies of his particle to tease out a hidden message from Alice's choices. Together, these principles rule out any way to send information faster than light.\n\nIt helps to be careful with analogies. You might imagine two sealed envelopes prepared so that their contents always match, and that Alice and Bob each open theirs at a distance. But that picture implies the answers were fixed in advance, and experiments testing Bell's theorem show that quantum correlations can't be explained that way. The entangled outcomes are genuinely random until measured, and the link between them is stronger than any classical arrangement allows. Yet that link exists only in the combined record, and it can be read only after an ordinary, slower-than-light comparison.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 3419,
+  "cost_usd": 0.0019217,
+  "wall_s": 24.8
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-fable-5__medium__s3",
+  "model": "claude-fable-5",
+  "effort": "medium",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 15347,
+    "stop_reason": "end_turn",
+    "session_id": "46970981-b1c2-4110-86ba-ad88717b2ce3",
+    "total_cost_usd": 0.06998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1043,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 982,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1043,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 982,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1043,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1043
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5": {
+        "inputTokens": 2,
+        "outputTokens": 982,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1043,
+        "webSearchRequests": 0,
+        "costUSD": 0.06998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1043,
+        "canonicalModel": "claude-fable-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two friends, Alice and Bob, who each take one of a pair of entangled particles and travel far apart from each other—say, Alice stays on Earth and Bob flies to Mars. When Alice measures her particle, she gets a random result: let's say it's like a coin flip that comes up \"heads\" or \"tails.\" The strange thing about entanglement is that the moment she measures hers, Bob's particle is guaranteed to give a correlated result—if Alice gets heads, Bob gets tails, every single time. It really does seem like Alice's measurement instantly \"reached out\" and affected Bob's particle, no matter how far away it is.\n\nHere's the catch, though: Alice has no control over what result she gets. The outcome of her measurement is genuinely random—not random in the sense of \"we just don't know enough,\" but fundamentally unpredictable, as far as anyone can tell. She can't choose to make her particle come up heads so that Bob's comes up tails. She just measures and takes whatever nature gives her. So while her measurement determines Bob's result, she can't encode a message in it, because she can't steer the outcome.\n\nNow think about it from Bob's side. He measures his particle and gets, say, tails. What does that tell him? Absolutely nothing. A random result on his end looks exactly the same whether Alice has already measured her particle, hasn't measured it yet, or threw it into the ocean. His sequence of measurements is just a string of random outcomes either way. The entanglement only becomes visible when Alice and Bob later get back together—or call each other—and compare notes. Only then do they discover that their random results were perfectly correlated all along. And that comparison requires ordinary communication, like a radio signal or a phone call, which travels no faster than light.\n\nA helpful analogy: imagine a machine that prints two lottery tickets with identical random numbers, seals them in envelopes, and sends one to each friend. When Alice opens hers and sees the numbers, she instantly \"knows\" what Bob's ticket says, even if he's on Mars. But nothing has traveled between them, and she can't use this to tell Bob anything—she didn't choose the numbers. Real entanglement is subtler and stranger than this (the particles genuinely don't have predetermined values before measurement, which is what makes it so philosophically unsettling), but the communication limitation works the same way: shared randomness is not a message.\n\nSo quantum entanglement gives the universe a kind of spooky coordination across distance, but it's coordination without content. The correlations are real and instantaneous in some sense, yet no information, no signal, and no usable influence travels between the particles. Physicists sometimes summarize this as the \"no-signaling theorem\": the mathematics of quantum mechanics guarantees that nothing Alice does to her particle can change the statistics of what Bob observes on his end. Faster-than-light messaging stays firmly off the table—and, conveniently, so does the chaos that would come from being able to send messages into the past, which relativity tells us faster-than-light signaling would allow.",
+    "ttft_ms": 15490,
+    "type": "result",
+    "duration_ms": 18380,
+    "uuid": "50876d9b-db46-4b09-afab-59532363f16e",
+    "ttft_stream_ms": 980,
+    "time_to_request_ms": 162,
+    "time_to_request_phases_ms": {
+      "other": 7,
+      "system_prompt": 1,
+      "resume_other": 0,
+      "process_user_input": 6,
+      "input_attachments": 17,
+      "input_hooks": 4,
+      "conversation_append": 0,
+      "tool_pool_refresh": 2,
+      "init_message": 50,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 1,
+      "model_config_wait": 1,
+      "autocompact": 2,
+      "request_announcements": 8,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 39,
+      "message_normalization": 3,
+      "client_creation": 4,
+      "request_build": 8
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 81,
+    "time_to_request_cpu_ms": 218,
+    "time_to_request_major_faults": 6532,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 7,
+      "cpu_ms": 15,
+      "major_faults": 653,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 7,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 38,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 1,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 980,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two friends, Alice and Bob, who each take one of a pair of entangled particles and travel far apart from each other—say, Alice stays on Earth and Bob flies to Mars. When Alice measures her particle, she gets a random result: let's say it's like a coin flip that comes up \"heads\" or \"tails.\" The strange thing about entanglement is that the moment she measures hers, Bob's particle is guaranteed to give a correlated result—if Alice gets heads, Bob gets tails, every single time. It really does seem like Alice's measurement instantly \"reached out\" and affected Bob's particle, no matter how far away it is.\n\nHere's the catch, though: Alice has no control over what result she gets. The outcome of her measurement is genuinely random—not random in the sense of \"we just don't know enough,\" but fundamentally unpredictable, as far as anyone can tell. She can't choose to make her particle come up heads so that Bob's comes up tails. She just measures and takes whatever nature gives her. So while her measurement determines Bob's result, she can't encode a message in it, because she can't steer the outcome.\n\nNow think about it from Bob's side. He measures his particle and gets, say, tails. What does that tell him? Absolutely nothing. A random result on his end looks exactly the same whether Alice has already measured her particle, hasn't measured it yet, or threw it into the ocean. His sequence of measurements is just a string of random outcomes either way. The entanglement only becomes visible when Alice and Bob later get back together—or call each other—and compare notes. Only then do they discover that their random results were perfectly correlated all along. And that comparison requires ordinary communication, like a radio signal or a phone call, which travels no faster than light.\n\nA helpful analogy: imagine a machine that prints two lottery tickets with identical random numbers, seals them in envelopes, and sends one to each friend. When Alice opens hers and sees the numbers, she instantly \"knows\" what Bob's ticket says, even if he's on Mars. But nothing has traveled between them, and she can't use this to tell Bob anything—she didn't choose the numbers. Real entanglement is subtler and stranger than this (the particles genuinely don't have predetermined values before measurement, which is what makes it so philosophically unsettling), but the communication limitation works the same way: shared randomness is not a message.\n\nSo quantum entanglement gives the universe a kind of spooky coordination across distance, but it's coordination without content. The correlations are real and instantaneous in some sense, yet no information, no signal, and no usable influence travels between the particles. Physicists sometimes summarize this as the \"no-signaling theorem\": the mathematics of quantum mechanics guarantees that nothing Alice does to her particle can change the statistics of what Bob observes on his end. Faster-than-light messaging stays firmly off the table—and, conveniently, so does the chaos that would come from being able to send messages into the past, which relativity tells us faster-than-light signaling would allow.",
+  "served_models": [
+    "claude-fable-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 982,
+  "cost_usd": 0.06998,
+  "wall_s": 19.5
+}

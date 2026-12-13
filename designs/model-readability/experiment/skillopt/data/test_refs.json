@@ -1,0 +1,39 @@
+{
+ "q00": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\runs\\baseline\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\runs\\baseline\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\runs\\baseline\\claude-sonnet-4-5__none__s3.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\runs\\baseline\\claude-sonnet-4-5__none__s4.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\runs\\baseline\\claude-sonnet-4-5__none__s5.json"
+ ],
+ "q02": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q02\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q02\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q02\\claude-sonnet-4-5__none__s3.json"
+ ],
+ "q08": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q08\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q08\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q08\\claude-sonnet-4-5__none__s3.json"
+ ],
+ "q18": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q18\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q18\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q18\\claude-sonnet-4-5__none__s3.json"
+ ],
+ "q15": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q15\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q15\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q15\\claude-sonnet-4-5__none__s3.json"
+ ],
+ "q11": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q11\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q11\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q11\\claude-sonnet-4-5__none__s3.json"
+ ],
+ "q01": [
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q01\\claude-sonnet-4-5__none__s1.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q01\\claude-sonnet-4-5__none__s2.json",
+  "C:\\Users\\siriu\\PycharmProjects\\BeeHAIve\\designs\\model-readability\\experiment\\skillopt\\data_runs\\ref\\q01\\claude-sonnet-4-5__none__s3.json"
+ ]
+}

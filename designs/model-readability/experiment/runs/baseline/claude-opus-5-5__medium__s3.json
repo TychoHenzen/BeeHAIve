@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5-5__medium__s3",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 13332,
+    "stop_reason": "end_turn",
+    "session_id": "b6e10793-214f-4d65-8f97-93a8b5461ccc",
+    "total_cost_usd": 0.0324,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1029,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1208,
+      "output_tokens_details": {
+        "thinking_tokens": 17
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1029,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1208,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1029,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1029
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1208,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1029,
+        "webSearchRequests": 0,
+        "costUSD": 0.0324,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 17,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1029,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two friends, Alice and Bob, who share a pair of entangled particles. Alice takes hers to Tokyo and Bob takes his to London. When Alice measures some property of her particle, say whether it \"spins\" up or down, she gets a result, and at that very moment she knows what Bob will find when he measures his, because entangled particles are linked so that their results always correspond in a particular way. It is natural to think that if Alice's measurement instantly settles Bob's outcome, she could use this to send him a signal faster than any light beam could travel. The reason she can't comes down to one fact: Alice gets to choose *when* and *how* she measures, but she does not get to choose *what result* she gets.\n\nWhen Alice measures her particle, the outcome is completely random. She might get \"up,\" she might get \"down,\" each with equal chance, and nothing she does can push it one way or the other. So she cannot decide to make her particle come out \"up\" to mean \"yes\" and \"down\" to mean \"no.\" Whatever result appears is a coin flip that nature makes for her. Bob's result will match hers, but since hers was random, his is random too. When Bob looks at his particle in London, all he sees is a random \"up\" or \"down,\" exactly what he would have seen if Alice had never existed. There is no pattern in it for him to read.\n\nYou might wonder whether Bob could at least tell *that* Alice has measured her particle, even if he can't learn her result. That would be enough for a simple signal, something like \"if my particle has been disturbed, it means attack at dawn.\" But this doesn't work either. Physicists have shown mathematically, and confirmed in many experiments, that nothing Alice does in Tokyo changes the statistics of what Bob sees in London. Whether she measured, didn't measure, or measured in some unusual way, Bob's particle on its own looks exactly the same: a fair, unpredictable fifty-fifty. Looking at his particle in isolation, Bob has no way to detect anything Alice did.\n\nA helpful analogy, though imperfect, is a pair of gloves. Suppose someone puts one glove of a pair in each of two boxes and mails one box to Alice and one to Bob. When Alice opens hers and finds a left glove, she instantly knows Bob has the right one. Nothing traveled between them, and Alice learned nothing that could serve as a message, because she had no control over which glove she got. Quantum entanglement is stranger than gloves in a real way, because the particles don't simply carry fixed answers from the start, and experiments have ruled out that kind of simple explanation. But on this one point the analogy holds: the correlation is real, and it cannot be steered.\n\nThe connection between the particles shows up only afterward, when Alice and Bob compare notes. If they write down their results and later meet, or phone each other, they will find that their lists correspond in the remarkable way quantum theory predicts. That comparison, though, has to happen through ordinary channels like a phone call or a letter, and those travel no faster than light. Until that ordinary message arrives, each of them holds only a list of random-looking results. The entanglement is like a shared secret code that only becomes meaningful once you have a slower key to unlock it.\n\nSo the \"instant\" part of entanglement is real in the sense that the correlations don't seem to depend on how far apart the particles are. But it comes with built-in randomness that prevents anyone from encoding information in it. Nature allows the particles to be mysteriously linked while making sure that no one can exploit the link to send a message faster than light. This is why entanglement doesn't conflict with Einstein's rule that information cannot outrun light, and why it is useful for things like secure encryption, but not for faster-than-light communication.",
+    "ttft_ms": 1060,
+    "type": "result",
+    "duration_ms": 16234,
+    "uuid": "5499c54f-b2c9-4b32-b237-d61228346304",
+    "ttft_stream_ms": 945,
+    "time_to_request_ms": 460,
+    "time_to_request_phases_ms": {
+      "other": 8,
+      "system_prompt": 1,
+      "resume_other": 1,
+      "process_user_input": 5,
+      "input_attachments": 17,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 38,
+      "init_frame_send": 2,
+      "engine_pickup": 1,
+      "loop_entry": 5,
+      "message_prep": 1,
+      "model_config_wait": 310,
+      "autocompact": 1,
+      "request_announcements": 11,
+      "query_setup": 0,
+      "model_gates": 1,
+      "tool_schema_build": 34,
+      "message_normalization": 3,
+      "client_creation": 5,
+      "request_build": 10
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 72,
+    "time_to_request_cpu_ms": 735,
+    "time_to_request_major_faults": 6369,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 6,
+      "cpu_ms": 16,
+      "major_faults": 33,
+      "setup_ms": 0,
+      "prompt_producers_ms": 1,
+      "ambient_start_ms": 5,
+      "ambient_wait_ms": 5,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 33,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 1,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 3,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 946,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two friends, Alice and Bob, who share a pair of entangled particles. Alice takes hers to Tokyo and Bob takes his to London. When Alice measures some property of her particle, say whether it \"spins\" up or down, she gets a result, and at that very moment she knows what Bob will find when he measures his, because entangled particles are linked so that their results always correspond in a particular way. It is natural to think that if Alice's measurement instantly settles Bob's outcome, she could use this to send him a signal faster than any light beam could travel. The reason she can't comes down to one fact: Alice gets to choose *when* and *how* she measures, but she does not get to choose *what result* she gets.\n\nWhen Alice measures her particle, the outcome is completely random. She might get \"up,\" she might get \"down,\" each with equal chance, and nothing she does can push it one way or the other. So she cannot decide to make her particle come out \"up\" to mean \"yes\" and \"down\" to mean \"no.\" Whatever result appears is a coin flip that nature makes for her. Bob's result will match hers, but since hers was random, his is random too. When Bob looks at his particle in London, all he sees is a random \"up\" or \"down,\" exactly what he would have seen if Alice had never existed. There is no pattern in it for him to read.\n\nYou might wonder whether Bob could at least tell *that* Alice has measured her particle, even if he can't learn her result. That would be enough for a simple signal, something like \"if my particle has been disturbed, it means attack at dawn.\" But this doesn't work either. Physicists have shown mathematically, and confirmed in many experiments, that nothing Alice does in Tokyo changes the statistics of what Bob sees in London. Whether she measured, didn't measure, or measured in some unusual way, Bob's particle on its own looks exactly the same: a fair, unpredictable fifty-fifty. Looking at his particle in isolation, Bob has no way to detect anything Alice did.\n\nA helpful analogy, though imperfect, is a pair of gloves. Suppose someone puts one glove of a pair in each of two boxes and mails one box to Alice and one to Bob. When Alice opens hers and finds a left glove, she instantly knows Bob has the right one. Nothing traveled between them, and Alice learned nothing that could serve as a message, because she had no control over which glove she got. Quantum entanglement is stranger than gloves in a real way, because the particles don't simply carry fixed answers from the start, and experiments have ruled out that kind of simple explanation. But on this one point the analogy holds: the correlation is real, and it cannot be steered.\n\nThe connection between the particles shows up only afterward, when Alice and Bob compare notes. If they write down their results and later meet, or phone each other, they will find that their lists correspond in the remarkable way quantum theory predicts. That comparison, though, has to happen through ordinary channels like a phone call or a letter, and those travel no faster than light. Until that ordinary message arrives, each of them holds only a list of random-looking results. The entanglement is like a shared secret code that only becomes meaningful once you have a slower key to unlock it.\n\nSo the \"instant\" part of entanglement is real in the sense that the correlations don't seem to depend on how far apart the particles are. But it comes with built-in randomness that prevents anyone from encoding information in it. Nature allows the particles to be mysteriously linked while making sure that no one can exploit the link to send a message faster than light. This is why entanglement doesn't conflict with Einstein's rule that information cannot outrun light, and why it is useful for things like secure encryption, but not for faster-than-light communication.",
+  "served_models": [
+    "claude-opus-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1208,
+  "cost_usd": 0.0324,
+  "wall_s": 17.7
+}

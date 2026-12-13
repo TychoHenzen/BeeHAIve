@@ -1,0 +1,196 @@
+{
+  "tag": "claude-haiku-5-5__max__s3",
+  "model": "claude-haiku-5-5",
+  "effort": "max",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 92789,
+    "stop_reason": "end_turn",
+    "session_id": "3aa2a68e-4ddb-4ceb-b672-2a3c0062e1b9",
+    "total_cost_usd": 0.010650600000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1057,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 20878,
+      "output_tokens_details": {
+        "thinking_tokens": 19529
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1057,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 20878,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1057,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1057
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 20878,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1057,
+        "webSearchRequests": 0,
+        "costUSD": 0.010650600000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 19529,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1057,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entangled particles are pairs whose measured properties are linked in a way that ordinary pictures of separate objects cannot fully capture. Imagine two particles created together so that, when both are checked in the same direction, one always gives the opposite result of the other. If Alice finds hers \"up,\" Bob will find his \"down,\" even if he is on the other side of the world. That seems to mean Alice's act reached across the distance and set Bob's result. If it really did, the two could communicate: Alice could choose how to measure her particle as a way of tapping out a code, and Bob could read the code from his own results. Einstein was famously uneasy about this \"spooky action at a distance.\" The reason it cannot carry a message turns out to be one of the most important features of the theory.\n\nThe first key is that Alice cannot control her own result. Quantum mechanics holds that each measurement outcome is random, with odds fixed by the physics of the situation. For these pairs, Alice's result is up or down with equal chance, and nothing she does can tilt those odds. Her only real choice is which direction to measure in. So suppose she wants to send a 0 or a 1: she could measure in one direction for a 0 and in a different direction for a 1. The question is whether that choice shows up in anything Bob can see.\n\nIt does not, and this is the second key. Bob's results, looked at by themselves, are random with exactly the same odds whichever direction Alice picks. What Bob sees depends only on what Bob himself does, never on what Alice does. Whether Alice measures her particle, measures it in some other direction, or does nothing at all, Bob's list of results has the same statistical pattern. Physicists call this the no-communication theorem, and it follows directly from the basic rules of quantum mechanics. Alice's choice shapes the relationship between the two lists, but not either list on its own. So Bob sees a random string of ups and downs with no trace of the message.\n\nThe correlation shows up only when the two lists are compared. Someone has to take Alice's record and Bob's record, line them up, and check which results matched which directions, and only then does the hidden pattern appear. That comparison requires an ordinary exchange of information, by phone, email, or data file, and every one of those travels no faster than light. So any readable message still has to cross the distance at normal speed, and the entanglement contributes nothing to its speed. The situation is a bit like two people who share a secret pattern and can only confirm it by comparing notes. That analogy has a limit, though: real quantum correlations are stronger than any shared-secret explanation could produce, as experiments have shown. The no-messaging argument does not depend on which explanation is right.\n\nSo what is the \"instant\" effect? Physicists describe the two particles as sharing one combined description that cannot be split into two separate descriptions. When Alice measures, that combined description updates, so the joint prediction for the two results shifts. Bob's own odds for his particle, however, stay exactly as they were until he learns Alice's result through an ordinary message. The correlation is a property of the pair taken together, not a physical influence Bob could feel on his side. Some interpretations of quantum mechanics, such as the pilot-wave theory, describe the link as genuinely nonlocal, meaning it does not respect distance the way everyday physics does. Even those versions conclude that the built-in randomness hides any usable signal, so they agree on the central point.\n\nThis is also why the arrangement does not break the cosmic speed limit. Relativity, the theory of space and time, rules out faster-than-light messages, because from some moving viewpoints a signal that outruns light would arrive before it was sent, opening the door to paradox. Entanglement respects that rule. Its correlations are real and have been measured many times, and the experiments recognized by the 2022 Nobel Prize in Physics confirmed that they are stronger than any explanation based on particles carrying pre-set answers. What no experiment has produced is a way to use those correlations to send a message faster than light, and quantum theory, which has passed every test so far, says such a method cannot exist. The strangeness is real, but it is a strangeness of correlation rather than of signaling: the link is there, and it cannot carry a single bit of information faster than light.",
+    "ttft_ms": 89572,
+    "type": "result",
+    "duration_ms": 96363,
+    "uuid": "02149065-a78c-49ac-986d-e9ed393fa2d9",
+    "ttft_stream_ms": 1025,
+    "time_to_request_ms": 306,
+    "time_to_request_phases_ms": {
+      "other": 12,
+      "system_prompt": 3,
+      "resume_other": 0,
+      "process_user_input": 7,
+      "input_attachments": 25,
+      "input_hooks": 6,
+      "conversation_append": 1,
+      "tool_pool_refresh": 3,
+      "init_message": 92,
+      "init_frame_send": 2,
+      "engine_pickup": 3,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 3,
+      "autocompact": 3,
+      "request_announcements": 12,
+      "query_setup": 2,
+      "model_gates": 1,
+      "tool_schema_build": 92,
+      "message_normalization": 5,
+      "client_creation": 9,
+      "request_build": 15
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 176,
+    "time_to_request_cpu_ms": 500,
+    "time_to_request_major_faults": 6352,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 12,
+      "cpu_ms": 16,
+      "major_faults": 546,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 7,
+      "ambient_wait_ms": 11,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 89,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 1,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 1,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 2,
+      "plans_ms": 1,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 5,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 1,
+      "sent_build_cache_breakpoints_ms": 0,
+      "sent_build_surrogate_scan_ms": 1
+    },
+    "first_content_frame_ms": 1025,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entangled particles are pairs whose measured properties are linked in a way that ordinary pictures of separate objects cannot fully capture. Imagine two particles created together so that, when both are checked in the same direction, one always gives the opposite result of the other. If Alice finds hers \"up,\" Bob will find his \"down,\" even if he is on the other side of the world. That seems to mean Alice's act reached across the distance and set Bob's result. If it really did, the two could communicate: Alice could choose how to measure her particle as a way of tapping out a code, and Bob could read the code from his own results. Einstein was famously uneasy about this \"spooky action at a distance.\" The reason it cannot carry a message turns out to be one of the most important features of the theory.\n\nThe first key is that Alice cannot control her own result. Quantum mechanics holds that each measurement outcome is random, with odds fixed by the physics of the situation. For these pairs, Alice's result is up or down with equal chance, and nothing she does can tilt those odds. Her only real choice is which direction to measure in. So suppose she wants to send a 0 or a 1: she could measure in one direction for a 0 and in a different direction for a 1. The question is whether that choice shows up in anything Bob can see.\n\nIt does not, and this is the second key. Bob's results, looked at by themselves, are random with exactly the same odds whichever direction Alice picks. What Bob sees depends only on what Bob himself does, never on what Alice does. Whether Alice measures her particle, measures it in some other direction, or does nothing at all, Bob's list of results has the same statistical pattern. Physicists call this the no-communication theorem, and it follows directly from the basic rules of quantum mechanics. Alice's choice shapes the relationship between the two lists, but not either list on its own. So Bob sees a random string of ups and downs with no trace of the message.\n\nThe correlation shows up only when the two lists are compared. Someone has to take Alice's record and Bob's record, line them up, and check which results matched which directions, and only then does the hidden pattern appear. That comparison requires an ordinary exchange of information, by phone, email, or data file, and every one of those travels no faster than light. So any readable message still has to cross the distance at normal speed, and the entanglement contributes nothing to its speed. The situation is a bit like two people who share a secret pattern and can only confirm it by comparing notes. That analogy has a limit, though: real quantum correlations are stronger than any shared-secret explanation could produce, as experiments have shown. The no-messaging argument does not depend on which explanation is right.\n\nSo what is the \"instant\" effect? Physicists describe the two particles as sharing one combined description that cannot be split into two separate descriptions. When Alice measures, that combined description updates, so the joint prediction for the two results shifts. Bob's own odds for his particle, however, stay exactly as they were until he learns Alice's result through an ordinary message. The correlation is a property of the pair taken together, not a physical influence Bob could feel on his side. Some interpretations of quantum mechanics, such as the pilot-wave theory, describe the link as genuinely nonlocal, meaning it does not respect distance the way everyday physics does. Even those versions conclude that the built-in randomness hides any usable signal, so they agree on the central point.\n\nThis is also why the arrangement does not break the cosmic speed limit. Relativity, the theory of space and time, rules out faster-than-light messages, because from some moving viewpoints a signal that outruns light would arrive before it was sent, opening the door to paradox. Entanglement respects that rule. Its correlations are real and have been measured many times, and the experiments recognized by the 2022 Nobel Prize in Physics confirmed that they are stronger than any explanation based on particles carrying pre-set answers. What no experiment has produced is a way to use those correlations to send a message faster than light, and quantum theory, which has passed every test so far, says such a method cannot exist. The strangeness is real, but it is a strangeness of correlation rather than of signaling: the link is there, and it cannot carry a single bit of information faster than light.",
+  "served_models": [
+    "claude-haiku-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 20878,
+  "cost_usd": 0.010650600000000001,
+  "wall_s": 97.7
+}

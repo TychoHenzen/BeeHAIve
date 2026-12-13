@@ -1,0 +1,196 @@
+{
+  "tag": "claude-opus-5__high__s3",
+  "model": "claude-opus-5",
+  "effort": "high",
+  "sample": 3,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 36652,
+    "stop_reason": "end_turn",
+    "session_id": "00cb5084-a3bd-4fe1-b397-324f18ab9093",
+    "total_cost_usd": 0.06631500000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1043,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 2235,
+      "output_tokens_details": {
+        "thinking_tokens": 518
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1043,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2235,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1043,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1043
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-opus-5": {
+        "inputTokens": 2,
+        "outputTokens": 2235,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1043,
+        "webSearchRequests": 0,
+        "costUSD": 0.06631500000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 64000,
+        "thinkingTokens": 518,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1043,
+        "canonicalModel": "claude-opus-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Entanglement is what you get when two particles are created together in such a way that their properties aren't settled individually, only jointly. Imagine a particle that splits into two, and some quantity — spin, say, or the polarization of light — has to add up to zero between them. Neither fragment carries a definite value of its own beforehand, but whatever one turns out to be, the other must be the opposite. Send one to Tokyo and one to Buenos Aires, measure the Tokyo particle and find \"up,\" and you know immediately that the Buenos Aires particle will read \"down.\" That instantaneous knowledge is what makes entanglement sound like a telegraph wire with no delay.\n\nThe catch, and it's the whole catch, is that the person in Tokyo has no say in what their particle says. The outcome is random — genuinely random, as far as anyone can tell, not merely unpredictable. Half the time it's up, half the time it's down, and no amount of skill or equipment lets the experimenter steer it. So although Tokyo learns something about Buenos Aires the instant the measurement happens, Tokyo cannot *put* anything into that particle. You can't send a message on a channel where you don't get to choose the symbols.\n\nLook at it from the receiving end and the point gets sharper. The person in Buenos Aires, holding the other particle, measures it and gets a result: up or down, apparently at random. If their partner in Tokyo had already measured, they'd still get up or down, apparently at random, in exactly the same proportions. If Tokyo had never measured at all, or had measured a different property, or had gone to lunch and left the apparatus switched off — same thing. There is nothing in the local data, no shift in the statistics, no tell of any kind, that reveals what happened at the far end. The only way to see the famous correlation is to put the two lists of results side by side and compare them, and that comparison requires sending one list to the other, by phone or radio or courier, at the speed of light or slower. The spooky pattern is real, but it only becomes visible after ordinary, speed-limited communication has done its work.\n\nThis is a theorem, not a hopeful guess. It's called the no-communication theorem, and it says that whatever one party does to their particle — measure it, not measure it, measure something else, manipulate it — the probabilities of every possible outcome on the other side are left completely untouched. Quantum mechanics is built in such a way that the influence, if we want to call it that, is precisely the kind that cannot be loaded with information. It shows up in correlations between two sets of records and nowhere else.\n\nA rough analogy helps, as long as you don't lean on it too hard. Suppose someone prints a million random bits, makes two identical copies, and mails one to each of two people in sealed envelopes. When they open envelope number 4,217 and find a 1, they know instantly that the other person's number 4,217 is also a 1. Nothing travels; the correlation was established when the envelopes were packed. Entanglement resembles this in the one respect that matters here — the correlations are shared in advance of the measurement, and neither party controls the contents — so no messages can be sent. Where the analogy fails is in explaining the *strength* and *pattern* of quantum correlations. In the 1960s John Bell showed, and experiments since have confirmed, that no pre-printed list of answers can reproduce what entangled particles actually do when you measure them in different ways. So something genuinely stranger than sealed envelopes is going on. But that extra strangeness is strangeness about correlation, not about signaling, and it buys you no faster-than-light telegraph.\n\nIt's also worth being careful about the phrase \"measuring one particle instantly affects the other.\" That sentence describes a change in the mathematical description we use — before the measurement we write down a state covering both particles, afterward we write down something narrower — and it describes a change in what we *know*. Whether anything physical travels between the particles is a genuinely open question of interpretation, with respectable physicists lined up on several sides. Some say a real influence propagates instantaneously but is forever unobservable; some say the two outcomes were never separate events needing coordination; some say the wavefunction was only ever a bookkeeping device for our expectations. What all these views agree on is the experimental bottom line: the observable predictions contain no way to signal. The debate is about why the universe is arranged so as to dangle a faster-than-light connection in front of us and then make it useless for sending anything.\n\nNone of this makes entanglement a dud. It is the engine behind quantum cryptography, where two parties use the shared randomness to build a secret key that an eavesdropper provably cannot copy. It powers quantum computing, where correlations among many particles let a machine explore possibilities in ways a classical computer cannot. And it enables \"quantum teleportation,\" a real and demonstrated procedure that transfers the exact state of one particle to another at a distance — but which, tellingly, cannot be completed until the sender transmits a couple of ordinary bits over an ordinary channel, at or below the speed of light. The light-speed limit always collects its toll somewhere. Entanglement gives two distant parties a resource they share perfectly and neither one commands, and a message, by its nature, requires something the sender commands and the receiver can detect. Entanglement is exquisitely designed, so to speak, to be the one thing it is not.",
+    "ttft_ms": 8697,
+    "type": "result",
+    "duration_ms": 39491,
+    "uuid": "c5187970-142d-4936-b93c-9f0afd417b88",
+    "ttft_stream_ms": 1024,
+    "time_to_request_ms": 277,
+    "time_to_request_phases_ms": {
+      "other": 11,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 56,
+      "input_hooks": 3,
+      "conversation_append": 1,
+      "tool_pool_refresh": 2,
+      "init_message": 53,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 3,
+      "model_config_wait": 1,
+      "autocompact": 3,
+      "request_announcements": 10,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 91,
+      "message_normalization": 3,
+      "client_creation": 7,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 150,
+    "time_to_request_cpu_ms": 343,
+    "time_to_request_major_faults": 6295,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 44,
+      "cpu_ms": 77,
+      "major_faults": 1238,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 6,
+      "ambient_wait_ms": 44,
+      "render_ms": 2,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 88,
+      "placement_ms": 2,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 2,
+      "images_ms": 1,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 8,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 1,
+      "system_ms": 1,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 1024,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Entanglement is what you get when two particles are created together in such a way that their properties aren't settled individually, only jointly. Imagine a particle that splits into two, and some quantity — spin, say, or the polarization of light — has to add up to zero between them. Neither fragment carries a definite value of its own beforehand, but whatever one turns out to be, the other must be the opposite. Send one to Tokyo and one to Buenos Aires, measure the Tokyo particle and find \"up,\" and you know immediately that the Buenos Aires particle will read \"down.\" That instantaneous knowledge is what makes entanglement sound like a telegraph wire with no delay.\n\nThe catch, and it's the whole catch, is that the person in Tokyo has no say in what their particle says. The outcome is random — genuinely random, as far as anyone can tell, not merely unpredictable. Half the time it's up, half the time it's down, and no amount of skill or equipment lets the experimenter steer it. So although Tokyo learns something about Buenos Aires the instant the measurement happens, Tokyo cannot *put* anything into that particle. You can't send a message on a channel where you don't get to choose the symbols.\n\nLook at it from the receiving end and the point gets sharper. The person in Buenos Aires, holding the other particle, measures it and gets a result: up or down, apparently at random. If their partner in Tokyo had already measured, they'd still get up or down, apparently at random, in exactly the same proportions. If Tokyo had never measured at all, or had measured a different property, or had gone to lunch and left the apparatus switched off — same thing. There is nothing in the local data, no shift in the statistics, no tell of any kind, that reveals what happened at the far end. The only way to see the famous correlation is to put the two lists of results side by side and compare them, and that comparison requires sending one list to the other, by phone or radio or courier, at the speed of light or slower. The spooky pattern is real, but it only becomes visible after ordinary, speed-limited communication has done its work.\n\nThis is a theorem, not a hopeful guess. It's called the no-communication theorem, and it says that whatever one party does to their particle — measure it, not measure it, measure something else, manipulate it — the probabilities of every possible outcome on the other side are left completely untouched. Quantum mechanics is built in such a way that the influence, if we want to call it that, is precisely the kind that cannot be loaded with information. It shows up in correlations between two sets of records and nowhere else.\n\nA rough analogy helps, as long as you don't lean on it too hard. Suppose someone prints a million random bits, makes two identical copies, and mails one to each of two people in sealed envelopes. When they open envelope number 4,217 and find a 1, they know instantly that the other person's number 4,217 is also a 1. Nothing travels; the correlation was established when the envelopes were packed. Entanglement resembles this in the one respect that matters here — the correlations are shared in advance of the measurement, and neither party controls the contents — so no messages can be sent. Where the analogy fails is in explaining the *strength* and *pattern* of quantum correlations. In the 1960s John Bell showed, and experiments since have confirmed, that no pre-printed list of answers can reproduce what entangled particles actually do when you measure them in different ways. So something genuinely stranger than sealed envelopes is going on. But that extra strangeness is strangeness about correlation, not about signaling, and it buys you no faster-than-light telegraph.\n\nIt's also worth being careful about the phrase \"measuring one particle instantly affects the other.\" That sentence describes a change in the mathematical description we use — before the measurement we write down a state covering both particles, afterward we write down something narrower — and it describes a change in what we *know*. Whether anything physical travels between the particles is a genuinely open question of interpretation, with respectable physicists lined up on several sides. Some say a real influence propagates instantaneously but is forever unobservable; some say the two outcomes were never separate events needing coordination; some say the wavefunction was only ever a bookkeeping device for our expectations. What all these views agree on is the experimental bottom line: the observable predictions contain no way to signal. The debate is about why the universe is arranged so as to dangle a faster-than-light connection in front of us and then make it useless for sending anything.\n\nNone of this makes entanglement a dud. It is the engine behind quantum cryptography, where two parties use the shared randomness to build a secret key that an eavesdropper provably cannot copy. It powers quantum computing, where correlations among many particles let a machine explore possibilities in ways a classical computer cannot. And it enables \"quantum teleportation,\" a real and demonstrated procedure that transfers the exact state of one particle to another at a distance — but which, tellingly, cannot be completed until the sender transmits a couple of ordinary bits over an ordinary channel, at or below the speed of light. The light-speed limit always collects its toll somewhere. Entanglement gives two distant parties a resource they share perfectly and neither one commands, and a message, by its nature, requires something the sender commands and the receiver can detect. Entanglement is exquisitely designed, so to speak, to be the one thing it is not.",
+  "served_models": [
+    "claude-opus-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 2235,
+  "cost_usd": 0.06631500000000001,
+  "wall_s": 41.2
+}

@@ -1,0 +1,196 @@
+{
+  "tag": "claude-sonnet-5-5__high__s1",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "sample": 1,
+  "prompt": "Explain why quantum entanglement cannot be used to send a message faster than light, even though measuring one particle seems to instantly affect the other. Write for a curious adult with no physics background. Answer in plain prose paragraphs.",
+  "system_prompt": "You are a helpful assistant.",
+  "returncode": 0,
+  "stderr": "",
+  "raw": {
+    "duration_api_ms": 10163,
+    "stop_reason": "end_turn",
+    "session_id": "9b2b746d-0170-4c76-bb08-4804096c133b",
+    "total_cost_usd": 0.014654,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1030,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1053,
+      "output_tokens_details": {
+        "thinking_tokens": 17
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1030,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1053,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 1030,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1030
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 2,
+        "outputTokens": 1053,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 1030,
+        "webSearchRequests": 0,
+        "costUSD": 0.014654,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 17,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 1030,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Imagine two coins that have been linked in a special quantum way and then carried to opposite ends of the galaxy. Each coin, when you look at it, lands randomly on heads or tails, fifty-fifty. But whenever you later compare notes, you find that whenever one landed heads, the other landed tails. That is roughly what entanglement looks like in practice. The strange part, and the part that troubled Einstein, is that quantum physics says neither coin had a definite answer before it was measured. The outcomes seem to be settled together, at the moment of measurement, no matter how far apart the coins are. It is natural to think this instant connection could carry a message. It cannot, and the reason is surprisingly simple once you see it.\n\nThe key is that you cannot choose what your coin shows. When you measure your particle, you get a random result. You can't force it to come up heads to signal \"yes\" or tails to signal \"no.\" Nature picks the outcome, and the pick is truly random. So whatever happens on the far end is linked to something you didn't control. Your friend across the galaxy measures their particle and also sees a random result, heads half the time and tails half the time. Their sequence of results looks like a series of fair coin flips. Nothing in it carries any trace of what you did.\n\nYou might wonder whether you could send a signal by deciding *whether* to measure, or *how* to measure, since quantum particles can be measured in different ways. Physicists have checked this carefully, and the answer is still no. Whatever you do on your end, your friend's results, taken by themselves, look exactly the same: a random fifty-fifty stream. There is no pattern they can detect that tells them whether you measured at all, let alone what you meant. This is a proven feature of quantum theory, sometimes called the \"no-signaling\" or \"no-communication\" theorem, and it has held up in every experiment.\n\nSo where does the famous correlation show up? Only when the two of you bring your records together and compare them side by side. Then you see the striking match: every time you got heads, they got tails. But to make that comparison, one of you has to send the other your list of results, by phone, radio, or letter, and that ordinary message travels no faster than light. The correlation is real, but it is hidden inside two individually random lists, and it only becomes visible once those lists are compared through normal, slower-than-light channels.\n\nA helpful way to think about it is that entanglement creates a shared randomness, not a communication line. It's a bit like two people each holding a sealed envelope from the same deck-splitting trick, except stranger, because the contents weren't fixed in advance. Opening your envelope tells you something about the other person's envelope, but it doesn't let you write anything into it. Without the ability to put your own chosen information into the system, there is no message to send.\n\nThis is why physicists say entanglement is \"spooky\" but still respects the cosmic speed limit. The universe allows deep, instantaneous-seeming connections between distant things, yet arranges them so that no one can exploit them to send information faster than light. Entanglement is still enormously useful, for example in quantum cryptography, where shared random results help two people create unbreakable secret keys, but in every such use, an ordinary signal is needed to complete the job. The connection is real; the shortcut is not.",
+    "ttft_ms": 989,
+    "type": "result",
+    "duration_ms": 12631,
+    "uuid": "04f75471-dcbd-46b4-a5aa-77615239c68b",
+    "ttft_stream_ms": 878,
+    "time_to_request_ms": 264,
+    "time_to_request_phases_ms": {
+      "other": 10,
+      "system_prompt": 2,
+      "resume_other": 0,
+      "process_user_input": 5,
+      "input_attachments": 31,
+      "input_hooks": 3,
+      "conversation_append": 0,
+      "tool_pool_refresh": 3,
+      "init_message": 70,
+      "init_frame_send": 3,
+      "engine_pickup": 2,
+      "loop_entry": 7,
+      "message_prep": 2,
+      "model_config_wait": 3,
+      "autocompact": 3,
+      "request_announcements": 12,
+      "query_setup": 1,
+      "model_gates": 1,
+      "tool_schema_build": 84,
+      "message_normalization": 3,
+      "client_creation": 7,
+      "request_build": 12
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 149,
+    "time_to_request_cpu_ms": 391,
+    "time_to_request_major_faults": 7217,
+    "input_attachments_detail": {
+      "slowest_producer": "session_settings",
+      "slowest_producer_ms": 12,
+      "cpu_ms": 48,
+      "major_faults": 640,
+      "setup_ms": 1,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 8,
+      "ambient_wait_ms": 12,
+      "render_ms": 7,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 1,
+      "waits_ms": 82,
+      "placement_ms": 1,
+      "render_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 0,
+      "new_schemas": 0
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 3,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 0,
+      "other_ms": 0,
+      "messages": 7,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 2,
+      "headers_ms": 2,
+      "cache_break_record_ms": 1,
+      "plans_ms": 2,
+      "retry_setup_ms": 0,
+      "sent_build_ms": 4,
+      "record_attempt_ms": 1,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 1,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 878,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-21T00:32:44.295Z"
+  },
+  "result_text": "Imagine two coins that have been linked in a special quantum way and then carried to opposite ends of the galaxy. Each coin, when you look at it, lands randomly on heads or tails, fifty-fifty. But whenever you later compare notes, you find that whenever one landed heads, the other landed tails. That is roughly what entanglement looks like in practice. The strange part, and the part that troubled Einstein, is that quantum physics says neither coin had a definite answer before it was measured. The outcomes seem to be settled together, at the moment of measurement, no matter how far apart the coins are. It is natural to think this instant connection could carry a message. It cannot, and the reason is surprisingly simple once you see it.\n\nThe key is that you cannot choose what your coin shows. When you measure your particle, you get a random result. You can't force it to come up heads to signal \"yes\" or tails to signal \"no.\" Nature picks the outcome, and the pick is truly random. So whatever happens on the far end is linked to something you didn't control. Your friend across the galaxy measures their particle and also sees a random result, heads half the time and tails half the time. Their sequence of results looks like a series of fair coin flips. Nothing in it carries any trace of what you did.\n\nYou might wonder whether you could send a signal by deciding *whether* to measure, or *how* to measure, since quantum particles can be measured in different ways. Physicists have checked this carefully, and the answer is still no. Whatever you do on your end, your friend's results, taken by themselves, look exactly the same: a random fifty-fifty stream. There is no pattern they can detect that tells them whether you measured at all, let alone what you meant. This is a proven feature of quantum theory, sometimes called the \"no-signaling\" or \"no-communication\" theorem, and it has held up in every experiment.\n\nSo where does the famous correlation show up? Only when the two of you bring your records together and compare them side by side. Then you see the striking match: every time you got heads, they got tails. But to make that comparison, one of you has to send the other your list of results, by phone, radio, or letter, and that ordinary message travels no faster than light. The correlation is real, but it is hidden inside two individually random lists, and it only becomes visible once those lists are compared through normal, slower-than-light channels.\n\nA helpful way to think about it is that entanglement creates a shared randomness, not a communication line. It's a bit like two people each holding a sealed envelope from the same deck-splitting trick, except stranger, because the contents weren't fixed in advance. Opening your envelope tells you something about the other person's envelope, but it doesn't let you write anything into it. Without the ability to put your own chosen information into the system, there is no message to send.\n\nThis is why physicists say entanglement is \"spooky\" but still respects the cosmic speed limit. The universe allows deep, instantaneous-seeming connections between distant things, yet arranges them so that no one can exploit them to send information faster than light. Entanglement is still enormously useful, for example in quantum cryptography, where shared random results help two people create unbreakable secret keys, but in every such use, an ordinary signal is needed to complete the job. The connection is real; the shortcut is not.",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "served_as_requested": true,
+  "output_tokens": 1053,
+  "cost_usd": 0.014654,
+  "wall_s": 14.5
+}
