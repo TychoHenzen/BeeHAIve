@@ -6,6 +6,7 @@ composite uses the 15-model baseline's means, spreads and dependency-length
 weights from a score.py results file, so every number lands on the same
 scale as the one-page design: zero is the 15-model average, lower is easier.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -16,13 +17,14 @@ from pathlib import Path
 from typing import Any
 
 import spacy
-
 from score import MEASURES, load_wordnet, rates, score_response
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stats", required=True, help="score.py results file with mu, sd, weights")
+    ap.add_argument(
+        "--stats", required=True, help="score.py results file with mu, sd, weights"
+    )
     ap.add_argument("--nltk", required=True)
     ap.add_argument("--parser", default="en_core_web_trf")
     args = ap.parse_args()
@@ -41,8 +43,18 @@ def main() -> None:
         scored = score_response(text, nlp, wn, caches)
         r = rates(scored["sents"], weights)
         z = {m: (r[m] - mu[m]) / sd[m] for m in MEASURES}
-        print(json.dumps({"composite": statistics.mean(z.values()), "z": z, "rates": r,
-                          "words": scored["words"], "sentences": scored["sentences"]}), flush=True)
+        print(
+            json.dumps(
+                {
+                    "composite": statistics.mean(z.values()),
+                    "z": z,
+                    "rates": r,
+                    "words": scored["words"],
+                    "sentences": scored["sentences"],
+                }
+            ),
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ explanation from the original question plus that claim list.
 Both steps use the isolated runner from run_models.py, so the only thing that
 differs from rephrase.py is whether the writer sees the source text.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -47,7 +48,9 @@ def text_of(path: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", required=True, help="run record holding the answer to rewrite")
+    ap.add_argument(
+        "--source", required=True, help="run record holding the answer to rewrite"
+    )
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", required=True, help="root for per-run empty cwds")
     ap.add_argument("--timeout", type=int, default=420)
@@ -59,8 +62,19 @@ def main() -> None:
     work = Path(args.work)
 
     source = text_of(Path(args.source))
-    print(json.dumps(run_one(MODEL, "none", 1, extract_dir, work,
-                             EXTRACT_PROMPT.format(source=source), args.timeout)))
+    print(
+        json.dumps(
+            run_one(
+                MODEL,
+                "none",
+                1,
+                extract_dir,
+                work,
+                EXTRACT_PROMPT.format(source=source),
+                args.timeout,
+            )
+        )
+    )
     raw = text_of(extract_dir / f"{MODEL}__none__s1.json")
     claims = [ln.strip().lstrip("-*0123456789.) ").strip() for ln in raw.splitlines()]
     claims = [c for c in claims if c]
@@ -68,8 +82,19 @@ def main() -> None:
     claim_text = "\n".join(f"- {c}" for c in claims)
     (out / "claims.txt").write_text(claim_text + "\n", encoding="utf-8")
 
-    print(json.dumps(run_one(MODEL, "none", 1, write_dir, work,
-                             WRITE_PROMPT.format(question=PROMPT, claims=claim_text), args.timeout)))
+    print(
+        json.dumps(
+            run_one(
+                MODEL,
+                "none",
+                1,
+                write_dir,
+                work,
+                WRITE_PROMPT.format(question=PROMPT, claims=claim_text),
+                args.timeout,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -20,7 +20,9 @@ def composite(cell: dict[str, Any], measures: list[str]) -> float:
     return statistics.mean(cell["z"][m] for m in measures)
 
 
-def ends(cells: list[dict[str, Any]], measures: list[str]) -> tuple[list[str], list[str]]:
+def ends(
+    cells: list[dict[str, Any]], measures: list[str]
+) -> tuple[list[str], list[str]]:
     ranked = sorted(cells, key=lambda c: composite(c, measures))
     return [c["model"] for c in ranked[:3]], [c["model"] for c in ranked[-3:]]
 
@@ -55,7 +57,11 @@ def main() -> None:
         "variants": len(measures),
     }
     Path(args.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(json.dumps({k: out[k] for k in ("full", "easiest_counts", "hardest_counts")}, indent=1))
+    print(
+        json.dumps(
+            {k: out[k] for k in ("full", "easiest_counts", "hardest_counts")}, indent=1
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ already read near the rewrite, the writer is transcribing them.
 
 Run with the SkillOpt venv's Python.
 """
+
 from __future__ import annotations
 
 import json
@@ -33,8 +34,12 @@ def claim_text(contract: str) -> str:
 
 
 def main() -> None:
-    scorer = ReadabilityClient(settings.SCORER_PYTHON, settings.SCORER_PYTHONPATH,
-                               settings.STATS, settings.NLTK_DIR)
+    scorer = ReadabilityClient(
+        settings.SCORER_PYTHON,
+        settings.SCORER_PYTHONPATH,
+        settings.STATS,
+        settings.NLTK_DIR,
+    )
     rows: list[tuple[float, float, float]] = []
     for conv in sorted(PRED.glob("*/conversation.json")):
         c = json.loads(conv.read_text(encoding="utf-8"))
@@ -43,12 +48,20 @@ def main() -> None:
         passage = re.search(r"<passage>\s*(.*?)\s*</passage>", c[2]["content"], re.S)
         if not passage:
             continue
-        s, k, p = (float(scorer.score(t)["composite"]) for t in (source, claims, passage.group(1)))
+        s, k, p = (
+            float(scorer.score(t)["composite"])
+            for t in (source, claims, passage.group(1))
+        )
         rows.append((s, k, p))
-        print(f"{conv.parent.name[:16]}  source {s:+.2f}  claims {k:+.2f}  rewrite {p:+.2f}")
+        print(
+            f"{conv.parent.name[:16]}  source {s:+.2f}  claims {k:+.2f}  rewrite {p:+.2f}"
+        )
     n = len(rows)
-    print("means  source {:+.2f}  claims {:+.2f}  rewrite {:+.2f}".format(
-        *(sum(r[i] for r in rows) / n for i in range(3))))
+    print(
+        "means  source {:+.2f}  claims {:+.2f}  rewrite {:+.2f}".format(
+            *(sum(r[i] for r in rows) / n for i in range(3))
+        )
+    )
     scorer.close()
 
 

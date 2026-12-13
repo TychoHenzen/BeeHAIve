@@ -1,14 +1,18 @@
 """Machine paths and fixed numbers shared by the SkillOpt adapter and checks."""
+
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRATCH = Path(os.environ.get(
-    "BLIND_SCRATCH",
-    r"C:\Users\siriu\AppData\Local\Temp\claude\798d703c53bc9a73"
-    r"\6c80f832-6a36-4ddc-ac51-0e1bb51397c2\scratchpad"))
+SCRATCH = Path(
+    os.environ.get(
+        "BLIND_SCRATCH",
+        r"C:\Users\siriu\AppData\Local\Temp\claude\798d703c53bc9a73"
+        r"\6c80f832-6a36-4ddc-ac51-0e1bb51397c2\scratchpad",
+    )
+)
 
 # The parser stack runs in the system Python with these extra library paths.
 SCORER_PYTHON = r"C:\Python313\python.exe"

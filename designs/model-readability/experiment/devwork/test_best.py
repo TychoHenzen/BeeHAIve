@@ -6,6 +6,7 @@ compares with the arms already measured on the same drafts.
 
     python test_best.py
 """
+
 from __future__ import annotations
 
 import concurrent.futures as cf
@@ -29,18 +30,32 @@ def one(case: dict[str, Any], sample: int, skill: str) -> dict[str, Any]:
     res = rewrite(skill, case, sample, base)
     passage = res["passage"]
     if passage is None:
-        return {"case": case["id"], "sample": sample, "passes": [False] * len(READS), "owner": 0.0,
-                "words": 0, "note": "no rewrite"}
+        return {
+            "case": case["id"],
+            "sample": sample,
+            "passes": [False] * len(READS),
+            "owner": 0.0,
+            "words": 0,
+            "note": "no rewrite",
+        }
     with cf.ThreadPoolExecutor(len(READS) + 1) as pool:
-        reads_f = [pool.submit(read, case, f"best{sample}", passage, k, base / "reads") for k in READS]
+        reads_f = [
+            pool.submit(read, case, f"best{sample}", passage, k, base / "reads")
+            for k in READS
+        ]
         cov_f = pool.submit(coverage, gold(case), passage, base / f"judge{sample}")
         reads = [f.result() for f in reads_f]
         cov = cov_f.result()
     good = [r for r in reads if "error" not in r]
-    return {"case": case["id"], "sample": sample, "passes": [bool(r["passed"]) for r in good],
-            "owner": float(cov["owner"]), "words": len(passage.split()),
-            "draft_words": len(case["draft"].split()),
-            "note": "; ".join(sorted({r["reason"] for r in good if not r["passed"]}))}
+    return {
+        "case": case["id"],
+        "sample": sample,
+        "passes": [bool(r["passed"]) for r in good],
+        "owner": float(cov["owner"]),
+        "words": len(passage.split()),
+        "draft_words": len(case["draft"].split()),
+        "note": "; ".join(sorted({r["reason"] for r in good if not r["passed"]})),
+    }
 
 
 def main() -> None:
@@ -49,12 +64,16 @@ def main() -> None:
     with cf.ThreadPoolExecutor(12) as pool:
         rows = list(pool.map(lambda j: one(j[0], j[1], skill), jobs))
     for r in rows:
-        print(f"{r['case']} s{r['sample']}  pass {sum(r['passes'])}/{len(r['passes'])}  "
-              f"owner {r['owner']:.2f}  words {r.get('draft_words', 0)}->{r['words']}  {r['note']}")
+        print(
+            f"{r['case']} s{r['sample']}  pass {sum(r['passes'])}/{len(r['passes'])}  "
+            f"owner {r['owner']:.2f}  words {r.get('draft_words', 0)}->{r['words']}  {r['note']}"
+        )
     reads = [p for r in rows for p in r["passes"]]
-    print(f"BEST  pass {sum(reads)}/{len(reads)} = {sum(reads) / len(reads):.0%}  "
-          f"owner mean {st.mean(r['owner'] for r in rows):.2f}  "
-          f"words {st.mean(r['words'] / r['draft_words'] for r in rows if r['words']):.2f} x draft")
+    print(
+        f"BEST  pass {sum(reads)}/{len(reads)} = {sum(reads) / len(reads):.0%}  "
+        f"owner mean {st.mean(r['owner'] for r in rows):.2f}  "
+        f"words {st.mean(r['words'] / r['draft_words'] for r in rows if r['words']):.2f} x draft"
+    )
 
 
 if __name__ == "__main__":

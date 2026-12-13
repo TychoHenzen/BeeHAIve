@@ -5,6 +5,7 @@ by dropping information: coverage is always measured against a claim list
 taken from the source, never against the contract the skill's own extractor
 wrote.
 """
+
 from __future__ import annotations
 
 import json
@@ -70,7 +71,9 @@ def _dicts(value: Any) -> list[dict[str, Any]]:
     """The dict entries of a JSON list; anything else yields nothing."""
     if not isinstance(value, list):
         return []
-    return [cast(dict[str, Any], v) for v in cast(list[Any], value) if isinstance(v, dict)]
+    return [
+        cast(dict[str, Any], v) for v in cast(list[Any], value) if isinstance(v, dict)
+    ]
 
 
 def _result(out_dir: Path, sample: int) -> str | None:
@@ -79,24 +82,47 @@ def _result(out_dir: Path, sample: int) -> str | None:
     return str(text) if text else None
 
 
-def gold_claims(question: str, source: str, out_dir: Path, work: Path) -> list[dict[str, str]]:
+def gold_claims(
+    question: str, source: str, out_dir: Path, work: Path
+) -> list[dict[str, str]]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    run_one(JUDGE_MODEL, JUDGE_EFFORT, 1, out_dir, work,
-            GOLD_PROMPT.format(question=question, source=source), 600)
+    run_one(
+        JUDGE_MODEL,
+        JUDGE_EFFORT,
+        1,
+        out_dir,
+        work,
+        GOLD_PROMPT.format(question=question, source=source),
+        600,
+    )
     data = parse_json(_result(out_dir, 1))
-    claims = [{"claim": str(c["claim"]), "strength": str(c.get("strength", ""))}
-              for c in _dicts((data or {}).get("claims")) if c.get("claim")]
+    claims = [
+        {"claim": str(c["claim"]), "strength": str(c.get("strength", ""))}
+        for c in _dicts((data or {}).get("claims"))
+        if c.get("claim")
+    ]
     if not claims:
         raise RuntimeError(f"no claim list in {out_dir}")
     return claims
 
 
-def judge(claims: list[dict[str, str]], text: str, out_dir: Path, work: Path) -> dict[str, Any]:
+def judge(
+    claims: list[dict[str, str]], text: str, out_dir: Path, work: Path
+) -> dict[str, Any]:
     """Return coverage in [0, 1] and the points the text missed or changed."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    points = "\n".join(f"{i}. {c['claim']} ({c['strength']})" for i, c in enumerate(claims, 1))
-    run_one(JUDGE_MODEL, JUDGE_EFFORT, 1, out_dir, work,
-            JUDGE_PROMPT.format(points=points, text=text), 600)
+    points = "\n".join(
+        f"{i}. {c['claim']} ({c['strength']})" for i, c in enumerate(claims, 1)
+    )
+    run_one(
+        JUDGE_MODEL,
+        JUDGE_EFFORT,
+        1,
+        out_dir,
+        work,
+        JUDGE_PROMPT.format(points=points, text=text),
+        600,
+    )
     data = parse_json(_result(out_dir, 1))
     rows = _dicts((data or {}).get("verdicts"))
     if not rows:
@@ -119,4 +145,9 @@ def judge(claims: list[dict[str, str]], text: str, out_dir: Path, work: Path) ->
         else:
             credit += CHANGED_CREDIT if kind == "changed" else 0.0
             lost.append(f"{kind}: {c['claim']} ({c['strength']}) - {note}")
-    return {"ok": True, "coverage": credit / len(claims), "lost": lost, "verdicts": kinds}
+    return {
+        "ok": True,
+        "coverage": credit / len(claims),
+        "lost": lost,
+        "verdicts": kinds,
+    }

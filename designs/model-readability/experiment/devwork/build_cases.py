@@ -10,6 +10,7 @@ turn) and the final message the turn ended with once the gate let it through.
 Writes data/cases.jsonl (every eligible case) and data/picked.json (the test
 cases). Both hold private transcript text and are ignored by git.
 """
+
 from __future__ import annotations
 
 import json
@@ -21,7 +22,9 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-HOOKS = Path.home() / "mcp-servers" / "dod-guard" / "plugins" / "readability-gate" / "hooks"
+HOOKS = (
+    Path.home() / "mcp-servers" / "dod-guard" / "plugins" / "readability-gate" / "hooks"
+)
 sys.path.insert(0, str(HOOKS))
 import gate_transcript as gt  # noqa: E402
 
@@ -49,8 +52,11 @@ def eligible(text: str) -> bool:
     lines = text.splitlines() or [""]
     code = sum(m.group(0).count("\n") + 1 for m in FENCE.finditer(text))
     words = len(FENCE.sub(" ", text).split())
-    return (120 <= words <= 800 and code / len(lines) < 0.3
-            and not any(ln.lstrip().startswith("|") for ln in lines))
+    return (
+        120 <= words <= 800
+        and code / len(lines) < 0.3
+        and not any(ln.lstrip().startswith("|") for ln in lines)
+    )
 
 
 def scan(path: Path) -> list[dict[str, Any]]:
@@ -66,9 +72,18 @@ def scan(path: Path) -> list[dict[str, Any]]:
             continue
         if GATE_FEEDBACK in feedback_text(entry) and last_text:
             snap = replace(seen)
-            open_cases.append({"session": path.stem, "project": path.parent.name, "ts": last_ts,
-                               "model": last_model, "draft": last_text, "request": snap.request,
-                               "last_read": snap.last_read, "by_event": snap.by_event})
+            open_cases.append(
+                {
+                    "session": path.stem,
+                    "project": path.parent.name,
+                    "ts": last_ts,
+                    "model": last_model,
+                    "draft": last_text,
+                    "request": snap.request,
+                    "last_read": snap.last_read,
+                    "by_event": snap.by_event,
+                }
+            )
             continue
         if gt.starts_turn(entry):
             for case in open_cases:  # the turn ended: last_text is what got through
@@ -88,8 +103,14 @@ def main() -> None:
         if SKIP_PROJECT.search(path.parent.name) or path.stem in SKIP_SESSION:
             continue
         cases += scan(path)
-    good = [c for c in cases if c["model"] in MODELS and eligible(c["draft"])
-            and c.get("accepted") and c["accepted"] != c["draft"]]
+    good = [
+        c
+        for c in cases
+        if c["model"] in MODELS
+        and eligible(c["draft"])
+        and c.get("accepted")
+        and c["accepted"] != c["draft"]
+    ]
     for i, c in enumerate(good):
         c["id"] = f"d{i:04d}"
     with (HERE / "data" / "cases.jsonl").open("w", encoding="utf-8") as fh:
@@ -104,7 +125,10 @@ def main() -> None:
     per_session: dict[str, int] = {}
     per_project: dict[str, int] = {}
     for c in order:
-        if per_session.get(c["session"], 0) >= 2 or per_project.get(c["project"], 0) >= 4:
+        if (
+            per_session.get(c["session"], 0) >= 2
+            or per_project.get(c["project"], 0) >= 4
+        ):
             continue
         if not c["request"] or c["by_event"]:
             continue  # ASSUMPTION: test turns the owner started, so the request is the question
@@ -113,10 +137,16 @@ def main() -> None:
         per_project[c["project"]] = per_project.get(c["project"], 0) + 1
         if len(picked) == PICK:
             break
-    (HERE / "data" / "picked.json").write_text(json.dumps(picked, indent=1), encoding="utf-8")
-    print(f"gate rejections {len(cases)}, eligible {len(good)}, picked {len(picked)} "
-          f"from {len(per_project)} projects; models "
-          + ", ".join(f"{m} {sum(c['model'] == m for c in picked)}" for m in sorted(MODELS)))
+    (HERE / "data" / "picked.json").write_text(
+        json.dumps(picked, indent=1), encoding="utf-8"
+    )
+    print(
+        f"gate rejections {len(cases)}, eligible {len(good)}, picked {len(picked)} "
+        f"from {len(per_project)} projects; models "
+        + ", ".join(
+            f"{m} {sum(c['model'] == m for c in picked)}" for m in sorted(MODELS)
+        )
+    )
 
 
 if __name__ == "__main__":

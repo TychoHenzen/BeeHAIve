@@ -5,6 +5,7 @@ Python with extra library paths; SkillOpt lives in its own venv. The client
 starts the server once and sends it one text at a time under a lock, so
 rollout threads can share it.
 """
+
 from __future__ import annotations
 
 import json
@@ -22,8 +23,13 @@ class ReadabilityClient:
         env = dict(os.environ, PYTHONPATH=pythonpath, PYTHONIOENCODING="utf-8")
         self._proc = subprocess.Popen(
             [python, str(SERVER), "--stats", stats, "--nltk", nltk],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8",
-            env=env, cwd=str(SERVER.parent))
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            env=env,
+            cwd=str(SERVER.parent),
+        )
         self._lock = threading.Lock()
         first = self._read()
         if not first.get("ready"):

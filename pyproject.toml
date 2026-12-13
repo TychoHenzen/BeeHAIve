@@ -39,6 +39,12 @@ line-length = 88
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+# The scripts under designs/ record experiments that were run once. They have
+# no tests and need private data to run, so their long report lines stay as
+# they were written; every other rule applies to them.
+[tool.ruff.lint.per-file-ignores]
+"designs/**" = ["E501"]
+
 # Tests run under full strict. The only relaxation is reportPrivateUsage in tests/, because the tests deliberately exercise module-internal helpers.
 [tool.pyright]
 include = ["beehaiive", "tests"]

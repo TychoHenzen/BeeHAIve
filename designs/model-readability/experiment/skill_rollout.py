@@ -12,6 +12,7 @@ the replacement passage between <passage> tags.
 
 Build the seed document from the dod-guard source agents with --seed.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -42,8 +43,8 @@ EXTRACT_BRIEF = (
     "written for the reader the question names:\n\n{question}\n\n"
     "No other document depends on it, so the dependency census and the leak "
     "list are empty. The stated task is that the replacement keeps every "
-    "point this passage makes, so every claim is REQUIRED, with \"stated "
-    "task\" as its proof. You cannot read files in this run; the passage is "
+    'point this passage makes, so every claim is REQUIRED, with "stated '
+    'task" as its proof. You cannot read files in this run; the passage is '
     "inline. Reply with the contract report only.\n\n---\n\n{source}"
 )
 
@@ -81,9 +82,16 @@ def result_text(path: Path) -> str | None:
     return str(text) if text else None
 
 
-def rollout(skill: str, question: str, source: str, out_dir: Path, work: Path,
-            sample: int = 1, timeout_s: int = 600,
-            writer_model: str = MODEL) -> dict[str, object]:
+def rollout(
+    skill: str,
+    question: str,
+    source: str,
+    out_dir: Path,
+    work: Path,
+    sample: int = 1,
+    timeout_s: int = 600,
+    writer_model: str = MODEL,
+) -> dict[str, object]:
     """Run extract then write; return the passage, contract and call records.
 
     writer_model swaps only the blind writer's model, to test whether the
@@ -94,30 +102,56 @@ def rollout(skill: str, question: str, source: str, out_dir: Path, work: Path,
     ex_dir.mkdir(parents=True, exist_ok=True)
     wr_dir.mkdir(parents=True, exist_ok=True)
 
-    run_one(MODEL, EFFORT, sample, ex_dir, work,
-            EXTRACT_BRIEF.format(question=question, source=source), timeout_s, extractor)
+    run_one(
+        MODEL,
+        EFFORT,
+        sample,
+        ex_dir,
+        work,
+        EXTRACT_BRIEF.format(question=question, source=source),
+        timeout_s,
+        extractor,
+    )
     contract = result_text(ex_dir / f"{MODEL}__{EFFORT}__s{sample}.json")
     if not contract:
         return {"ok": False, "stage": "extract"}
-    run_one(writer_model, EFFORT, sample, wr_dir, work,
-            WRITE_BRIEF.format(question=question, contract=contract), timeout_s, writer)
+    run_one(
+        writer_model,
+        EFFORT,
+        sample,
+        wr_dir,
+        work,
+        WRITE_BRIEF.format(question=question, contract=contract),
+        timeout_s,
+        writer,
+    )
     reply = result_text(wr_dir / f"{writer_model}__{EFFORT}__s{sample}.json")
     passage = passage_of(reply) if reply else None
-    return {"ok": passage is not None, "stage": "write" if passage is None else "done",
-            "contract": contract, "reply": reply, "passage": passage}
+    return {
+        "ok": passage is not None,
+        "stage": "write" if passage is None else "done",
+        "contract": contract,
+        "reply": reply,
+        "passage": passage,
+    }
 
 
 def seed() -> str:
     def body(name: str) -> str:
         text = (AGENTS / f"{name}.md").read_text(encoding="utf-8")
         return text.split("---", 2)[2].strip()  # drop YAML frontmatter
-    return (f"{EXTRACTOR_MARK}\n\n{body('blind-prose-contract-extractor')}\n\n"
-            f"{WRITER_MARK}\n\n{body('blind-prose-writer')}\n")
+
+    return (
+        f"{EXTRACTOR_MARK}\n\n{body('blind-prose-contract-extractor')}\n\n"
+        f"{WRITER_MARK}\n\n{body('blind-prose-writer')}\n"
+    )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--seed", help="write the seed skill document to this path and stop")
+    ap.add_argument(
+        "--seed", help="write the seed skill document to this path and stop"
+    )
     ap.add_argument("--skill", help="skill document to run")
     ap.add_argument("--question")
     ap.add_argument("--source", help="run record holding the passage to rewrite")
@@ -131,13 +165,28 @@ def main() -> None:
     if not source:
         raise SystemExit(f"no result in {args.source}")
     out = Path(args.out)
-    res = rollout(Path(args.skill).read_text(encoding="utf-8"), args.question, source,
-                  out, Path(args.work))
+    res = rollout(
+        Path(args.skill).read_text(encoding="utf-8"),
+        args.question,
+        source,
+        out,
+        Path(args.work),
+    )
     if res.get("passage"):
         # A record score.py and anchoring.py can read like any other run.
-        (out / "passage.json").write_text(json.dumps(
-            {"tag": "skill-rewrite__none__s1", "model": "skill-rewrite", "effort": "none",
-             "sample": 1, "result_text": res["passage"]}, indent=2), encoding="utf-8")
+        (out / "passage.json").write_text(
+            json.dumps(
+                {
+                    "tag": "skill-rewrite__none__s1",
+                    "model": "skill-rewrite",
+                    "effort": "none",
+                    "sample": 1,
+                    "result_text": res["passage"],
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
     print(json.dumps({k: res[k] for k in ("ok", "stage")}))
 
 

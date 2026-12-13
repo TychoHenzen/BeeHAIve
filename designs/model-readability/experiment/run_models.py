@@ -41,8 +41,16 @@ CANARY_PROMPT = (
 )
 
 
-def run_one(model: str, effort: str, sample: int, out_dir: Path, work_root: Path,
-            prompt: str, timeout_s: int, system_prompt: str = SYSTEM_PROMPT) -> dict[str, Any]:
+def run_one(
+    model: str,
+    effort: str,
+    sample: int,
+    out_dir: Path,
+    work_root: Path,
+    prompt: str,
+    timeout_s: int,
+    system_prompt: str = SYSTEM_PROMPT,
+) -> dict[str, Any]:
     tag = f"{model}__{effort}__s{sample}"
     out_file = out_dir / f"{tag}.json"
     if out_file.exists():
@@ -57,16 +65,22 @@ def run_one(model: str, effort: str, sample: int, out_dir: Path, work_root: Path
     cwd = Path(tempfile.mkdtemp(prefix=f"{tag}-", dir=work_root))
 
     cmd = [
-        shutil.which("claude") or "claude", "-p",
-        "--setting-sources", "",
-        "--system-prompt", system_prompt,
+        shutil.which("claude") or "claude",
+        "-p",
+        "--setting-sources",
+        "",
+        "--system-prompt",
+        system_prompt,
         "--exclude-dynamic-system-prompt-sections",
-        "--tools", "",
+        "--tools",
+        "",
         "--strict-mcp-config",
         "--no-session-persistence",
         "--disable-slash-commands",
-        "--model", model,
-        "--output-format", "json",
+        "--model",
+        model,
+        "--output-format",
+        "json",
     ]
     # ASSUMPTION: "none" means the model has no effort parameter (Haiku 4.5,
     # Sonnet 4.5), so the flag is left off instead of being silently dropped.
@@ -77,11 +91,25 @@ def run_one(model: str, effort: str, sample: int, out_dir: Path, work_root: Path
 
     env = dict(os.environ, READABILITY_GATE="off")
     started = time.time()
-    record: dict[str, Any] = {"tag": tag, "model": model, "effort": effort, "sample": sample,
-                    "prompt": prompt, "system_prompt": system_prompt}
+    record: dict[str, Any] = {
+        "tag": tag,
+        "model": model,
+        "effort": effort,
+        "sample": sample,
+        "prompt": prompt,
+        "system_prompt": system_prompt,
+    }
     try:
-        proc = subprocess.run(cmd, cwd=cwd, env=env, input=prompt, capture_output=True,
-                              text=True, encoding="utf-8", timeout=timeout_s)
+        proc = subprocess.run(
+            cmd,
+            cwd=cwd,
+            env=env,
+            input=prompt,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=timeout_s,
+        )
         record["returncode"] = proc.returncode
         record["stderr"] = proc.stderr[-2000:]
         raw: dict[str, Any]
@@ -102,25 +130,37 @@ def run_one(model: str, effort: str, sample: int, out_dir: Path, work_root: Path
         record["timeout"] = True
         record["result_text"] = None
     record["wall_s"] = round(time.time() - started, 1)
-    out_file.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_file.write_text(
+        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     shutil.rmtree(cwd, ignore_errors=True)
-    return {"tag": tag, "status": "ok" if record.get("result_text") else "failed",
-            "wall_s": record["wall_s"], "out_tokens": record.get("output_tokens"),
-            "served_ok": record.get("served_as_requested")}
+    return {
+        "tag": tag,
+        "status": "ok" if record.get("result_text") else "failed",
+        "wall_s": record["wall_s"],
+        "out_tokens": record.get("output_tokens"),
+        "served_ok": record.get("served_as_requested"),
+    }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", required=True,
-                    help="JSON list of [model, effort, samples] triples")
+    ap.add_argument(
+        "--jobs", required=True, help="JSON list of [model, effort, samples] triples"
+    )
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", required=True, help="root for per-run empty cwds")
     ap.add_argument("--parallel", type=int, default=6)
-    ap.add_argument("--budget", type=int, default=480,
-                    help="stop launching new runs after this many seconds")
+    ap.add_argument(
+        "--budget",
+        type=int,
+        default=480,
+        help="stop launching new runs after this many seconds",
+    )
     ap.add_argument("--timeout", type=int, default=420)
-    ap.add_argument("--canary", action="store_true",
-                    help="send the isolation canary prompt instead")
+    ap.add_argument(
+        "--canary", action="store_true", help="send the isolation canary prompt instead"
+    )
     args = ap.parse_args()
 
     out_dir = Path(args.out)
@@ -139,16 +179,32 @@ def main() -> None:
     with cf.ThreadPoolExecutor(max_workers=args.parallel) as pool:
         running: set[cf.Future[dict[str, Any]]] = set()
         while pending or running:
-            while pending and len(running) < args.parallel and time.time() - t0 < args.budget:
+            while (
+                pending
+                and len(running) < args.parallel
+                and time.time() - t0 < args.budget
+            ):
                 model, effort, s = pending.pop(0)
-                running.add(pool.submit(run_one, model, effort, s, out_dir, work_root,
-                                        prompt, args.timeout))
+                running.add(
+                    pool.submit(
+                        run_one,
+                        model,
+                        effort,
+                        s,
+                        out_dir,
+                        work_root,
+                        prompt,
+                        args.timeout,
+                    )
+                )
             if not running:
                 break
             done, running = cf.wait(running, return_when=cf.FIRST_COMPLETED)
             for fut in done:
                 print(json.dumps(fut.result()), flush=True)
-    print(json.dumps({"not_started": len(pending), "elapsed_s": round(time.time() - t0)}))
+    print(
+        json.dumps({"not_started": len(pending), "elapsed_s": round(time.time() - t0)})
+    )
 
 
 if __name__ == "__main__":

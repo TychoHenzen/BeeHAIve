@@ -4,6 +4,7 @@ scorer's Python (settings.SCORER_PYTHON, PYTHONPATH as settings.SCORER_PYTHONPAT
 
     python show_stacks.py texts.json
 """
+
 from __future__ import annotations
 
 import collections
@@ -34,7 +35,9 @@ def main() -> None:
             for tok in doc:
                 if stacked_compound(tok):
                     found[span_of(tok)] += 1
-    print(f"{sum(found.values())} stacks in {words} words ({1000 * sum(found.values()) / max(1, words):.1f} per 1000)")
+    print(
+        f"{sum(found.values())} stacks in {words} words ({1000 * sum(found.values()) / max(1, words):.1f} per 1000)"
+    )
     for span, n in found.most_common(40):
         print(f"{n:3d}  {span}")
 

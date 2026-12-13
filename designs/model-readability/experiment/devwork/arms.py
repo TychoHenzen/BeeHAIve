@@ -18,6 +18,7 @@ Each text is judged on:
 Stages, each cached and safe to rerun:
     python arms.py gold | blind | read | judge | report
 """
+
 from __future__ import annotations
 
 import concurrent.futures as cf
@@ -34,7 +35,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(EXP / "skillopt"))
 sys.path.insert(0, str(EXP))
 import settings  # noqa: E402
-from claims import CHANGED_CREDIT, JUDGE_EFFORT, JUDGE_MODEL, judge, parse_json, _dicts  # noqa: E402
+from claims import CHANGED_CREDIT, JUDGE_EFFORT, JUDGE_MODEL, _dicts, judge, parse_json  # noqa: E402
 from reader import picked, problem_count, read, read_all  # noqa: E402
 from run_models import run_one  # noqa: E402
 from skill_rollout import EFFORT, MODEL, passage_of, result_text, split_skill  # noqa: E402
@@ -81,7 +82,7 @@ EXTRACT_BRIEF_KEEP_ALL = (
     "{last_read}\n\nNo other document depends on this message, so the "
     "dependency census and the leak list are empty. The stated task is that the "
     "replacement keeps every point the owner needs to know what happened, to "
-    "act, or to decide, so those claims are REQUIRED, with \"stated task\" as "
+    'act, or to decide, so those claims are REQUIRED, with "stated task" as '
     "their proof. Narration of the assistant's own process (searches, failed "
     "tools, retries, notes it made for itself, counts and file names the owner "
     "did not ask for) is not needed by the owner: list it as OBSERVED. You "
@@ -130,26 +131,49 @@ def fill(template: str, **values: str) -> str:
 
 
 def context(case: dict[str, Any]) -> dict[str, str]:
-    return {"request": case["request"] or "(none)", "last_read": case["last_read"] or "(none)",
-            "draft": case["draft"]}
+    return {
+        "request": case["request"] or "(none)",
+        "last_read": case["last_read"] or "(none)",
+        "draft": case["draft"],
+    }
 
 
 def gold(case: dict[str, Any]) -> list[dict[str, str]]:
     out = RUNS / "gold" / case["id"]
     out.mkdir(parents=True, exist_ok=True)
-    run_one(JUDGE_MODEL, JUDGE_EFFORT, 1, out, settings.WORK,
-            fill(GOLD_PROMPT.replace("{{", "{").replace("}}", "}"), **context(case)), 600)
+    run_one(
+        JUDGE_MODEL,
+        JUDGE_EFFORT,
+        1,
+        out,
+        settings.WORK,
+        fill(GOLD_PROMPT.replace("{{", "{").replace("}}", "}"), **context(case)),
+        600,
+    )
     data = parse_json(result_text(out / f"{JUDGE_MODEL}__{JUDGE_EFFORT}__s1.json"))
-    claims = [{"claim": str(c["claim"]), "strength": str(c.get("strength", "")),
-               "need": "process" if str(c.get("need", "")).lower() == "process" else "owner"}
-              for c in _dicts((data or {}).get("claims")) if c.get("claim")]
+    claims = [
+        {
+            "claim": str(c["claim"]),
+            "strength": str(c.get("strength", "")),
+            "need": "process"
+            if str(c.get("need", "")).lower() == "process"
+            else "owner",
+        }
+        for c in _dicts((data or {}).get("claims"))
+        if c.get("claim")
+    ]
     if not claims:
         raise RuntimeError(f"no claim list for {case['id']}")
     return claims
 
 
-def rewrite(skill: str, case: dict[str, Any], sample: int, base: Path,
-            brief: str = EXTRACT_BRIEF) -> dict[str, str | None]:
+def rewrite(
+    skill: str,
+    case: dict[str, Any],
+    sample: int,
+    base: Path,
+    brief: str = EXTRACT_BRIEF,
+) -> dict[str, str | None]:
     """One run of a skill version on a case: the contract, the writer's reply
     and the rewritten message (None when a stage returned nothing). Raises
     ValueError when the skill has lost a section marker.
@@ -161,25 +185,50 @@ def rewrite(skill: str, case: dict[str, Any], sample: int, base: Path,
     ex_dir, wr_dir = base / "extract", base / "write"
     ex_dir.mkdir(parents=True, exist_ok=True)
     wr_dir.mkdir(parents=True, exist_ok=True)
-    run_one(MODEL, EFFORT, sample, ex_dir, settings.WORK,
-            fill(brief, **context(case)), 600, extractor)
+    run_one(
+        MODEL,
+        EFFORT,
+        sample,
+        ex_dir,
+        settings.WORK,
+        fill(brief, **context(case)),
+        600,
+        extractor,
+    )
     contract = result_text(ex_dir / f"{MODEL}__{EFFORT}__s{sample}.json")
     if not contract:
         return {"contract": None, "reply": None, "passage": None}
     pruned = OBSERVED_SECTION.sub("", contract)
-    run_one(MODEL, EFFORT, sample, wr_dir, settings.WORK,
-            fill(WRITE_BRIEF, request=case["request"] or "(none)",
-                 last_read=case["last_read"] or "(none)", contract=pruned), 600, writer)
+    run_one(
+        MODEL,
+        EFFORT,
+        sample,
+        wr_dir,
+        settings.WORK,
+        fill(
+            WRITE_BRIEF,
+            request=case["request"] or "(none)",
+            last_read=case["last_read"] or "(none)",
+            contract=pruned,
+        ),
+        600,
+        writer,
+    )
     reply = result_text(wr_dir / f"{MODEL}__{EFFORT}__s{sample}.json")
-    return {"contract": contract, "reply": reply, "passage": passage_of(reply) if reply else None}
+    return {
+        "contract": contract,
+        "reply": reply,
+        "passage": passage_of(reply) if reply else None,
+    }
 
 
 def blind(case: dict[str, Any], sample: int) -> str | None:
     """One run of the current skill (seed_skill.md) on a test case, under the
     brief its results were measured with."""
     skill = SEED_SKILL.read_text(encoding="utf-8")
-    return rewrite(skill, case, sample, RUNS / "blind" / case["id"],
-                   EXTRACT_BRIEF_KEEP_ALL)["passage"]
+    return rewrite(
+        skill, case, sample, RUNS / "blind" / case["id"], EXTRACT_BRIEF_KEEP_ALL
+    )["passage"]
 
 
 def texts(case: dict[str, Any]) -> dict[str, str]:
@@ -206,27 +255,42 @@ def coverage(claims: list[dict[str, str]], text: str, out_dir: Path) -> dict[str
     keeps, plus each owner point it lost or changed. Judged once per out_dir."""
     res = judge(claims, text, out_dir, settings.WORK)
     if not res["ok"]:  # no usable verdicts: count nothing as kept
-        return {"ok": False, "full": 0.0, "owner": 0.0, "lost": ["the judge returned no verdicts"]}
+        return {
+            "ok": False,
+            "full": 0.0,
+            "owner": 0.0,
+            "lost": ["the judge returned no verdicts"],
+        }
     kinds: list[str] = res["verdicts"]
     lost_notes = iter(res["lost"])  # one note per point not kept, in point order
     credit = {"kept": 1.0, "changed": CHANGED_CREDIT}
     owner: list[float] = []
     lost: list[str] = []
-    for kind, claim in zip(kinds, claims):
+    for kind, claim in zip(kinds, claims, strict=False):
         note = next(lost_notes) if kind != "kept" else ""
         if claim["need"] == "owner":
             owner.append(credit.get(kind, 0.0))
             if note:
                 lost.append(note)
-    return {"ok": True, "full": res["coverage"],
-            "owner": sum(owner) / len(owner) if owner else 1.0, "lost": lost}
+    return {
+        "ok": True,
+        "full": res["coverage"],
+        "owner": sum(owner) / len(owner) if owner else 1.0,
+        "lost": lost,
+    }
 
 
 def stage_gold() -> None:
     with cf.ThreadPoolExecutor(12) as pool:
         lists = list(pool.map(gold, picked()))
-    for case, claims in zip(picked(), lists):
-        print(case["id"], len(claims), "points,", sum(c["need"] == "owner" for c in claims), "owner-needed")
+    for case, claims in zip(picked(), lists, strict=False):
+        print(
+            case["id"],
+            len(claims),
+            "points,",
+            sum(c["need"] == "owner" for c in claims),
+            "owner-needed",
+        )
 
 
 def stage_blind() -> None:
@@ -249,10 +313,22 @@ def stage_read() -> None:
 
 
 def stage_judge() -> None:
-    jobs = [(c, arm, text) for c in picked() for arm, text in texts(c).items() if arm != "draft"]
+    jobs = [
+        (c, arm, text)
+        for c in picked()
+        for arm, text in texts(c).items()
+        if arm != "draft"
+    ]
     claims = {c["id"]: gold(c) for c in picked()}
     with cf.ThreadPoolExecutor(12) as pool:
-        res = list(pool.map(lambda j: coverage(claims[j[0]["id"]], j[2], RUNS / "judge" / j[0]["id"] / j[1]), jobs))
+        res = list(
+            pool.map(
+                lambda j: coverage(
+                    claims[j[0]["id"]], j[2], RUNS / "judge" / j[0]["id"] / j[1]
+                ),
+                jobs,
+            )
+        )
     print(f"judged {len(res)}, failed {sum(not r['ok'] for r in res)}")
 
 
@@ -260,39 +336,77 @@ def stage_report() -> None:
     sys.path.insert(0, str(HERE))
     from paired_check import dev_composite  # noqa: PLC0415
     from readability_client import ReadabilityClient  # noqa: PLC0415
+
     stats = json.loads((HERE / "data" / "dev_stats.json").read_text(encoding="utf-8"))
-    scorer = ReadabilityClient(settings.SCORER_PYTHON, settings.SCORER_PYTHONPATH,
-                               settings.STATS, settings.NLTK_DIR)
+    scorer = ReadabilityClient(
+        settings.SCORER_PYTHON,
+        settings.SCORER_PYTHONPATH,
+        settings.STATS,
+        settings.NLTK_DIR,
+    )
     rows: list[dict[str, Any]] = []
     for c in picked():
         claims = gold(c)
         for arm, text in texts(c).items():
             group = re.sub(r"\d+$", "", arm)
-            reads = [read(c, arm, text, k) for k in READS
-                     if (RUNS / "reader" / c["id"] / f"{arm}__r{k}.json").exists()]
-            cov = coverage(claims, text, RUNS / "judge" / c["id"] / arm) if arm != "draft" else {"owner": 1.0, "full": 1.0}
-            dev = dev_composite(scorer.score(re.sub(r"^```.*?^```", "\n", text, flags=re.S | re.M))["z"], stats)
-            rows.append({"case": c["id"], "arm": arm, "group": group,
-                         "pass": [r["passed"] for r in reads if "passed" in r],
-                         "problems": [problem_count(r["problems"]) for r in reads if "problems" in r],
-                         "owner": cov["owner"], "full": cov["full"],
-                         "ratio": len(text.split()) / max(1, len(c["draft"].split())), "dev": dev})
+            reads = [
+                read(c, arm, text, k)
+                for k in READS
+                if (RUNS / "reader" / c["id"] / f"{arm}__r{k}.json").exists()
+            ]
+            cov = (
+                coverage(claims, text, RUNS / "judge" / c["id"] / arm)
+                if arm != "draft"
+                else {"owner": 1.0, "full": 1.0}
+            )
+            dev = dev_composite(
+                scorer.score(re.sub(r"^```.*?^```", "\n", text, flags=re.S | re.M))[
+                    "z"
+                ],
+                stats,
+            )
+            rows.append(
+                {
+                    "case": c["id"],
+                    "arm": arm,
+                    "group": group,
+                    "pass": [r["passed"] for r in reads if "passed" in r],
+                    "problems": [
+                        problem_count(r["problems"]) for r in reads if "problems" in r
+                    ],
+                    "owner": cov["owner"],
+                    "full": cov["full"],
+                    "ratio": len(text.split()) / max(1, len(c["draft"].split())),
+                    "dev": dev,
+                }
+            )
     scorer.close()
-    (HERE / "runs" / "report.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
-    print(f"{'arm':9s} {'texts':>5s} {'gate pass':>10s} {'problems':>8s} {'owner kept':>10s} "
-          f"{'owner>=.9':>9s} {'all kept':>8s} {'length':>6s} {'dev score':>9s} {'pass+owner':>10s}")
+    (HERE / "runs" / "report.json").write_text(
+        json.dumps(rows, indent=1), encoding="utf-8"
+    )
+    print(
+        f"{'arm':9s} {'texts':>5s} {'gate pass':>10s} {'problems':>8s} {'owner kept':>10s} "
+        f"{'owner>=.9':>9s} {'all kept':>8s} {'length':>6s} {'dev score':>9s} {'pass+owner':>10s}"
+    )
     for group in ("draft", "accepted", "wanted", "blind"):
         rs = [r for r in rows if r["group"] == group]
         reads = [p for r in rs for p in r["pass"]]
         both = [p and r["owner"] >= MIN_OWNER for r in rs for p in r["pass"]]
         probs = [p for r in rs for p in r["problems"]]
-        print(f"{group:9s} {len(rs):5d} {sum(reads):4d}/{len(reads):<5d} "
-              f"{st.mean(probs) if probs else float('nan'):8.1f} {st.mean(r['owner'] for r in rs):10.2f} "
-              f"{sum(r['owner'] >= MIN_OWNER for r in rs):4d}/{len(rs):<4d} {st.mean(r['full'] for r in rs):8.2f} "
-              f"{st.mean(r['ratio'] for r in rs):6.2f} {st.mean(r['dev'] for r in rs):+9.2f} "
-              f"{sum(both):5d}/{len(both):<4d}")
+        print(
+            f"{group:9s} {len(rs):5d} {sum(reads):4d}/{len(reads):<5d} "
+            f"{st.mean(probs) if probs else float('nan'):8.1f} {st.mean(r['owner'] for r in rs):10.2f} "
+            f"{sum(r['owner'] >= MIN_OWNER for r in rs):4d}/{len(rs):<4d} {st.mean(r['full'] for r in rs):8.2f} "
+            f"{st.mean(r['ratio'] for r in rs):6.2f} {st.mean(r['dev'] for r in rs):+9.2f} "
+            f"{sum(both):5d}/{len(both):<4d}"
+        )
 
 
 if __name__ == "__main__":
-    {"gold": stage_gold, "blind": stage_blind, "read": stage_read,
-     "judge": stage_judge, "report": stage_report}[sys.argv[1]]()
+    {
+        "gold": stage_gold,
+        "blind": stage_blind,
+        "read": stage_read,
+        "judge": stage_judge,
+        "report": stage_report,
+    }[sys.argv[1]]()

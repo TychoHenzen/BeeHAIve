@@ -7,6 +7,7 @@ to close.
 
 Run with the SkillOpt venv's Python.
 """
+
 from __future__ import annotations
 
 import json
@@ -21,19 +22,35 @@ from readability_client import ReadabilityClient  # noqa: E402
 
 
 def main() -> None:
-    refs: dict[str, list[str]] = json.loads((HERE / "data" / "test_refs.json").read_text(encoding="utf-8"))
-    items: list[dict[str, Any]] = json.loads((HERE / "data" / "test" / "items.json").read_text(encoding="utf-8"))
+    refs: dict[str, list[str]] = json.loads(
+        (HERE / "data" / "test_refs.json").read_text(encoding="utf-8")
+    )
+    items: list[dict[str, Any]] = json.loads(
+        (HERE / "data" / "test" / "items.json").read_text(encoding="utf-8")
+    )
     sources = {str(i["qid"]): str(i["source"]) for i in items}
-    scorer = ReadabilityClient(settings.SCORER_PYTHON, settings.SCORER_PYTHONPATH,
-                               settings.STATS, settings.NLTK_DIR)
+    scorer = ReadabilityClient(
+        settings.SCORER_PYTHON,
+        settings.SCORER_PYTHONPATH,
+        settings.STATS,
+        settings.NLTK_DIR,
+    )
     gaps: list[float] = []
     for qid, paths in sorted(refs.items()):
         src = float(scorer.score(sources[qid])["composite"])
-        ref = [float(scorer.score(str(json.loads(Path(p).read_text(encoding="utf-8"))["result_text"]))["composite"])
-               for p in paths]
+        ref = [
+            float(
+                scorer.score(
+                    str(json.loads(Path(p).read_text(encoding="utf-8"))["result_text"])
+                )["composite"]
+            )
+            for p in paths
+        ]
         mean_ref = sum(ref) / len(ref)
         gaps.append(src - mean_ref)
-        print(f"{qid}  sonnet-5.5 {src:+.2f}  sonnet-4.5 {mean_ref:+.2f} ({', '.join(f'{x:+.2f}' for x in ref)})")
+        print(
+            f"{qid}  sonnet-5.5 {src:+.2f}  sonnet-4.5 {mean_ref:+.2f} ({', '.join(f'{x:+.2f}' for x in ref)})"
+        )
     print(f"mean gap 5.5 minus 4.5: {sum(gaps) / len(gaps):+.2f}")
     scorer.close()
 

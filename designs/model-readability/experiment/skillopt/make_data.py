@@ -13,6 +13,7 @@ Stages, each resumable (run_one skips a call whose output already exists):
 q00 is the entanglement question; its source is the Sonnet 5.5 answer the
 earlier rephrase and blind runs used, so the final test includes it.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -25,14 +26,19 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from run_models import PROMPT, run_one  # noqa: E402
-from claims import gold_claims, parse_json  # noqa: E402
 from functools import partial  # noqa: E402
+
+from claims import gold_claims, parse_json  # noqa: E402
+from run_models import PROMPT, run_one  # noqa: E402
 
 RUNS = HERE / "data_runs"
 DATA = HERE / "data"
-ENTANGLEMENT_SOURCE = HERE.parent / "runs" / "rephrase" / "claude-sonnet-5-5__medium__s1.json"
-ENTANGLEMENT_REFS = sorted((HERE.parent / "runs" / "baseline").glob("claude-sonnet-4-5__none__s*.json"))
+ENTANGLEMENT_SOURCE = (
+    HERE.parent / "runs" / "rephrase" / "claude-sonnet-5-5__medium__s1.json"
+)
+ENTANGLEMENT_REFS = sorted(
+    (HERE.parent / "runs" / "baseline").glob("claude-sonnet-4-5__none__s*.json")
+)
 
 SOURCE_MODEL, SOURCE_EFFORT = "claude-sonnet-5-5", "medium"
 REF_MODEL, REF_EFFORT, REF_SAMPLES = "claude-sonnet-4-5", "none", 3
@@ -44,20 +50,32 @@ EVAL_SAMPLES = 2
 
 
 def questions() -> list[dict[str, str]]:
-    qs: list[dict[str, str]] = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    qs: list[dict[str, str]] = json.loads(
+        (HERE / "questions.json").read_text(encoding="utf-8")
+    )
     out = [{"id": "q00", "field": "physics", "question": PROMPT}]
     for q in qs:
-        out.append({"id": q["id"], "field": q["field"],
-                    "question": (f"Explain {q['concept']}. Write for a curious adult with no "
-                                 f"{q['field']} background. Answer in plain prose paragraphs.")})
+        out.append(
+            {
+                "id": q["id"],
+                "field": q["field"],
+                "question": (
+                    f"Explain {q['concept']}. Write for a curious adult with no "
+                    f"{q['field']} background. Answer in plain prose paragraphs."
+                ),
+            }
+        )
     return out
 
 
 def split() -> dict[str, list[str]]:
     ids = [q["id"] for q in questions() if q["id"] != "q00"]
     random.Random(SPLIT_SEED).shuffle(ids)
-    return {"train": ids[:N_TRAIN], "val": ids[N_TRAIN:N_TRAIN + N_VAL],
-            "test": ["q00"] + ids[N_TRAIN + N_VAL:]}
+    return {
+        "train": ids[:N_TRAIN],
+        "val": ids[N_TRAIN : N_TRAIN + N_VAL],
+        "test": ["q00"] + ids[N_TRAIN + N_VAL :],
+    }
 
 
 def text_of(path: Path) -> str:
@@ -90,20 +108,54 @@ def main() -> None:
     parts = split()
 
     if args.stage == "sources":
-        parallel([partial(run_one, SOURCE_MODEL, SOURCE_EFFORT, 1, RUNS / "source" / qid,
-                          work, q["question"], 600)
-                  for qid, q in qs.items() if qid != "q00"], args.workers)
+        parallel(
+            [
+                partial(
+                    run_one,
+                    SOURCE_MODEL,
+                    SOURCE_EFFORT,
+                    1,
+                    RUNS / "source" / qid,
+                    work,
+                    q["question"],
+                    600,
+                )
+                for qid, q in qs.items()
+                if qid != "q00"
+            ],
+            args.workers,
+        )
     elif args.stage == "gold":
+
         def gold(qid: str) -> dict[str, Any]:
-            claims = gold_claims(qs[qid]["question"], text_of(source_path(qid)),
-                                 RUNS / "gold" / qid, work)
+            claims = gold_claims(
+                qs[qid]["question"],
+                text_of(source_path(qid)),
+                RUNS / "gold" / qid,
+                work,
+            )
             return {"id": qid, "claims": len(claims)}
+
         parallel([partial(gold, qid) for qid in qs], args.workers)
     elif args.stage == "refs":
-        parallel([partial(run_one, REF_MODEL, REF_EFFORT, s, RUNS / "ref" / qid, work,
-                          qs[qid]["question"], 600)
-                  for qid in parts["test"] if qid != "q00" for s in range(1, REF_SAMPLES + 1)],
-                 args.workers)
+        parallel(
+            [
+                partial(
+                    run_one,
+                    REF_MODEL,
+                    REF_EFFORT,
+                    s,
+                    RUNS / "ref" / qid,
+                    work,
+                    qs[qid]["question"],
+                    600,
+                )
+                for qid in parts["test"]
+                if qid != "q00"
+                for s in range(1, REF_SAMPLES + 1)
+            ],
+            args.workers,
+        )
     else:
         for name, ids in parts.items():
             items: list[dict[str, Any]] = []
@@ -113,18 +165,38 @@ def main() -> None:
                 claims = (parse_json(text_of(gold_file)) or {})["claims"]
                 samples = [1] if name == "train" else list(range(1, EVAL_SAMPLES + 1))
                 for s in samples:
-                    items.append({"id": qid if name == "train" else f"{qid}~s{s}", "qid": qid,
-                                  "sample": s, "task_type": qs[qid]["field"],
-                                  "question": qs[qid]["question"], "source": source,
-                                  "source_words": len(source.split()), "claims": claims})
+                    items.append(
+                        {
+                            "id": qid if name == "train" else f"{qid}~s{s}",
+                            "qid": qid,
+                            "sample": s,
+                            "task_type": qs[qid]["field"],
+                            "question": qs[qid]["question"],
+                            "source": source,
+                            "source_words": len(source.split()),
+                            "claims": claims,
+                        }
+                    )
             out = DATA / name
             out.mkdir(parents=True, exist_ok=True)
-            (out / "items.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
+            (out / "items.json").write_text(
+                json.dumps(items, indent=1), encoding="utf-8"
+            )
             print(name, len(items), "items", ids)
-        refs = {qid: [str(p) for p in (ENTANGLEMENT_REFS if qid == "q00" else
-                                       sorted((RUNS / "ref" / qid).glob("*.json")))]
-                for qid in parts["test"]}
-        (DATA / "test_refs.json").write_text(json.dumps(refs, indent=1), encoding="utf-8")
+        refs = {
+            qid: [
+                str(p)
+                for p in (
+                    ENTANGLEMENT_REFS
+                    if qid == "q00"
+                    else sorted((RUNS / "ref" / qid).glob("*.json"))
+                )
+            ]
+            for qid in parts["test"]
+        }
+        (DATA / "test_refs.json").write_text(
+            json.dumps(refs, indent=1), encoding="utf-8"
+        )
 
 
 if __name__ == "__main__":

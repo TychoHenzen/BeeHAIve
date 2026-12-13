@@ -4,6 +4,7 @@ Both calls use the same isolated `claude -p` setup as the main sitting
 (run_models.run_one), so neither model sees settings, tools, memory or the
 other's context beyond the answer text handed to the rephraser.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -32,15 +33,24 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     work = Path(args.work)
 
-    first = run_one("claude-sonnet-5-5", "medium", 1, out_dir, work, PROMPT, args.timeout)
+    first = run_one(
+        "claude-sonnet-5-5", "medium", 1, out_dir, work, PROMPT, args.timeout
+    )
     print(json.dumps(first))
     answer_file = out_dir / "claude-sonnet-5-5__medium__s1.json"
     answer = json.loads(answer_file.read_text(encoding="utf-8")).get("result_text")
     if not answer:
         raise SystemExit("Sonnet 5.5 returned no answer; see " + str(answer_file))
 
-    second = run_one("claude-sonnet-4-5", "none", 1, out_dir, work,
-                     REPHRASE_PROMPT.format(answer=answer), args.timeout)
+    second = run_one(
+        "claude-sonnet-4-5",
+        "none",
+        1,
+        out_dir,
+        work,
+        REPHRASE_PROMPT.format(answer=answer),
+        args.timeout,
+    )
     print(json.dumps(second))
 
 

@@ -11,6 +11,7 @@ private transcripts and is ignored by git.
 Run with the system Python from the BeeHAIve repository root on sys.path, so
 the transcript helpers in beehaiive/records.py read every field.
 """
+
 from __future__ import annotations
 
 import json
@@ -61,8 +62,11 @@ def shape(text: str) -> dict[str, object]:
     lines = text.splitlines() or [""]
     code = sum(m.group(0).count("\n") + 1 for m in FENCE.finditer(text))
     prose = FENCE.sub(" ", text)
-    return {"words": len(prose.split()), "code_share": round(code / len(lines), 2),
-            "table_lines": sum(1 for ln in lines if ln.lstrip().startswith("|"))}
+    return {
+        "words": len(prose.split()),
+        "code_share": round(code / len(lines), 2),
+        "table_lines": sum(1 for ln in lines if ln.lstrip().startswith("|")),
+    }
 
 
 def scan(path: Path, out: list[dict[str, object]]) -> None:
@@ -76,8 +80,11 @@ def scan(path: Path, out: list[dict[str, object]]) -> None:
                     continue
                 text = assistant_text(rec)
                 if text:
-                    last = {"model": get_str(as_dict(rec.get("message")), "model"),
-                            "ts": get_str(rec, "timestamp"), "text": text}
+                    last = {
+                        "model": get_str(as_dict(rec.get("message")), "model"),
+                        "ts": get_str(rec, "timestamp"),
+                        "text": text,
+                    }
             elif b'"type":"user"' in raw and b"tool_use_id" not in raw:
                 rec = as_dict(json.loads(raw))
                 if rec is None or rec.get("isSidechain") is True:
@@ -89,9 +96,16 @@ def scan(path: Path, out: list[dict[str, object]]) -> None:
                 if rec.get("isMeta") is True and not gated:
                     continue
                 if last is not None:
-                    out.append({"session": path.stem, "project": path.parent.name,
-                                "kind": "draft" if gated else "final", "request": request[:2000],
-                                **last, **shape(str(last["text"]))})
+                    out.append(
+                        {
+                            "session": path.stem,
+                            "project": path.parent.name,
+                            "kind": "draft" if gated else "final",
+                            "request": request[:2000],
+                            **last,
+                            **shape(str(last["text"])),
+                        }
+                    )
                     last = None
                 if not gated and not said.lstrip().startswith("<"):
                     request = said
@@ -100,8 +114,11 @@ def scan(path: Path, out: list[dict[str, object]]) -> None:
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     found: list[dict[str, object]] = []
-    files = [p for p in PROJECTS.glob("*/*.jsonl")
-             if not SKIP_PROJECT.search(p.parent.name) and p.stem not in SKIP_SESSION]
+    files = [
+        p
+        for p in PROJECTS.glob("*/*.jsonl")
+        if not SKIP_PROJECT.search(p.parent.name) and p.stem not in SKIP_SESSION
+    ]
     for path in files:
         try:
             scan(path, found)

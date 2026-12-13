@@ -13,6 +13,7 @@ code:
    baseline). The trainer resumes from runtime_state.json on the next call,
    and run_one's output cache makes a killed step cheap to redo.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -33,9 +34,9 @@ REPO = settings.SCRATCH / "skillopt-repo"
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO))
 
-import train  # noqa: E402  (SkillOpt's scripts/train.py)
 import skillopt.engine.trainer as trainer_mod  # noqa: E402
 import skillopt.model.claude_backend as claude_backend  # noqa: E402
+import train  # noqa: E402  (SkillOpt's scripts/train.py)
 from blindrewrite_env import BlindRewriteAdapter  # noqa: E402
 
 sys.path.insert(0, str(HERE.parent / "devwork"))
@@ -52,7 +53,9 @@ class IsolatedSubprocess:
         return getattr(subprocess, name)
 
     @staticmethod
-    def run(cmd: list[str], *args: Any, **kwargs: Any) -> subprocess.CompletedProcess[str]:
+    def run(
+        cmd: list[str], *args: Any, **kwargs: Any
+    ) -> subprocess.CompletedProcess[str]:
         cmd = list(cmd)
         if "--setting-sources" in cmd:
             cmd[cmd.index("--setting-sources") + 1] = ""
@@ -70,17 +73,30 @@ class IsolatedSubprocess:
             cmd[cmd.index("--model") + 1] = OPTIMIZER_MODEL
         else:
             cmd += ["--model", OPTIMIZER_MODEL]
-        cmd += ["--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands",
-                "--tools", "", "--exclude-dynamic-system-prompt-sections"]
+        cmd += [
+            "--strict-mcp-config",
+            "--no-session-persistence",
+            "--disable-slash-commands",
+            "--tools",
+            "",
+            "--exclude-dynamic-system-prompt-sections",
+        ]
         env = dict(kwargs.pop("env", None) or os.environ, READABILITY_GATE="off")
         started = time.time()
-        proc: subprocess.CompletedProcess[str] = subprocess.run(cmd, *args, env=env, **kwargs)
-        entry: dict[str, Any] = {"wall_s": round(time.time() - started, 1),
-                                 "model_flag": cmd[cmd.index("--model") + 1] if "--model" in cmd else None,
-                                 "returncode": proc.returncode}
+        proc: subprocess.CompletedProcess[str] = subprocess.run(
+            cmd, *args, env=env, **kwargs
+        )
+        entry: dict[str, Any] = {
+            "wall_s": round(time.time() - started, 1),
+            "model_flag": cmd[cmd.index("--model") + 1] if "--model" in cmd else None,
+            "returncode": proc.returncode,
+        }
         try:
             raw = json.loads(proc.stdout)
-            entry.update(served=sorted(raw.get("modelUsage") or {}), cost_usd=raw.get("total_cost_usd"))
+            entry.update(
+                served=sorted(raw.get("modelUsage") or {}),
+                cost_usd=raw.get("total_cost_usd"),
+            )
         except (json.JSONDecodeError, TypeError, AttributeError):
             entry["stdout_tail"] = str(proc.stdout)[-300:]
         with CALL_LOG.open("a", encoding="utf-8") as fh:
@@ -90,8 +106,12 @@ class IsolatedSubprocess:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--all", action="store_true", help="run to the end instead of one step")
-    ap.add_argument("--canary", action="store_true", help="make one optimizer call and stop")
+    ap.add_argument(
+        "--all", action="store_true", help="run to the end instead of one step"
+    )
+    ap.add_argument(
+        "--canary", action="store_true", help="make one optimizer call and stop"
+    )
     ap.add_argument("--config", default=str(HERE / "config.yaml"))
     ap.add_argument("--out", default=str(HERE / "out"))
     args = ap.parse_args()
@@ -101,13 +121,14 @@ def main() -> None:
     CALL_LOG = out_root / "optimizer_calls.jsonl"
     claude_backend.set_optimizer_deployment(OPTIMIZER_MODEL)
     os.environ["CLAUDE_SETTING_SOURCES"] = ""
-    setattr(claude_backend, "subprocess", IsolatedSubprocess())
+    claude_backend.subprocess = IsolatedSubprocess()
 
     if args.canary:
         reply, _ = claude_backend.chat_optimizer(
             "You are a helpful assistant.",
             "Before this message, were you given any instructions about punctuation, dashes, "
-            "how to write final messages, or a user named Tycho? Quote them exactly, or reply NONE.")
+            "how to write final messages, or a user named Tycho? Quote them exactly, or reply NONE.",
+        )
         # The CLI injects the signed-in account's email as context; keep it out of output.
         print("reply:", re.sub(r"[\w.%+-]+@[\w.-]+", "[email]", str(reply))[:1500])
         print("log:", CALL_LOG.read_text(encoding="utf-8").splitlines()[-1])
@@ -116,8 +137,11 @@ def main() -> None:
     train._ENV_REGISTRY["blindrewrite"] = BlindRewriteAdapter
     train._ENV_REGISTRY["devrewrite"] = DevRewriteAdapter
     state_file = out_root / "runtime_state.json"
-    start = (json.loads(state_file.read_text(encoding="utf-8")).get("last_completed_step")
-             if state_file.exists() else None)
+    start = (
+        json.loads(state_file.read_text(encoding="utf-8")).get("last_completed_step")
+        if state_file.exists()
+        else None
+    )
     original_save = trainer_mod._save_runtime_state
 
     def save_then_stop(out_root: str, state: dict[str, Any]) -> None:
@@ -129,7 +153,13 @@ def main() -> None:
             os._exit(0)
 
     trainer_mod._save_runtime_state = save_then_stop
-    sys.argv = ["train.py", "--config", args.config, "--cfg-options", f"out_root={out_root}"]
+    sys.argv = [
+        "train.py",
+        "--config",
+        args.config,
+        "--cfg-options",
+        f"out_root={out_root}",
+    ]
     train.main()
 
 
