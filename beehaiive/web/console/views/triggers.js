@@ -31,6 +31,8 @@ const PAUSE_UNKNOWN =
 // kept until hidden so its live runs stay at hand.
 // pause: the pause for a restart ({ paused, names, since }), or null while
 // unknown. While paused nothing may be enabled, scheduled or fired.
+// tasksRead: whether Task Scheduler has answered yet. Until it has, the
+// bindings are listed without their tasks and nothing can be scheduled.
 function newState() {
   return {
     directory: "",
@@ -38,6 +40,7 @@ function newState() {
     tasks: new Map(),
     scheduling: true,
     scheduleError: null,
+    tasksRead: false,
     pause: null,
     identity: null,
     projects: [],
@@ -80,16 +83,20 @@ function layout(root, slots, restart) {
 const schedulesOf = (api) =>
   api.schedules().catch((error) => ({ supported: true, error }));
 
-function keepListing(state, listing, schedules, pause) {
+function keepListing(state, listing, pause) {
   state.directory = listing.directory;
   state.bindings = listing.bindings ?? [];
   state.defaultHome = listing.defaultHome !== false;
+  state.pause = pause;
+  state.fireSlots = new Map();
+}
+
+function keepTasks(state, schedules) {
   state.scheduling = schedules.supported !== false;
   state.scheduleError = schedules.error ?? null;
   const tasks = (schedules.tasks ?? []).map((task) => [task.name, task]);
   state.tasks = new Map(tasks);
-  state.pause = pause;
-  state.fireSlots = new Map();
+  state.tasksRead = true;
 }
 
 function bindingsView(page) {
@@ -119,9 +126,14 @@ async function loadBindings(page) {
   const { api, state, slots } = page;
   try {
     const pause = api.pauseStatus().catch(() => null);
-    const asked = [api.bindings(), schedulesOf(api), pause];
-    const [listing, schedules, paused] = await Promise.all(asked);
-    keepListing(state, listing, schedules, paused);
+    const tasks = schedulesOf(api);
+    const [listing, paused] = await Promise.all([api.bindings(), pause]);
+    keepListing(state, listing, paused);
+    // Task Scheduler takes seconds to answer, so the first load lists the
+    // bindings before it does. A later reload keeps the tasks it has.
+    if (!state.tasksRead) replace(slots.bindingList, ...bindingsView(page));
+    const schedules = await tasks;
+    keepTasks(state, schedules);
     showRestart(page, schedules);
     replace(slots.bindingList, ...bindingsView(page));
     if (state.bindings.length) loadHealth(page);
@@ -134,13 +146,22 @@ async function loadBindings(page) {
 
 function start(page) {
   const { api, state } = page;
-  const projects = api.projects().catch(() => []);
-  const identity = api.identity().catch(() => ({ identity: null }));
-  Promise.all([projects, identity]).then(([listed, who]) => {
-    state.projects = Array.isArray(listed) ? listed : [];
-    state.identity = who.identity;
-    page.reload().then(() => renderForm(page));
-  });
+  // The bindings are grouped by project, so they wait for the projects. Only
+  // the form needs the identity, which Archon takes over a second to give.
+  const listed = api
+    .projects()
+    .catch(() => [])
+    .then((projects) => {
+      state.projects = Array.isArray(projects) ? projects : [];
+      return page.reload();
+    });
+  const identity = api
+    .identity()
+    .catch(() => ({ identity: null }))
+    .then((who) => {
+      state.identity = who.identity;
+    });
+  Promise.all([listed, identity]).then(() => renderForm(page));
   loadReceipts(page);
 }
 
@@ -175,7 +196,8 @@ function mount(root, params, ctx) {
   page.groups = bindingGroups({
     card: (binding) => bindingCard(page, binding),
     taskFor: page.taskFor,
-    canSwitch: () => page.state.scheduling && !page.state.scheduleError,
+    canSwitch: () =>
+      page.state.tasksRead && page.state.scheduling && !page.state.scheduleError,
     canEnable: () => !page.paused(),
     switchTo: page.switchTo,
   });

@@ -160,6 +160,30 @@ function gateAnswer(runId, approval, ctx, onDone) {
   return el("div", { class: "answer" }, text, el("div", { class: "row" }, buttons));
 }
 
+// A failed run: Resume runs it again from its completed nodes, Abandon marks
+// it cancelled, and either takes it off the queue. The questions are the run
+// page's own.
+function failedActions(runId, item, ctx, onDone) {
+  const act = (call) => async () => {
+    await call(runId);
+    onDone();
+  };
+  return el(
+    "div",
+    { class: "row" },
+    item.resumable
+      ? actionButton("Resume", act(ctx.api.resume), {
+          tone: "primary",
+          confirm: "Resume this run from its completed nodes?",
+        })
+      : null,
+    actionButton("Abandon", act(ctx.api.abandon), {
+      tone: "danger",
+      confirm: "Abandon this run? It is marked cancelled and its owner is stopped.",
+    }),
+  );
+}
+
 // One pause as the caller reads it: `attention` is the run's attention record
 // or a queue item, `text` what it says (a run's record by default), `send(picked,
 // text)` what answers an "attention" pause, `runId` the run a gate is resolved
@@ -200,6 +224,8 @@ export function attentionPanel(
         .then((detail) => slot.replaceWith(gateAnswer(runId, detail.run?.metadata?.approval ?? {}, ctx, onDone)))
         .catch((error) => slot.replaceWith(notice(error.message, "error")));
     }
+  } else if (attention.kind === "run_failed" && runId) {
+    box.append(failedActions(runId, attention, ctx, onDone));
   } else if (attention.kind === "stalled_tool_calls") {
     box.append(
       el(

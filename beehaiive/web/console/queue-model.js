@@ -1,6 +1,7 @@
 // Archon 0.16's attention queue (GET /api/runs/attention) lists items of its
 // own shape, not a run's attention record. An item is named by its `ref`, and
-// the run it is about sits under `run`, `askedIn`, `waitingIn` or `stoppedIn`
+// the run it is about sits under `run`, `askedIn`, `waitingIn`, `stoppedIn` or
+// `failedIn`
 // depending on its kind, or nowhere for a start that made no run. These read
 // that shape so the Attention page never reaches into it.
 import { answerFields, questionParts } from "./model.js";
@@ -9,7 +10,7 @@ import { answerFields, questionParts } from "./model.js";
 export function itemRun(item) {
   const run = item?.run;
   if (run?.id) return { id: run.id, workflow: run.workflow ?? null };
-  const held = item?.askedIn ?? item?.waitingIn ?? item?.stoppedIn;
+  const held = item?.askedIn ?? item?.waitingIn ?? item?.stoppedIn ?? item?.failedIn;
   return held?.runId ? { id: held.runId, workflow: held.workflow ?? null } : null;
 }
 
@@ -83,6 +84,8 @@ export function itemText(item) {
     case "stopped":
       return `Stopped${item.stoppedIn?.outcome ? ` (${item.stoppedIn.outcome})` : ""}: ` +
         `${item.summary ?? item.failed?.error ?? "no summary"}`;
+    case "run_failed":
+      return `${itemWorkflow(item) ?? "The run"} failed: ${item.failed?.error ?? "Archon recorded no error"}`;
     case "refused_start":
       return `Archon refused to start ${item.start?.workflow ?? "a run"} for ` +
         `${item.start?.itemKey ?? "an item"}: ${item.start?.reason ?? "no reason given"}`;
@@ -94,6 +97,14 @@ export function itemText(item) {
     default:
       return "";
   }
+}
+
+// Archon's own lines about an item (`queue.lines`, by ref): what it is and the
+// commands that clear it. They are what the page shows for a kind of item it
+// has no words for, so a kind a later Archon adds never draws an empty card.
+export function itemLines(queue, item) {
+  const lines = queue?.lines?.[item?.ref];
+  return Array.isArray(lines) ? lines.filter((line) => typeof line === "string" && line) : [];
 }
 
 // Questions that offer the same choices, up to issue and other numbers, are
