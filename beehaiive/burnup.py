@@ -7,6 +7,7 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 
 from .archon.cli import ArchonCli, ArchonCliError, Runner, run_process
 from .records import Record, as_dict, as_list, get_str
@@ -17,29 +18,51 @@ REFRESH_SECONDS = 300.0
 # A repository with thousands of issues and pull requests takes many pages.
 _GH_TIMEOUT = 120.0
 _PARALLEL = 6
-# One line per issue: when it was opened and closed. The issues list also holds
-# pull requests, which are not work items.
-_JQ = '.[] | select(has("pull_request") | not) | "\\(.created_at) \\(.closed_at)"'
+# One line per issue: its number, and when it was opened and closed. The issues
+# list also holds pull requests, which are not work items.
+_JQ = (
+    '.[] | select(has("pull_request") | not)'
+    ' | "\\(.number) \\(.created_at) \\(.closed_at)"'
+)
+# A later read asks only for the issues changed since the one before, from this
+# long before that read began, so a change GitHub was still writing is not lost.
+_OVERLAP = timedelta(minutes=2)
+
+# An issue's opening day and its closing day, or None while it is open.
+_Days = tuple[str, str | None]
 
 
 @dataclass(frozen=True)
 class _Issues:
     read_at: float
-    opened: list[str]
-    closed: list[str]
+    # When the read began, by the calendar: what the next read asks from.
+    asked_at: datetime
+    by_number: dict[int, _Days]
+
+    @property
+    def opened(self) -> list[str]:
+        return [days[0] for _, days in sorted(self.by_number.items())]
+
+    @property
+    def closed(self) -> list[str]:
+        ended = [days[1] for _, days in sorted(self.by_number.items())]
+        return [day for day in ended if day is not None]
 
 
-def _parse(output: str) -> tuple[list[str], list[str]]:
-    opened: list[str] = []
-    closed: list[str] = []
+def _parse(output: str) -> dict[int, _Days]:
+    found: dict[int, _Days] = {}
     for line in output.splitlines():
-        created, _, ended = line.strip().partition(" ")
-        if not created:
+        number, _, rest = line.strip().partition(" ")
+        created, _, ended = rest.partition(" ")
+        if not number.isdigit() or not created:
             continue
-        opened.append(created[:10])
-        if ended and ended != "null":
-            closed.append(ended[:10])
-    return opened, closed
+        closed = ended[:10] if ended and ended != "null" else None
+        found[int(number)] = (created[:10], closed)
+    return found
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
 
 
 class BurnupReader:
@@ -50,10 +73,12 @@ class BurnupReader:
         cli: ArchonCli,
         run: Runner = run_process,
         clock: Callable[[], float] = time.monotonic,
+        now: Callable[[], datetime] = _now,
     ) -> None:
         self._cli = cli
         self._run = run
         self._clock = clock
+        self._now = now
         # One reading at a time, so two open tabs do not ask GitHub twice.
         self._lock = threading.Lock()
         self._kept: dict[str, _Issues] = {}
@@ -83,7 +108,7 @@ class BurnupReader:
         error: str | None = None
         if kept is None or self._clock() - kept.read_at >= REFRESH_SECONDS:
             try:
-                kept = self._fetch(repo)
+                kept = self._fetch(repo, kept)
                 self._kept[repo.full_name] = kept
             except ArchonCliError as failure:
                 # The last good answer stays, and the page says it is old.
@@ -96,12 +121,25 @@ class BurnupReader:
             "error": error,
         }
 
-    def _fetch(self, repo: Repository) -> _Issues:
+    def _fetch(self, repo: Repository, kept: _Issues | None) -> _Issues:
+        """The first read takes every issue, which is many pages for a large
+        repository. A later one takes only the issues changed since, and lays
+        them over what the reader holds.
+
+        ASSUMPTION: an issue GitHub no longer lists (deleted, or moved to
+        another repository) stays counted until BeeHAIve restarts, because a
+        read of the changed issues cannot say that one is gone.
+        """
+        asked_at = self._now()
         path = f"repos/{repo.full_name}/issues?state=all&per_page=100"
+        if kept is not None:
+            since = (kept.asked_at - _OVERLAP).strftime("%Y-%m-%dT%H:%M:%SZ")
+            path += f"&since={since}"
         result = self._run(
             ["gh", "api", "--paginate", path, "--jq", _JQ], None, _GH_TIMEOUT
         )
         if not result.ok:
             said = result.stderr.strip().splitlines()
             raise ArchonCliError(said[0] if said else "gh could not read the issues.")
-        return _Issues(self._clock(), *_parse(result.stdout))
+        held = kept.by_number if kept is not None else {}
+        return _Issues(self._clock(), asked_at, {**held, **_parse(result.stdout)})

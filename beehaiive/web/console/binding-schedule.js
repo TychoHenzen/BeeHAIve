@@ -92,6 +92,9 @@ function switchButton(page, binding, task) {
 }
 
 export function scheduleCell(page, binding) {
+  if (!page.state.tasksRead) {
+    return el("span", { class: "muted small" }, "Reading its scheduled task...");
+  }
   if (!page.state.scheduling) {
     return el("span", { class: "muted small" }, "Scheduling needs Windows.");
   }

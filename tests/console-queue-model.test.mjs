@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   itemAnswerBody,
   itemKey,
+  itemLines,
   itemRefusal,
   itemRun,
   itemText,
@@ -176,4 +177,29 @@ test("questions with the same choices, up to their numbers, group together, bigg
     questionGroups(items, refusing).map((group) => group.items.map((item) => itemRun(item).id)),
     [["r1"], ["r2"], ["r3"], ["r4"], ["r5"], ["r6"]],
   );
+});
+
+// The failed run Archon 0.18 listed on 2026-12-14, with its error cut short.
+const FAILED_RUN = {
+  kind: "run_failed",
+  ref: "run-failed:334f544f-27ef-414f-8dc2-c45342fae754",
+  project: { key: "TychoHenzen/write-off" },
+  revision: 1,
+  pausedAt: "2026-12-14T20:47:37.000Z",
+  failedIn: { runId: "334f544f-27ef-414f-8dc2-c45342fae754", workflow: "worktree-cleanup" },
+  failed: { error: "(exec_failed) Bash node 'cleanup' failed [exit 1]" },
+  resumable: true,
+};
+
+test("a failed run names its run and says what failed", () => {
+  assert.deepEqual(itemRun(FAILED_RUN), { id: "334f544f-27ef-414f-8dc2-c45342fae754", workflow: "worktree-cleanup" });
+  assert.equal(itemText(FAILED_RUN), "worktree-cleanup failed: (exec_failed) Bash node 'cleanup' failed [exit 1]");
+});
+
+test("a kind the page has no words for still has Archon's own lines", () => {
+  const item = { kind: "something_new", ref: "new:1" };
+  const queue = { lines: { "new:1": ["a new thing happened", "", 3, "run: archon fix"] } };
+  assert.equal(itemText(item), "");
+  assert.deepEqual(itemLines(queue, item), ["a new thing happened", "run: archon fix"]);
+  assert.deepEqual(itemLines({}, item), []);
 });

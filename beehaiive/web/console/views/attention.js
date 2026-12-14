@@ -6,6 +6,7 @@ import { questionParts, writesAnswer } from "../model.js";
 import {
   itemAnswerBody,
   itemKey,
+  itemLines,
   itemRefusal,
   itemRun,
   itemText,
@@ -30,7 +31,7 @@ export default {
         el(
           "p",
           { class: "muted" },
-          "Runs paused until someone answers. " +
+          "Runs paused until someone answers, and runs that failed. " +
             "Questions that offer the same choices are grouped, so one tap answers them all.",
         ),
       ),
@@ -54,7 +55,7 @@ export default {
       attentionPanel(
         {
           attention: item,
-          text: itemText(item),
+          text: itemText(item) || itemLines(queue, item).join("\n"),
           send: send(item),
           runId: itemRun(item)?.id,
           refusal: itemRefusal(queue, item),
@@ -102,7 +103,7 @@ export default {
           { class: "item-head" },
           runLink(item),
           el("span", { class: "muted" }, item.project?.key ?? ""),
-          el("span", { class: "muted small" }, "paused ", ago(item.pausedAt)),
+          el("span", { class: "muted small" }, item.kind === "run_failed" ? "failed " : "paused ", ago(item.pausedAt)),
         ),
         panelOf(item),
       );
