@@ -1,11 +1,11 @@
-// How the Workflows page lays out one workflow's nodes, and what it says
-// about their conditions and data. Pure, so node --test covers every rule
+// What the Workflows page says about one workflow's nodes: their conditions,
+// the branches those open and the data they pass. workflow-layout.js places
+// the nodes. Pure, so node --test covers every rule
 // (tests/console-workflow-model.test.mjs).
 //
 // A node comes from GET /api/archon/workflows/<name>: id, kind, when,
 // dependsOn, reads [{kind, source, field, where}], produces [{field, enum}]
 // and children (a loop's own nodes).
-import { layoutFlow } from "./flow-layout.js";
 
 const TEST = /\$([A-Za-z_][\w-]*)\.output\.([A-Za-z_]\w*)\s*(==|!=)\s*'([^']*)'/g;
 const OUTPUT = /\$([A-Za-z_][\w-]*)\.output(?:\.([A-Za-z_]\w*))?/g;
@@ -56,64 +56,6 @@ export function lanesOf(nodes, rank) {
     lane.set(node.id, key);
   }
   return lane;
-}
-
-// Lanes side by side: the main line in column 0, and each lane in the first
-// column whose rows it does not share with a lane already placed there.
-function columnsOf(nodes, lane, rank) {
-  const spans = new Map();
-  nodes.forEach((node, index) => {
-    const key = lane.get(node.id);
-    if (!key) return;
-    const row = rank.get(node.id) ?? 0;
-    const span = spans.get(key) ?? { key, first: row, last: row, order: index };
-    spans.set(key, { ...span, first: Math.min(span.first, row), last: Math.max(span.last, row) });
-  });
-  const taken = [];
-  const column = new Map([["", 0]]);
-  for (const span of [...spans.values()].sort((a, b) => a.first - b.first || a.order - b.order)) {
-    let at = 0;
-    while (taken[at]?.some((s) => s.first <= span.last && span.first <= s.last)) at += 1;
-    (taken[at] ??= []).push(span);
-    column.set(span.key, at + 1);
-  }
-  return { column, lanes: [...spans.values()] };
-}
-
-// Where each node sits: cells of a grid, one row per rank and one column per
-// lane, with each lane's first cell carrying the condition that opens it.
-// hidden: ids a scenario leaves out; the arrows pass through them.
-export function layoutWorkflow(nodes, hidden = new Set()) {
-  const items = nodes.map((node, index) => ({
-    id: node.id,
-    name: node.id,
-    deps: node.dependsOn ?? [],
-    drawn: !hidden.has(node.id),
-    order: index,
-    branch: null,
-  }));
-  const flow = layoutFlow(items);
-  const shown = nodes.filter((node) => !hidden.has(node.id));
-  const lane = lanesOf(shown, flow.rank);
-  const { column, lanes } = columnsOf(shown, lane, flow.rank);
-  const cells = new Map();
-  for (const node of shown) {
-    const row = flow.rank.get(node.id) ?? 0;
-    const col = column.get(lane.get(node.id)) ?? 0;
-    const at = `${row}:${col}`;
-    if (!cells.has(at)) cells.set(at, { row, column: col, lane: lane.get(node.id), opens: "", nodes: [] });
-    cells.get(at).nodes.push(node);
-  }
-  for (const span of lanes) {
-    const cell = cells.get(`${span.first}:${column.get(span.key)}`);
-    if (cell) cell.opens = span.key;
-  }
-  return {
-    cells: [...cells.values()].sort((a, b) => a.row - b.row || a.column - b.column),
-    edges: flow.edges,
-    rows: Math.max(0, ...[...cells.values()].map((c) => c.row + 1)),
-    columns: Math.max(1, ...[...column.values()].map((c) => c + 1)),
-  };
 }
 
 // The node and every node inside it, depth first.

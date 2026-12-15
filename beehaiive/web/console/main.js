@@ -9,6 +9,7 @@
 import { api, liveFeed } from "./api.js";
 import { el, link, replace } from "./dom.js";
 import { startPaceMonitor } from "./pace-panel.js";
+import { remember, remembered } from "./prefs.js";
 import { LIVE_REFRESH_MS, throttled } from "./throttle.js";
 import attention from "./views/attention.js";
 import burnup from "./views/burnup.js";
@@ -152,6 +153,17 @@ api
   })
   .catch(() => {});
 setInterval(refreshTriggers, TRIGGER_POLL_MS);
+// The side bar folds away so a wide page, such as a workflow's map, gets the
+// whole window. A small button in the corner brings it back.
+const sideShow = document.getElementById("side-show");
+function foldSide(hidden) {
+  document.body.classList.toggle("side-hidden", hidden);
+  sideShow.hidden = !hidden;
+  remember("side-hidden", hidden);
+}
+document.getElementById("side-hide").addEventListener("click", () => foldSide(true));
+sideShow.addEventListener("click", () => foldSide(false));
+foldSide(remembered("side-hidden"));
 refreshAttention();
 refreshTriggers();
 startPaceMonitor(document.getElementById("pace"), api);
