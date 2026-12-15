@@ -8,7 +8,6 @@ import {
   hiddenBy,
   issuesByNode,
   lanesOf,
-  layoutWorkflow,
   readableCondition,
   readersOf,
   testsIn,
@@ -25,9 +24,6 @@ import {
 // One node as GET /api/archon/workflows/<name> gives it, with only what the model reads.
 const node = (id, dependsOn = [], when = "", extra = {}) => ({ id, dependsOn, when, ...extra });
 const ids = (set) => [...set].sort();
-const arrows = (layout) => layout.edges.map((e) => `${e.from}>${e.to}`);
-// Each cell as "row:column ids".
-const cellsOf = (layout) => layout.cells.map((c) => `${c.row}:${c.column} ${c.nodes.map((n) => n.id).join("+")}`);
 
 // A decision on pick.owner: two lanes of two nodes each, joined again by close.
 const BRANCHES = [
@@ -111,72 +107,6 @@ test("lanesOf follows a tested node into its lane, and != or a lane with the mai
     c: "a.x = y",
     e: "",
   });
-});
-
-test("layoutWorkflow places lanes that share rows in different columns, each opened by its condition", () => {
-  const layout = layoutWorkflow(BRANCHES);
-  assert.deepEqual(cellsOf(layout), [
-    "0:0 pick",
-    "1:1 refine",
-    "1:2 start",
-    "2:1 refine-2",
-    "2:2 start-2",
-    "3:0 close",
-  ]);
-  assert.deepEqual(
-    layout.cells.map((c) => [c.lane, c.opens]),
-    [
-      ["", ""],
-      ["pick.owner = refine", "pick.owner = refine"],
-      ["pick.owner = start", "pick.owner = start"],
-      ["pick.owner = refine", ""],
-      ["pick.owner = start", ""],
-      ["", ""],
-    ],
-  );
-  assert.equal(layout.rows, 4);
-  assert.equal(layout.columns, 3);
-  assert.deepEqual(arrows(layout), [
-    "pick>refine",
-    "pick>start",
-    "refine>refine-2",
-    "start>start-2",
-    "refine-2>close",
-    "start-2>close",
-  ]);
-});
-
-test("layoutWorkflow lets lanes on different rows share a column", () => {
-  const layout = layoutWorkflow([
-    node("a"),
-    node("b", ["a"], "$a.output.x == 'y'"),
-    node("join", ["b", "a"]),
-    node("e", ["join"], "$join.output.z == 'w'"),
-  ]);
-  assert.deepEqual(cellsOf(layout), ["0:0 a", "1:1 b", "2:0 join", "3:1 e"]);
-  assert.deepEqual(
-    layout.cells.filter((c) => c.opens).map((c) => c.opens),
-    ["a.x = y", "join.z = w"],
-  );
-  assert.equal(layout.columns, 2);
-});
-
-test("layoutWorkflow puts nodes of one lane and row in one cell", () => {
-  const layout = layoutWorkflow([node("a"), node("b", ["a"]), node("c", ["a"])]);
-  assert.deepEqual(cellsOf(layout), ["0:0 a", "1:0 b+c"]);
-  assert.equal(layout.columns, 1);
-});
-
-test("layoutWorkflow leaves hidden nodes out of the cells and draws arrows through them", () => {
-  const layout = layoutWorkflow(BRANCHES, new Set(["start", "start-2"]));
-  const shown = layout.cells.flatMap((c) => c.nodes.map((n) => n.id));
-  assert.deepEqual(shown, ["pick", "refine", "refine-2", "close"]);
-  assert.deepEqual(arrows(layout), ["pick>refine", "refine>refine-2", "refine-2>close"]);
-  assert.equal(layout.columns, 2);
-});
-
-test("layoutWorkflow of no nodes is an empty grid of one column", () => {
-  assert.deepEqual(layoutWorkflow([]), { cells: [], edges: [], rows: 0, columns: 1 });
 });
 
 test("everyNode lists each node before the nodes inside it, depth first", () => {

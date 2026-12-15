@@ -30,7 +30,10 @@
 .wf-problems:empty { display: none; }
 .wf-problems ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
 
+/* A workflow's map is as wide as its branches, so its page takes the window. */
+.view:has(> .wf-layout) { max-width: none; }
 .wf-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); gap: 1rem; margin-top: 0.8rem; }
+.wf-layout.no-details { grid-template-columns: minmax(0, 1fr); }
 .wf-stage {
   height: calc(100vh - 14rem);
   min-height: 24rem;
@@ -55,13 +58,13 @@
   background: var(--surface);
 }
 
-.wf-canvas { position: relative; display: grid; align-items: start; gap: 1.6rem 1.4rem; width: max-content; }
-.wf-cell { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.8rem; max-width: 40rem; }
-/* A lane's caption wraps to its cards' width rather than setting it. */
+/* The row gap leaves room for the arrows that run across above a row
+   (workflow-layout.js), and the column gap for one that goes around a block. */
+.wf-canvas { position: relative; display: grid; align-items: start; justify-items: start; gap: 2.6rem 1.4rem; width: max-content; }
+.wf-cell { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+/* The condition that opens a branch, as wide as the card under it. */
 .wf-lane {
-  flex-basis: 100%;
-  width: 0;
-  min-width: 100%;
+  width: 17rem;
   margin: 0;
   padding: 0.1rem 0.5rem;
   border-left: 3px solid var(--accent);

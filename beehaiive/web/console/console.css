@@ -7,6 +7,22 @@ h2 { font-size: 1rem; font-weight: 650; margin: 0 0 0.75rem; }
 h3 { font-size: 0.95rem; font-weight: 650; margin: 0.9rem 0 0.4rem; }
 
 .app-main { min-width: 0; }
+/* The side bar folded away (main.js): the page takes the whole window, and a
+   button in the corner brings the side bar back. */
+body.side-hidden { display: block; }
+body.side-hidden > .shell { display: none; }
+button.shell-fold { align-self: flex-start; color: var(--muted); font-size: inherit; text-decoration: none; }
+button.shell-fold:hover { color: var(--text); }
+.shell-show {
+  position: fixed;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 6;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.shell-show:hover, .shell-show:focus-visible { opacity: 1; }
 .view { max-width: 1120px; margin: 0 auto; padding: 1.75rem 2rem 4rem; outline: none; }
 .page-head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
 .required { color: var(--failed); font-size: 0.85em; }
