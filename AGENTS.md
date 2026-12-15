@@ -6,7 +6,7 @@
 - `/refine-backlog-item` researches an issue and moves the refined PBI to Todo.
 - `/next-ticket` implements one issue branch and pushes it.
 - `/submit-draft-pr` creates or updates the draft pull request.
-- Review is read-only until the user explicitly accepts the findings.
+- Review needs no approval from the user. The reviewer posts its findings, the agent then makes one fix pass on the findings that hold up, and `/complete-pr` merges the pull request once the required checks pass. The cap on how many findings a review posts still applies.
 - `/complete-pr` alone owns making a pull request ready, merging it, confirming the linked issue, and deleting the branch.
 
 ## Transcript data
