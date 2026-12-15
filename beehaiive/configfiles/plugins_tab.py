@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..records import Record, as_dict, get_str
+from ..records import Record, as_dict, as_list, get_str
 from .entries import described, entry, found, group, listing
 from .sources import Source
 from .walking import walk
@@ -46,14 +46,40 @@ def plugins(files: ConfigFiles) -> Record:
         is_on = enabled.get(plugin.id, False)
         item = plugin_entry(plugin, files.plugin(plugin), is_on, names)
         (on if is_on else off).append(item)
+    synced = [
+        plugin_entry(plugin, files.plugin(plugin), True, names)
+        for plugin in files.synced_plugins()
+    ]
     return listing(
         "plugins",
         [
-            group("plugins:on", "Turned on", on, open_=True),
-            group("plugins:off", "Installed, turned off", off, open_=True),
+            group(
+                "plugins:on",
+                "Turned on",
+                on,
+                detail=_loaded(on, "Files Claude Code loads from these plugins"),
+                open_=True,
+            ),
+            group("plugins:synced", "Synced from claude.ai", synced),
+            group(
+                "plugins:off",
+                "Installed, turned off",
+                off,
+                detail=_loaded(off, "Files in these plugins that Claude Code skips"),
+                open_=True,
+            ),
         ],
         NOTES,
     )
+
+
+def _loaded(entries: list[Record], what: str) -> str | None:
+    """The group's file count, kept apart so a switched-off plugin's files are
+    never read as loaded ones."""
+    count = sum(
+        len(as_list(e.get("children"))) + (1 if e.get("path") else 0) for e in entries
+    )
+    return f"{what}: {count}." if entries else None
 
 
 def _children(plugin: InstalledPlugin, source: Source) -> list[Record]:
@@ -76,6 +102,10 @@ def _badges(plugin: InstalledPlugin, names: Names) -> list[str]:
     ]
 
 
+def _toggle(plugin: InstalledPlugin, is_on: bool) -> Record:
+    return {"plugin": plugin.id, "enabled": is_on}
+
+
 def plugin_entry(
     plugin: InstalledPlugin, source: Source, is_on: bool, names: Names
 ) -> Record:
@@ -93,5 +123,6 @@ def plugin_entry(
         "exists": True,
         "badges": [b for b in _badges(plugin, names) if b],
         "children": [c for c in children if c is not main],
-        "toggle": {"plugin": plugin.id, "enabled": is_on},
+        # A synced plugin has no switch: claude.ai decides whether it loads.
+        **({} if plugin.synced else {"toggle": _toggle(plugin, is_on)}),
     }

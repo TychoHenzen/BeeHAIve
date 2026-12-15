@@ -9,6 +9,7 @@ from typing import Any
 
 from fastapi.testclient import TestClient
 
+from beehaiive.configfiles.policy import PolicyReader, no_policy
 from beehaiive.configfiles.project import memory_folder_name, project_id
 from tests.archon_fakes import ACTION, archon_harness
 
@@ -74,8 +75,8 @@ def titles(entries: Any) -> list[str]:
     return [e["title"] for e in entries]
 
 
-def config_setup(tmp_path: Path) -> ConfigSetup:
-    harness = archon_harness(tmp_path)
+def config_setup(tmp_path: Path, policy: PolicyReader = no_policy) -> ConfigSetup:
+    harness = archon_harness(tmp_path, policy=policy)
     claude = tmp_path / "claude-home"
     archon = harness.home
     project = tmp_path / "work" / "Demo"

@@ -203,6 +203,9 @@ PLUGIN_REASON = (
 
 USER_RULES = HIDDEN + (
     Rule(("skills", ".trash", "**"), None),
+    # The claude.ai skill sync stages each round's copy here and leaves it behind
+    # when a round fails, so it would list every synced skill again.
+    Rule(("skills", "synced", "**", ".staging", "**"), None),
     Rule(("CLAUDE.md",), "instructions"),
     Rule(("rules", "*.md"), "rule", deletable=True),
     Rule(("settings.json",), "settings"),

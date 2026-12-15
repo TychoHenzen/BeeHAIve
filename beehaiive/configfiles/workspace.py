@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..records import Record, as_dict, as_list, get_str
 from .claude_settings import ClaudeSettings
+from .policy import PolicyReader, no_policy
 from .project import Project
 from .registry import ProjectRegistry
 from .sources import (
@@ -22,8 +23,11 @@ from .sources import (
     Target,
 )
 from .store import decode, digest, load, save
+from .walking import folders
 
 PLUGIN_ID = re.compile(r"[A-Za-z0-9._-]{1,80}@[A-Za-z0-9._-]{1,80}")
+# The marketplace name a plugin from the claude.ai sync is listed under.
+SYNCED_MARKETPLACE = "claude.ai"
 
 
 @dataclass(frozen=True)
@@ -34,6 +38,8 @@ class InstalledPlugin:
     updated: str | None
     # Project folders where the plugin is installed for that project only.
     local_projects: tuple[str, ...]
+    # Kept by the claude.ai sync, not by the install registry or enabledPlugins.
+    synced: bool = False
 
     @property
     def name(self) -> str:
@@ -52,9 +58,15 @@ def read_json(path: Path) -> object:
 
 
 class ConfigFiles:
-    def __init__(self, claude: ClaudeSettings, archon_home: Path) -> None:
+    def __init__(
+        self,
+        claude: ClaudeSettings,
+        archon_home: Path,
+        policy: PolicyReader = no_policy,
+    ) -> None:
         self.claude = claude
         self.archon_home = archon_home
+        self.policy_settings = policy
         self.projects = ProjectRegistry(claude.state_file, (claude.home, archon_home))
 
     def user(self) -> Source:
@@ -132,8 +144,42 @@ class ConfigFiles:
             )
         return sorted(found, key=lambda p: p.id.lower())
 
+    def synced_plugins(self) -> list[InstalledPlugin]:
+        """The plugins the claude.ai sync keeps under plugins/synced/<account>/.
+
+        They are not in installed_plugins.json, so the registry alone would hide
+        a plugin that Claude Code loads.
+
+        ASSUMPTION: each synced plugin is a folder with a .claude-plugin/plugin.json
+        directly under the account's folder. That layout comes from the sync's
+        staging and trash folders on this machine, where no synced plugin is
+        live now, so a different layout lists nothing and breaks nothing.
+        """
+        base = self.claude.home / "plugins" / "synced"
+        found: list[InstalledPlugin] = []
+        # A leading dot marks the sync's own folders (.staging, .trash).
+        for account in (a for a in folders(base) if not a.startswith(".")):
+            for name in (n for n in folders(base / account) if not n.startswith(".")):
+                root = base / account / name
+                manifest = as_dict(read_json(root / ".claude-plugin" / "plugin.json"))
+                ident = f"{name}@{SYNCED_MARKETPLACE}"
+                if manifest is None or not PLUGIN_ID.fullmatch(ident):
+                    continue
+                found.append(
+                    InstalledPlugin(
+                        id=ident,
+                        root=root,
+                        version=get_str(manifest, "version") or "",
+                        updated=None,
+                        local_projects=(),
+                        synced=True,
+                    )
+                )
+        return sorted(found, key=lambda p: p.id.lower())
+
     def installed_plugin(self, ident: str) -> InstalledPlugin | None:
-        return next((p for p in self.installed_plugins() if p.id == ident), None)
+        everything = [*self.installed_plugins(), *self.synced_plugins()]
+        return next((p for p in everything if p.id == ident), None)
 
     def marketplace_sources(self) -> dict[str, str]:
         """Each marketplace's origin, in words: a GitHub repo, a git URL, a folder."""

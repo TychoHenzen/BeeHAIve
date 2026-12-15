@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from beehaiive.configfiles import skills_tab, store, walking
+from beehaiive.configfiles import archon_tab, skills_tab, store, walking
 from beehaiive.configfiles.entries import pinned
 from beehaiive.configfiles.sources import USER_RULES, Source
 from tests.archon_fakes import ACTION
@@ -91,6 +91,32 @@ def test_skills_cover_yours_synced_projects_and_enabled_plugins(tmp_path: Path) 
     assert "old" not in json.dumps(listing)
 
 
+def test_a_plugin_skill_is_never_marked_off(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    settings = setup.claude / "settings.json"
+    data = json.loads(settings.read_text(encoding="utf-8"))
+    # skillOverrides does not reach plugin skills, by either name.
+    data["skillOverrides"].update({"lint": "off", "tool:lint": "off"})
+    write_json(settings, data)
+
+    listing = setup.tab("skills")
+
+    lint = group(listing, "Plugin tool")["entries"][0]
+    assert lint["title"] == "tool:lint" and lint["badges"] == []
+    assert group(listing, "Your skills")["entries"][0]["badges"] == ["off"]
+
+
+def test_a_leftover_sync_copy_is_not_listed_as_a_skill(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    staged = setup.claude / "skills" / "synced" / "abc" / ".staging" / "9" / "doc"
+    write(staged / "SKILL.md", "---\nname: doc\n---\n")
+
+    synced = group(setup.tab("skills"), "Synced from claude.ai")["entries"]
+
+    assert titles(synced) == ["doc"]
+    assert synced[0]["path"] == "skills/synced/abc/doc/SKILL.md"
+
+
 def test_a_skill_with_many_files_hides_no_other_skill(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
     big = setup.claude / "skills" / "big"
@@ -136,6 +162,71 @@ def test_settings_and_archon_tabs(tmp_path: Path) -> None:
     assert any("Archon's live install" in note for note in archon["notes"])
 
 
+def test_the_archon_tab_lists_every_workflow_file(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    count = walking.WALK_LIMIT + 50
+    for number in range(count):
+        write(setup.archon / "workflows" / "big" / f"w{number:04}.yaml", "name: w\n")
+
+    listing = setup.tab("archon")
+
+    assert len(group(listing, "Workflows big")["entries"]) == count
+    assert not any("Only the first" in note for note in listing["notes"])
+
+
+def test_the_archon_tab_says_when_it_stops_listing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    setup = config_setup(tmp_path)
+    monkeypatch.setattr(archon_tab, "WORKFLOW_LIMIT", 3)
+    for number in range(5):
+        write(setup.archon / "workflows" / "big" / f"w{number}.yaml", "name: w\n")
+
+    notes = setup.tab("archon")["notes"]
+
+    assert any("Only the first 3 files" in note for note in notes)
+
+
+def test_hooks_show_a_script_that_windows_policy_runs(tmp_path: Path) -> None:
+    policy: dict[str, object] = {
+        "hooks": {
+            "PostToolBatch": [
+                {
+                    "hooks": [
+                        {
+                            "type": "command",
+                            "command": "python",
+                            "args": ["-B", "C:/Users/x/.claude/hooks/pace_gate.py"],
+                            "timeout": 600,
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+    setup = config_setup(tmp_path, policy=lambda: policy)
+    write(setup.claude / "hooks" / "pace_gate.py", "pass\n")
+
+    listing = setup.tab("hooks")
+
+    registered = group(listing, "Windows policy")
+    assert titles(registered["entries"]) == ["PostToolBatch"]
+    assert registered["entries"][0]["description"] == (
+        "python -B C:/Users/x/.claude/hooks/pace_gate.py"
+    )
+    assert registered["entries"][0]["source"] is None
+    scripts = group(listing, "Hook scripts")["entries"]
+    assert ("pace_gate.py", ["run on PostToolBatch"]) in [
+        (s["title"], s["badges"]) for s in scripts
+    ]
+
+
+def test_hooks_without_a_policy_have_no_policy_group(tmp_path: Path) -> None:
+    listing = config_setup(tmp_path).tab("hooks")
+
+    assert all(g["title"] != "Windows policy" for g in listing["groups"])
+
+
 def test_hooks_list_each_command_and_the_scripts(tmp_path: Path) -> None:
     setup = config_setup(tmp_path)
     # "rd.py" sits inside "guard.py" but no hook runs it.
@@ -174,6 +265,52 @@ def test_plugins_split_on_and_off_with_their_files(tmp_path: Path) -> None:
     assert "skills/lint/SKILL.md" in [c["path"] for c in tool["children"]]
     idle = group(listing, "Installed, turned off")["entries"][0]
     assert idle["toggle"] == {"plugin": "idle@market", "enabled": False}
+
+
+def test_a_plugin_that_the_claude_ai_sync_keeps_is_listed(tmp_path: Path) -> None:
+    setup = config_setup(tmp_path)
+    account = setup.claude / "plugins" / "synced" / "acct_org"
+    write_json(
+        account / "seams" / ".claude-plugin" / "plugin.json",
+        {"name": "seams", "description": "Maps modules", "version": "2.0.0"},
+    )
+    write(account / "seams" / "skills" / "map" / "SKILL.md", "---\nname: map\n---\n")
+    # The sync's own folders hold staged and trashed copies, which are not live.
+    manifest = Path(".claude-plugin") / "plugin.json"
+    write_json(account / ".staging" / "1" / "staged" / manifest, {})
+    write_json(
+        setup.claude / "plugins" / "synced" / ".trash" / "x" / "gone" / manifest, {}
+    )
+
+    listing = setup.tab("plugins")
+
+    synced = group(listing, "Synced from claude.ai")["entries"]
+    assert titles(synced) == ["seams"]
+    assert "toggle" not in synced[0]
+    assert synced[0]["badges"][:2] == ["2.0.0", "from claude.ai"]
+    assert "skills/map/SKILL.md" in [c["path"] for c in synced[0]["children"]]
+    opened = setup.read("plugin:seams@claude.ai", "skills/map/SKILL.md")
+    assert opened["editable"] is False
+
+
+def test_the_plugin_groups_count_loaded_and_unloaded_files_apart(
+    tmp_path: Path,
+) -> None:
+    setup = config_setup(tmp_path)
+    idle = tmp_path / "plugin-cache" / "idle"
+    write(idle / "skills" / "rest" / "SKILL.md", "---\nname: rest\n---\n")
+    write(idle / "README.md", "# Idle\n")
+
+    listing = setup.tab("plugins")
+
+    # tool: plugin.json, hooks.json, .mcp.json, README.md and its one skill.
+    assert group(listing, "Turned on")["detail"] == (
+        "Files Claude Code loads from these plugins: 5."
+    )
+    # idle: plugin.json, README.md and its one skill.
+    assert group(listing, "Installed, turned off")["detail"] == (
+        "Files in these plugins that Claude Code skips: 3."
+    )
 
 
 def test_mcp_names_servers_and_hides_values(tmp_path: Path) -> None:
@@ -388,6 +525,7 @@ def test_binary_and_oversized_files_are_not_edited(tmp_path: Path) -> None:
         "/".join(["commands"] * 12 + ["x.md"]),
         ".credentials.json",
         "skills/.trash/old/SKILL.md",
+        "skills/synced/abc/.staging/9/doc/SKILL.md",
         "projects/x/memory/notes.txt",
         "rules",
         ".git/config",

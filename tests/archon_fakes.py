@@ -23,6 +23,7 @@ from beehaiive.archon.scheduler import Scheduler
 from beehaiive.archon.settings import ArchonSettings
 from beehaiive.config import CoreConfig
 from beehaiive.configfiles.claude_settings import ClaudeSettings
+from beehaiive.configfiles.policy import PolicyReader, no_policy
 from beehaiive.pace import PaceMonitor
 from beehaiive.repos import RepoResolver
 from beehaiive.sessions import SessionIndex
@@ -206,6 +207,7 @@ def archon_harness(
     platform: str = "win32",
     clock: Callable[[], float] | None = None,
     claude: ClaudeSettings | None = None,
+    policy: PolicyReader = no_policy,
 ) -> ArchonHarness:
     home = tmp_path / "archon-home"
     home.mkdir()
@@ -248,6 +250,7 @@ def archon_harness(
         ),
         pipeline=pipeline,
         pause_record=pause,
+        policy=policy,
         pace=PaceMonitor(claude.home, runner=pace_runner, python="python"),
         proposer=Proposer(
             tmp_path / "proposal",

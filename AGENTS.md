@@ -31,7 +31,8 @@
 - The Config page writes Claude Code's and Archon's configuration files. It writes nothing else, with one exception: its plugin switch changes only `enabledPlugins` in `~/.claude/settings.json`.
 - The browser names a file by source id and relative path, never an absolute path. Which files a source shows, and which it may save or delete, is the rule list in `beehaiive/configfiles/sources.py`. Widen that list deliberately; never accept a path no rule allows.
 - Every save and delete goes through `beehaiive/configfiles/store.py`. It checks the hash the editor loaded and answers 409 on a mismatch. It keeps line endings, the BOM and the file's permissions, and swaps the file in atomically.
-- Plugin files, synced skills, Archon's `.env` and `~/.claude.json` stay read-only. Credentials are never listed. MCP listings show a server's program or host and its env and header names, never their values, its arguments or a URL's path.
+- Plugin files, synced skills, synced plugins, Archon's `.env` and `~/.claude.json` stay read-only. Credentials are never listed. MCP listings show a server's program or host and its env and header names, never their values, its arguments or a URL's path.
+- The Hooks tab reads one registry value, `Settings` under `HKCU\SOFTWARE\Policies\ClaudeCode`, through `beehaiive/configfiles/policy.py`, so a hook that Windows policy registers shows where its script runs. It only reads, and tests pass a fake reader.
 - A file whose path leads outside its source through a link is refused, even when a tab always lists it; the tab shows it as not opened instead of failing.
 - Tests build the app with `tests/archon_fakes.py`, which points the Claude folder at `tmp_path`. `tests/config_fixture.py` lays out a sample home.
 
