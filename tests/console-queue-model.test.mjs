@@ -214,7 +214,7 @@ test("a failed run's card says the cause BeeHAIve read, and Archon's line until 
   assert.deepEqual(failedParts(FAILED_RUN, { kind: "active", headline: "x" }), { text: archon, more: null });
   const scope = {
     kind: "failed",
-    headline: "gh's token lacks the read:project scope. To add it, run: gh auth refresh -s read:project",
+    headline: "gh's token may not change Project boards. To allow it, run: gh auth refresh -h github.com -s project",
     causeNode: "pick",
     causeDetail: "pick reads the whole Project: gh could not read what changed on GitHub",
     transient: false,

@@ -25,11 +25,16 @@ class Known:
 # never got an answer as Get "https://api.github.com/...": <error>, on one
 # line. Only the network errors below count: the connection dropped (EOF),
 # timed out, was reset or refused, or the name did not resolve. An HTTP error
-# status is written differently and stays a real failure.
+# status is written differently and stays a real failure. Windows names a
+# dropped connection by its own call, wsarecv or connectex. git words the same
+# failures as: unable to access 'https://github.com/...': <error>.
 _GITHUB_NETWORK = (
     r'"https://api\.github\.com[^"]*":[^\n]*?'
     r"(?:\bEOF\b|time(?:d )?out|deadline exceeded|connection reset|"
-    r"connection refused|no such host)"
+    r"connection refused|no such host|wsarecv|wsasend|connectex)|"
+    r"unable to access 'https://github\.com[^']*':[^\n]*?"
+    r"(?:could not resolve host|(?:recv|send) failure|failed to connect|"
+    r"could not connect|timed out|timeout|connection)"
 )
 
 # ASSUMPTION: GitHub's GraphQL API refuses a field the token may not read with
@@ -38,9 +43,25 @@ _GITHUB_NETWORK = (
 # It comes first because it outlasts any network trouble in the same error.
 _MISSING_SCOPE = r"requires one of the following scopes: \['(?P<scope>[a-z:_]+)'"
 
+# The queues change Project boards as well as read them, so a token that lost
+# Projects needs `project`, which covers both. `read:project` alone leaves every
+# change refused. GitHub words that refusal as missing admin rights.
+# ASSUMPTION: that wording beside the word Project is always the missing scope,
+# because the owner of these boards is the person signed in.
+_PROJECT_SCOPE = (
+    r"requires one of the following scopes: \['read:project'|"
+    r"\bProject\b[^\n]*Must have admin rights to Repository"
+)
+
 # Checked in order against a failure's error. The first match names the cause.
 # A sentence may name a group of its pattern as \g<name>.
 _KNOWN: tuple[tuple[re.Pattern[str], str, bool], ...] = (
+    (
+        re.compile(_PROJECT_SCOPE),
+        "gh's token may not change Project boards. "
+        "To allow it, run: gh auth refresh -h github.com -s project",
+        False,
+    ),
     (
         re.compile(_MISSING_SCOPE),
         r"gh's token lacks the \g<scope> scope. "
