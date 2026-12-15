@@ -213,12 +213,43 @@ def test_a_token_without_a_scope_says_how_to_add_it() -> None:
     error = f"Bash node 'pick' failed [exit 2]: {message}\nYour token again"
     cause = cause_of(failed(1, "pick", error, exit_code=2))
     assert cause == Cause(
-        "gh's token lacks the read:project scope. "
-        "To add it, run: gh auth refresh -s read:project",
+        "gh's token may not change Project boards. "
+        "To allow it, run: gh auth refresh -h github.com -s project",
         "pick",
         False,
     )
     assert cause.detail == message
+    other = error.replace("read:project", "read:packages")
+    assert cause_of(failed(1, "pick", other, exit_code=2)).text == (
+        "gh's token lacks the read:packages scope. "
+        "To add it, run: gh auth refresh -s read:packages"
+    )
+
+
+def test_a_refused_project_change_names_the_same_scope() -> None:
+    refused = "gh: Must have admin rights to Repository. (HTTP 403)"
+    filing = f"adding the issue to Project 14 failed: {refused}"
+    cause = cause_of(failed(1, "apply", f"Bash node 'apply' failed: {filing}"))
+    assert cause.text.endswith("gh auth refresh -h github.com -s project")
+    assert not cause.transient
+    elsewhere = cause_of(failed(1, "apply", f"Bash node 'apply' failed: {refused}"))
+    assert "gh auth refresh" not in elsewhere.text
+
+
+def test_a_dropped_connection_is_known_in_the_words_of_windows_and_git() -> None:
+    # From the runs an outage failed on 2026-12-15.
+    tcp = "read tcp 10.0.0.2:1->140.82.121.5:443"
+    errors = (
+        f'Post "https://api.github.com/graphql": {tcp}: wsarecv: An existing '
+        "connection was forcibly closed by the remote host.",
+        "fatal: unable to access 'https://github.com/o/r.git/': "
+        "Could not resolve host: github.com",
+        "fatal: unable to access 'https://github.com/o/r.git/': "
+        "Recv failure: Connection was reset",
+    )
+    for error in errors:
+        cause = cause_of(failed(1, "pick", f"Bash node 'pick' failed: {error}"))
+        assert cause == Cause("GitHub could not be reached", "pick", True), error
 
 
 def test_output_of_the_kept_length_was_cut_even_without_the_mark() -> None:
