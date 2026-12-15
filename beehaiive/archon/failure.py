@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from ..records import Record, as_dict, get_str
 from .failed_node import failed_node
@@ -18,6 +18,8 @@ from .known_causes import known_cause
 from .node_error import node_reason
 
 _LIMIT = 160
+# The whole message is kept this far, for a page with room to show it.
+_DETAIL_LIMIT = 1200
 # Archon writes some run errors as markdown: "**Error:** Could not ...".
 _MARKDOWN_LABEL = re.compile(r"^\*\*[^*]+:\*\*\s*")
 
@@ -25,11 +27,13 @@ _MARKDOWN_LABEL = re.compile(r"^\*\*[^*]+:\*\*\s*")
 @dataclass(frozen=True)
 class Cause:
     """Why a run failed: a short sentence, the node it failed in, and whether
-    running it again later would likely work."""
+    running it again later would likely work. `detail` is the message the
+    sentence was read from, at greater length, when it says more than `text`."""
 
     text: str
     node: str | None
     transient: bool
+    detail: str = field(default="", compare=False)
 
 
 def failure_cause(run: Record, events: Iterable[object] = ()) -> Cause | None:
@@ -47,7 +51,7 @@ def _node_cause(data: Record) -> Cause:
         get_str(data, "failure_kind"),
         get_str(as_dict(data.get("provider_failure")), "class"),
     )
-    return _known_or(error, Cause(_shorten(node_reason(error, data)), node, transient))
+    return _known_or(error, _read(node_reason(error, data), node, transient))
 
 
 def _run_cause(run: Record) -> Cause | None:
@@ -59,19 +63,28 @@ def _run_cause(run: Record) -> Cause | None:
         return None
     first_line = _MARKDOWN_LABEL.sub("", error.splitlines()[0], count=1)
     node = get_str(record, "first_failed_node")
-    return _known_or(error, Cause(_shorten(first_line), node, False))
+    return _known_or(error, _read(first_line, node, False))
 
 
 def _known_or(error: str, read: Cause) -> Cause:
-    """The known cause `error` reports, which is always transient, or else
-    `read`, the cause read from the error's own words."""
+    """The known cause `error` reports, or else `read`, the cause read from
+    the error's own words. A known cause keeps those words as its detail."""
     known = known_cause(error)
     if known is None:
         return read
-    return replace(read, text=known, transient=True)
+    detail = read.detail or read.text
+    return replace(read, text=known.text, transient=known.transient, detail=detail)
 
 
-def _shorten(text: str) -> str:
-    if len(text) <= _LIMIT:
+def _read(message: str, node: str | None, transient: bool) -> Cause:
+    """A cause in the words of `message`, whole in `detail` when `text` had to
+    cut it."""
+    text = _shorten(message, _LIMIT)
+    detail = "" if text == message else _shorten(message, _DETAIL_LIMIT)
+    return Cause(text, node, transient, detail)
+
+
+def _shorten(text: str, limit: int) -> str:
+    if len(text) <= limit:
         return text
-    return text[: _LIMIT - 3].rstrip() + "..."
+    return text[: limit - 3].rstrip() + "..."

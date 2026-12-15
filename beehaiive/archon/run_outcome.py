@@ -62,6 +62,7 @@ class RunOutcome:
     headline: str
     issue: int | None = None
     cause_node: str | None = None
+    cause_detail: str = ""
     transient: bool = False
     cost: float | None = None
     held: bool = False
@@ -73,6 +74,7 @@ class RunOutcome:
             "headline": self.headline,
             "issue": self.issue,
             "causeNode": self.cause_node,
+            "causeDetail": self.cause_detail,
             "transient": self.transient,
             "cost": self.cost,
             "held": self.held,
@@ -100,6 +102,7 @@ def run_outcome(run: Record, events: Iterable[object] = ()) -> RunOutcome:
             kind,
             cause.text,
             cause_node=cause.node,
+            cause_detail=cause.detail,
             transient=cause.transient,
             cost=cost,
         )

@@ -187,6 +187,7 @@ def test_an_outcome_reads_as_json() -> None:
         "headline": "done",
         "issue": None,
         "causeNode": None,
+        "causeDetail": "",
         "transient": False,
         "cost": None,
         "held": False,

@@ -189,9 +189,49 @@ def test_an_event_with_no_data_still_names_a_failure() -> None:
     assert cause_of({"event_type": "node_failed"}) == Cause("Failed", None, False)
 
 
-def test_a_long_message_is_cut_to_one_line() -> None:
+def test_a_long_message_is_cut_to_one_line_and_kept_whole_as_detail() -> None:
     cause = cause_of(failed(1, "x", "Node 'x' failed: " + "y" * 300))
     assert len(cause.text) == 160 and cause.text.endswith("...")
+    assert cause.detail == "y" * 300
+    short = cause_of(failed(1, "x", "Node 'x' failed: busy"))
+    assert short.detail == ""
+    endless = cause_of(failed(1, "x", "Node 'x' failed: " + "y" * 1500))
+    assert len(endless.detail) == 1200 and endless.detail.endswith("...")
+
+
+# Both from pbi queue runs of 2026-12-15, when gh's token had lost a scope.
+SCOPE = (
+    "Your token has not been granted the required scopes to execute this "
+    "query. The 'projectsV2' field requires one of the following scopes: "
+    "['read:project'], but your token has only been granted the: ['gist', "
+    "'read:org', 'repo', 'workflow'] scopes."
+)
+
+
+def test_a_token_without_a_scope_says_how_to_add_it() -> None:
+    message = f"pick reads the whole Project: gh could not read GitHub: gh: {SCOPE}"
+    error = f"Bash node 'pick' failed [exit 2]: {message}\nYour token again"
+    cause = cause_of(failed(1, "pick", error, exit_code=2))
+    assert cause == Cause(
+        "gh's token lacks the read:project scope. "
+        "To add it, run: gh auth refresh -s read:project",
+        "pick",
+        False,
+    )
+    assert cause.detail == message
+
+
+def test_output_of_the_kept_length_was_cut_even_without_the_mark() -> None:
+    message = "closure snapshot failed: the Project has no Status field"
+    start = "archon\\dod-guard\\scripts\\closure.mjs snapshot --repository=o/r"
+    output = f"{start}\n{message}\n" + "detail line\n" * 200
+    kept = output[:2000]
+    error = f"Bash node 'pick' failed [exit 2]: {kept}"
+    assert cause_of(failed(1, "pick", error, exit_code=2)).text == message
+    whole = f"Bash node 'pick' failed [exit 2]: {output[:1999]}"
+    assert cause_of(failed(1, "pick", whole, exit_code=2)).text == start.replace(
+        "\\\\", "\\"
+    )
 
 
 def test_a_run_that_failed_before_any_node_reads_its_own_error() -> None:

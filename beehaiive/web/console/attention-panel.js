@@ -187,10 +187,11 @@ function failedActions(runId, item, ctx, onDone) {
 // One pause as the caller reads it: `attention` is the run's attention record
 // or a queue item, `text` what it says (a run's record by default), `send(picked,
 // text)` what answers an "attention" pause, `runId` the run a gate is resolved
-// on, `approval` the run's metadata.approval when the caller has it, and
-// `refusal` Archon's reason for refusing an answer from here, if it gave one.
+// on, `approval` the run's metadata.approval when the caller has it,
+// `refusal` Archon's reason for refusing an answer from here, if it gave one,
+// and `more` a longer account to fold under an item that is not a question.
 export function attentionPanel(
-  { attention, text = attentionText(attention), send, runId, approval = null, refusal = null },
+  { attention, text = attentionText(attention), send, runId, approval = null, refusal = null, more = null },
   ctx,
   onDone,
 ) {
@@ -199,7 +200,7 @@ export function attentionPanel(
   const box = el(
     "div",
     { class: "attention-box" },
-    parts ? messageView(parts) : el("p", { class: "attention-message" }, text),
+    (parts ?? more) ? messageView(parts ?? { headline: text, more }) : el("p", { class: "attention-message" }, text),
   );
   if (refusal) {
     box.append(notice(`Archon will not take an answer to this from here: ${refusal}`, "error"));
