@@ -51,12 +51,17 @@ def skills(files: ConfigFiles) -> Record:
         group(
             source.id,
             f"Plugin {plugin.name}",
-            skill_entries(source, "skills", off, prefix=f"{plugin.name}:"),
+            # skillOverrides never applies to a plugin's skills, so none shows off.
+            skill_entries(source, "skills", set(), prefix=f"{plugin.name}:"),
             detail=f"{plugin.id} {plugin.version}",
         )
         for plugin, source in plugin_sources(files)
     ]
-    note = "A skill marked off is turned off by skillOverrides in your settings.json."
+    note = (
+        "A skill marked off is turned off by skillOverrides in your settings.json. "
+        "That setting does not reach a plugin's skills: turn the plugin off on the "
+        "Plugins tab instead."
+    )
     return listing("skills", groups, [note])
 
 
@@ -93,7 +98,7 @@ def _skill_entry(
         entry(t, t.path.removeprefix(f"{skill}/"))
         for t in _own_files(source, skills, skill)
     ]
-    badge = _badge(name, off, prefix)
+    badge = "off" if name in off else ""
     return entry(main, f"{prefix}{name}", fields.get("description"), [badge], children)
 
 
@@ -104,8 +109,3 @@ def _own_files(source: Source, skills: list[str], skill: str) -> list[Target]:
     paths = walk(source.root, skill, SKILL_FILES + 1)
     kept = (p for p in paths if p != main and not p.startswith(nested))
     return found(source, kept)[:SKILL_FILES]
-
-
-def _badge(name: str, off: set[str], prefix: str) -> str:
-    """The badge off when skillOverrides turns the skill off by either name."""
-    return "off" if name in off or f"{prefix}{name}" in off else ""

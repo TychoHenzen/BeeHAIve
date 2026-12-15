@@ -9,10 +9,13 @@ from .sources import LIVE_WARNING, Source, Target
 from .walking import cut, walk
 from .workspace import ConfigFiles
 
+# Archon's workflow pack holds hundreds of files, so the usual walk limit cut it.
+WORKFLOW_LIMIT = 2000
+
 
 def archon(files: ConfigFiles) -> Record:
     home = files.archon()
-    workflows = walk(home.root, "workflows")
+    workflows = walk(home.root, "workflows", WORKFLOW_LIMIT)
     groups = [_home_group(home)]
     groups += _workflow_groups(home, workflows)
     groups += _project_groups(files)
@@ -20,7 +23,7 @@ def archon(files: ConfigFiles) -> Record:
         LIVE_WARNING.replace("This is", "The workflows folder is"),
         "Trigger bindings and their schedules are on the Triggers page.",
     ]
-    if (warning := cut(workflows)) is not None:
+    if (warning := cut(workflows, WORKFLOW_LIMIT)) is not None:
         notes.append(f"Archon's workflows folder: {warning}")
     return listing("archon", groups, notes)
 

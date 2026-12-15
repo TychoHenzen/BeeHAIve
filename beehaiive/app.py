@@ -19,6 +19,7 @@ from .archon.scheduler import Scheduler
 from .archon.triggers import TriggerStore
 from .burnup import BurnupReader
 from .config import CoreConfig
+from .configfiles.policy import PolicyReader, registry_policy
 from .configfiles.workspace import ConfigFiles
 from .guard import LocalRequestGuard
 from .pace import PaceMonitor
@@ -50,6 +51,7 @@ def create_app(
     pace: PaceMonitor | None = None,
     proposer: Proposer | None = None,
     burnup: BurnupReader | None = None,
+    policy: PolicyReader | None = None,
 ) -> FastAPI:
     config = config or CoreConfig.from_environment()
     session_index = index or SessionIndex(
@@ -78,7 +80,9 @@ def create_app(
     app.state.pause_record = pause_record or PauseRecord(default_pause_path())
     app.state.receipts = ReceiptReader(app.state.archon_cli)
     app.state.outcomes = OutcomeReader(http)
-    app.state.config_files = ConfigFiles(config.claude, archon.home)
+    app.state.config_files = ConfigFiles(
+        config.claude, archon.home, policy or registry_policy
+    )
     app.state.pace = pace or PaceMonitor(config.claude.home)
     app.state.workflows = WorkflowLibrary(archon.home)
     app.state.proposer = proposer or Proposer(
