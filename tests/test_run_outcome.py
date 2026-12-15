@@ -160,6 +160,33 @@ def test_a_completed_run_whose_outcome_is_failed_failed() -> None:
     assert run_outcome(run, [broke]).kind == "worked"
 
 
+def test_a_queue_that_found_itself_already_running_did_no_work() -> None:
+    # The build, merge and refine queues return no state, only a "busy:" reason.
+    close: Record = {
+        "parked": False,
+        "issue": None,
+        "reason": "busy: pbi-merge-queue is already running (a00d1527)",
+        "steps": [],
+    }
+    closed = run_outcome(finished(close))
+    assert (closed.kind, closed.headline) == (
+        "idle",
+        "pbi-merge-queue is already running (a00d1527)",
+    )
+    # The discovery, upkeep and daily-review runs return state "busy" with a
+    # reason that has no prefix.
+    report: Record = {
+        "state": "busy",
+        "reason": "pbi-discovery-queue is already running (run-9)",
+        "filed": [],
+    }
+    reported = run_outcome(finished(report))
+    assert (reported.kind, reported.headline) == (
+        "idle",
+        "pbi-discovery-queue is already running (run-9)",
+    )
+
+
 def test_only_a_reason_that_starts_with_idle_and_a_colon_is_idle() -> None:
     restarted = run_outcome(finished({"reason": "Idle runner restarted, #12 rebuilt"}))
     assert (restarted.kind, restarted.headline) == (

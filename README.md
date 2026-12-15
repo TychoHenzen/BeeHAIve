@@ -51,7 +51,8 @@ on the command line:
   that found nothing as "completed", just as it does a run that moved an
   issue, so BeeHAIve labels each finished run with what it actually did. A run
   that did work says what it did and links its issue. A run that found nothing
-  says "nothing to do". A failed run gives the cause and the node it failed in,
+  says "nothing to do", and so does a queue check that found an earlier run of
+  the same queue still going, because it started nothing. A failed run gives the cause and the node it failed in,
   and says so when GitHub's rate limit or the network was to blame. The cause
   comes from the first node that failed on its own account, not from the
   failures that followed. When that node's output gives no message, for
