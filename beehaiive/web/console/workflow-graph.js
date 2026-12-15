@@ -1,11 +1,12 @@
-// Draws one workflow's map, laid out by workflow-model.js: a grid with one
-// row per rank and one column per lane, a card per node and arrows behind
-// them. A loop's card holds its own nodes as a smaller map, and an include's
-// card opens the workflow it runs right there, so nothing a workflow does
-// hides behind a single box.
+// Draws one workflow's map, laid out by workflow-layout.js: a tree with one
+// row per rank, each node above the nodes that wait on it, a card per node
+// and arrows behind them. A loop's card holds its own nodes as a smaller map,
+// and an include's card opens the workflow it runs right there, so nothing a
+// workflow does hides behind a single box.
 import { el, replace } from "./dom.js";
-import { arrowDefs, downPath, svgNode } from "./flowchart.js";
-import { layoutWorkflow, readableCondition, readersOf } from "./workflow-model.js";
+import { arrowDefs, svgNode } from "./flowchart.js";
+import { edgePath, layoutWorkflow } from "./workflow-layout.js";
+import { readableCondition, readersOf } from "./workflow-model.js";
 import { firstSentence, joined, KIND_LABELS, whatLine, workflowHref } from "./workflow-text.js";
 
 const link = (name) => el("a", { href: workflowHref(name) }, name);
@@ -23,14 +24,30 @@ function placeIn(node, canvas) {
   return { x, y, w: node.offsetWidth, h: node.offsetHeight };
 }
 
-function drawArrows(canvas, svg, edges, cards) {
+// How far right of a node's block an arrow that goes around it runs: half
+// the gap between two columns.
+const ASIDE = 11;
+
+// boxes: for each node id, its card and the grid cell that holds the card. An
+// arrow leaves the card and enters at the top of the cell, above the
+// condition a branch's first cell carries.
+function drawArrows(canvas, svg, edges, boxes) {
   const { defs, url } = arrowDefs();
-  const paths = edges.flatMap(({ from, to }) => {
-    const a = cards.get(from);
-    const b = cards.get(to);
+  const paths = edges.flatMap((edge) => {
+    const a = boxes.get(edge.from);
+    const b = boxes.get(edge.to);
     if (!a || !b) return [];
-    const d = downPath(placeIn(a, canvas), placeIn(b, canvas));
-    return [svgNode("path", { d, class: "flow-edge", "marker-end": url })];
+    const from = placeIn(a.card, canvas);
+    const block = placeIn(a.cell, canvas);
+    const to = placeIn(b.card, canvas);
+    const ends = {
+      x1: from.x + from.w / 2,
+      y1: from.y + from.h,
+      x2: to.x + to.w / 2,
+      y2: placeIn(b.cell, canvas).y - 2,
+      aside: block.x + block.w + ASIDE,
+    };
+    return [svgNode("path", { d: edgePath(ends, edge), class: "flow-edge", "marker-end": url })];
   });
   svg.setAttribute("width", String(canvas.offsetWidth));
   svg.setAttribute("height", String(canvas.offsetHeight));
@@ -214,21 +231,17 @@ function grid(nodes, scope, options) {
     "div",
     { class: "wf-canvas", style: `grid-template-columns: repeat(${layout.columns}, max-content)` },
     svg,
-    layout.cells.map((cell) =>
-      el(
+    layout.cells.map((cell) => {
+      const box = card(cell.node, scope, options);
+      const holder = el(
         "div",
-        {
-          class: `wf-cell${cell.lane ? " in-lane" : ""}`,
-          style: `grid-row: ${cell.row + 1}; grid-column: ${cell.column + 1}`,
-        },
+        { class: "wf-cell", style: `grid-row: ${cell.row + 1}; grid-column: ${cell.column + 1} / span ${cell.span}` },
         cell.opens ? el("p", { class: "wf-lane" }, "When ", readableCondition(laneCondition(cell.opens))) : null,
-        cell.nodes.map((node) => {
-          const box = card(node, scope, options);
-          own.set(node.id, box);
-          return box;
-        }),
-      ),
-    ),
+        box,
+      );
+      own.set(cell.node.id, { card: box, cell: holder });
+      return holder;
+    }),
   );
   const redraw = () => drawArrows(canvas, svg, layout.edges, own);
   const watcher = new ResizeObserver(redraw);

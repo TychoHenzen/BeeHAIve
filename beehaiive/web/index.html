@@ -24,9 +24,11 @@
         <span id="live-state" class="live-state" role="status">Connecting...</span>
         <a id="archon-link" class="shell-link" data-icon="external" href="http://127.0.0.1:3090/console" target="_blank" rel="noreferrer"
            title="Chat, the workflow builder, settings and metrics are still in Archon's own console">Archon console</a>
+        <button id="side-hide" type="button" class="linklike shell-fold">Hide side bar</button>
       </div>
     </aside>
     <div class="app-main">
+      <button id="side-show" type="button" class="shell-show" hidden>Show side bar</button>
       <div id="paused-banner" class="paused-banner" role="status" hidden></div>
       <main id="view" class="view" tabindex="-1"></main>
     </div>

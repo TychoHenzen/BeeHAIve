@@ -5,12 +5,14 @@
 // editor (workflow-editor.js) redraws the map from a draft as you type.
 import { plural } from "../../format.js";
 import { el, notice, replace } from "../dom.js";
+import { foldSwitch } from "../prefs.js";
 import { hasDraft, workflowEditor } from "../workflow-editor.js";
 import { workflowGraph } from "../workflow-graph.js";
 import { workflowHeader } from "../workflow-head.js";
 import { inspector } from "../workflow-inspector.js";
 import { workflowList } from "../workflow-list.js";
-import { decisionsOf, everyNode, hiddenBy, issuesByNode, layoutWorkflow } from "../workflow-model.js";
+import { layoutWorkflow } from "../workflow-layout.js";
+import { decisionsOf, everyNode, hiddenBy, issuesByNode } from "../workflow-model.js";
 import { workflowHref } from "../workflow-text.js";
 
 const PREFIX = "/workflows/";
@@ -86,6 +88,18 @@ function mountMap(root, name, params, ctx) {
   // check's button and the note its result goes to.
   const checkNote = el("span", { class: "muted", "aria-live": "polite" });
   const check = el("button", { type: "button", onclick: () => runCheck() }, "Check with Archon");
+  // Folds the picked node's pane away, so the map gets the page's width.
+  // Made once, like the check button, so a redraw of the bar keeps it.
+  const layout = el("div", { class: "wf-layout" }, stage, side);
+  const details = foldSwitch(
+    el("button", { type: "button" }),
+    "workflow-details-hidden",
+    { shown: "Hide details", hidden: "Show details" },
+    (hidden) => {
+      layout.classList.toggle("no-details", hidden);
+      side.hidden = hidden;
+    },
+  );
   draggable(stage);
 
   function applyScale() {
@@ -190,6 +204,7 @@ function mountMap(root, name, params, ctx) {
         sizeLabel,
         step(0.15),
         el("button", { type: "button", onclick: fit }, "Fit"),
+        details,
         check,
         map.file && !editor ? el("button", { type: "button", onclick: startEditing }, "Edit") : null,
         checkNote,
@@ -299,7 +314,6 @@ function mountMap(root, name, params, ctx) {
       .then((found) => {
         if (!alive) return;
         map = found;
-        const layout = el("div", { class: "wf-layout" }, stage, side);
         replace(root, workflowHeader(map), problems, bar, layout, editing);
         const hint = "Pick a node to see why it is there, what it does and where its data goes.";
         replace(side, el("p", { class: "muted" }, hint));
