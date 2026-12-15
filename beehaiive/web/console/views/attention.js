@@ -4,6 +4,8 @@ import { attentionPanel, choiceButtons } from "../attention-panel.js";
 import { ago, el, notice, replace, short } from "../dom.js";
 import { questionParts, writesAnswer } from "../model.js";
 import {
+  failedParts,
+  failedToRead,
   itemAnswerBody,
   itemKey,
   itemLines,
@@ -45,7 +47,12 @@ export default {
     let cards = new Map();
     let panels = new Map();
     let queue = {};
-    const keyOf = (item) => itemKey(item, itemRefusal(queue, item));
+    // Why each failed run failed, by its item's key, read once per revision.
+    const causes = new Map();
+    const said = (item) =>
+      item.kind === "run_failed" ? failedParts(item, causes.get(itemKey(item))) : { text: itemText(item), more: null };
+    // A failed run's panel is rebuilt when its cause arrives.
+    const keyOf = (item) => `${itemKey(item, itemRefusal(queue, item))}${said(item).text}`;
     const panelOf = (item) => panels.get(keyOf(item));
     // Live events come in bursts while runs work, so they share one gate.
     const reader = throttled(() => load(), LIVE_REFRESH_MS);
@@ -55,7 +62,8 @@ export default {
       attentionPanel(
         {
           attention: item,
-          text: itemText(item) || itemLines(queue, item).join("\n"),
+          text: said(item).text || itemLines(queue, item).join("\n"),
+          more: said(item).more,
           send: send(item),
           runId: itemRun(item)?.id,
           refusal: itemRefusal(queue, item),
@@ -67,24 +75,48 @@ export default {
     async function load() {
       try {
         queue = await ctx.api.attention();
-        const items = queue.items ?? [];
-        const degraded = queue.degraded ?? [];
-        panels = new Map(items.map((item) => [keyOf(item), panelOf(item) ?? newPanel(item)]));
-        const next = new Map();
-        for (const group of questionGroups(items, queue)) {
-          const key = JSON.stringify(group.items.map(keyOf));
-          next.set(key, cards.get(key) ?? (group.items.length > 1 ? groupCard(group.items) : card(group.items[0])));
-        }
-        cards = next;
-        replace(
-          list,
-          items.length ? null : notice("Nothing is waiting on you."),
-          [...cards.values()],
-          degraded.length ? notice(`${degraded.length} run(s) could not be read.`, "error") : null,
-        );
+        draw();
+        if (await readCauses(queue.items ?? [])) draw();
       } catch (error) {
         replace(list, notice(`Archon did not answer: ${error.message}`, "error"));
       }
+    }
+
+    // Reads the cause of each failed run that has none yet, and says whether
+    // any arrived. The cards already say Archon's own line, so a read that
+    // fails changes nothing and the next refresh tries again.
+    async function readCauses(items) {
+      const listed = new Set(items.map((item) => itemKey(item)));
+      for (const key of causes.keys()) if (!listed.has(key)) causes.delete(key);
+      const ids = failedToRead(items, causes);
+      if (!ids.length) return false;
+      const outcomes = await ctx.api.outcomes(ids).then((reply) => reply?.outcomes ?? {}, () => ({}));
+      let arrived = false;
+      for (const item of items) {
+        const outcome = item.kind === "run_failed" ? outcomes[itemRun(item)?.id] : null;
+        if (!outcome) continue;
+        causes.set(itemKey(item), outcome);
+        arrived = true;
+      }
+      return arrived;
+    }
+
+    function draw() {
+      const items = queue.items ?? [];
+      const degraded = queue.degraded ?? [];
+      panels = new Map(items.map((item) => [keyOf(item), panelOf(item) ?? newPanel(item)]));
+      const next = new Map();
+      for (const group of questionGroups(items, queue)) {
+        const key = JSON.stringify(group.items.map(keyOf));
+        next.set(key, cards.get(key) ?? (group.items.length > 1 ? groupCard(group.items) : card(group.items[0])));
+      }
+      cards = next;
+      replace(
+        list,
+        items.length ? null : notice("Nothing is waiting on you."),
+        [...cards.values()],
+        degraded.length ? notice(`${degraded.length} run(s) could not be read.`, "error") : null,
+      );
     }
 
     // The run an item is about, or just its workflow when no run holds it.

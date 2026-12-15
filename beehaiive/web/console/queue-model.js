@@ -99,6 +99,33 @@ export function itemText(item) {
   }
 }
 
+// The failed runs on the queue whose cause BeeHAIve has not read yet, as run
+// ids. `causes` maps an item's key (itemKey) to the outcome read for it. A
+// cause is read once for each revision of an item, because every read costs
+// Archon a run detail.
+export function failedToRead(items, causes) {
+  return (items ?? [])
+    .filter((item) => item?.kind === "run_failed" && itemRun(item) && !causes.has(itemKey(item)))
+    .map((item) => itemRun(item).id);
+}
+
+// What a failed run's card says. Archon's own line about a failed run is cut
+// short and often starts partway through the output, so the card says the
+// cause BeeHAIve read (`outcome`, from /api/archon/runs/outcomes): which node
+// failed and why, with the longer message as `more` to fold under it. Until
+// that cause is read, or when there is none, it says Archon's line.
+export function failedParts(item, outcome) {
+  if (outcome?.kind !== "failed" || !outcome.headline) return { text: itemText(item), more: null };
+  const where = outcome.causeNode ? ` in ${outcome.causeNode}` : "";
+  const again = outcome.transient
+    ? `${/[.!?]$/u.test(outcome.headline) ? "" : "."} Running it again later will likely work.`
+    : "";
+  return {
+    text: `${itemWorkflow(item) ?? "The run"} failed${where}: ${outcome.headline}${again}`,
+    more: outcome.causeDetail || null,
+  };
+}
+
 // Archon's own lines about an item (`queue.lines`, by ref): what it is and the
 // commands that clear it. They are what the page shows for a kind of item it
 // has no words for, so a kind a later Archon adds never draws an empty card.

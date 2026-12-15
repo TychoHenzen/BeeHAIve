@@ -25,6 +25,11 @@ _PREFIX = re.compile(
 _STDERR = "[stderr]\n"
 _STDOUT = "\n[stdout]\n"
 _STDERR_KEPT = 1000
+# ASSUMPTION: Archon keeps only the last 2000 characters of any other node's
+# output in its error, and marks the cut with node_output_truncated only when
+# it also kept the output apart. Three errors of 2026-12-15 were exactly this
+# long after Archon's sentence, and one of them carried no mark.
+_OUTPUT_KEPT = 2000
 # A line that opens, continues or closes a JSON document, or a section marker.
 _NOT_A_MESSAGE = tuple('{}[]"')
 
@@ -33,7 +38,7 @@ def node_reason(error: str, data: Record) -> str:
     """What a failed node's `error` says went wrong, or its exit code when the
     node wrote no message. `data` is the data of its node_failed event."""
     output = _PREFIX.sub("", error, count=1)
-    truncated = data.get("node_output_truncated") is True
+    truncated = data.get("node_output_truncated") is True or len(output) >= _OUTPUT_KEPT
     message = next(filter(_is_message, _search_order(output, truncated)), None)
     if message is not None:
         return message.strip()

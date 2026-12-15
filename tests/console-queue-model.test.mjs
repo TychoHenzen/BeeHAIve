@@ -7,6 +7,8 @@ import {
   itemLines,
   itemRefusal,
   itemRun,
+  failedParts,
+  failedToRead,
   itemText,
   itemWorkflow,
   questionGroupKey,
@@ -202,4 +204,38 @@ test("a kind the page has no words for still has Archon's own lines", () => {
   assert.equal(itemText(item), "");
   assert.deepEqual(itemLines(queue, item), ["a new thing happened", "run: archon fix"]);
   assert.deepEqual(itemLines({}, item), []);
+});
+
+test("a failed run's card says the cause BeeHAIve read, and Archon's line until then", () => {
+  const archon = "worktree-cleanup failed: (exec_failed) Bash node 'cleanup' failed [exit 1]";
+  assert.deepEqual(failedParts(FAILED_RUN, undefined), { text: archon, more: null });
+  assert.deepEqual(failedParts(FAILED_RUN, { kind: "failed", headline: "" }), { text: archon, more: null });
+  // A run someone resumed is no longer failed, so its old cause says nothing.
+  assert.deepEqual(failedParts(FAILED_RUN, { kind: "active", headline: "x" }), { text: archon, more: null });
+  const scope = {
+    kind: "failed",
+    headline: "gh's token lacks the read:project scope. To add it, run: gh auth refresh -s read:project",
+    causeNode: "pick",
+    causeDetail: "pick reads the whole Project: gh could not read what changed on GitHub",
+    transient: false,
+  };
+  assert.deepEqual(failedParts(FAILED_RUN, scope), {
+    text: `worktree-cleanup failed in pick: ${scope.headline}`,
+    more: scope.causeDetail,
+  });
+  const network = { kind: "failed", headline: "GitHub could not be reached", causeNode: null, transient: true };
+  assert.deepEqual(failedParts(FAILED_RUN, network), {
+    text: "worktree-cleanup failed: GitHub could not be reached. Running it again later will likely work.",
+    more: null,
+  });
+});
+
+test("a failed run's cause is read once for each revision of its item", () => {
+  const question = { kind: "attention", ref: "ask:1", run: { id: "r1" } };
+  const causes = new Map();
+  assert.deepEqual(failedToRead([question, FAILED_RUN], causes), ["334f544f-27ef-414f-8dc2-c45342fae754"]);
+  causes.set(itemKey(FAILED_RUN), { kind: "failed", headline: "x" });
+  assert.deepEqual(failedToRead([question, FAILED_RUN], causes), []);
+  assert.deepEqual(failedToRead([{ ...FAILED_RUN, revision: 2 }], causes), ["334f544f-27ef-414f-8dc2-c45342fae754"]);
+  assert.deepEqual(failedToRead(undefined, causes), []);
 });
