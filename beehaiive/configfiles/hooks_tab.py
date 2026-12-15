@@ -59,7 +59,8 @@ def hook_fields(event: str, matcher: object, hook: object) -> HookFields:
         f"{event} - {pattern}" if narrowed else event,
         action,
         [kind, f"timeout {timeout}s" if isinstance(timeout, int) else ""],
-        command or action,
+        # With arguments, the script sits in them and the program alone is too vague.
+        args[-1] if args else command or action,
     )
 
 
