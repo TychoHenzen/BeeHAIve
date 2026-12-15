@@ -29,7 +29,12 @@ FINAL = frozenset({"completed", "cancelled"})
 # ASSUMPTION: the pbi queues return state "idle" when they found nothing, and
 # the build and merge queues, which return no state, start their reason with
 # "idle:". Both come from archon-home's workflows, not from Archon itself.
-_IDLE_PREFIX = re.compile(r"^\s*idle\s*:\s*", re.I)
+# A queue that finds an earlier run of itself still going does nothing either,
+# and says so with state "busy" or a reason that starts with "busy:", so those
+# count as idle too (their reason, "<queue> is already running (<run>)", stays
+# as the headline). Without this, that reason would read as work done.
+_IDLE_STATES = frozenset({"idle", "busy"})
+_IDLE_PREFIX = re.compile(r"^\s*(?:idle|busy)\s*:\s*", re.I)
 # ASSUMPTION: a pbi queue that worked on an issue and then had to stop says
 # "#N is held: <why>", or returns parked true. It did work, and now waits.
 _HELD = re.compile(r"#\d+ is held\b", re.I)
@@ -116,7 +121,7 @@ def _completed(value: Record | None, cost: float | None) -> RunOutcome:
     reason = get_str(value, "reason") or ""
     issue = _issue(value.get("issue"))
     steps = tuple(_steps(value.get("steps")))
-    if get_str(value, "state") == "idle" or _IDLE_PREFIX.match(reason):
+    if get_str(value, "state") in _IDLE_STATES or _IDLE_PREFIX.match(reason):
         return RunOutcome("idle", _IDLE_PREFIX.sub("", reason, count=1), cost=cost)
     cleaned = _cleaned_worktrees(value)
     if cleaned is not None:
