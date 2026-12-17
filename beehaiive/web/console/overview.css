@@ -1,8 +1,10 @@
 /* The Overview page: the headline tiles, the day's swimlane, the spend bars
    and the failure causes. A run's color comes from the status colors in
-   web/theme.css, so green means "did work" here as it does on every page. */
+   web/theme.css, so green means "did work with a model" here as it does on
+   every page. */
 
 :is(.mark, .swatch).kind-worked { --kind: var(--ok); }
+:is(.mark, .swatch).kind-scripted { --kind: var(--done); }
 :is(.mark, .swatch).kind-failed { --kind: var(--failed); }
 :is(.mark, .swatch).kind-running { --kind: var(--running); }
 :is(.mark, .swatch).kind-paused { --kind: var(--paused); }
@@ -13,9 +15,11 @@
 .swatch { width: 0.7rem; height: 0.7rem; flex: none; border-radius: 3px; background: var(--kind, var(--muted)); }
 /* Shape says what color alone cannot: the dark theme's green and red look
    alike to a red-green color-blind reader, and paused orange sits close to
-   failed red for everyone. A run that did work is a solid block, a failed
-   run a diamond, and a run with no clear result yet a hollow block. The
-   legend and the tiles draw each kind the way its mark is drawn. */
+   failed red for everyone. A run that did work with a model is a solid
+   block, a run that only ran scripts a half-height solid bar, a failed run a
+   diamond, and a run with no clear result yet a hollow block. The legend and
+   the tiles draw each kind the way its mark is drawn. */
+.swatch.kind-scripted { height: 0.35rem; border-radius: 2px; }
 .swatch.kind-failed, .mark.kind-failed::before { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 :is(.mark, .swatch):is(.kind-running, .kind-paused, .kind-cancelled, .kind-unclear, .kind-unread) {
   background: transparent;
@@ -74,6 +78,7 @@
    area and its focus outline. */
 .mark.kind-failed { width: calc(var(--block) + 4px); background: transparent; }
 .mark.kind-failed::before { content: ""; position: absolute; inset: 0; background: var(--kind); }
+.lane-row .mark.kind-scripted { top: 25%; bottom: 25%; border-radius: 2px; }
 .lane-floor .mark { width: 2px; border-radius: 1px; opacity: 0.6; }
 /* The pointer only has to come near a mark. */
 .mark::after { content: ""; position: absolute; inset: -3px -3px; }

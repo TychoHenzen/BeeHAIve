@@ -1,4 +1,5 @@
-"""Say what an Archon run did: real work, an idle check, or a failure.
+"""Say what an Archon run did: real work, script-only work, an idle check, or
+a failure. Real work called a model, which the run's cost shows.
 
 Most runs on this machine are queue checks that fire every few minutes and
 find nothing to do, and Archon calls those "completed" just like a run that
@@ -15,13 +16,13 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from ..records import Record, as_dict, as_list, dig, get_str
 from .failure import failure_cause
 
-Kind = Literal["worked", "idle", "failed", "cancelled", "active", "unclear"]
+Kind = Literal["worked", "scripted", "idle", "failed", "cancelled", "active", "unclear"]
 TERMINAL = frozenset({"completed", "failed", "cancelled"})
 # Archon can still change a failed run: abandoning it cancels it, and resuming
 # it runs it again under the same id. A completed or cancelled run stays so.
@@ -111,7 +112,16 @@ def run_outcome(run: Record, events: Iterable[object] = ()) -> RunOutcome:
             transient=cause.transient,
             cost=cost,
         )
-    return _completed(value, cost)
+    outcome = _completed(value, cost)
+    # A run that did something without paying for a model only ran scripts:
+    # a queue that started a worker, a dispatch that fired a stage, a cleanup.
+    # ASSUMPTION: Archon records metadata.total_cost_usd on every run whose
+    # agent nodes called a model. On 2026-12-17 that held for all 435 runs
+    # completed in the day before: each run with an agent node had a cost,
+    # and no run without one did.
+    if outcome.kind == "worked" and cost is None:
+        return replace(outcome, kind="scripted")
+    return outcome
 
 
 def _completed(value: Record | None, cost: float | None) -> RunOutcome:

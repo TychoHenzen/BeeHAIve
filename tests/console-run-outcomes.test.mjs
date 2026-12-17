@@ -19,6 +19,8 @@ const run = (id, workflow = "pbi-merge-queue", status = "completed") => ({ id, w
 test("a finished run is named by what it did, a live one by its status", () => {
   assert.deepEqual(outcomeBadge(run("a"), { kind: "worked" }), { tone: "worked", label: "did work" });
   assert.deepEqual(outcomeBadge(run("a"), { kind: "worked", held: true }), { tone: "held", label: "did work, held" });
+  assert.deepEqual(outcomeBadge(run("a"), { kind: "scripted" }), { tone: "scripted", label: "script only" });
+  assert.deepEqual(outcomeBadge(run("a"), { kind: "scripted", held: true }), { tone: "held", label: "script only, held" });
   assert.deepEqual(outcomeBadge(run("a"), { kind: "idle" }), { tone: "idle", label: "nothing to do" });
   assert.deepEqual(outcomeBadge(run("a"), { kind: "unclear" }), { tone: "completed", label: "completed" });
   assert.deepEqual(outcomeBadge(run("a", "x", "running"), { kind: "active" }), { tone: "running", label: "running" });

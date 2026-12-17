@@ -5,6 +5,7 @@ import { runTone } from "./model.js";
 
 const FINISHED = {
   worked: { tone: "worked", label: "did work" },
+  scripted: { tone: "scripted", label: "script only" },
   idle: { tone: "idle", label: "nothing to do" },
   failed: { tone: "failed", label: "failed" },
   cancelled: { tone: "cancelled", label: "cancelled" },
@@ -19,7 +20,11 @@ export function outcomeBadge(run, outcome) {
     const tone = runTone(run);
     return { tone, label: tone };
   }
-  if (outcome.kind === "worked" && outcome.held) return { tone: "held", label: "did work, held" };
+  // A run that did something and then stopped to wait for you says so, with
+  // or without a model call.
+  if (outcome.held && (outcome.kind === "worked" || outcome.kind === "scripted")) {
+    return { tone: "held", label: `${finished.label}, held` };
+  }
   return finished;
 }
 
