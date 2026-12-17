@@ -1,5 +1,5 @@
 // What the Overview page shows about the last day of runs: how many did work,
-// found nothing to do or failed, when each project ran them, what they cost,
+// ran only scripts, found nothing to do or failed, when each project ran them, what they cost,
 // and why the failed ones failed. No DOM here, so node --test covers every
 // rule (tests/console-overview-model.test.mjs).
 import { isLive, toIso } from "./model.js";
@@ -16,10 +16,11 @@ export const MOST_PAGES = 10;
 export const MOST_ROWS = 8;
 
 // Every kind a run can count as here, in the order the page lists them. The
-// first three are the headline: a finished run did work, found nothing to do,
-// or failed.
+// first four are the headline: a finished run did work with a model, did
+// something with scripts alone, found nothing to do, or failed.
 export const KINDS = [
   { kind: "worked", label: "Did work" },
+  { kind: "scripted", label: "Script only" },
   { kind: "idle", label: "Nothing to do" },
   { kind: "failed", label: "Failed" },
   { kind: "cancelled", label: "Cancelled" },
@@ -28,7 +29,7 @@ export const KINDS = [
   { kind: "unclear", label: "Finished, unclear" },
   { kind: "unread", label: "Not read yet" },
 ];
-const FINISHED = new Set(["worked", "idle", "failed", "cancelled", "unclear"]);
+const FINISHED = new Set(["worked", "scripted", "idle", "failed", "cancelled", "unclear"]);
 const NO_PROJECT = "No project";
 
 export function timeOf(value) {

@@ -19,7 +19,7 @@ import {
 
 // A failure cause links this many of its runs; the Runs page has the rest.
 const RUN_LINKS = 5;
-const HEADLINE = new Set(["worked", "idle", "failed"]);
+const HEADLINE = new Set(["worked", "scripted", "idle", "failed"]);
 
 function tile({ kind, label, value, note }) {
   return el(
@@ -42,7 +42,8 @@ function tiles({ total, counts }, spend, causes) {
     el(
       "div",
       { class: "tiles" },
-      tile({ kind: "worked", label: "Did work", value: String(counts.worked), note: `of ${total} runs` }),
+      tile({ kind: "worked", label: "Did work", value: String(counts.worked), note: `of ${total} runs, with a model` }),
+      tile({ kind: "scripted", label: "Script only", value: String(counts.scripted), note: "did something, called no model" }),
       tile({ kind: "idle", label: "Nothing to do", value: String(counts.idle), note: "checked and found no work" }),
       tile({ kind: "failed", label: "Failed", value: String(counts.failed), note: failedNote }),
       tile({

@@ -17,7 +17,8 @@
   --link: #8d5a12;
   --tint: rgba(183, 121, 31, 0.11);
   /* Status colors. Running means a run is live now; ok means it finished
-     and did something; done is a plain finish nobody could read. Each one
+     and did work with a model; done is a run that only ran scripts, or a
+     plain finish nobody could read. Each one
      reads at 4.5:1 or better as pill text on its own tint, and ok, paused
      and failed stay apart for full color vision (dataviz validate_palette.js,
      OKLab delta E 15 or more). In this light mode no readable orange stays

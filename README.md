@@ -16,11 +16,13 @@ pages:
   Code sessions you run from the desktop app or the CLI.
 
 Both pages share one side bar that lists every page, and it folds into a top
-bar on a narrow screen. Colors keep the same meaning everywhere: blue is
-running, green did work, gray found nothing to do, orange waits on you or hit
-a network error that the next run tries again, and red failed or is stuck.
-A status always shows its word too, and the console's status pills add a
-symbol of their own, so a reader who cannot tell the colors apart still can.
+bar on a narrow screen. Colors mean the same thing everywhere: blue marks a
+run that is running, green a run that did its work with a model, slate a run
+that did something with scripts alone, gray a run that found nothing to do,
+orange a run that waits on you or hit a network error that the next run will
+retry, and red a run that failed or is stuck. Every status also shows its
+name as a word, and the console's status pills add a symbol as well, so
+someone who cannot tell the colors apart can still read the status.
 The pages follow the system's light or dark theme.
 
 ## The Archon console
@@ -29,12 +31,15 @@ It covers what Archon's own console does for runs, plus what Archon offers only
 on the command line:
 
 - **Overview**: the page the console opens on, which shows the last 24 hours
-  of runs across every project. Four tiles count the runs that did work, found
-  nothing to do or failed, and add up what they cost. Archon records a cost
+  of runs across every project. Five tiles count the runs that did work, ran
+  only scripts, found nothing to do or failed, and add up what they cost. A
+  run did work when it called a model, which its recorded cost shows. A run
+  that did something without one, such as a queue that started a worker or a
+  cleanup that removed worktrees, counts as script only. Archon records a cost
   for only some runs, so the spend says how many runs it covers, and a run
   with no cost recorded never counts as $0. A swimlane gives each project a
   lane with a mark at the time each run started. A run that did work is a
-  solid block, a failed run a diamond, and a run that is still going, paused
+  solid block, a script-only run a half-height bar, a failed run a diamond, and a run that is still going, paused
   or was cancelled is a hollow block. Checks that found nothing to do are
   faint ticks along the lane's floor. When you point at a mark, a tooltip says
   what the run did and how long it ran, and clicking the mark opens the run.
@@ -58,7 +63,8 @@ on the command line:
   failures that followed. When that node's output gives no message, for
   example because Archon kept only its tail, the run says which exit code the
   command ended with. A run that did work and then stopped to wait for your
-  answer says "did work, held". BeeHAIve folds consecutive idle checks into one
+  answer says "did work, held", or "script only, held" when it called no
+  model. BeeHAIve folds consecutive idle checks into one
   line, which you can open to see them. It reads all of this from each run's
   terminal record and failure events, and keeps it once a run has ended, so it
   reads each run only once. Each row also shows how long the run took and what

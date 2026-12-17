@@ -90,34 +90,50 @@ def test_a_build_run_that_moved_an_issue_worked_and_keeps_its_steps() -> None:
 
 def test_a_run_that_worked_and_then_stopped_is_held() -> None:
     reason = "#558 is held: issue #558 is parked: waiting for your answer"
-    held = run_outcome(finished({"state": "picked", "issue": 558, "reason": reason}))
+    value: Record = {"state": "picked", "issue": 558, "reason": reason}
+    held = run_outcome(finished(value, cost=0.8))
     assert (held.kind, held.held) == ("worked", True)
+    # A run that parked an issue without calling a model is held too.
     parked = run_outcome(finished({"issue": 9, "parked": True, "reason": "x"}))
-    assert parked.held
+    assert (parked.kind, parked.held) == ("scripted", True)
     moved = run_outcome(finished({"issue": 9, "reason": "#9 moved to the build queue"}))
     assert not moved.held
 
 
-def test_worktree_cleanup_worked_only_when_it_cleaned_something() -> None:
+def test_worktree_cleanup_ran_scripts_only_when_it_cleaned_something() -> None:
     def cleanup(cleaned: list[str]) -> Record:
         group: Record = {"cleaned": cleaned, "skipped": [{"branch": "b"}]}
         return {"worktrees": {"merged": group, "note": "not a group"}}
 
     assert run_outcome(finished(cleanup([]))).kind == "idle"
     one = run_outcome(finished(cleanup(["a"])))
-    assert (one.kind, one.headline) == ("worked", "Cleaned up 1 worktree")
+    assert (one.kind, one.headline) == ("scripted", "Cleaned up 1 worktree")
     two = run_outcome(finished(cleanup(["a", "b"])))
     assert two.headline == "Cleaned up 2 worktrees"
 
 
-def test_a_return_with_true_flags_worked_and_an_empty_one_is_idle() -> None:
+def test_a_return_with_true_flags_did_something_and_an_empty_one_is_idle() -> None:
     answered: Record = {"approved": True, "answered": True, "problem": ""}
     outcome = run_outcome(finished(answered))
-    assert (outcome.kind, outcome.headline) == ("worked", "approved, answered")
+    assert (outcome.kind, outcome.headline) == ("scripted", "approved, answered")
     listed = run_outcome(finished({"filed": [{"issue": 3}], "commented": []}))
-    assert (listed.kind, listed.headline) == ("worked", "")
+    assert (listed.kind, listed.headline) == ("scripted", "")
     empty = run_outcome(finished({"filed": [], "ok": False, "count": 0, "map": {}}))
     assert (empty.kind, empty.headline) == ("idle", "Returned nothing")
+
+
+def test_a_run_did_work_only_when_it_paid_for_a_model() -> None:
+    # A pbi queue that started a worker ran scripts; the worker it started
+    # called the model and did the work.
+    value: Record = {"issue": 148, "reason": "#148 is built by worker run 4191e215"}
+    started = run_outcome(finished(value))
+    assert (started.kind, started.issue, started.cost) == ("scripted", 148, None)
+    built = run_outcome(finished(value, cost=2.5))
+    assert (built.kind, built.issue, built.cost) == ("worked", 148, 2.5)
+    # Cost alone never turns an idle check into work.
+    idle: Record = {"reason": "idle: no root waits for the refine queue"}
+    assert run_outcome(finished(idle, cost=0.3)).kind == "idle"
+    assert run_outcome(finished(value, cost=0)).kind == "scripted"
 
 
 def test_a_run_that_returned_nothing_worked_only_if_it_paid_for_a_model() -> None:
@@ -190,7 +206,7 @@ def test_a_queue_that_found_itself_already_running_did_no_work() -> None:
 def test_only_a_reason_that_starts_with_idle_and_a_colon_is_idle() -> None:
     restarted = run_outcome(finished({"reason": "Idle runner restarted, #12 rebuilt"}))
     assert (restarted.kind, restarted.headline) == (
-        "worked",
+        "scripted",
         "Idle runner restarted, #12 rebuilt",
     )
     assert run_outcome(finished({"reason": " IDLE : nothing"})).kind == "idle"
@@ -210,7 +226,7 @@ def test_a_running_run_is_active_and_an_odd_shape_is_unclear() -> None:
 def test_an_outcome_reads_as_json() -> None:
     value: Record = {"reason": "done", "steps": [{"owner": "fix", "blocked": "ci"}]}
     assert run_outcome(finished(value)).to_json() == {
-        "kind": "worked",
+        "kind": "scripted",
         "headline": "done",
         "issue": None,
         "causeNode": None,

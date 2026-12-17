@@ -74,7 +74,7 @@ test("the window keeps runs started in the last day, each once, newest first", (
 });
 
 test("a finished run counts as what it did, a live one by its status", () => {
-  for (const kind of ["worked", "idle", "failed", "cancelled", "unclear"]) {
+  for (const kind of ["worked", "scripted", "idle", "failed", "cancelled", "unclear"]) {
     assert.equal(overviewKind(run("a"), { kind }), kind);
   }
   assert.equal(overviewKind(run("a", { status: "running" }), { kind: "active" }), "running");
@@ -113,12 +113,14 @@ test("the tally counts every kind and the total", () => {
   const entries = entriesOf([run("a"), run("b"), run("c"), run("d", { status: "running" })], {
     a: { kind: "worked" },
     b: { kind: "idle" },
+    c: { kind: "scripted" },
   });
   const { total, counts } = tally(entries);
   assert.equal(total, 4);
   assert.equal(counts.worked, 1);
   assert.equal(counts.idle, 1);
-  assert.equal(counts.unread, 1);
+  assert.equal(counts.scripted, 1);
+  assert.equal(counts.unread, 0);
   assert.equal(counts.running, 1);
   assert.equal(counts.failed, 0);
 });
