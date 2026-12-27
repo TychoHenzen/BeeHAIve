@@ -194,7 +194,7 @@ class ArchonHarness:
     home: Path
     seen: list[httpx2.Request]
     pause: PauseRecord
-    # Answers the pace monitor's run of pace_gate.py in the Claude folder.
+    # Answers the pace monitor's hook status commands.
     pace_runner: FakeRunner
     claude_home: Path
     claude: FakeClaude
@@ -251,7 +251,12 @@ def archon_harness(
         pipeline=pipeline,
         pause_record=pause,
         policy=policy,
-        pace=PaceMonitor(claude.home, runner=pace_runner, python="python"),
+        pace=PaceMonitor(
+            claude.home,
+            runner=pace_runner,
+            python="python",
+            codex_home=tmp_path / "codex",
+        ),
         proposer=Proposer(
             tmp_path / "proposal",
             claude.home / "settings.json",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { modelHolds, paceView, percent, slowdownView } from "../beehaiive/web/console/pace-model.js";
+import { modelHolds, paceView, paceViews, percent, slowdownView } from "../beehaiive/web/console/pace-model.js";
 
 const NOW = Date.parse("2026-12-04T21:00:00Z");
 const RAMPING = {
@@ -106,4 +106,19 @@ test("paceView shows no card without a gate to show", () => {
   assert.equal(paceView({ gate: { state: "missing" }, recent: QUIET }, NOW), null);
   assert.equal(paceView(null, NOW), null);
   assert.equal(paceView({}, NOW), null);
+});
+
+test("paceViews keeps Claude slowdown and shows Codex's per-tool estimate separately", () => {
+  const codex = {
+    gate: { state: "pacing", usedPercent: 37, evenPercent: 28.72, capPercent: 55.11,
+      holdSeconds: 48, resetsAt: "2026-12-09T21:00:00Z" },
+  };
+  const views = paceViews({ gate: RAMPING, recent: RECENT, codex }, NOW);
+  assert.deepEqual(views.map(({ name }) => name), ["Claude Code", "Codex"]);
+  assert.equal(views[0].slowdown, "Slows work 67%");
+  assert.equal(views[1].hold, "48s hold after a tool call");
+  assert.equal(views[1].slowdown, undefined);
+  assert.deepEqual(views[1].details.map(([name]) => name), ["Weekly reset"]);
+  assert.deepEqual(paceViews({ gate: { state: "missing" }, codex }, NOW).map(({ name }) => name), ["Codex"]);
+  assert.deepEqual(paceViews({ gate: RAMPING }, NOW).map(({ name }) => name), ["Claude Code"]);
 });

@@ -2,8 +2,8 @@
 
 The gate's policy (even pace, the front-loaded cap, the hold per model) lives
 in pace_gate.py and keeps changing, so BeeHAIve never repeats it: it runs
-`pace_gate.py --status --json` with a fixed argument list and passes on only
-the fields it knows, each checked for its type.
+the hook's status command with a fixed argument list and passes on only the
+fields it knows, each checked for its type.
 """
 
 from __future__ import annotations
@@ -62,17 +62,47 @@ def gate_reading(document: object) -> Record | None:
     return None if None in reading.values() else reading
 
 
+def codex_gate_reading(document: object) -> Record | None:
+    record = as_dict(document)
+    if record is None or not isinstance(record.get("disabled"), bool):
+        return None
+    if record["disabled"]:
+        return {"state": "off"}
+    if "weekly" not in record:
+        return None
+    if record["weekly"] is None:
+        return {"state": "no-feed"}
+    weekly = as_dict(record["weekly"])
+    if weekly is None:
+        return None
+    hold = _number(weekly.get("holdSeconds"))
+    if hold is None:
+        return None
+    reading: Record = {"state": "pacing" if hold else "no-lead", "holdSeconds": hold}
+    for key in PERCENTS:
+        reading[key] = _number(weekly.get(key))
+    reading["resetsAt"] = get_str(weekly, "resetsAt")
+    return None if None in reading.values() else reading
+
+
 def _unreadable(detail: str) -> Record:
     return {"state": "unreadable", "detail": detail[-DETAIL_CHARS:]}
 
 
 class GateReader:
     def __init__(
-        self, claude_home: Path, runner: Runner = run_process, python: str | None = None
+        self,
+        home: Path,
+        runner: Runner = run_process,
+        python: str | None = None,
+        *,
+        codex: bool = False,
     ) -> None:
-        self.hook = claude_home.joinpath(*HOOK)
+        self.hook = home.joinpath(*HOOK)
         self._runner = runner
         self._python = python or sys.executable
+        self._status_args = ["--status"] if codex else ["--status", "--json"]
+        self._parse = codex_gate_reading if codex else gate_reading
 
     def read(self) -> Record:
         """The gate's reading, or {"state": "missing"} with no hook installed and
@@ -81,7 +111,7 @@ class GateReader:
             return {"state": "missing"}
         # -I keeps PYTHON* settings and the user site out; -B writes no
         # bytecode next to the hook.
-        args = [self._python, "-I", "-B", str(self.hook), "--status", "--json"]
+        args = [self._python, "-I", "-B", str(self.hook), *self._status_args]
         try:
             result = self._runner(args, None, TIMEOUT)
         except ArchonCliError as error:
@@ -93,7 +123,7 @@ class GateReader:
             loaded: object = json.loads(result.stdout)
         except ValueError:
             return _unreadable("pace_gate.py did not print JSON.")
-        reading = gate_reading(loaded)
+        reading = self._parse(loaded)
         if reading is None:
             return _unreadable("pace_gate.py printed a reading BeeHAIve does not know.")
         return reading

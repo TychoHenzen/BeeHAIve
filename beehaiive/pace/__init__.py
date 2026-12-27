@@ -1,12 +1,8 @@
-"""The side bar's pace monitor: how the weekly pace gate holds Claude Code now.
-
-The gate is the `pace_gate.py` hook in Claude Code's folder. After each tool
-batch it holds the session while weekly usage runs ahead of an even curve.
-BeeHAIve only reads it: the hook's own status and its log of holds.
-"""
+"""Read Claude Code and Codex pace status and Claude's log of holds."""
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -30,13 +26,21 @@ class PaceMonitor:
         runner: Runner = run_process,
         python: str | None = None,
         clock: Callable[[], datetime] = utc_now,
+        *,
+        codex_home: Path | None = None,
     ) -> None:
         self.gate = GateReader(claude_home, runner, python)
+        codex_home = codex_home or Path(
+            os.environ.get("CODEX_HOME") or Path.home() / ".codex"
+        )
+        self.codex = GateReader(codex_home, runner, python, codex=True)
         self.log = claude_home.joinpath(*LOG)
         self._clock = clock
 
     def read(self) -> Record:
-        """{"gate": what the hook says now, "recent": the holds of the last
-        half hour and how much they slowed the work between them}."""
         recent = recent_holds(log_lines(self.log), self._clock())
-        return {"gate": self.gate.read(), "recent": recent.record()}
+        return {
+            "gate": self.gate.read(),
+            "recent": recent.record(),
+            "codex": {"gate": self.codex.read()},
+        }

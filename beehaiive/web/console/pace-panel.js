@@ -1,8 +1,6 @@
-// The side bar's pace monitor: a small card under the page links that says how
-// the weekly pace gate holds Claude Code sessions now. pace-model.js decides
-// what it says; this draws it and reads it again every half minute.
+// Draw the installed pace gates under the page links and refresh every half minute.
 import { el, replace } from "./dom.js";
-import { paceView } from "./pace-model.js";
+import { paceViews } from "./pace-model.js";
 
 // The hook's usage feed changes about once a minute, so a half-minute read
 // keeps the card current without running the hook more than it needs.
@@ -22,53 +20,55 @@ function meter({ used, even, cap }, tone) {
   );
 }
 
-function card(view) {
+function card(view, open) {
   const details = view.details.filter(([, text]) => text);
-  return [
+  const more = details.length
+    ? el(
+        "details",
+        { class: "pace-more" },
+        el("summary", {}, "Details"),
+        el("dl", {}, details.map(([term, text]) => [el("dt", {}, term), el("dd", {}, text)])),
+      )
+    : null;
+  if (more) more.open = open;
+  return el(
+    "section",
+    { class: "pace", "data-provider": view.id, "aria-label": `${view.name} pace gate` },
     el(
       "div",
       { class: "pace-head" },
-      el("span", { class: "pace-title" }, "Pace gate"),
+      el("span", { class: "pace-title" }, view.name),
       el("span", { class: "pace-state", "data-tone": view.tone }, view.status),
     ),
     view.meter ? meter(view.meter, view.tone) : null,
     view.limits ? el("p", { class: "pace-line" }, view.limits) : null,
     el("p", { class: "pace-line pace-hold" }, view.hold),
-    el("p", { class: "pace-line" }, view.slowdown),
-    details.length
-      ? el(
-          "details",
-          { class: "pace-more" },
-          el("summary", {}, "Details"),
-          el("dl", {}, details.map(([term, text]) => [el("dt", {}, term), el("dd", {}, text)])),
-        )
-      : null,
-  ];
+    view.slowdown ? el("p", { class: "pace-line" }, view.slowdown) : null,
+    more,
+  );
 }
 
-// Starts reading into `slot` and returns nothing: the card lives as long as
-// the console. A failed read or a missing gate hides the card.
 export function startPaceMonitor(slot, api) {
-  let open = false;
+  const open = new Map();
   // The interval and a tab coming back can both start a read, and the older
   // one may answer last, so only the latest read draws the card.
   let latest = 0;
   async function refresh() {
     if (document.hidden) return;
     const read = ++latest;
-    let view = null;
+    let views;
     try {
-      view = paceView(await api.pace(), Date.now());
+      views = paceViews(await api.pace(), Date.now());
     } catch {
-      view = null;
+      views = [];
     }
     if (read !== latest) return;
-    slot.hidden = view === null;
-    if (view === null) return replace(slot);
-    open = slot.querySelector("details.pace-more")?.open ?? open;
-    replace(slot, card(view));
-    const more = slot.querySelector("details.pace-more");
-    if (more) more.open = open;
+    for (const section of slot.children) {
+      const more = section.querySelector("details.pace-more");
+      if (more) open.set(section.dataset.provider, more.open);
+    }
+    slot.hidden = views.length === 0;
+    replace(slot, views.map((view) => card(view, open.get(view.id) ?? false)));
   }
   document.addEventListener("visibilitychange", refresh);
   setInterval(refresh, POLL_MS);

@@ -1,4 +1,4 @@
-"""The side bar's pace monitor: how the weekly pace gate holds Claude Code now."""
+"""Status for the sidebar's Claude Code and Codex pace gates."""
 
 from __future__ import annotations
 

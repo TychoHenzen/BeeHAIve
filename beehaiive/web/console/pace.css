@@ -1,8 +1,13 @@
 /* The side bar's pace monitor (pace-panel.js). A tone picks the color of the
    usage meter and of the dot beside the state word; the word says the same
    thing, so the state never rests on color alone. */
-.pace {
+.pace-slot {
   margin: auto 0 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.pace-slot[hidden] { display: none; }
+.pace {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -14,9 +19,8 @@
   font-size: 0.8rem;
   line-height: 1.4;
 }
-.pace[hidden] { display: none; }
 /* The card sits where the foot's own push to the bottom used to start. */
-.pace + .shell-foot { margin-top: 0; }
+.pace-slot:not([hidden]) + .shell-foot { margin-top: 0; }
 .pace [data-tone] { --tone: var(--idle); }
 .pace [data-tone="clear"] { --tone: var(--ok); }
 .pace [data-tone="ramping"] { --tone: var(--paused); }
@@ -61,10 +65,12 @@
 /* On a narrow screen the side bar is a bar along the top, so the card becomes
    a full-width row under the page links. */
 @media (max-width: 900px) {
-  .pace {
+  .pace-slot {
     order: 4;
     width: 100%;
     margin: 0;
+  }
+  .pace {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;

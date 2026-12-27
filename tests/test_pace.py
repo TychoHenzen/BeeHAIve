@@ -7,7 +7,7 @@ import pytest
 
 from beehaiive.archon.cli import ArchonCliError, CliResult
 from beehaiive.pace import PaceMonitor
-from beehaiive.pace.gate import GateReader, gate_reading
+from beehaiive.pace.gate import GateReader, codex_gate_reading, gate_reading
 from beehaiive.pace.holds import HOLD_LIMIT, IDLE_GAP, WINDOW, log_lines, recent_holds
 from tests.archon_fakes import FakeRunner, archon_harness, printed
 
@@ -251,9 +251,49 @@ def test_gate_that_cannot_start_is_unreadable(tmp_path: Path) -> None:
 # The route
 
 
+@pytest.mark.parametrize(
+    ("document", "state"),
+    [
+        ({"disabled": True, "weekly": None}, "off"),
+        ({"disabled": False, "weekly": None}, "no-feed"),
+        ({"disabled": False}, None),
+        ({"disabled": False, "weekly": {"holdSeconds": "30"}}, None),
+        (
+            {
+                "disabled": False,
+                "weekly": {
+                    "holdSeconds": 0,
+                    "usedPercent": 0,
+                    "evenPercent": 10,
+                    "capPercent": 30,
+                    "resetsAt": "2026-12-09T21:00:00Z",
+                },
+            },
+            "no-lead",
+        ),
+    ],
+)
+def test_codex_gate_states(document: object, state: str | None) -> None:
+    reading = codex_gate_reading(document)
+    assert (reading["state"] if reading is not None else None) == state
+
+
 def test_pace_route_reports_the_gate_and_recent_holds(tmp_path: Path) -> None:
     harness = archon_harness(tmp_path)
     harness.pace_runner.answers["--status --json"] = printed(RAMPING)
+    weekly = {
+        "usedPercent": 30,
+        "evenPercent": 20,
+        "capPercent": 50,
+        "holdSeconds": 48,
+        "resetsAt": "2026-12-09T21:00:00Z",
+    }
+    harness.pace_runner.answers["--status"] = printed(
+        {"disabled": False, "weekly": weekly}
+    )
+    codex_hook = tmp_path / "codex" / "hooks" / "pace_gate.py"
+    codex_hook.parent.mkdir(parents=True)
+    codex_hook.write_text("# hook", "utf-8")
     hook = harness.claude_home / "hooks" / "pace_gate.py"
     hook.parent.mkdir(parents=True)
     hook.write_text("# hook", "utf-8")
@@ -278,6 +318,11 @@ def test_pace_route_reports_the_gate_and_recent_holds(tmp_path: Path) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["gate"] == RAMPING
+    assert body["codex"] == {"gate": {"state": "pacing", **weekly}}
+    assert harness.pace_runner.calls == [
+        ["python", "-I", "-B", str(hook), "--status", "--json"],
+        ["python", "-I", "-B", str(codex_hook), "--status"],
+    ]
     assert body["recent"] == {
         "windowSeconds": WINDOW.total_seconds(),
         "heldSeconds": 100,
@@ -289,11 +334,14 @@ def test_pace_route_reports_the_gate_and_recent_holds(tmp_path: Path) -> None:
     }
 
 
-def test_pace_monitor_reads_its_paths_from_the_claude_folder(tmp_path: Path) -> None:
-    monitor = PaceMonitor(tmp_path, FakeRunner(), clock=lambda: NOW)
+def test_pace_monitor_with_no_installed_hooks(tmp_path: Path) -> None:
+    monitor = PaceMonitor(
+        tmp_path, FakeRunner(), clock=lambda: NOW, codex_home=tmp_path / "codex"
+    )
 
     assert monitor.read() == {
         "gate": {"state": "missing"},
+        "codex": {"gate": {"state": "missing"}},
         "recent": {
             "windowSeconds": WINDOW.total_seconds(),
             "heldSeconds": 0,

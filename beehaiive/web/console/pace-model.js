@@ -1,6 +1,5 @@
 // What the side bar's pace monitor says, from GET /api/pace: how the weekly
-// pace gate (the pace_gate.py hook) holds Claude Code sessions right now, and
-// how much its holds slowed the work of the last half hour.
+// pace gates would hold sessions now, and how much Claude's recent holds slowed work.
 import { formatAgo, formatDuration } from "../format.js";
 
 // Each gate state: its tone (the meter's and the dot's color, see console.css)
@@ -10,11 +9,12 @@ const STATES = {
   "no-lead": { tone: "clear", status: "No holds" },
   ramping: { tone: "ramping", status: "Ramping" },
   capped: { tone: "capped", status: "At cap" },
+  pacing: { tone: "ramping", status: "Would hold" },
   off: { tone: "off", status: "Off" },
   "no-feed": { tone: "unknown", status: "No usage feed" },
   unreadable: { tone: "unknown", status: "Unreadable" },
 };
-const PACING = new Set(["no-lead", "ramping", "capped"]);
+const PACING = new Set(["no-lead", "ramping", "capped", "pacing"]);
 
 // What each quiet state means, for the card's line where the hold would be.
 const QUIET_TEXT = {
@@ -89,25 +89,38 @@ export function paceView(reading, nowMs) {
   const gate = reading?.gate;
   const state = STATES[gate?.state];
   if (!state) return null;
-  const slowdown = slowdownView(reading.recent);
-  const measured = ["Slowdown", slowdown.note];
-  const view = { ...state, meter: null, limits: "", hold: "", slowdown: slowdown.text, details: [measured] };
+  const slowdown = reading.recent ? slowdownView(reading.recent) : null;
+  const measured = slowdown ? [["Slowdown", slowdown.note]] : [];
+  const view = { ...state, meter: null, limits: "", hold: "", slowdown: slowdown?.text, details: measured };
   if (gate.state === "unreadable") {
     const why = ["Why", gate.detail ?? ""];
-    return { ...view, hold: "BeeHAIve could not read the gate's status.", details: [why, measured] };
+    return { ...view, hold: "BeeHAIve could not read the gate's status.", details: [why, ...measured] };
   }
   if (!PACING.has(gate.state)) return { ...view, hold: QUIET_TEXT[gate.state] };
-  const longest = longestHold(gate.holdSeconds);
+  const perTool = typeof gate.holdSeconds === "number";
+  const longest = perTool ? gate.holdSeconds : longestHold(gate.holdSeconds);
+  const interval = perTool ? "after a tool call" : "per batch";
   return {
     ...view,
     meter: { used: gate.usedPercent, even: gate.evenPercent, cap: gate.capPercent },
     limits: `${percent(gate.usedPercent)} used, even ${percent(gate.evenPercent)}, cap ${percent(gate.capPercent)}`,
-    hold: longest > 0 ? `${seconds(longest)} hold per batch` : "No hold per batch",
+    hold: longest > 0 ? `${seconds(longest)} hold ${interval}` : `No hold ${interval}`,
     details: [
-      ["Hold per batch", `${modelHolds(gate.holdSeconds)}, at most ${seconds(gate.holdMaxSeconds)}`],
-      measured,
+      ...(!perTool ? [["Hold per batch", `${modelHolds(gate.holdSeconds)}, at most ${seconds(gate.holdMaxSeconds)}`]] : []),
+      ...measured,
       ["Weekly reset", resetText(gate.resetsAt, nowMs)],
-      ["Usage feed", `Updated ${formatAgo(gate.updatedAt, nowMs)}`],
+      ...(gate.updatedAt ? [["Usage feed", `Updated ${formatAgo(gate.updatedAt, nowMs)}`]] : []),
     ],
   };
+}
+
+export function paceViews(reading, nowMs) {
+  const sources = [
+    ["claude", "Claude Code", reading],
+    ["codex", "Codex", reading?.codex],
+  ];
+  return sources.flatMap(([id, name, source]) => {
+    const view = paceView(source, nowMs);
+    return view ? [{ id, name, ...view }] : [];
+  });
 }
