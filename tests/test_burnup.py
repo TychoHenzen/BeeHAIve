@@ -3,17 +3,36 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 
-from beehaiive.archon.cli import ArchonCli, CliResult
+import pytest
+
+from beehaiive.archon.cli import ArchonCli, ArchonCliError, CliResult
 from beehaiive.burnup import REFRESH_SECONDS, BurnupReader
 from tests.archon_fakes import FakeRunner, archon_harness, printed
 
+
+def project(kind: str, key: str) -> dict[str, object]:
+    """One row as `archon project list --json` prints it."""
+    name = key.removeprefix("_folder/").removeprefix("_local/")
+    return {
+        "id": "0" * 32,
+        "name": name,
+        "kind": kind,
+        "key": key,
+        "path": f"C:\\code\\{name}",
+        "baseBranch": None,
+    }
+
+
 PROJECTS = printed(
     {
+        "ok": True,
         "projects": [
-            {"repository_url": "https://github.com/o/b.git"},
-            {"repository_url": "https://github.com/o/a"},
-            {"repository_url": None, "kind": "folder"},
-        ]
+            project("repo", "o/b"),
+            project("repo", "o/a"),
+            project("folder", "_folder/notes"),
+            # A git repository without a remote is a repo project too.
+            project("repo", "_local/probe"),
+        ],
     }
 )
 ISSUES = CliResult(
@@ -86,6 +105,15 @@ def test_a_failed_read_keeps_the_last_answer_and_says_why() -> None:
     assert isinstance(rows, list)
     assert rows[0]["opened"] == ["2026-01-01", "2026-01-03"]
     assert rows[0]["error"] == "gh: API rate limit exceeded"
+
+
+def test_a_project_list_without_keys_is_an_error_and_not_an_empty_page() -> None:
+    row = project("repo", "o/a")
+    del row["key"]
+    archon = FakeRunner({"project list": printed({"ok": True, "projects": [row]})})
+    burnup = BurnupReader(ArchonCli(Path("archon"), runner=archon), FakeRunner())
+    with pytest.raises(ArchonCliError, match="did not name a project's repository"):
+        burnup.read()
 
 
 def test_the_route_answers_and_reports_a_broken_archon(tmp_path: Path) -> None:
