@@ -96,9 +96,22 @@ class BurnupReader:
         found: dict[str, Repository] = {}
         for item in as_list(document.get("projects") if document else None):
             project = as_dict(item)
-            # parse_remote accepts only a GitHub URL, so a folder project is
-            # skipped and nothing else becomes part of gh's arguments.
-            repo = parse_remote(get_str(project, "repository_url") or "")
+            if get_str(project, "kind") != "repo":
+                continue
+            key = get_str(project, "key")
+            if key is None:
+                # Skipping it would show an empty page that looks like an answer.
+                raise ArchonCliError(
+                    "archon project list did not name a project's repository."
+                )
+            # A repository without a remote has the key _local/<name>.
+            if key.startswith("_"):
+                continue
+            # ASSUMPTION: the repository is on GitHub, because the key is only
+            # owner/name and does not say which host it came from.
+            # parse_remote refuses a key of any other shape, so nothing else
+            # becomes part of gh's arguments.
+            repo = parse_remote(f"https://github.com/{key}")
             if repo is not None:
                 found[repo.full_name] = repo
         return [found[name] for name in sorted(found, key=str.lower)]
